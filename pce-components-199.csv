@@ -1,0 +1,200 @@
+component,line,code,bea_label
+Over-the-counter equity securities,265,DICVRG,Over-the-counter equity securities
+"Repair of furniture, furnishings, and floor coverings",330,DFRERG,"Repair of furniture, furnishings, and floor coverings"
+Repair of household appliances,331,DERERG,Repair of household appliances
+Motor vehicle rental,197,DMVRRG,Motor vehicle rental
+Air transportation (64),207,DAITRG,Air transportation (64)
+"Coffee, tea, and other beverage materials",97,DCTMRG,"Coffee, tea, and other beverage materials"
+Computer software and accessories,50,DCPSRG,Computer software and accessories
+Other household services,332,DMHSRG,Other household services
+Stationery and miscellaneous printed materials,144,DSTYRG,Stationery and miscellaneous printed materials
+Recreational books (part of 90),60,DRBKRG,Recreational books (part of 90)
+Used light trucks,17,DUTRRG,Used light trucks
+Photographic equipment,47,DCAMRG,Photographic equipment
+Used autos,13,DNPURG,Used autos
+Spirits,100,DLIQRG,Spirits
+Window coverings,28,DWCTRG,Window coverings
+Cereals,77,DGRARG,Cereals
+Natural gas (28),171,DGHERG,Natural gas (28)
+Bicycles and accessories,55,DBCYRG,Bicycles and accessories
+Pleasure boats,57,DBOARG,Pleasure boats
+Pleasure aircraft,58,DAIRRG,Pleasure aircraft
+Other recreational vehicles,59,DREVRG,Other recreational vehicles
+Video and audio streaming and rental,223,DVIDRG,Video and audio streaming and rental
+Women's and girls' clothing (10),106,DWGCRG,Women's and girls' clothing
+Watches,65,DWTCRG,Watches
+"Hair, dental, shaving, and miscellaneous personal care products except electrical products",138,DOPHRG,"Hair, dental, shaving, and miscellaneous personal care products except electrical products"
+Electric appliances for personal care,140,DEAPRG,Electric appliances for personal care
+Internet access (72),289,DINTRG,Internet access (72)
+Audio equipment,43,DAUDRG,Audio equipment
+"Clocks, lamps, lighting fixtures, and other household decorative items",26,DCLFRG,"Clocks, lamps, lighting fixtures, and other household decorative items"
+Maintenance and repair of recreational vehicles and sports equipment,233,DRRERG,Maintenance and repair of recreational vehicles and sports equipment
+Outdoor equipment and supplies,37,DLWNRG,Outdoor equipment and supplies
+Nonprofit nursing homes' services to households,188,DNPNRG,Nonprofit nursing homes' services to households
+Proprietary and government nursing homes,189,DFPNRG,Proprietary and government nursing homes
+Fruit (fresh),91,DFRURG,Fruit (fresh)
+Accessories and parts,22,DPAARG,Accessories and parts
+Household linens,134,DLINRG,Household linens
+Domestic services,328,DDMSRG,Domestic services
+Other depository institutions and regulated investment companies,256,DIMNRG,Other depository institutions and regulated investment companies
+Fresh milk,86,DMILRG,Fresh milk
+Processed fruits and vegetables,93,DPFVRG,Processed fruits and vegetables
+Children's and infants' clothing (12),108,DCICRG,Children's and infants' clothing
+Pension funds,257,DPENRG,Pension funds
+"Video discs, tapes, and permanent digital downloads",46,DOVERG,"Video discs, tapes, and permanent digital downloads"
+Sewing items,135,DSEWRG,Sewing items
+Clothing materials,110,DCSMRG,Clothing materials
+Men's and boys' clothing (11),107,DMBCRG,Men's and boys' clothing
+Other personal business services,303,DTHERG,Other personal business services
+"Land-line telephone services, long-distance charges",284,DLDTRG,"Land-line telephone services, long-distance charges"
+"Land-line telephone services, local charges",283,DLOCRG,"Land-line telephone services, local charges"
+Foundations and grantmaking and giving services to households,326,DGIVRG,Foundations and grantmaking and giving services to households
+Commercial and vocational schools (99),297,DVEDRG,Commercial and vocational schools (99)
+"Sporting equipment, supplies, guns, and ammunition (part of 80)",52,DSPGRG,"Sporting equipment, supplies, guns, and ammunition (part of 80)"
+Elementary and secondary school lunches,239,DESLRG,Elementary and secondary school lunches
+Medical laboratories,178,DMLBRG,Medical laboratories
+Corrective eyeglasses and contact lenses,68,DEYERG,Corrective eyeglasses and contact lenses
+Legal services,299,DGALRG,Legal services
+Professional association dues,305,DAXSRG,Professional association dues
+Motorcycles,54,DMCYRG,Motorcycles
+Food produced and consumed on farms (6),103,DFFDRG,Food produced and consumed on farms (6)
+Film and photographic supplies,130,DFLMRG,Film and photographic supplies
+Home health care,177,DHHCRG,Home health care
+Financial service charges and fees,259,DFEERG,Financial service charges and fees
+Exchange-listed equities,262,DDCERG,Exchange-listed equities
+Other direct commissions,263,DDCORG,Other direct commissions
+"Trust, fiduciary, and custody activities",269,DTRURG,"Trust, fiduciary, and custody activities"
+Wine,101,DWINRG,Wine
+Motor vehicle leasing,194,DMVLRG,Motor vehicle leasing
+Community food and housing / emergency / other relief services,322,DCFORG,Community food and housing / emergency / other relief services
+Net motor vehicle and other transportation insurance (116),279,DTINRG,Net motor vehicle and other transportation insurance (116)
+Physician services (44),174,DPHYRG,Physician services (44)
+Other professional medical services,179,DOMDRG,Other professional medical services
+Fish and seafood,84,DFISRG,Fish and seafood
+Laundry and drycleaning services,312,DDRYRG,Laundry and drycleaning services
+Proprietary and public higher education,292,DGEDRG,Proprietary and public higher education
+Nonprofit private higher education services to households,293,DPEDRG,Nonprofit private higher education services to households
+Life insurance (110),271,DLIFRG,Life insurance (110)
+Pork,81,DPORRG,Pork
+Labor organization dues,304,DUNSRG,Labor organization dues
+Beer,102,DMLTRG,Beer
+Net household insurance (111),272,DFINRG,Net household insurance (111)
+Nonprofit hospitals' services to households,184,DNPHRG,Nonprofit hospitals' services to households
+Government hospitals,186,DGVHRG,Government hospitals
+Proprietary hospitals,185,DFPHRG,Proprietary hospitals
+Religious organizations' services to households,325,DRELRG,Religious organizations' services to households
+Bakery products,78,DBAKRG,Bakery products
+Cellular telephone services,285,DCELRG,Cellular telephone services
+Funeral and burial services,306,DFUNRG,Funeral and burial services
+Tax preparation and other related services,301,DTAPRG,Tax preparation and other related services
+New light trucks,9,DNWTRG,New light trucks
+Tenant-occupied stationary homes and landlord durables,156,IA000629,Tenant-occupied stationary homes and landlord durables
+Tenant-occupied mobile homes,155,DTMHRG,Tenant-occupied mobile homes
+Group housing (23),164,DGRHRG,Group housing (23)
+Standard clothing issued to military personnel,111,DMICRG,Standard clothing issued to military personnel
+Luggage and similar personal items (part of 119),70,DLUGRG,Luggage and similar personal items (part of 119)
+Alcohol in purchased meals,245,DAPMRG,Alcohol in purchased meals
+Hairdressing salons and personal grooming establishments,309,DBBBRG,Hairdressing salons and personal grooming establishments
+Portfolio management and investment advice services,268,DPMIRG,Portfolio management and investment advice services
+Lubricants and fluids,116,DLUBRG,Lubricants and fluids
+Water supply and sewage maintenance,167,DWSMRG,Water supply and sewage maintenance
+Tobacco (127),141,DTOBRG,Tobacco (127)
+Tires,21,DTATRG,Tires
+New domestic autos,7,DNDCRG,New domestic autos
+New foreign autos,8,DNFCRG,New foreign autos
+Other meats,82,DMEARG,Other meats
+Net health insurance (112),275,DHINRG,Net health insurance (112)
+Social advocacy and civic and social organizations,324,DSADRG,Social advocacy and civic and social organizations
+Miscellaneous household products,136,DMHPRG,Miscellaneous household products
+Housing at schools,251,DSCHRG,Housing at schools
+Owner-occupied mobile homes,161,DOMHRG,Owner-occupied mobile homes
+Rental value of farm dwellings (22),163,DFARRG,Rental value of farm dwellings (22)
+Owner-occupied stationary homes,162,DOSTRG,Owner-occupied stationary homes
+"Audio discs, tapes, vinyl, and permanent digital downloads",45,DRTDRG,"Audio discs, tapes, vinyl, and permanent digital downloads"
+Prescription drugs,123,DRXDRG,Prescription drugs
+Individual and family services,320,DFAMRG,Individual and family services
+Musical instruments (part of 80),61,DMSCRG,Musical instruments (part of 80)
+Parking fees and tolls,198,DPFTRG,Parking fees and tolls
+Lotteries,228,DLOTRG,Lotteries
+Pari-mutuel net receipts,229,DPARRG,Pari-mutuel net receipts
+Casino gambling,227,DCASRG,Casino gambling
+Carpets and other floor coverings,27,DFLRRG,Carpets and other floor coverings
+"Live entertainment, excluding sports",215,DLIGRG,"Live entertainment, excluding sports"
+Museums and libraries,217,DMUSRG,Museums and libraries
+Motion picture theaters,214,DMOVRG,Motion picture theaters
+Employment agency services,302,DGENRG,Employment agency services
+"Other social assistance, not elsewere classified",323,DSIARG,"Other social assistance, not elsewere classified"
+Child care,316,DCHCRG,Child care
+Day care and nursery schools,296,DNSCRG,Day care and nursery schools
+Homes for the elderly,318,DELDRG,Homes for the elderly
+Telephone and related communication equipment,71,DTCERG,Telephone and related communication equipment
+"Calculators, typewriters, and other information processing equipment",51,DOIPRG,"Calculators, typewriters, and other information processing equipment"
+Veterinary and other services for pets,231,DVETRG,Veterinary and other services for pets
+Household cleaning products,132,DCLERG,Household cleaning products
+Other purchased meals,241,DOPMRG,Other purchased meals
+Personal computers/tablets and peripheral equipment,49,DCPPRG,Personal computers/tablets and peripheral equipment
+Fats and oils,89,DFATRG,Fats and oils
+Nonelectric cookware and tableware,34,DNECRG,Nonelectric cookware and tableware
+Eggs,88,DGGSRG,Eggs
+Sugar and sweets,94,DSWERG,Sugar and sweets
+Motor vehicle maintenance and repair (60),192,DVMRRG,Motor vehicle maintenance and repair (60)
+Pets and related products,128,DPRPRG,Pets and related products
+Higher education school lunches,240,DHSLRG,Higher education school lunches
+Food supplied to military,248,DMFDRG,Food supplied to military
+Food supplied to civilians,247,DCFDRG,Food supplied to civilians
+"Cable, satellite, and other live television services",219,DCTVRG,"Cable, satellite, and other live television services"
+Commercial banks,255,DIMCRG,Commercial banks
+Hotels and motels,250,DHOTRG,Hotels and motels
+Elementary and secondary schools,295,DESCRG,Elementary and secondary schools
+Gasoline and other motor fuel,115,DGASRG,Gasoline and other motor fuel
+"Repair and rental of audio-visual, photographic, and information processing equipment",222,DAPIRG,"Repair and rental of audio-visual, photographic, and information processing equipment"
+"Mineral waters, soft drinks, and vegetable juices",98,DJNBRG,"Mineral waters, soft drinks, and vegetable juices"
+Dental services (45),175,DDENRG,Dental services (45)
+Poultry,83,DPOURG,Poultry
+Residential mental health and substance abuse,319,DMENRG,Residential mental health and substance abuse
+Beef and veal,80,DBEERG,Beef and veal
+Nonprescription drugs,124,DNRDRG,Nonprescription drugs
+Electricity (27),170,DELCRG,Electricity (27)
+Mutual fund sales charges,267,DMUTRG,Mutual fund sales charges
+Vocational rehabilitation services,321,DVOCRG,Vocational rehabilitation services
+Shoes and other footwear,112,DSHURG,Shoes and other footwear
+"Food products, not elsewhere classified",95,DOFDRG,"Food products, not elsewhere classified"
+Package tours,232,DHOLRG,Package tours
+"Amusement parks, campgrounds, and related recreational services",212,DORSRG,"Amusement parks, campgrounds, and related recreational services"
+Cosmetic / perfumes / bath / nail preparations and implements,139,DCOSRG,Cosmetic / perfumes / bath / nail preparations and implements
+Furniture,25,DFNRRG,Furniture
+Processed dairy products,87,DDAIRG,Processed dairy products
+Small electric household appliances,31,DSEARG,Small electric household appliances
+Membership clubs and participant sports centers,211,DMDFRG,Membership clubs and participant sports centers
+Dishes and flatware,33,DCHNRG,Dishes and flatware
+Garbage and trash collection,168,DREFRG,Garbage and trash collection
+Major household appliances,30,DMHARG,Major household appliances
+Intercity buses,203,DIBURG,Intercity buses
+Water transportation (65),208,DWATRG,Water transportation (65)
+Railway transportation,201,DIRRRG,Railway transportation
+Other road transportation service,206,DORTRG,Other road transportation service
+"Tools, hardware, and supplies",36,DHDWRG,"Tools, hardware, and supplies"
+Therapeutic medical equipment,67,DTMERG,Therapeutic medical equipment
+Other medical products,125,DOMPRG,Other medical products
+Spectator sports,216,DSPERG,Spectator sports
+Educational books (96),69,DEBKRG,Educational books (96)
+Photo studios,221,DPICRG,Photo studios
+Postal and delivery services (68),286,DPSSRG,Postal and delivery services (68)
+Other fuels,119,DLPFRG,Other fuels
+"Games, toys, and hobbies",127,DDOLRG,"Games, toys, and hobbies"
+Jewelry,64,DJLYRG,Jewelry
+"Clothing repair, rental, and alterations",313,DLGRRG,"Clothing repair, rental, and alterations"
+Miscellaneous personal care services,310,DMPCRG,Miscellaneous personal care services
+Repair and hire of footwear,314,DSCLRG,Repair and hire of footwear
+Fuel oil,118,DOILRG,Fuel oil
+Vegetables (fresh),92,DVEGRG,Vegetables (fresh)
+Photo processing,220,DFDVRG,Photo processing
+Household paper products,133,DPAPRG,Household paper products
+"Flowers, seeds, and potted plants",129,DFLORG,"Flowers, seeds, and potted plants"
+"Moving, storage, and freight services",329,DMSERG,"Moving, storage, and freight services"
+Televisions,41,DTVSRG,Televisions
+Newspapers and periodicals,143,DMAGRG,Newspapers and periodicals
+Other imputed commissions,266,DICORG,Other imputed commissions
+Other video equipment,42,DOVARG,Other video equipment
+Intracity mass transit,205,DIMTRG,Intracity mass transit
+Taxicabs and ride sharing services,204,DTAXRG,Taxicabs and ride sharing services

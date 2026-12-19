@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCE 199 項通膨擴散指標</title>
+<style>
+  :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--orange:#ff9f43;--border:#26314a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:20px 16px 40px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px;line-height:1.7}
+  .sub a{color:var(--accent);text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .stat .label{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .stat .value{font-size:24px;font-weight:700}
+  .stat .note{color:var(--muted);font-size:12px;margin-top:4px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .ranges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .ranges button{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+  .ranges button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  #chartBox{position:relative}
+  canvas{width:100%;height:420px;display:block;touch-action:pan-y}
+  #tooltip{position:absolute;pointer-events:none;background:#0b0f18;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap;z-index:2;line-height:1.6}
+  #status{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
+  .foot{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.7}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+  .sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PCE 199 項通膨擴散指標</h1>
+  <p class="sub">PCE 價格指數 199 個分項中，價格年增率超過 3% 的占比（未加權）。此為聯準會主席 Warsh 於 2026 年 Jackson Hole 與 12 月記者會引用的擴散指標複算版。199 項口徑：克里夫蘭聯準銀行 Median PCE 的 200 個分項分類，扣除 NPISH 1 項。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="label">最新 YoY 占比</div><div class="value" id="latest">—</div><div class="note" id="latestDate">載入中…</div></div>
+    <div class="stat"><div class="label">最新 6 個月年化占比</div><div class="value" id="latest6">—</div><div class="note">領先 YoY 口徑</div></div>
+    <div class="stat"><div class="label">疫情後高點</div><div class="value" id="peak">—</div><div class="note" id="peakDate"></div></div>
+    <div class="stat"><div class="label">2000–2019 平均</div><div class="value" id="avgPre">—</div><div class="note">疫情前常態（Warsh 引 32%）</div></div>
+    <div class="stat"><div class="label">歷史最高</div><div class="value" id="hiAll">—</div><div class="note" id="hiAllDate"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ranges" id="ranges">
+      <button data-years="1">1年</button>
+      <button data-years="3">3年</button>
+      <button data-years="5">5年</button>
+      <button data-years="10">10年</button>
+      <button data-years="999" class="active">全部（1960起）</button>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background:#4da3ff"></span>YoY &gt; 3% 占比</span>
+      <span><span class="sw" style="background:#ff9f43"></span>6 個月年化 &gt; 3% 占比</span>
+      <span><span class="sw" style="background:#93a0b8"></span>2000–2019 平均</span>
+    </div>
+    <div id="chartBox">
+      <canvas id="chart"></canvas>
+      <div id="tooltip"></div>
+    </div>
+    <p id="status">載入資料中…</p>
+  </div>
+
+  <p class="foot">
+    資料來源：美國經濟分析局（BEA）Table 2.4.4U 價格指數（公開 flat file，每週由 GitHub Actions 自動重算更新）；分項分類：克里夫蘭聯準銀行 Median PCE current components。
+    199 項自 2000 年起每月資料完整；早期年份有效項數較少（1960 年代約 177 項），占比以當期有效項數為分母。
+    複算值與 Warsh 引用值（2026/8 引 54%、12 月引 52%、疫情後高點約 77%）差 1–2 個百分點，主因為 BEA 資料版本修訂。
+    本頁為資訊整理，不構成投資建議。回到<a href="./" style="color:#4da3ff">壽險 ETF 申購贖回查詢</a>。
+  </p>
+</div>
+
+<script>
+let allData = [], viewData = [], viewYears = 999, avgPre = 0;
+
+function parseCSV(text) {
+  const rows = [];
+  for (const line of text.trim().split(/\r?\n/).slice(1)) {
+    const [period, valid, above3, shareYoy, share6] = line.split(",");
+    if (!period) continue;
+    rows.push({
+      date: new Date(+period.slice(0, 4), +period.slice(5, 7) - 1, 1),
+      label: period.slice(0, 4) + "/" + period.slice(5, 7),
+      valid: +valid, above3: +above3,
+      yoy: parseFloat(shareYoy), six: parseFloat(share6)
+    });
+  }
+  return rows;
+}
+
+function renderStats() {
+  const last = allData[allData.length - 1];
+  document.getElementById("latest").textContent = last.yoy.toFixed(1) + "%";
+  document.getElementById("latestDate").textContent = last.label + "（" + last.above3 + "/" + last.valid + " 項）";
+  document.getElementById("latest6").textContent = last.six.toFixed(1) + "%";
+  const post = allData.filter(p => p.date >= new Date(2021, 0, 1));
+  const peak = post.reduce((a, b) => b.yoy > a.yoy ? b : a);
+  document.getElementById("peak").textContent = peak.yoy.toFixed(1) + "%";
+  document.getElementById("peakDate").textContent = peak.label;
+  const pre = allData.filter(p => p.date >= new Date(2000, 0, 1) && p.date < new Date(2020, 0, 1));
+  avgPre = pre.reduce((s, p) => s + p.yoy, 0) / pre.length;
+  document.getElementById("avgPre").textContent = avgPre.toFixed(1) + "%";
+  const hi = allData.reduce((a, b) => b.yoy > a.yoy ? b : a);
+  document.getElementById("hiAll").textContent = hi.yoy.toFixed(1) + "%";
+  document.getElementById("hiAllDate").textContent = hi.label;
+}
+
+function drawChart(hoverIdx = -1) {
+  const canvas = document.getElementById("chart");
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+  if (viewData.length < 2) return;
+  const padL = 44, padR = 14, padT = 14, padB = 30;
+  const min = 0, max = 100;
+  const t0 = viewData[0].date.getTime(), t1 = viewData[viewData.length - 1].date.getTime();
+  const x = p => padL + (p.date.getTime() - t0) / (t1 - t0) * (W - padL - padR);
+  const y = v => padT + (max - v) / (max - min) * (H - padT - padB);
+  ctx.font = "11px sans-serif";
+  for (let v = 0; v <= 100; v += 20) {
+    ctx.strokeStyle = "#26314a"; ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(W - padR, y(v)); ctx.stroke();
+    ctx.fillStyle = "#93a0b8"; ctx.textAlign = "right"; ctx.fillText(v + "%", padL - 6, y(v) + 4);
+  }
+  // 50% 線
+  ctx.strokeStyle = "rgba(255,107,107,.55)"; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(padL, y(50)); ctx.lineTo(W - padR, y(50)); ctx.stroke();
+  // 疫情前平均
+  ctx.strokeStyle = "#93a0b8";
+  ctx.beginPath(); ctx.moveTo(padL, y(avgPre)); ctx.lineTo(W - padR, y(avgPre)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.textAlign = "center";
+  for (let i = 0; i <= 5; i++) {
+    const p = viewData[Math.round((viewData.length - 1) * i / 5)];
+    const label = viewYears <= 3 ? p.label : String(p.date.getFullYear());
+    ctx.fillStyle = "#93a0b8"; ctx.fillText(label, x(p), H - 10);
+  }
+  function line(key, color, width) {
+    ctx.beginPath();
+    viewData.forEach((p, i) => i ? ctx.lineTo(x(p), y(p[key])) : ctx.moveTo(x(p), y(p[key])));
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+  }
+  line("six", "#ff9f43", 1.4);
+  line("yoy", "#4da3ff", 2);
+  const last = viewData[viewData.length - 1];
+  ctx.fillStyle = "#4da3ff"; ctx.beginPath(); ctx.arc(x(last), y(last.yoy), 4, 0, 7); ctx.fill();
+  if (hoverIdx >= 0 && viewData[hoverIdx]) {
+    const p = viewData[hoverIdx];
+    ctx.strokeStyle = "#93a0b8"; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(x(p), padT); ctx.lineTo(x(p), H - padB); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x(p), y(p.yoy), 4.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#ff9f43"; ctx.beginPath(); ctx.arc(x(p), y(p.six), 4, 0, 7); ctx.fill();
+  }
+  canvas._geom = { padL, padR, W, t0, t1 };
+}
+
+function applyRange() {
+  if (viewYears >= 999) viewData = allData;
+  else {
+    const cutoff = new Date(allData[allData.length - 1].date);
+    cutoff.setFullYear(cutoff.getFullYear() - viewYears);
+    viewData = allData.filter(p => p.date >= cutoff);
+  }
+  drawChart();
+}
+
+document.getElementById("ranges").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  document.querySelectorAll("#ranges button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  viewYears = +btn.dataset.years;
+  applyRange();
+});
+
+const canvas = document.getElementById("chart");
+const tooltip = document.getElementById("tooltip");
+function onMove(clientX) {
+  if (!canvas._geom || viewData.length < 2) return;
+  const rect = canvas.getBoundingClientRect();
+  const { padL, padR, W, t0, t1 } = canvas._geom;
+  const t = t0 + (clientX - rect.left - padL) / (W - padL - padR) * (t1 - t0);
+  let idx = 0, best = Infinity;
+  viewData.forEach((p, i) => { const d = Math.abs(p.date.getTime() - t); if (d < best) { best = d; idx = i; } });
+  drawChart(idx);
+  const p = viewData[idx];
+  tooltip.style.display = "block";
+  tooltip.innerHTML = p.label + "<br>YoY " + p.yoy.toFixed(1) + "%（" + p.above3 + "/" + p.valid + " 項）<br>6個月年化 " + p.six.toFixed(1) + "%";
+  tooltip.style.left = Math.min(Math.max(clientX - rect.left + 12, 0), rect.width - 170) + "px";
+  tooltip.style.top = "10px";
+}
+canvas.addEventListener("mousemove", e => onMove(e.clientX));
+canvas.addEventListener("touchmove", e => onMove(e.touches[0].clientX), { passive: true });
+canvas.addEventListener("mouseleave", () => { tooltip.style.display = "none"; drawChart(); });
+window.addEventListener("resize", () => drawChart());
+
+fetch("pce-breadth-data.csv", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+  .then(text => {
+    allData = parseCSV(text);
+    renderStats();
+    applyRange();
+    const last = allData[allData.length - 1];
+    document.getElementById("status").textContent =
+      "資料期間 " + allData[0].label + " 至 " + last.label + "，共 " + allData.length + " 個月；每週自動檢查 BEA 新公布並重算。";
+  })
+  .catch(err => {
+    document.getElementById("status").textContent = "資料載入失敗（" + err.message + "），請稍後重新整理。";
+  });
+</script>
+</body>
+</html>
