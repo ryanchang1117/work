@@ -213,5 +213,86 @@
   "detail": "",
   "impact": "High",
   "source": "Earnings calendar"
+ },
+ {
+  "date": "2026-12-31",
+  "time": "03:00",
+  "cat": "fed",
+  "title": "FOMC 會議紀錄（12/9 會議）",
+  "detail": "美東 12/30 14:00 公布",
+  "impact": "High",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2026-12-31",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 初領失業金人數",
+  "detail": "",
+  "impact": "Medium",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-05",
+  "time": "23:00",
+  "cat": "macro",
+  "title": "USD ISM 製造業 PMI（12月）",
+  "detail": "",
+  "impact": "High",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-05",
+  "time": "23:00",
+  "cat": "macro",
+  "title": "USD JOLTS 職缺（11月）",
+  "detail": "",
+  "impact": "Medium",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-06",
+  "time": "21:15",
+  "cat": "macro",
+  "title": "USD ADP 就業人數（12月）",
+  "detail": "",
+  "impact": "Medium",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-07",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 初領失業金人數",
+  "detail": "",
+  "impact": "Medium",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-07",
+  "time": "23:00",
+  "cat": "macro",
+  "title": "USD ISM 服務業 PMI（12月）",
+  "detail": "",
+  "impact": "High",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-08",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 非農就業報告（12月）",
+  "detail": "含失業率",
+  "impact": "High",
+  "source": "BLS/BEA/ISM/Fed"
+ },
+ {
+  "date": "2027-01-13",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD CPI（12月）",
+  "detail": "",
+  "impact": "High",
+  "source": "BLS/BEA/ISM/Fed"
  }
 ]

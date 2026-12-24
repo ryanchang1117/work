@@ -94,9 +94,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <button data-cat="earnings">財報法說</button>
 <button data-cat="political">政治峰會</button>
 </div>
-<div class="monthnav"><button id="prev">‹</button><h2 id="mtitle"></h2><button id="next">›</button></div>
-<div class="cal" id="cal"></div>
-<h2 class="sec">即將到來</h2>
+<h2 class="sec">即將到來（總經含本週與下週）</h2>
 <div id="list"></div>
 <p class="sub" style="margin-top:18px">來源：
 <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
@@ -118,22 +116,7 @@ const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const todayK=key(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById("sub").textContent=`總經數據、聯準會官員談話、主要企業財報與國際政治峰會，整合於一頁。更新時間 ${DATA.updated}（台北）。`;
 function visible(){return DATA.events.filter(e=>cat==="all"||e.cat===cat)}
-function onDay(k){return visible().filter(e=>e.date<=k&&(e.end||e.date)>=k)}
 function render(){
- document.getElementById("mtitle").textContent=`${vy} 年 ${vm+1} 月`;
- const first=new Date(vy,vm,1),start=(first.getDay()+6)%7,days=new Date(vy,vm+1,0).getDate();
- const prevDays=new Date(vy,vm,0).getDate();
- let h=["一","二","三","四","五","六","日"].map(d=>`<div class="dow">${d}</div>`).join("");
- for(let i=0;i<42;i++){
-  let d=i-start+1,dim=false,y=vy,m=vm;
-  if(d<1){d=prevDays+d;dim=true;m=vm-1;if(m<0){m=11;y--}}
-  if(d>days){d=d-days;dim=true;m=vm+1;if(m>11){m=0;y++}}
-  const k=key(y,m,d),evs=onDay(k);
-  h+=`<div class="cell${dim?" dim":""}${k===todayK?" today":""}"><div class="d">${d}</div>`+
-   evs.slice(0,3).map(e=>`<div class="ev ${e.cat}" title="${e.title}">${e.time?e.time+" ":""}${e.title}</div>`).join("")+
-   (evs.length>3?`<div class="more">+${evs.length-3} 更多</div>`:"")+"</div>";
- }
- document.getElementById("cal").innerHTML=h;
  const up=visible().filter(e=>(e.end||e.date)>=todayK).slice(0,60);
  document.getElementById("list").innerHTML=up.map(e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
@@ -145,8 +128,6 @@ function render(){
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));
  b.classList.add("on");cat=b.dataset.cat;render();});
-document.getElementById("prev").onclick=()=>{vm--;if(vm<0){vm=11;vy--}render()};
-document.getElementById("next").onclick=()=>{vm++;if(vm>11){vm=0;vy++}render()};
 render();
 </script>
 <script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/cal").catch(()=>{});</script>
