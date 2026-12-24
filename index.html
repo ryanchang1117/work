@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1026">
-<title>貴賓VIP 工作台</title>
+<title>coSHARE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -72,18 +72,12 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
   </div>
   <div class="head">
     <div class="date" id="dateline"></div>
-    <h1>貴賓VIP 工作台</h1>
+    <h1>coSHARE</h1>
     <div class="sub">點圖示開啟，ETF 監看每天 17:30 自動更新。</div>
-  </div>
-  <div class="widget">
-    <div class="w"><b id="w-reg">–</b><span>今年 ETF 送件</span></div><div class="sep"></div>
-    <div class="w"><b id="w-pend">–</b><span>審查中</span></div><div class="sep"></div>
-    <div class="w"><b id="w-pro">–</b><span>修約公告</span></div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="spacer"></div>
   <div class="dots"><i class="on"></i><i></i></div>
-  <div class="dock" id="dock"></div>
 </div>
 
 <div id="appview">
@@ -112,9 +106,8 @@ function appEl(a){
  b.innerHTML=`<span class="ic ${a.cls}">${a.svg}${a.badge?`<span class="badge" id="badge-${a.badge}" hidden></span>`:""}</span><span class="nm">${a.name}</span>`;
  b.onclick=()=>openApp(a);return b;
 }
-const grid=document.getElementById("grid"),dock=document.getElementById("dock");
+const grid=document.getElementById("grid");
 APPS.forEach(a=>grid.appendChild(appEl(a)));
-APPS.slice(0,2).forEach(a=>dock.appendChild(appEl(a)));
 const view=document.getElementById("appview"),frame=document.getElementById("frame");
 function openApp(a){
  document.getElementById("apptitle").textContent=a.title;
@@ -137,14 +130,8 @@ function tick(){
 }
 tick();setInterval(tick,20000);
 fetch("etf-registration-data.json").then(r=>r.json()).then(d=>{
- const rows=d.rows||d;
- document.getElementById("w-reg").textContent=rows.length;
- const pend=rows.filter(r=>r.status==="審查中").length;
- document.getElementById("w-pend").textContent=pend;
+ const pend=(d.rows||d).filter(r=>r.status==="審查中").length;
  const bd=document.getElementById("badge-pend");
  if(bd&&pend){bd.textContent=pend;bd.hidden=false;}
-}).catch(()=>{});
-fetch("etf-prospectus-data.json").then(r=>r.json()).then(d=>{
- document.getElementById("w-pro").textContent=(d.rows||d).length;
 }).catch(()=>{});
 </script></body></html>
