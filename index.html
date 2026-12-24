@@ -47,6 +47,7 @@ box-shadow:0 8px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35);transi
 .app:active .ic{transform:scale(.88)}
 .app .ic svg{width:32px;height:32px}
 .app .nm{font-size:12px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5);text-align:center;line-height:1.25}
+.badge[hidden]{display:none}
 .badge{position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;
 min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;
 box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -79,9 +80,6 @@ background:rgba(15,20,32,.92);border-bottom:1px solid #26314a}
 border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
 </style></head><body>
 <div class="phone">
-  <div class="status"><span id="clock">--:--</span>
-    <span class="icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".45"/></svg><span class="batt"></span></span>
-  </div>
   <div class="head">
     <div class="date" id="dateline"></div>
     <h1>coSHARE</h1>
@@ -89,7 +87,6 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
   </div>
   <div class="grid" id="grid"></div>
   <div class="spacer"></div>
-  <div class="dots"><i class="on"></i><i></i></div>
 </div>
 
 <div id="appview">
@@ -138,7 +135,6 @@ document.getElementById("homebar").onclick=()=>history.back();
 addEventListener("popstate",()=>{if(view.classList.contains("open"))closeApp();});
 function tick(){
  const n=new Date();
- document.getElementById("clock").textContent=n.toLocaleTimeString("zh-TW",{hour:"numeric",minute:"2-digit",hour12:false});
  document.getElementById("dateline").textContent=n.toLocaleDateString("zh-TW",{month:"long",day:"numeric",weekday:"long"});
 }
 tick();setInterval(tick,20000);
