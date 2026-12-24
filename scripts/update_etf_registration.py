@@ -184,7 +184,7 @@ function apply(){{
 }}
 ['f-market','f-status','f-type','f-q'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
 apply();
-</script></body></html>"""
+</script><script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/reg").catch(()=>{{}});</script></body></html>"""
 
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "."
