@@ -137,7 +137,9 @@ function tick(){
  const n=new Date();
  document.getElementById("dateline").textContent=n.toLocaleDateString("zh-TW",{month:"long",day:"numeric",weekday:"long"});
 }
-tick();setInterval(tick,20000);
+tick();setInterval(tick,10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
+addEventListener("pageshow",tick);
 const unread={};
 function seenKeys(k){try{return JSON.parse(localStorage.getItem("coshare-seen-"+k)||"null")}catch(e){return null}}
 function refreshBadge(k){
