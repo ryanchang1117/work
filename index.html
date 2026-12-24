@@ -125,6 +125,7 @@ function openApp(a){
  document.getElementById("apptitle").textContent=a.title;
  document.getElementById("appext").href=a.url;
  if(frame.dataset.url!==a.url){frame.src=a.url;frame.dataset.url=a.url;}
+ if(a.badge==="pend"&&pendKeys.length){localStorage.setItem("coshare-seen-pend",JSON.stringify(pendKeys));refreshBadge();}
  view.classList.remove("closing");view.classList.add("open");
  history.pushState({app:a.url},"");
 }
@@ -141,9 +142,15 @@ function tick(){
  document.getElementById("dateline").textContent=n.toLocaleDateString("zh-TW",{month:"long",day:"numeric",weekday:"long"});
 }
 tick();setInterval(tick,20000);
-fetch("etf-registration-data.json").then(r=>r.json()).then(d=>{
- const pend=(d.rows||d).filter(r=>r.status==="審查中").length;
+let pendKeys=[];
+function refreshBadge(){
+ const seen=JSON.parse(localStorage.getItem("coshare-seen-pend")||"[]");
+ const n=pendKeys.filter(k=>!seen.includes(k)).length;
  const bd=document.getElementById("badge-pend");
- if(bd&&pend){bd.textContent=pend;bd.hidden=false;}
+ if(bd){bd.textContent=n;bd.hidden=!n;}
+}
+fetch("etf-registration-data.json").then(r=>r.json()).then(d=>{
+ pendKeys=(d.rows||d).filter(r=>r.status==="審查中").map(r=>r.received+"|"+r.name);
+ refreshBadge();
 }).catch(()=>{});
 </script></body></html>
