@@ -94,7 +94,6 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <button data-cat="earnings">財報法說</button>
 <button data-cat="political">政治峰會</button>
 </div>
-<h2 class="sec">即將到來（總經含本週與下週）</h2>
 <div id="list"></div>
 <p class="sub" style="margin-top:18px">來源：
 <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
@@ -117,13 +116,20 @@ const todayK=key(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById("sub").textContent=`總經數據、聯準會官員談話、主要企業財報與國際政治峰會，整合於一頁。更新時間 ${DATA.updated}（台北）。`;
 function visible(){return DATA.events.filter(e=>cat==="all"||e.cat===cat)}
 function render(){
- const up=visible().filter(e=>(e.end||e.date)>=todayK).slice(0,60);
- document.getElementById("list").innerHTML=up.map(e=>{
+ const up=visible().filter(e=>(e.end||e.date)>=todayK);
+ const dow=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);
+ const fmt=d=>key(d.getFullYear(),d.getMonth(),d.getDate());
+ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+ const groups=[["本週",fmt(mon),fmt(add(mon,6))],["下週",fmt(add(mon,7)),fmt(add(mon,13))],["即將到來",fmt(add(mon,14)),"9999-12-31"]];
+ const item=e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
   return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${range}</b><br>${e.time||"全天"}</div>
   <div><div class="t">${e.impact==="High"?'<span class="imp">●</span> ':""}${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
-  ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`}).join("")
-  ||'<p class="sub">此分類目前沒有即將到來的事件。</p>';
+  ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
+ document.getElementById("list").innerHTML=groups.map(([label,a,b])=>{
+  const evs=up.filter(e=>e.date>=a&&e.date<=b).slice(0,60);
+  return evs.length?`<h2 class="sec">${label}</h2>`+evs.map(item).join(""):"";
+ }).join("")||'<p class="sub">此分類目前沒有即將到來的事件。</p>';
 }
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));
