@@ -10,9 +10,17 @@ UA = {"User-Agent": "Mozilla/5.0"}
 YEAR = datetime.date.today().year
 
 def fetch(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+    import time
+    last = None
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            last = e
+            time.sleep(3 * (i + 1))
+    raise last
 
 def roc_to_iso(s):
     s = (s or "").strip()
@@ -95,13 +103,18 @@ def build_html(data):
     stat = {}
     for r in data:
         c = short_company(r["company"])
-        s = stat.setdefault(c, {"first": 0, "add": 0, "pending": 0})
+        s = stat.setdefault(c, {"first": 0, "add": 0, "pending": 0, "effective": 0, "withdrawn": 0})
         s["first" if r["type"].startswith("首次") else "add"] += 1
         if r["status"] == "審查中":
             s["pending"] += 1
+        elif r["status"] == "生效":
+            s["effective"] += 1
+        elif r["status"] == "自行撤回":
+            s["withdrawn"] += 1
     stat_rows = "".join(
         f'<tr><td>{html.escape(c)}</td><td>{s["first"]}</td><td>{s["add"]}</td>'
-        f'<td><b>{s["first"]+s["add"]}</b></td><td>{s["pending"] or ""}</td></tr>'
+        f'<td><b>{s["first"]+s["add"]}</b></td><td>{s["effective"]}</td>'
+        f'<td>{s["pending"] or ""}</td><td>{s["withdrawn"] or ""}</td></tr>'
         for c, s in sorted(stat.items(), key=lambda kv: (-(kv[1]["first"]+kv[1]["add"]), -kv[1]["first"], kv[0]))
     )
     return f"""<!DOCTYPE html>
@@ -141,7 +154,7 @@ table.kv td{{border-bottom:none;padding:4px 24px 4px 0}}
 <h2>審查中案件（{pending} 件）</h2>
 {pending_html}
 <h2>各投信送件檔數（{YEAR} 年）</h2>
-<div class="wrap"><table class="stat"><thead><tr><th>投信</th><th>首次募集</th><th>追加募集</th><th>合計</th><th>其中審查中</th></tr></thead>
+<div class="wrap"><table class="stat"><thead><tr><th>投信</th><th>首次募集</th><th>追加募集</th><th>合計</th><th>生效</th><th>送審中</th><th>自行撤回</th></tr></thead>
 <tbody>{stat_rows}</tbody></table></div>
 <h2>全部送件明細</h2>
 <div class="controls">
