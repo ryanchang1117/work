@@ -104,13 +104,13 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
 
 <script>
 const APPS=[
- {name:"ETF 送件",title:"ETF 送件受理申報案件",url:"etf-registration.html",cls:"ic-blue",badge:"pend",
+ {name:"ETF 送件",title:"ETF 送件受理申報案件",url:"etf-registration.html",cls:"ic-blue",badge:"reg",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4.5"/></svg>'},
- {name:"信託修約",title:"ETF 修訂公開說明書／信託契約",url:"etf-prospectus.html",cls:"ic-purple",
+ {name:"信託修約",title:"ETF 修訂公開說明書／信託契約",url:"etf-prospectus.html",cls:"ic-purple",badge:"pro",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>'},
- {name:"PCE 廣度",title:"PCE 199 項通膨擴散指標",url:"pce-breadth.html",cls:"ic-orange",
+ {name:"PCE 廣度",title:"PCE 199 項通膨擴散指標",url:"pce-breadth.html",cls:"ic-orange",badge:"pce",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>'},
- {name:"壽險申贖",title:"壽險 ETF 申購／贖回查詢",url:"insurer-etf-flow.html",cls:"ic-teal",
+ {name:"壽險申贖",title:"壽險 ETF 申購／贖回查詢",url:"insurer-etf-flow.html",cls:"ic-teal",badge:"ins",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>'},
 ];
 function appEl(a){
@@ -125,7 +125,7 @@ function openApp(a){
  document.getElementById("apptitle").textContent=a.title;
  document.getElementById("appext").href=a.url;
  if(frame.dataset.url!==a.url){frame.src=a.url;frame.dataset.url=a.url;}
- if(a.badge==="pend"&&pendKeys.length){localStorage.setItem("coshare-seen-pend",JSON.stringify(pendKeys));refreshBadge();}
+ if(a.badge)markSeen(a.badge);
  view.classList.remove("closing");view.classList.add("open");
  history.pushState({app:a.url},"");
 }
@@ -142,15 +142,34 @@ function tick(){
  document.getElementById("dateline").textContent=n.toLocaleDateString("zh-TW",{month:"long",day:"numeric",weekday:"long"});
 }
 tick();setInterval(tick,20000);
-let pendKeys=[];
-function refreshBadge(){
- const seen=JSON.parse(localStorage.getItem("coshare-seen-pend")||"[]");
- const n=pendKeys.filter(k=>!seen.includes(k)).length;
- const bd=document.getElementById("badge-pend");
- if(bd){bd.textContent=n;bd.hidden=!n;}
+const unread={};
+function seenKeys(k){try{return JSON.parse(localStorage.getItem("coshare-seen-"+k)||"null")}catch(e){return null}}
+function refreshBadge(k){
+ const seen=seenKeys(k)||[];
+ const n=(unread[k]||[]).filter(x=>!seen.includes(x)).length;
+ const bd=document.getElementById("badge-"+k);
+ if(bd){bd.textContent=n>99?"99+":n;bd.hidden=!n;}
+}
+function setUnread(k,keys){
+ unread[k]=keys;
+ if(seenKeys(k)===null)localStorage.setItem("coshare-seen-"+k,JSON.stringify(keys));
+ refreshBadge(k);
+}
+function markSeen(k){
+ if(unread[k])localStorage.setItem("coshare-seen-"+k,JSON.stringify(unread[k]));
+ refreshBadge(k);
 }
 fetch("etf-registration-data.json").then(r=>r.json()).then(d=>{
- pendKeys=(d.rows||d).filter(r=>r.status==="審查中").map(r=>r.received+"|"+r.name);
- refreshBadge();
+ setUnread("reg",(d.rows||d).map(r=>r.received+"|"+r.name+"|"+r.status));
+}).catch(()=>{});
+fetch("etf-prospectus-data.json").then(r=>r.json()).then(d=>{
+ setUnread("pro",(d.rows||d).map(r=>r.key||(r.date+"|"+r.fund+"|"+r.subject)));
+}).catch(()=>{});
+fetch("pce-breadth-data.csv").then(r=>r.text()).then(t=>{
+ const lines=t.trim().split("\n");setUnread("pce",[lines[lines.length-1].split(",")[0]]);
+}).catch(()=>{});
+fetch("insurer-etf-flow.html").then(r=>r.text()).then(t=>{
+ const m=t.match(/20\d\d\/\d\d\/\d\d–(20\d\d\/\d\d\/\d\d)/);
+ setUnread("ins",[m?m[1]:"v1"]);
 }).catch(()=>{});
 </script></body></html>
