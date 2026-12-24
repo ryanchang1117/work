@@ -63,6 +63,7 @@ def build_html(data):
     first = sum(1 for r in data if r["type"].startswith("首次"))
     add = total - first
     pending = sum(1 for r in data if r["status"] == "審查中")
+    withdrawn = sum(1 for r in data if r["status"] == "自行撤回")
     tw = sum(1 for r in data if r["market"].startswith("上市"))
     tp = total - tw
     trs = []
@@ -150,6 +151,7 @@ table.kv td{{border-bottom:none;padding:4px 24px 4px 0}}
 <div class="card"><b>{add}</b><span>追加募集</span></div>
 <div class="card"><b>{pending}</b><span>審查中</span></div>
 <div class="card"><b>{tw} / {tp}</b><span>上市 / 上櫃</span></div>
+<div class="card"><b>{withdrawn}</b><span>自行撤回</span></div>
 </div>
 <h2>審查中案件（{pending} 件）</h2>
 {pending_html}
