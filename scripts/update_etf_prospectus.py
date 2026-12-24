@@ -77,6 +77,10 @@ def rows():
             "url": f"https://info.tpex.org.tw/ETF/zh/announcement-detail.html?{x['params']}",
             "key": f"TPEx|{x['params']}",
         })
+    # 只保留真正的修訂公開說明書/信託契約公告，排除官方同類別內的
+    # 追蹤差距、終止信託契約、標的基金更新等公告
+    pat = re.compile(r"(修訂|修正).{0,20}(公開說明書|信託契約)|(公開說明書|信託契約).{0,12}(修訂|修正|條文)")
+    out = [r for r in out if pat.search(r["subject"])]
     out.sort(key=lambda r: (r["date"], r["market"]), reverse=True)
     return out
 
@@ -133,7 +137,7 @@ a{{color:#0a5cff;text-decoration:none}} td a{{color:#1c1c1e}} td a:hover{{color:
 <h1>{YEAR} 年 ETF 修訂公開說明書／信託契約公告（上市＋上櫃）</h1>
 <div class="sub">資料來源：<a href="https://www.twse.com.tw/zh/ETFortune/announcementList?type=prospectus">TWSE ETF e添富 重大消息（修訂公開說明書/信託契約）</a>、
 <a href="https://info.tpex.org.tw/ETF/zh/announcement-list.html?type=value">TPEx ETF訊息中心 重大訊息（修訂公開說明書/信託契約）</a>；
-更新時間 {now:%Y-%m-%d %H:%M}（台北），每日 17:30 更新。點主旨可開啟官方公告全文。</div>
+更新時間 {now:%Y-%m-%d %H:%M}（台北），每日 17:30 更新。僅列修訂公開說明書／信託契約公告，已排除官方同類別內的追蹤差距、終止信託契約等公告。點主旨可開啟官方公告全文。</div>
 <div class="cards">
 <div class="card"><b>{total}</b><span>今年公告總數</span></div>
 <div class="card"><b>{tw}</b><span>上市 TWSE</span></div>
@@ -146,9 +150,6 @@ a{{color:#0a5cff;text-decoration:none}} td a{{color:#1c1c1e}} td a:hover{{color:
 <h2>依投信分類</h2>
 <div class="wrap"><table class="stat" style="max-width:520px"><thead><tr><th>投信</th><th>公告件數</th><th>涉及產品檔數</th><th>最新公告</th></tr></thead>
 <tbody>{issuer_rows}</tbody></table></div>
-<h2>依產品分類</h2>
-<div class="wrap"><table class="stat" style="max-width:620px"><thead><tr><th>ETF 代號</th><th>投信</th><th>市場</th><th>公告件數</th><th>最新公告</th></tr></thead>
-<tbody>{product_rows}</tbody></table></div>
 <h2>全部公告明細</h2>
 <div class="controls">
 <select id="f-market"><option value="">全部市場</option><option>上市 TWSE</option><option>上櫃 TPEx</option></select>

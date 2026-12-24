@@ -1,6 +1,6 @@
 {
  "year": 2026,
- "updated": "2026-12-24T13:21:13.967692",
+ "updated": "2026-12-24T13:27:11.932434",
  "rows": [
   {
    "market": "上櫃 TPEx",
@@ -148,33 +148,6 @@
   },
   {
    "market": "上市 TWSE",
-   "date": "2026-10-27",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20261027&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20261027|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-10-22",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20261022&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20261022|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-10-21",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20261021&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20261021|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
    "date": "2026-10-21",
    "issuer": "凱基",
    "fund": "00407A",
@@ -184,39 +157,12 @@
   },
   {
    "market": "上市 TWSE",
-   "date": "2026-10-20",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20261020&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20261020|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-10-19",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20261019&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20261019|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
    "date": "2026-10-14",
    "issuer": "國泰",
    "fund": "00400A",
    "subject": "國泰台股動能高息主動式ETF基金修訂證券投資信託契約暨公開說明書部分條文乙案，業經金融監督管理委員會核准在案，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00037&date=20261014&seq=1&fund=00400A&type=prospectus",
    "key": "TWSE|A00037|20261014|1|00400A"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-10-01",
-   "issuer": "野村",
-   "fund": "009812",
-   "subject": "公告「野村日本東證ETF證券投資信託基金」之標的基金更新公開說明書事宜。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00032&date=20261001&seq=1&fund=009812&type=prospectus",
-   "key": "TWSE|A00032|20261001|1|009812"
   },
   {
    "market": "上市 TWSE",
@@ -244,15 +190,6 @@
    "subject": "國泰大三元ETF傘型基金之美國費城半導體基金修訂證券投資信託契約暨公開說明書部分條文乙案，業經金融監督管理委員會核准在案，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00037&date=20260911&seq=1&fund=00830&type=prospectus",
    "key": "TWSE|A00037|20260911|1|00830"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-09-08",
-   "fund": "00727B",
-   "issuer": "國泰",
-   "subject": "國泰息收ETF傘型基金之優選1-5年美元非投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00727B&type=value",
-   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00727B&type=value"
   },
   {
    "market": "上櫃 TPEx",
@@ -302,6 +239,24 @@
   {
    "market": "上櫃 TPEx",
    "date": "2026-09-08",
+   "fund": "00781B",
+   "issuer": "國泰",
+   "subject": "國泰旗艦產業ETF傘型基金之15年期以上A等級科技產業債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00781B&type=value",
+   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00781B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-09-08",
+   "fund": "00727B",
+   "issuer": "國泰",
+   "subject": "國泰息收ETF傘型基金之優選1-5年美元非投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00727B&type=value",
+   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00727B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-09-08",
    "fund": "00687B",
    "issuer": "國泰",
    "subject": "國泰美國債券ETF傘型之20年期(以上)美國公債指數基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
@@ -334,15 +289,6 @@
    "subject": "國泰息收ETF傘型基金之新興市場5年期(以上)美元息收投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00726B&type=value",
    "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00726B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-09-08",
-   "fund": "00781B",
-   "issuer": "國泰",
-   "subject": "國泰旗艦產業ETF傘型基金之15年期以上A等級科技產業債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00781B&type=value",
-   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00781B&type=value"
   },
   {
    "market": "上市 TWSE",
@@ -561,24 +507,6 @@
    "key": "TWSE|A00037|20260908|1|00852L"
   },
   {
-   "market": "上櫃 TPEx",
-   "date": "2026-08-27",
-   "fund": "00847B",
-   "issuer": "中國信託",
-   "subject": "作廢115年8月27日中國信託美國高評級市政債券ETF基金獲金管會核准終止本基金信託契約在案之公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00026&date=20260827&seq=3&fund=00847B&type=value",
-   "key": "TPEx|company=A00026&date=20260827&seq=3&fund=00847B&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-24",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260824&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260824|1|00923"
-  },
-  {
    "market": "上市 TWSE",
    "date": "2026-08-24",
    "issuer": "富邦",
@@ -590,47 +518,11 @@
   {
    "market": "上市 TWSE",
    "date": "2026-08-24",
-   "issuer": "野村",
-   "fund": "009812",
-   "subject": "公告「野村日本東證ETF證券投資信託基金」之標的基金更新公開說明書事宜。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00032&date=20260824&seq=1&fund=009812&type=prospectus",
-   "key": "TWSE|A00032|20260824|1|009812"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-24",
    "issuer": "國泰",
    "fund": "009817",
    "subject": "國泰大和日本不動產收息ETF基金修訂證券投資信託契約暨公開說明書部分條文乙案，業經金融監督管理委員會核准在案，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00037&date=20260824&seq=1&fund=009817&type=prospectus",
    "key": "TWSE|A00037|20260824|1|009817"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-21",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260821&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260821|1|00923"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-20",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260820&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260820|1|00923"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-19",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260819&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260819|1|00923"
   },
   {
    "market": "上櫃 TPEx",
@@ -643,33 +535,6 @@
   },
   {
    "market": "上市 TWSE",
-   "date": "2026-08-18",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260818&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260818|1|00923"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-04",
-   "issuer": "群益",
-   "fund": "00643",
-   "subject": "群益深証中小100證券投資信託基金(證券代號：00643)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260804&seq=1&fund=00643&type=prospectus",
-   "key": "TWSE|A00016|20260804|1|00643"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-08-04",
-   "issuer": "群益",
-   "fund": "00643K",
-   "subject": "群益深証中小100證券投資信託基金(證券代號：00643K)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260804&seq=1&fund=00643K&type=prospectus",
-   "key": "TWSE|A00016|20260804|1|00643K"
-  },
-  {
-   "market": "上市 TWSE",
    "date": "2026-08-03",
    "issuer": "統一",
    "fund": "00988A",
@@ -679,30 +544,12 @@
   },
   {
    "market": "上櫃 TPEx",
-   "date": "2026-07-30",
-   "fund": "00847B",
-   "issuer": "中國信託",
-   "subject": "中國信託美國高評級市政債券ETF基金已達終止信託契約標準，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00026&date=20260730&seq=1&fund=00847B&type=value",
-   "key": "TPEx|company=A00026&date=20260730&seq=1&fund=00847B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
    "date": "2026-07-29",
    "fund": "00942B",
    "issuer": "台新",
    "subject": "公告「台新美國20年期以上A級公司債券ETF基金(基金之配息來源可能為收益平準金)」(下稱本基金)，修訂證券投資信託契約部分條文及配合修訂公開說明書，業經金融監督管理委員會核准。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00047&date=20260729&seq=1&fund=00942B&type=value",
    "key": "TPEx|company=A00047&date=20260729&seq=1&fund=00942B&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-29",
-   "issuer": "群益",
-   "fund": "00686R",
-   "subject": "群益臺灣加權單日反向1倍基金(證券代號：券代號：00686R)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260729&seq=1&fund=00686R&type=prospectus",
-   "key": "TWSE|A00016|20260729|1|00686R"
   },
   {
    "market": "上市 TWSE",
@@ -769,66 +616,12 @@
   },
   {
    "market": "上市 TWSE",
-   "date": "2026-07-22",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260722&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260722|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
    "date": "2026-07-21",
    "issuer": "富邦",
    "fund": "00662",
    "subject": "本公司所經理之富邦NASDAQ-100證券投資信託基金第一次追加募集修訂證券投資信託契約，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20260721&seq=1&fund=00662&type=prospectus",
    "key": "TWSE|A00010|20260721|1|00662"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-21",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260721&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260721|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-20",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260720&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260720|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-17",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260717&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260717|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-17",
-   "issuer": "群益",
-   "fund": "00685L",
-   "subject": "群益臺灣加權單日正向2倍基金(證券代號：券代號：00685L)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260717&seq=1&fund=00685L&type=prospectus",
-   "key": "TWSE|A00016|20260717|1|00685L"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-07-16",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260716&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260716|1|00927"
   },
   {
    "market": "上市 TWSE",
@@ -874,24 +667,6 @@
    "subject": "元大台灣ETF傘型證券投資信託基金之電子科技證券投資信託基金(以下稱本基金)證券投資信託契約(以下稱信託契約)修訂部分條文及其公開說明書乙案，業經金管會同意在案。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20260617&seq=1&fund=0053&type=prospectus",
    "key": "TWSE|A00005|20260617|1|0053"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-06-08",
-   "issuer": "群益",
-   "fund": "00685L",
-   "subject": "群益臺灣加權單日正向2倍基金(證券代號：券代號：00685L)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260608&seq=1&fund=00685L&type=prospectus",
-   "key": "TWSE|A00016|20260608|1|00685L"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-05-29",
-   "issuer": "群益",
-   "fund": "00686R",
-   "subject": "群益臺灣加權單日反向1倍基金(證券代號：券代號：00686R)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260529&seq=1&fund=00686R&type=prospectus",
-   "key": "TWSE|A00016|20260529|1|00686R"
   },
   {
    "market": "上市 TWSE",
@@ -1102,66 +877,12 @@
   },
   {
    "market": "上市 TWSE",
-   "date": "2026-04-24",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260424&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260424|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-04-23",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260423&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260423|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-04-22",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260422&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260422|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-04-21",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260421&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260421|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-04-20",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260420&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260420|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
    "date": "2026-04-20",
    "issuer": "復華",
    "fund": "00710B",
    "subject": "本公司所經理之「復華1至5年期非投資等級債券基金（基金之配息來源可能為收益平準金）」（以下稱「本基金」）公開說明書修訂乙案，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00022&date=20260420&seq=1&fund=00710B&type=prospectus",
    "key": "TWSE|A00022|20260420|1|00710B"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-04-14",
-   "issuer": "元大",
-   "fund": "00673R",
-   "subject": "元大標普高盛原油ER單日反向1倍指數股票型期貨信託基金(以下簡稱本基金，證券代碼：00673R)單日追蹤差距落後標的指數達公開說明書所訂之「重大差異」標準之情事，謹此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20260414&seq=1&fund=00673R&type=prospectus",
-   "key": "TWSE|A00005|20260414|1|00673R"
   },
   {
    "market": "上市 TWSE",
@@ -1211,42 +932,6 @@
   {
    "market": "上櫃 TPEx",
    "date": "2026-03-26",
-   "fund": "00764B",
-   "issuer": "群益",
-   "subject": "群益25年期以上美國政府債券ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00764B&type=value",
-   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00764B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-26",
-   "fund": "00792B",
-   "issuer": "群益",
-   "subject": "群益15年期以上A級美元公司債ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00792B&type=value",
-   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00792B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-26",
-   "fund": "00859B",
-   "issuer": "群益",
-   "subject": "群益0-1年期美國政府債券ETF證券投資信託基金修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00859B&type=value",
-   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00859B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-26",
-   "fund": "00722B",
-   "issuer": "群益",
-   "subject": "群益15年期以上電信業公司債ETF基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00722B&type=value",
-   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00722B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-26",
    "fund": "00723B",
    "issuer": "群益",
    "subject": "群益15年期以上科技業公司債ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
@@ -1290,6 +975,42 @@
    "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00756B&type=value"
   },
   {
+   "market": "上櫃 TPEx",
+   "date": "2026-03-26",
+   "fund": "00764B",
+   "issuer": "群益",
+   "subject": "群益25年期以上美國政府債券ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00764B&type=value",
+   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00764B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-03-26",
+   "fund": "00792B",
+   "issuer": "群益",
+   "subject": "群益15年期以上A級美元公司債ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00792B&type=value",
+   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00792B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-03-26",
+   "fund": "00859B",
+   "issuer": "群益",
+   "subject": "群益0-1年期美國政府債券ETF證券投資信託基金修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00859B&type=value",
+   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00859B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-03-26",
+   "fund": "00722B",
+   "issuer": "群益",
+   "subject": "群益15年期以上電信業公司債ETF基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00722B&type=value",
+   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00722B&type=value"
+  },
+  {
    "market": "上市 TWSE",
    "date": "2026-03-26",
    "issuer": "群益",
@@ -1301,56 +1022,11 @@
   {
    "market": "上市 TWSE",
    "date": "2026-03-26",
-   "issuer": "元大",
-   "fund": "00631L",
-   "subject": "「元大ETF傘型證券投資信託基金之台灣50單日正向2倍證券投資信託基金」(以下簡稱本基金，證券代碼00631L)追蹤差距達公開說明書所訂之「重大差異」標準之情事，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20260326&seq=1&fund=00631L&type=prospectus",
-   "key": "TWSE|A00005|20260326|1|00631L"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-26",
    "issuer": "群益",
    "fund": "00985B",
    "subject": "群益0-5年期ESG投資等級公司債ETF證券投資信託基金(本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260326&seq=1&fund=00985B&type=prospectus",
    "key": "TWSE|A00016|20260326|1|00985B"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-19",
-   "issuer": "台新",
-   "fund": "00904",
-   "subject": "公告新光臺灣全市場半導體精選30ETF證券投資信託基金(以下簡稱本基金)因追蹤差距(TD)達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00047&date=20260319&seq=1&fund=00904&type=prospectus",
-   "key": "TWSE|A00047|20260319|1|00904"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-11",
-   "issuer": "元大",
-   "fund": "00673R",
-   "subject": "元大標普高盛原油ER單日反向1倍指數股票型期貨信託基金(以下簡稱本基金，證券代碼：00673R)單日追蹤差距落後標的指數達公開說明書所訂之「重大差異」標準之情事，謹此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20260311&seq=1&fund=00673R&type=prospectus",
-   "key": "TWSE|A00005|20260311|1|00673R"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-05",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260305&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260305|1|00923"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-04",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260304&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260304|1|00923"
   },
   {
    "market": "上櫃 TPEx",
@@ -1360,42 +1036,6 @@
    "subject": "本公司經理之「富邦全方位入息ETF傘型證券投資信託基金之富邦彭博10年期(以上)BBB美元息收公司債券ETF證券投資信託基金」第四次追加募集修訂證券投資信託契約，特此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00010&date=20260303&seq=1&fund=00740B&type=value",
    "key": "TPEx|company=A00010&date=20260303&seq=1&fund=00740B&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-03",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260303&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260303|1|00923"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-02",
-   "fund": "00883B",
-   "issuer": "中國信託",
-   "subject": "中國信託15年期以上已開發市場ESG投資級美元公司債券ETF基金已達終止信託契約標準，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00026&date=20260302&seq=2&fund=00883B&type=value",
-   "key": "TPEx|company=A00026&date=20260302&seq=2&fund=00883B&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-03-02",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260302&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260302|1|00923"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-02-26",
-   "issuer": "群益",
-   "fund": "00923",
-   "subject": "群益台灣ESG低碳50ETF證券投資信託基金(證券代號：00923)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260226&seq=1&fund=00923&type=prospectus",
-   "key": "TWSE|A00016|20260226|1|00923"
   },
   {
    "market": "上市 TWSE",
@@ -1540,51 +1180,6 @@
    "subject": "永豐全球優質ETF傘型證券投資信託基金之永豐中國科技50大ETF證券投資信託基金修正證券投資信託契約暨公開說明書乙案業經金融監督管理委員會核准在案，特此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00025&date=20260128&seq=1&fund=00887&type=value",
    "key": "TPEx|company=A00025&date=20260128&seq=1&fund=00887&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-01-23",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260123&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260123|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-01-22",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260122&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260122|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-01-21",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260121&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260121|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-01-20",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260120&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260120|1|00927"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-01-19",
-   "issuer": "群益",
-   "fund": "00927",
-   "subject": "群益台灣半導體收益ETF證券投資信託基金(證券代號：00927)，因追蹤差距達本基金公開說明書所訂「重大差異」標準，特此公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00016&date=20260119&seq=1&fund=00927&type=prospectus",
-   "key": "TWSE|A00016|20260119|1|00927"
   },
   {
    "market": "上櫃 TPEx",
