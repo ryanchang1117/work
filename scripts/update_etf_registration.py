@@ -45,6 +45,10 @@ def rows():
     out.sort(key=lambda x: x["received"], reverse=True)
     return out
 
+def short_company(c):
+    c = c.replace("證券投資信託股份有限公司", "").replace("投信", "").strip()
+    return {"兆豐國際": "兆豐"}.get(c, c)
+
 def build_html(data):
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     total = len(data)
@@ -68,6 +72,38 @@ def build_html(data):
             f'<td>{html.escape(r["price"])}</td><td>{html.escape(r["invest"])}</td>'
             f'<td>{r["effective"]}</td><td>{html.escape(r["nature"])}</td></tr>'
         )
+    # 審查中案件詳細揭露
+    pending_rows = [r for r in data if r["status"] == "審查中"]
+    if pending_rows:
+        cards = []
+        for r in pending_rows:
+            cards.append(
+                f'<div class="pending"><h3>{html.escape(r["name"])}</h3><table class="kv">'
+                f'<tr><th>市場</th><td>{html.escape(r["market"])}</td><th>投信</th><td>{html.escape(short_company(r["company"]))}</td></tr>'
+                f'<tr><th>收文日期</th><td>{r["received"]}（{html.escape(r["received_roc"])}）</td><th>案件類別</th><td>{html.escape(r["type"])}</td></tr>'
+                f'<tr><th>幣別/額度</th><td>{html.escape(r["amount"])}</td><th>發行價格</th><td>{html.escape(r["price"])} 元</td></tr>'
+                f'<tr><th>投資地</th><td>{html.escape(r["invest"])}</td><th>基金保管機構</th><td>{html.escape(r["custodian"])}</td></tr>'
+                f'<tr><th>案件性質</th><td>{html.escape(r["nature"])}</td><th>預定生效日期</th><td>{r["effective"]}</td></tr>'
+                + (f'<tr><th>證券代號</th><td>{html.escape(r["code"])}</td><th></th><td></td></tr>' if r["code"] else "")
+                + '</table></div>'
+            )
+        pending_html = "".join(cards)
+    else:
+        pending_html = '<p style="color:#666">目前無審查中案件。</p>'
+    # 各投信首次/追加檔數
+    from collections import Counter
+    stat = {}
+    for r in data:
+        c = short_company(r["company"])
+        s = stat.setdefault(c, {"first": 0, "add": 0, "pending": 0})
+        s["first" if r["type"].startswith("首次") else "add"] += 1
+        if r["status"] == "審查中":
+            s["pending"] += 1
+    stat_rows = "".join(
+        f'<tr><td>{html.escape(c)}</td><td>{s["first"]}</td><td>{s["add"]}</td>'
+        f'<td><b>{s["first"]+s["add"]}</b></td><td>{s["pending"] or ""}</td></tr>'
+        for c, s in sorted(stat.items(), key=lambda kv: (-(kv[1]["first"]+kv[1]["add"]), -kv[1]["first"], kv[0]))
+    )
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,6 +120,12 @@ select,input{{padding:7px 10px;border:1px solid #ccc;border-radius:8px;font-size
 th,td{{border-bottom:1px solid #eee;padding:8px 10px;text-align:left;vertical-align:top}}
 th{{background:#f6f6f8;position:sticky;top:0}} small{{color:#999}}
 a{{color:#0a5cff;text-decoration:none}}
+h2{{font-size:17px;margin:26px 0 10px}}
+.pending{{border:1px solid #f0d9b5;background:#fffaf2;border-radius:10px;padding:14px 18px;margin-bottom:12px}}
+.pending h3{{margin:0 0 8px;font-size:15.5px}}
+table.kv{{font-size:13.5px}} table.kv th{{background:none;color:#666;width:110px;border-bottom:none;padding:4px 10px 4px 0}}
+table.kv td{{border-bottom:none;padding:4px 24px 4px 0}}
+.stat{{max-width:560px}} .stat td:nth-child(n+2),.stat th:nth-child(n+2){{text-align:center}}
 </style></head><body>
 <h1>{YEAR} 年 ETF 送件受理申報案件（上市＋上櫃）</h1>
 <div class="sub">資料來源：<a href="https://www.twse.com.tw/zh/products/etf-registration-processing-status.html">TWSE ETF受理申報案件情形</a>、
@@ -96,6 +138,12 @@ a{{color:#0a5cff;text-decoration:none}}
 <div class="card"><b>{pending}</b><span>審查中</span></div>
 <div class="card"><b>{tw} / {tp}</b><span>上市 / 上櫃</span></div>
 </div>
+<h2>審查中案件（{pending} 件）</h2>
+{pending_html}
+<h2>各投信送件檔數（{YEAR} 年）</h2>
+<div class="wrap"><table class="stat"><thead><tr><th>投信</th><th>首次募集</th><th>追加募集</th><th>合計</th><th>其中審查中</th></tr></thead>
+<tbody>{stat_rows}</tbody></table></div>
+<h2>全部送件明細</h2>
 <div class="controls">
 <select id="f-market"><option value="">全部市場</option><option>上市 TWSE</option><option>上櫃 TPEx</option></select>
 <select id="f-status"><option value="">全部狀態</option><option>生效</option><option>審查中</option><option>自行撤回</option></select>
