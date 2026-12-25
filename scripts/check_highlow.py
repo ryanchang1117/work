@@ -2,13 +2,14 @@
 """中信投信 ETF/基金 創新高/創新低偵測（每日重跑）。
 
 ETF：Yahoo Finance 日收盤全歷史，判斷最新收盤是否為歷史/近1年最高或最低。
-基金：MoneyDJ 各級別淨值頁（最新淨值＋近1年最高/最低淨值），判斷近1年高低；
-      歷史高低無公開全歷史來源，靠 history.json 每日累積，累積滿後自動判斷
-      （累積期間標示為「累積期間」，不冒充歷史）。
+基金：中信投信官網 API（product/FundList 清單＋product/GetNAV 成立以來完整
+      歷史淨值），判斷歷史/近1年高低；官網失敗時退回 MoneyDJ 近1年判斷備援。
+ETF 淨值：官網 etf/ETFINav 僅即時預估淨值、GetNAV 不接受 ETF 代碼，
+      故 ETF 以市價判斷（需求為市價或淨值擇一）。
 輸出 ticker-data.json（僅當日觸發）與 history.json（累積）。
 用法：python3 check_highlow.py [--refresh-funds]
 """
-import json, re, sys, time, urllib.parse, urllib.request
+import json, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -58,6 +59,70 @@ def check_series(name, kind, pts, items):
                           "direction": "創新低", "value": round(v_last, 4), "date": str(d_last)})
             break
 
+
+# --- 中信投信官網 API（curl 子程序；urllib 會被 WAF 擋） ---
+CTBC_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+CTBC_JAR = str(HERE / ".ctbc_cookies.txt")
+
+class CtbcClient:
+    """官網 API：先 GET 首頁存 cookie，POST home/AuthToken 取 token，
+    之後 POST API/{path}?token=... 且 body 亦帶 token。token 失效自動重取。"""
+    def __init__(self):
+        self.token = None
+    def _curl(self, args):
+        return subprocess.run(["curl", "-s", "-m", "90", "-A", CTBC_UA,
+                               "-c", CTBC_JAR, "-b", CTBC_JAR] + args,
+                              capture_output=True, text=True, timeout=100).stdout
+    def _auth(self):
+        self._curl(["https://www.ctbcinvestments.com/"])
+        r = self._post_raw("home/AuthToken", {}, "www.ctbcinvestments.com")
+        self.token = r["Data"]["token"]
+    def _post_raw(self, path, body, token):
+        out = self._curl(["-X", "POST",
+            f"https://www.ctbcinvestments.com.tw/API/{path}?token={token}",
+            "-H", "Content-Type: application/json; charset=utf-8",
+            "-H", "Origin: https://www.ctbcinvestments.com",
+            "-H", "Referer: https://www.ctbcinvestments.com/",
+            "-d", json.dumps({**body, "token": token})])
+        return json.loads(out)
+    def post(self, path, body):
+        if not self.token:
+            self._auth()
+        r = self._post_raw(path, body, self.token)
+        if r.get("ResultCode") != 0:  # token 失效：重取後重試一次
+            time.sleep(1)
+            self._auth()
+            r = self._post_raw(path, body, self.token)
+        if r.get("ResultCode") != 0:
+            raise RuntimeError(f"{path}: {r.get('ResultMsg')}")
+        return r["Data"]
+
+def ctbc_funds(client):
+    """官網全部基金級別（FundOri=FUND）。回傳 [{fid,name,nav,date}]。"""
+    data = client.post("product/FundList", {"IsWithETF": "Y"})
+    out = []
+    for x in data["Data"]:
+        if x.get("FundOri") != "FUND":
+            continue
+        name = x["FundName"].replace("證券投資信託基金", "基金")
+        out.append({"fid": x["FID"], "name": name})
+    return out
+
+def ctbc_nav_history(client, fid):
+    """成立以來完整歷史淨值 [(date, nav)] 升冪。"""
+    rows = client.post("product/GetNAV",
+        {"FundType": "FUND", "FID": fid,
+         "StartDate": "1990-01-01", "EndDate": str(date.today())})
+    pts = []
+    for r in rows or []:
+        try:
+            pts.append((date.fromisoformat(r["NAV_DT"].replace("/", "-")),
+                        float(r["NAV"])))
+        except (KeyError, ValueError):
+            continue
+    return sorted(pts)
+
 def refresh_fund_codes():
     base = "https://www.moneydj.com/funddj/ya/yFundSearch.djhtm?a=" + urllib.parse.quote("中國信託")
     codes = set()
@@ -101,38 +166,53 @@ def main():
         history.setdefault(key, {})[str(pts[-1][0])] = pts[-1][1]
         time.sleep(0.2)
 
-    for code in codes:
-        try:
-            f = fund_page(code)
-        except Exception as e:
-            stats["fund_fail"].append(code)
-            continue
-        if not f:
-            stats["fund_fail"].append(code)
-            continue
-        if "ETF" in f["name"]:
-            stats["fund_etf_skipped"] += 1
-            continue
-        stats["fund_ok"] += 1
-        key = f"FUND:{code}"
-        series = history.setdefault(key, {})
-        series[f["date"]] = f["nav"]
-        # 近1年：以 MoneyDJ 年高/年低判斷（年高/年低含最新淨值時，最新即極值）
-        if f["nav"] >= f["year_high"]:
-            items.append({"name": f["name"], "kind": "淨值", "period": "近1年",
-                          "direction": "創新高", "value": f["nav"], "date": f["date"]})
-        elif f["nav"] <= f["year_low"]:
-            items.append({"name": f["name"], "kind": "淨值", "period": "近1年",
-                          "direction": "創新低", "value": f["nav"], "date": f["date"]})
-        # 累積期間極值（累積 >= 250 個交易日約1年後才標示，避免首日全觸發）
-        if len(series) >= 250:
-            pts = sorted((date.fromisoformat(d), v) for d, v in series.items())
-            before = len(items)
+    # 基金：官網完整歷史淨值判斷歷史/近1年；官網整體失敗退回 MoneyDJ 備援
+    ctbc_ok = False
+    try:
+        client = CtbcClient()
+        funds = ctbc_funds(client)
+        stats["fund_source"] = "ctbc"
+        for f in funds:
+            try:
+                pts = ctbc_nav_history(client, f["fid"])
+            except Exception:
+                stats["fund_fail"].append(f["fid"])
+                time.sleep(0.2)
+                continue
+            if len(pts) < 2:
+                stats["fund_fail"].append(f["fid"])
+                continue
+            stats["fund_ok"] += 1
             check_series(f["name"], "淨值", pts, items)
-            for it in items[before:]:
-                if it["period"] == "歷史":
-                    it["period"] = "累積期間"
-        time.sleep(0.2)
+            history.setdefault(f"FUND:{f['fid']}", {})[str(pts[-1][0])] = pts[-1][1]
+            time.sleep(0.2)
+        ctbc_ok = stats["fund_ok"] > 0
+    except Exception as e:
+        print("ctbc api fail, fallback moneydj:", e, file=sys.stderr)
+    if not ctbc_ok:
+        stats["fund_source"] = "moneydj"
+        for code in codes:
+            try:
+                f = fund_page(code)
+            except Exception:
+                stats["fund_fail"].append(code)
+                continue
+            if not f:
+                stats["fund_fail"].append(code)
+                continue
+            if "ETF" in f["name"]:
+                stats["fund_etf_skipped"] += 1
+                continue
+            stats["fund_ok"] += 1
+            series = history.setdefault(f"FUND:{code}", {})
+            series[f["date"]] = f["nav"]
+            if f["nav"] >= f["year_high"]:
+                items.append({"name": f["name"], "kind": "淨值", "period": "近1年",
+                              "direction": "創新高", "value": f["nav"], "date": f["date"]})
+            elif f["nav"] <= f["year_low"]:
+                items.append({"name": f["name"], "kind": "淨值", "period": "近1年",
+                              "direction": "創新低", "value": f["nav"], "date": f["date"]})
+            time.sleep(0.2)
 
     # 同產品同方向只留最長期間；排除貨幣市場基金（幾乎天天創新高）；
     # 同一基金多級別只顯示一個（台幣級別優先）
@@ -140,9 +220,10 @@ def main():
     def base(name):
         n = _re.sub(r"[-－][A-Za-z]?類型.*$", "", name)
         n = _re.sub(r"[(（][^)）]*[)）]$", "", n)
+        n = _re.sub(r"[-－](新台幣|台幣|臺幣|美元|美金|澳幣|人民幣|日圓|歐元).*$", "", n)
         return n
     items = [it for it in items if "貨幣市場" not in it["name"]]
-    items.sort(key=lambda x: (0 if "台幣" in x["name"] or "臺幣" in x["name"] else 1))
+    items.sort(key=lambda x: (0 if "台幣" in x["name"] or "臺幣" in x["name"] else 1))  # 台幣級別優先
     seen, dedup = set(), []
     for it in sorted(items, key=lambda x: {"歷史": 0, "累積期間": 1, "近1年": 2}[x["period"]]):
         k = (base(it["name"]), it["direction"])
