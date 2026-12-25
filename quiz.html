@@ -217,27 +217,24 @@ function qEditor(q={}){const d=document.createElement("div");d.className="qedit"
  d.querySelectorAll(".qc").forEach(r=>r.name=name);
  if(!d.querySelector(".qc:checked"))d.querySelector(".qc").checked=true;
  d.querySelector(".del").onclick=()=>d.remove();return d}
-$("addQ").onclick=()=>// draft autosave (this device only)
-const DRAFT_KEY="quiz-draft-v1";
-function saveDraft(){try{const qs=collectQuestions();
- if(qs.length)localStorage.setItem(DRAFT_KEY,JSON.stringify(qs));
- $("draftNote").textContent=qs.length?`✅ 草稿已自動儲存（${qs.length} 題，存在這台裝置的瀏覽器，其他人看不到）。關掉頁面幾天後回來，題目會自動載入。`:"題目會自動存在這台裝置的瀏覽器裡（草稿），其他人打開網頁看不到你的題目。"}catch(e){}}
-document.addEventListener("input",e=>{if(e.target.closest("#qlist"))saveDraft()});
-document.addEventListener("change",e=>{if(e.target.closest("#qlist"))saveDraft()});
-$("clearDraft").onclick=()=>{if(confirm("確定清除已存草稿與目前題目？")){localStorage.removeItem(DRAFT_KEY);
- $("qlist").innerHTML="";$("qlist").appendChild(qEditor());saveDraft()}};
-(function(){let restored=false;
- try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
-  if(d.length){d.forEach(q=>$("qlist").appendChild(qEditor(q)));restored=true}}catch(e){}
- if(!restored)$("qlist").appendChild(qEditor());
- saveDraft()})();
+$("addQ").onclick=()=>{$("qlist").appendChild(qEditor());saveDraft()};
 $("sampleQ").onclick=()=>{$("qlist").innerHTML="";[
  {q:"台灣最高的山是哪一座？",opts:["雪山","玉山","阿里山","合歡山"],correct:1,time:20},
  {q:"水在標準大氣壓下的沸點是幾度？",opts:["90°C","95°C","100°C","110°C"],correct:2,time:15},
  {q:"哪一個不是台灣的直轄市？",opts:["桃園市","台南市","新竹市","高雄市"],correct:2,time:20},
  {q:"奧運五環的顏色不包含哪一種？",opts:["藍色","綠色","紫色","紅色"],correct:2,time:20,points:0},
  {q:"一年之中，哪個月的天數最少？",opts:["2月","4月","6月","11月"],correct:0,time:15}
-].forEach(q=>$("qlist").appendChild(qEditor(q)))};
+].forEach(q=>$("qlist").appendChild(qEditor(q)));saveDraft()};
+$("qlist").appendChild(qEditor());
+
+function collectQuestions(){const out=[];
+ document.querySelectorAll(".qedit").forEach(d=>{
+  const q=d.querySelector(".qt").value.trim(),img=d.querySelector(".qimgurl").value.trim();
+  const opts=[...d.querySelectorAll(".qo")].map(i=>i.value.trim());
+  const correct=[...d.querySelectorAll(".qc")].findIndex(r=>r.checked);
+  if(q&&opts.every(o=>o))out.push({q,img,opts,correct,time:+d.querySelector(".qtime").value,points:+d.querySelector(".qpoints").value})});
+ return out}
+
 // draft autosave (this device only)
 const DRAFT_KEY="quiz-draft-v1";
 function saveDraft(){try{const qs=collectQuestions();
@@ -247,19 +244,9 @@ document.addEventListener("input",e=>{if(e.target.closest("#qlist"))saveDraft()}
 document.addEventListener("change",e=>{if(e.target.closest("#qlist"))saveDraft()});
 $("clearDraft").onclick=()=>{if(confirm("確定清除已存草稿與目前題目？")){localStorage.removeItem(DRAFT_KEY);
  $("qlist").innerHTML="";$("qlist").appendChild(qEditor());saveDraft()}};
-(function(){let restored=false;
- try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
-  if(d.length){d.forEach(q=>$("qlist").appendChild(qEditor(q)));restored=true}}catch(e){}
- if(!restored)$("qlist").appendChild(qEditor());
+(function(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
+ if(d.length){$("qlist").innerHTML="";d.forEach(q=>$("qlist").appendChild(qEditor(q)))}}catch(e){}
  saveDraft()})();
-
-function collectQuestions(){const out=[];
- document.querySelectorAll(".qedit").forEach(d=>{
-  const q=d.querySelector(".qt").value.trim(),img=d.querySelector(".qimgurl").value.trim();
-  const opts=[...d.querySelectorAll(".qo")].map(i=>i.value.trim());
-  const correct=[...d.querySelectorAll(".qc")].findIndex(r=>r.checked);
-  if(q&&opts.every(o=>o))out.push({q,img,opts,correct,time:+d.querySelector(".qtime").value,points:+d.querySelector(".qpoints").value})});
- return out}
 
 function connect(cb){client=mqtt.connect(BROKER,{clientId:"quiz-"+myId,clean:true});
  client.on("connect",cb);
