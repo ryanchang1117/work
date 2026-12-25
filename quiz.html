@@ -96,6 +96,8 @@ textarea{min-height:60px;resize:vertical}
   <div id="qlist" style="margin-top:14px"></div>
   <button class="btn ghost" id="addQ">＋ 新增一題</button>
   <button class="btn ghost" id="sampleQ">載入範例題目（5 題）</button>
+  <button class="btn ghost" id="clearDraft">🗑 清除已存草稿</button>
+  <p class="note" id="draftNote">題目會自動存在這台裝置的瀏覽器裡（草稿），關掉頁面幾天後回來還在；其他人打開網頁看不到你的題目，只有你按下「建立比賽」產生 Game PIN 後，參與者才能加入。</p>
   <button class="btn" id="createRoom">▶ 建立比賽（產生 Game PIN）</button>
  </div>
  <div id="playerPanel" class="card hidden">
@@ -215,7 +217,20 @@ function qEditor(q={}){const d=document.createElement("div");d.className="qedit"
  d.querySelectorAll(".qc").forEach(r=>r.name=name);
  if(!d.querySelector(".qc:checked"))d.querySelector(".qc").checked=true;
  d.querySelector(".del").onclick=()=>d.remove();return d}
-$("addQ").onclick=()=>$("qlist").appendChild(qEditor());
+$("addQ").onclick=()=>// draft autosave (this device only)
+const DRAFT_KEY="quiz-draft-v1";
+function saveDraft(){try{const qs=collectQuestions();
+ if(qs.length)localStorage.setItem(DRAFT_KEY,JSON.stringify(qs));
+ $("draftNote").textContent=qs.length?`✅ 草稿已自動儲存（${qs.length} 題，存在這台裝置的瀏覽器，其他人看不到）。關掉頁面幾天後回來，題目會自動載入。`:"題目會自動存在這台裝置的瀏覽器裡（草稿），其他人打開網頁看不到你的題目。"}catch(e){}}
+document.addEventListener("input",e=>{if(e.target.closest("#qlist"))saveDraft()});
+document.addEventListener("change",e=>{if(e.target.closest("#qlist"))saveDraft()});
+$("clearDraft").onclick=()=>{if(confirm("確定清除已存草稿與目前題目？")){localStorage.removeItem(DRAFT_KEY);
+ $("qlist").innerHTML="";$("qlist").appendChild(qEditor());saveDraft()}};
+(function(){let restored=false;
+ try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
+  if(d.length){d.forEach(q=>$("qlist").appendChild(qEditor(q)));restored=true}}catch(e){}
+ if(!restored)$("qlist").appendChild(qEditor());
+ saveDraft()})();
 $("sampleQ").onclick=()=>{$("qlist").innerHTML="";[
  {q:"台灣最高的山是哪一座？",opts:["雪山","玉山","阿里山","合歡山"],correct:1,time:20},
  {q:"水在標準大氣壓下的沸點是幾度？",opts:["90°C","95°C","100°C","110°C"],correct:2,time:15},
@@ -223,7 +238,20 @@ $("sampleQ").onclick=()=>{$("qlist").innerHTML="";[
  {q:"奧運五環的顏色不包含哪一種？",opts:["藍色","綠色","紫色","紅色"],correct:2,time:20,points:0},
  {q:"一年之中，哪個月的天數最少？",opts:["2月","4月","6月","11月"],correct:0,time:15}
 ].forEach(q=>$("qlist").appendChild(qEditor(q)))};
-$("qlist").appendChild(qEditor());
+// draft autosave (this device only)
+const DRAFT_KEY="quiz-draft-v1";
+function saveDraft(){try{const qs=collectQuestions();
+ if(qs.length)localStorage.setItem(DRAFT_KEY,JSON.stringify(qs));
+ $("draftNote").textContent=qs.length?`✅ 草稿已自動儲存（${qs.length} 題，存在這台裝置的瀏覽器，其他人看不到）。關掉頁面幾天後回來，題目會自動載入。`:"題目會自動存在這台裝置的瀏覽器裡（草稿），其他人打開網頁看不到你的題目。"}catch(e){}}
+document.addEventListener("input",e=>{if(e.target.closest("#qlist"))saveDraft()});
+document.addEventListener("change",e=>{if(e.target.closest("#qlist"))saveDraft()});
+$("clearDraft").onclick=()=>{if(confirm("確定清除已存草稿與目前題目？")){localStorage.removeItem(DRAFT_KEY);
+ $("qlist").innerHTML="";$("qlist").appendChild(qEditor());saveDraft()}};
+(function(){let restored=false;
+ try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
+  if(d.length){d.forEach(q=>$("qlist").appendChild(qEditor(q)));restored=true}}catch(e){}
+ if(!restored)$("qlist").appendChild(qEditor());
+ saveDraft()})();
 
 function collectQuestions(){const out=[];
  document.querySelectorAll(".qedit").forEach(d=>{
