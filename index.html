@@ -33,7 +33,11 @@ padding:calc(env(safe-area-inset-top) + 10px) 22px calc(env(safe-area-inset-bott
 .batt::before{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:1.5px}
 .batt::after{content:"";position:absolute;right:-4.5px;top:3px;width:2.5px;height:5px;background:rgba(255,255,255,.7);border-radius:1px}
 .head{margin:26px 4px 6px}
-.head .date{font-size:15px;color:rgba(255,255,255,.75);font-weight:500}
+.head .ticker{display:none;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 0;margin-bottom:16px;white-space:nowrap}
+.ticker .track{display:inline-block;animation:tick 28s linear infinite;font-size:14.5px;font-weight:700}
+.ticker .up{color:#7ee787}.ticker .down{color:#ff9d9d}
+@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.date{font-size:15px;color:rgba(255,255,255,.75);font-weight:500}
 .head h1{font-size:32px;font-weight:700;letter-spacing:.5px;margin-top:2px}
 .head .sub{font-size:13.5px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.55}
 .widget{margin:18px 0 22px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);
@@ -186,6 +190,14 @@ fetch("etf-prospectus-data.json").then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 fetch("pce-breadth-data.csv").then(r=>r.text()).then(t=>{
  const lines=t.trim().split("\n");setUnread("pce",[lines[lines.length-1].split(",")[0]]);
+}).catch(()=>{});
+fetch("ticker-data.json").then(r=>r.json()).then(d=>{
+ if(d.items&&d.items.length){
+  document.getElementById("tickerTrack").innerHTML=d.items.map(it=>{
+   const up=it.direction==="創新高";
+   return `<span class="${up?"up":"down"}">${up?"🔺":"🔻"} ${it.name}｜${it.period}｜${it.kind} ${it.value} ${it.direction}（${it.date.slice(5).replace("-","/")}）</span>`}).join("　　");
+  document.getElementById("ticker").style.display="block";
+ }
 }).catch(()=>{});
 fetch("ctbc-etf-voice-data.json").then(r=>r.json()).then(d=>{
  setUnread("voice",[d.updated]);
