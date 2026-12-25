@@ -56,7 +56,10 @@ textarea{min-height:60px;resize:vertical}
 .ans .sh{font-size:34px}
 .a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}
 .ans.dim{opacity:.3}.ans.right{outline:6px solid #222;transform:scale(1.02)}
-.pad{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(72vh,640px)}
+.padq{grid-column:1/-1;font-size:clamp(20px,5.5vw,30px);font-weight:900;text-align:center;line-height:1.4;padding:6px 4px 2px}
+.pad button{display:flex;align-items:center;gap:12px;text-align:left;padding:16px}
+.padsh{font-size:30px;flex:none}.padopt{font-size:clamp(17px,4.6vw,24px);font-weight:800;line-height:1.35}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:min(64vh,560px)}
 .pad button{border:none;border-radius:16px;color:#fff;font-size:min(22vw,130px);cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .06s}
 .pad button:active{transform:translateY(5px)}
 .pad button.dim{opacity:.3}.pad button.picked{outline:7px solid #fff}
@@ -164,7 +167,7 @@ const $=id=>document.getElementById(id);
 const SHAPES=["▲","◆","●","■"],COLORS=["#e21b3c","#1368ce","#d89e00","#26890c"];
 const BROKER="wss://broker.hivemq.com:8884/mqtt";
 let client=null,role="host",code="",myName="",myId=Math.random().toString(36).slice(2,10);
-let questions=[],players={},scores={},stats={},qIdx=-1,answers={},qStart=0,qTimer=null,answered=false,myScore=0,myCorrect=0;
+let questions=[],players={},scores={},stats={},qIdx=-1,answers={},qStart=0,qTimer=null,answered=false,myScore=0,myCorrect=0,revealed=false;
 const screens=["home","lobby","ready","stage","padStage","feedback","boardStage","final"];
 function show(id,bg){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));
  document.body.className=bg||""}
@@ -315,18 +318,23 @@ function showStage(m){show("stage","q-bg");
  $("nextBtn").classList.add("hidden");$("ansNum").textContent="0";
  $("answers").innerHTML=m.opts.map((o,i)=>
   `<div class="ans a${i}"><span class="sh">${SHAPES[i]}</span>${o}</div>`).join("");
- qStart=Date.now();clearInterval(qTimer);
- qTimer=setInterval(()=>{const left=Math.ceil(m.time-(Date.now()-qStart)/1000);
-  $("circle").textContent=Math.max(0,left);
-  $("circle").classList.toggle("urgent",left<=5);
-  if(left<=5&&left>0)sfx("tick");
-  if(left<=0){clearInterval(qTimer);reveal()}},200);
- $("circle").textContent=m.time;$("circle").classList.remove("urgent")}
+ qStart=Date.now();revealed=false;clearInterval(qTimer);clearTimeout(qTimer);
+ const deadline=qStart+m.time*1000;let lastShown=m.time;
+ $("circle").textContent=m.time;$("circle").classList.remove("urgent");
+ const tick=()=>{const remain=deadline-Date.now();
+  const left=Math.max(0,Math.ceil(remain/1000));
+  if(left!==lastShown){lastShown=left;$("circle").textContent=left;
+   $("circle").classList.toggle("urgent",left<=5);
+   if(left<=5&&left>0)sfx("tick")}
+  if(remain<=0){$("circle").textContent="0";reveal();return}
+  qTimer=setTimeout(tick,Math.min(200,remain))};
+ qTimer=setTimeout(tick,200)}
 
 function showPad(m){show("padStage","ready-bg");answered=false;
- $("padProgress").textContent=`第 ${m.idx+1} / ${m.total} 題 — 看大螢幕，按顏色搶答！`;
+ $("padProgress").textContent=`第 ${m.idx+1} / ${m.total} 題`;
  $("padMsg").textContent="";
- $("pad").innerHTML=SHAPES.map((s,i)=>`<button class="a${i}" data-i="${i}">${s}</button>`).join("");
+ $("pad").innerHTML=`<div class="padq">${m.q}</div>`+m.opts.map((o,i)=>
+  `<button class="a${i}" data-i="${i}"><span class="padsh">${SHAPES[i]}</span><span class="padopt">${o}</span></button>`).join("");
  qStart=Date.now();
  document.querySelectorAll("#pad button").forEach(b=>b.onclick=()=>{
   if(answered)return;answered=true;b.classList.add("picked");
@@ -337,7 +345,7 @@ function showPad(m){show("padStage","ready-bg");answered=false;
 function boardData(){return Object.entries(players)
  .map(([id,name])=>({id,name,score:scores[id]||0})).sort((a,b)=>b.score-a.score)}
 
-function reveal(){clearInterval(qTimer);const q=questions[qIdx];
+function reveal(){if(revealed)return;revealed=true;clearInterval(qTimer);clearTimeout(qTimer);const q=questions[qIdx];
  const dist=[0,0,0,0],gains={};
  Object.entries(answers).forEach(([id,a])=>{dist[a.choice]++;
   const right=a.choice===q.correct;
@@ -352,11 +360,7 @@ function reveal(){clearInterval(qTimer);const q=questions[qIdx];
  $("answers").querySelectorAll(".ans").forEach((el,i)=>{
   el.classList.toggle("right",i===q.correct);
   if(i!==q.correct)el.classList.add("dim")});
- const max=Math.max(1,...dist);
- $("bars").innerHTML=dist.map((n,i)=>`<div class="barcol"><div class="n">${n}</div>
-  <div class="bar" style="background:${COLORS[i]};height:${Math.max(4,n/max*150)}px"></div>
-  <div class="sh" style="color:${COLORS[i]}">${SHAPES[i]}${i===q.correct?" ✓":""}</div></div>`).join("");
- $("bars").classList.remove("hidden");
+ $("bars").classList.add("hidden");$("bars").innerHTML="";
  $("nextBtn").classList.remove("hidden");$("nextBtn").textContent="看排行榜 ➜";
  $("nextBtn").onclick=()=>{pub("board",{board});showBoard(board,true)}}
 
