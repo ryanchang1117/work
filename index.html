@@ -149,6 +149,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
  {name:"美股雷達",title:"美股雷達 US Equity Radar",url:"us-radar.html",cls:"ic-red",badge:"radar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
+ {name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html",cls:"ic-teal",badge:"firadar",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>'},
 ];
 function appEl(a){
  const b=document.createElement("button");b.className="app";
@@ -214,6 +216,7 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
   document.getElementById("ticker").style.display="block";
  }
 }).catch(()=>{});
+fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
 fetch("fi-research-data.json").then(r=>r.json()).then(d=>{setUnread("fi",[d.updated]);}).catch(()=>{});
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
