@@ -10,7 +10,7 @@ def main():
     weeks = data["weeks"]
 
     def raw(w):  # weekly raw voice = posts*100 + engagement
-        return w["posts"] * 100 + w["engagement"]
+        return (w["posts"]+w.get("ig_posts",0)+w.get("th_posts",0))*100 + w["engagement"]+w.get("ig_eng",0)+w.get("th_eng",0)
 
     etfs = data["etfs"]
     for e in etfs:
@@ -36,8 +36,11 @@ def main():
             eff_growth = (50 + (growth_score - 50) * damp) if e["raw"][wi] > 0 else 0
             e.setdefault("index", []).append(round(0.6 * rel + 0.4 * eff_growth, 1))
     for e in etfs:
-        e["posts_total"] = sum(w["posts"] for w in e["weekly"])
-        e["eng_total"] = sum(w["engagement"] for w in e["weekly"])
+        e["posts_total"] = sum(w["posts"]+w.get("ig_posts",0)+w.get("th_posts",0) for w in e["weekly"])
+        e["fb_posts"] = sum(w["posts"] for w in e["weekly"])
+        e["ig_posts"] = sum(w.get("ig_posts",0) for w in e["weekly"])
+        e["th_posts"] = sum(w.get("th_posts",0) for w in e["weekly"])
+        e["eng_total"] = sum(w["engagement"]+w.get("ig_eng",0)+w.get("th_eng",0) for w in e["weekly"])
     etfs.sort(key=lambda e: -e["index"][-1])
     for i, e in enumerate(etfs):
         e["rank"] = i + 1
@@ -51,9 +54,9 @@ def main():
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中信ETF FB聲量指數｜coSHARE</title>
-<meta property="og:title" content="中信ETF FB聲量指數｜coSHARE">
-<meta property="og:description" content="中信投信全部ETF的Facebook社群聲量趨勢、排名與正負聲量來源，每週一更新">
+<title>中信ETF FB聲量指數｜GoShare</title>
+<meta property="og:title" content="中信ETF FB聲量指數｜GoShare">
+<meta property="og:description" content="中信投信全部ETF的FB／IG／Threads 社群聲量趨勢、排名與正負聲量來源，每週一更新">
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--border:#26314a;--pos:#37d67a;--neg:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -103,7 +106,7 @@ tr{cursor:pointer}tr:hover td{background:rgba(255,255,255,.04)}
 <div class="card"><h2>🔴 負面聲量來源</h2><div id="negSrc"></div></div>
 </div>
 
-<p class="sub">方法：每週一 05:00 在 Facebook 逐檔搜尋代碼＋名稱，統計抽樣貼文數與互動量（讚＋留言），逐篇判斷正面／負面／中性。FB 不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
+<p class="sub">方法：每週一 05:00 在 Facebook、Instagram、Threads 逐檔搜尋代碼＋名稱，統計抽樣貼文數與互動量（讚＋留言），三平台合併計算聲量指數，逐篇判斷正面／負面／中性，排名表列平台別貼文數。各平台不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。2026-12-26 起加入 IG／Threads（部分 ETF 因平台限流待補搜，見數據註記）。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
 </div>
 <script>
 const DATA=__DATA__;
@@ -151,7 +154,7 @@ DATA.etfs.map(e=>{const g=gp(e),s=e.sentiment,tot=Math.max(1,s.pos+s.neg+s.neu);
  <td class="hideS"><div class="bar"><i style="width:${e.index.at(-1)}%"></i></div></td>
  <td>${e.rel.at(-1)}</td>
  <td class="${g===null?"flat":g>0?"up":g<0?"down":"flat"}">${g===null?"—":(g>0?"+":"")+g+"%"}</td>
- <td class="hideS">${e.posts_total} / ${e.eng_total.toLocaleString()}</td>
+ <td class="hideS">${e.posts_total}（FB ${e.fb_posts}／IG ${e.ig_posts}／Th ${e.th_posts}）/ ${e.eng_total.toLocaleString()}</td>
  <td><div class="sent"><span class="p" style="width:${s.pos/tot*100}%"></span><span class="n" style="width:${s.neg/tot*100}%"></span><span class="u" style="width:${s.neu/tot*100}%"></span></div>
  <span style="font-size:12px;color:var(--muted)">${s.pos}/${s.neg}/${s.neu}</span></td></tr>`}).join("");
 document.querySelectorAll("#rankTable tr[data-code]").forEach(tr=>tr.onclick=()=>{
