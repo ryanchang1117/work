@@ -32,13 +32,13 @@ padding:calc(env(safe-area-inset-top) + 10px) 22px calc(env(safe-area-inset-bott
 .batt{width:25px;height:12px;border:1.5px solid rgba(255,255,255,.7);border-radius:3.5px;position:relative}
 .batt::before{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:1.5px}
 .batt::after{content:"";position:absolute;right:-4.5px;top:3px;width:2.5px;height:5px;background:rgba(255,255,255,.7);border-radius:1px}
-.head{margin:26px 4px 6px}
+.head{margin:34px 4px 30px}
 .head .ticker{display:none;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 0;margin-bottom:16px;white-space:nowrap}
 .ticker .track{display:inline-block;animation:tick 28s linear infinite;font-size:14.5px;font-weight:700}
 .ticker .up{color:#7ee787}.ticker .down{color:#ff9d9d}
 @keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 .date{font-size:15px;color:rgba(255,255,255,.75);font-weight:500}
-.head h1.logo{font-size:44px;font-weight:900;letter-spacing:-1.5px;margin-top:4px;line-height:1.05;
+.head h1.logo{font-size:44px;font-weight:900;letter-spacing:-1.5px;margin-top:14px;line-height:1.05;
 font-family:"Avenir Next",-apple-system,"PingFang TC",sans-serif;display:flex;align-items:baseline}
 .logo .go{font-style:italic;background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);
 -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -109,7 +109,7 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
   <div class="head">
     <div class="ticker" id="ticker"><div class="track" id="tickerTrack"></div></div>
     <div class="date" id="dateline"></div>
-    <h1 class="logo"><span class="go">Go</span><span class="share">Share</span><span class="dot"></span></h1>
+    <h1 class="logo"><span class="go">Go</span><span class="share">Share</span></h1>
       </div>
   <div class="grid" id="grid"></div>
   <div class="spacer"></div>
