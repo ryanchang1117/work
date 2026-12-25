@@ -44,8 +44,8 @@ def main():
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>財經行事曆｜coSHARE</title>
-<meta property="og:title" content="財經行事曆｜coSHARE">
+<title>財經行事曆｜GoShare</title>
+<meta property="og:title" content="財經行事曆｜GoShare">
 <meta property="og:description" content="總經數據、聯準會、財報與國際峰會行事曆">
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--border:#26314a;
