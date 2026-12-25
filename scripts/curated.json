@@ -228,7 +228,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD 初領失業金人數",
-  "detail": "",
+  "detail": "前值 18.1萬",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -237,7 +237,7 @@
   "time": "23:00",
   "cat": "macro",
   "title": "USD ISM 製造業 PMI（12月）",
-  "detail": "",
+  "detail": "前值 55.0",
   "impact": "High",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -246,7 +246,7 @@
   "time": "23:00",
   "cat": "macro",
   "title": "USD JOLTS 職缺（11月）",
-  "detail": "",
+  "detail": "前值 780萬",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -264,7 +264,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD 初領失業金人數",
-  "detail": "",
+  "detail": "前值 18.1萬",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -273,7 +273,7 @@
   "time": "23:00",
   "cat": "macro",
   "title": "USD ISM 服務業 PMI（12月）",
-  "detail": "",
+  "detail": "前值 55.2",
   "impact": "High",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -282,7 +282,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD 非農就業報告（12月）",
-  "detail": "含失業率",
+  "detail": "含失業率 前值 -0.6萬（失業率 4.0%）",
   "impact": "High",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -291,7 +291,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD CPI（12月）",
-  "detail": "",
+  "detail": "前值 年增 3.7%",
   "impact": "High",
   "source": "BLS/BEA/ISM/Fed"
  }
