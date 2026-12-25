@@ -3,196 +3,237 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>熱血搶答王｜coSHARE</title>
 <meta property="og:title" content="熱血搶答王｜coSHARE">
-<meta property="og:description" content="25 人即時搶答比賽：答對又快，分數越高！">
+<meta property="og:description" content="25 人即時搶答比賽：看大螢幕題目，手機按顏色搶答，越快分越高！">
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
-background:linear-gradient(135deg,#1a0533,#4a0e6e 30%,#b3123f 65%,#ff6a00);background-size:300% 300%;animation:bgmove 14s ease infinite}
-@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:#46178f;transition:background .5s}
+body.lobby-bg{background:#f27d0c}body.ready-bg{background:#46178f}body.q-bg{background:#f2f2f2;color:#333}
+body.right-bg{background:#26890c}body.wrong-bg{background:#e21b3c}body.final-bg{background:#1368ce}
 .shapes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.shapes i{position:absolute;display:block;opacity:.16;animation:float linear infinite}
+.shapes i{position:absolute;display:block;opacity:.14;animation:float linear infinite;background:#fff}
 @keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
-.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:clamp(30px,7vw,52px);text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 34px rgba(255,200,0,.55);letter-spacing:2px}
-.sub{text-align:center;opacity:.92;margin:8px 0 20px;font-size:15px}
-.card{background:rgba(10,6,32,.72);border:2px solid rgba(255,255,255,.22);border-radius:20px;padding:20px;margin-bottom:16px;backdrop-filter:blur(6px)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(32px,7vw,54px);text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.3);letter-spacing:2px}
+.sub{text-align:center;opacity:.95;margin:8px 0 20px;font-size:15.5px;font-weight:600}
+.card{background:rgba(0,0,0,.28);border-radius:20px;padding:22px;margin-bottom:16px}
 .tabs{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
-.tabs button{flex:1;max-width:260px;padding:15px;border-radius:16px;border:3px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
-.tabs button.on{background:#ffd400;color:#3a1500;border-color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.4)}
-label{display:block;font-size:13.5px;opacity:.9;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:#191233;font-size:16px}
-textarea{min-height:64px;resize:vertical}
-.btn{display:block;width:100%;padding:16px;margin-top:16px;border:none;border-radius:16px;font-size:20px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(180deg,#37d67a,#12a150);box-shadow:0 7px 0 #0a6b34;transition:transform .06s}
-.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #0a6b34}
-.btn.hot{background:linear-gradient(180deg,#ffcf3f,#ff7a00);color:#3a1500;box-shadow:0 7px 0 #a34a00}
-.btn.ghost{background:rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.35);font-size:16px;padding:12px}
+.tabs button{flex:1;max-width:280px;padding:16px;border-radius:14px;border:none;background:rgba(0,0,0,.3);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.tabs button.on{background:#fff;color:#46178f}
+label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;background:#fff;color:#191233;font-size:16px}
+textarea{min-height:60px;resize:vertical}
+.btn{display:block;width:100%;padding:17px;margin-top:16px;border:none;border-radius:14px;font-size:21px;font-weight:900;cursor:pointer;color:#fff;background:#26890c;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .06s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.blue{background:#1368ce}.btn.ghost{background:rgba(255,255,255,.2);font-size:16px;padding:13px}
 .btn:disabled{opacity:.45;pointer-events:none}
-.qedit{border:2px dashed rgba(255,255,255,.35);border-radius:16px;padding:14px;margin-bottom:14px}
-.qedit h3{font-size:16px;margin-bottom:4px}
+.qedit{background:rgba(255,255,255,.12);border-radius:16px;padding:15px;margin-bottom:14px}
 .optrow{display:flex;gap:8px;align-items:center;margin-top:8px}
-.optrow .shape{flex:0 0 38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
-.optrow input[type=text]{flex:1}
-.optrow input[type=radio]{width:24px;height:24px;accent-color:#37d67a}
+.optrow .shape{flex:0 0 40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.optrow input[type=text]{flex:1}.optrow input[type=radio]{width:25px;height:25px;accent-color:#37d67a}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
-.code{font-size:clamp(44px,11vw,76px);font-weight:900;text-align:center;letter-spacing:10px;color:#ffd400;text-shadow:0 4px 0 rgba(0,0,0,.4)}
-.players{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
-.players span{background:#fff;color:#2a0a4a;font-weight:800;padding:8px 15px;border-radius:999px;animation:pop .35s}
-@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
-.qtext{font-size:clamp(24px,5.6vw,40px);font-weight:900;text-align:center;line-height:1.35;margin:10px 0 18px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.timerwrap{height:20px;background:rgba(0,0,0,.45);border-radius:999px;overflow:hidden;margin-bottom:16px;border:2px solid rgba(255,255,255,.4)}
-.timerbar{height:100%;background:linear-gradient(90deg,#37d67a,#ffd400,#ff3b3b);width:100%;transition:width .1s linear}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.ans{border:none;border-radius:18px;padding:26px 16px;font-size:clamp(18px,4.4vw,26px);font-weight:900;color:#fff;cursor:pointer;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .06s,opacity .2s;line-height:1.35}
-.ans:active{transform:translateY(5px)}
-.ans .sh{font-size:30px;margin-right:10px;vertical-align:-3px}
+.pinlabel{text-align:center;font-size:clamp(19px,4.5vw,27px);font-weight:800}
+.pinlabel b{background:#fff;color:#333;border-radius:10px;padding:2px 16px;letter-spacing:4px}
+.code{font-size:clamp(58px,15vw,110px);font-weight:900;text-align:center;letter-spacing:12px;text-shadow:0 5px 0 rgba(0,0,0,.3);line-height:1.15}
+.players{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.players span{background:rgba(0,0,0,.35);font-weight:900;font-size:19px;padding:9px 18px;border-radius:10px;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.count{text-align:center;font-size:18px;font-weight:800;margin-top:16px}
+.bigmsg{text-align:center;font-size:clamp(38px,10vw,72px);font-weight:900;margin:34px 0 10px;text-shadow:0 5px 0 rgba(0,0,0,.3);animation:pop .45s}
+.bigsub{text-align:center;font-size:clamp(19px,5vw,28px);font-weight:800}
+.countdown{font-size:clamp(90px,26vw,180px);font-weight:900;text-align:center;line-height:1.1;text-shadow:0 6px 0 rgba(0,0,0,.3)}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px;color:#555;margin-bottom:6px}
+.qtext{font-size:clamp(26px,5.8vw,44px);font-weight:900;text-align:center;line-height:1.3;margin:8px 0 14px;color:#222}
+.qimg{display:block;max-width:min(560px,92%);max-height:300px;margin:0 auto 16px;border-radius:14px;object-fit:cover}
+.qmid{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.circle{width:92px;height:92px;border-radius:50%;background:#46178f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.circle.urgent{background:#e21b3c;animation:pulse .5s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+.anscount{background:#333;color:#fff;border-radius:12px;padding:12px 20px;text-align:center;font-weight:900}
+.anscount b{font-size:34px;display:block;line-height:1}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans{border:none;border-radius:12px;padding:24px 18px;font-size:clamp(19px,4.6vw,28px);font-weight:900;color:#fff;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.28);line-height:1.3;display:flex;align-items:center;gap:14px}
+.ans .sh{font-size:34px}
 .a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}
-.ans.dim{opacity:.32}.ans.right{outline:6px solid #fff;transform:scale(1.03)}
-.ans.picked{outline:6px solid #ffd400}
-.count{text-align:center;font-size:17px;font-weight:700;margin-top:14px}
-.board{list-style:none}
-.board li{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.13);border-radius:14px;padding:13px 17px;margin-bottom:9px;font-size:19px;font-weight:800}
-.board li.top1{background:linear-gradient(90deg,#ffd400,#ff9d00);color:#3a1500;font-size:23px}
-.board li.top2{background:rgba(230,230,240,.9);color:#222}
-.board li.top3{background:rgba(255,170,90,.9);color:#3a1c00}
-.bigmsg{text-align:center;font-size:clamp(30px,8vw,54px);font-weight:900;margin:26px 0 8px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.ans.dim{opacity:.3}.ans.right{outline:6px solid #222;transform:scale(1.02)}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(72vh,640px)}
+.pad button{border:none;border-radius:16px;color:#fff;font-size:min(22vw,130px);cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .06s}
+.pad button:active{transform:translateY(5px)}
+.pad button.dim{opacity:.3}.pad button.picked{outline:7px solid #fff}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:26px;height:210px;margin:10px 0 4px}
+.barcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:74px;border-radius:8px 8px 0 0;min-height:6px;transition:height .7s}
+.barcol .n{font-size:26px;font-weight:900;color:#222}
+.barcol .sh{font-size:30px;margin-top:6px}
+.board{list-style:none;max-width:640px;margin:0 auto}
+.board li{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.32);border-radius:12px;padding:14px 20px;margin-bottom:9px;font-size:21px;font-weight:900;animation:pop .4s}
+.board li.top1{background:#fff;color:#46178f;font-size:26px}
 .musicbtn{position:fixed;right:14px;bottom:14px;z-index:5;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#2a0a4a;color:#fff;font-size:25px;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.5)}
 .hidden{display:none!important}
-.note{font-size:13px;opacity:.85;line-height:1.65;margin-top:10px}
-@media(max-width:560px){.answers{grid-template-columns:1fr}.ans{padding:21px 15px}}
+.note{font-size:13.5px;opacity:.92;line-height:1.65;margin-top:10px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:26px 0}
+.pod{text-align:center;width:30%;max-width:210px}
+.pod .who{font-weight:900;font-size:clamp(17px,4.5vw,24px);margin-bottom:6px;word-break:break-all}
+.pod .pts{font-weight:800;opacity:.95;margin-bottom:8px}
+.pod .block{background:rgba(255,255,255,.92);color:#46178f;font-size:52px;font-weight:900;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+@media(max-width:560px){.answers{grid-template-columns:1fr}.circle{width:74px;height:74px;font-size:32px}}
 </style></head><body>
 <div class="shapes" id="shapes"></div>
 <div class="wrap">
-<h1>🔥 熱血搶答王 🔥</h1>
-<p class="sub">答對又快，分數越高！最多 25 位參與者即時對戰</p>
-
 <div id="home">
+ <h1>熱血搶答王</h1>
+ <p class="sub">看大螢幕題目，用手機按顏色搶答 — 越快答對，分數越高！</p>
  <div class="tabs">
   <button id="tabHost" class="on">🎤 我是主持人</button>
   <button id="tabPlayer">🙋 我要參加</button>
  </div>
-
  <div id="hostPanel" class="card">
-  <h2 style="font-size:21px">設計題目</h2>
-  <p class="note">每題 4 個選項，勾選正確答案。計分：答對基本 500 分＋速度加成最高 500 分（越快越高）。</p>
+  <h2 style="font-size:22px">設計題目</h2>
+  <p class="note">每題 4 個選項，勾選正確答案，可加圖片網址。每題最高 1,000 分，依作答速度遞減。</p>
   <div id="qlist" style="margin-top:14px"></div>
   <button class="btn ghost" id="addQ">＋ 新增一題</button>
   <button class="btn ghost" id="sampleQ">載入範例題目（5 題）</button>
-  <button class="btn hot" id="createRoom">🚀 建立比賽房間</button>
+  <button class="btn" id="createRoom">▶ 建立比賽（產生 Game PIN）</button>
  </div>
-
  <div id="playerPanel" class="card hidden">
-  <label>比賽代碼（主持人畫面上的 6 位數字）</label>
-  <input id="joinCode" inputmode="numeric" maxlength="6" placeholder="例如 123456" style="font-size:26px;text-align:center;letter-spacing:6px">
+  <label>Game PIN（主持人畫面上的 6 位數字）</label>
+  <input id="joinCode" inputmode="numeric" maxlength="6" placeholder="123456" style="font-size:30px;text-align:center;letter-spacing:8px;font-weight:900">
   <label>你的暱稱</label>
   <input id="joinName" maxlength="12" placeholder="輸入暱稱">
-  <button class="btn" id="joinBtn">加入比賽</button>
+  <button class="btn blue" id="joinBtn">加入比賽</button>
  </div>
 </div>
 
-<div id="lobby" class="card hidden">
- <p style="text-align:center;font-weight:800">比賽代碼</p>
+<div id="lobby" class="hidden">
+ <p class="pinlabel">用手機開啟這個頁面，輸入 Game PIN</p>
  <div class="code" id="roomCode"></div>
- <p class="note" style="text-align:center">參與者用手機開啟這個頁面，點「我要參加」輸入代碼加入。</p>
  <div class="players" id="playerList"></div>
  <p class="count" id="playerCount">等待參與者加入…（0 / 25）</p>
- <button class="btn hot hidden" id="startGame">🔥 開始比賽</button>
- <p class="count hidden" id="waitStart">已加入！等主持人開始…</p>
+ <button class="btn hidden" id="startGame" style="max-width:420px;margin:22px auto 0">▶ 開始比賽</button>
+ <p class="count hidden" id="waitStart">你加入了！看大螢幕，等主持人開始…</p>
+</div>
+
+<div id="ready" class="hidden">
+ <div class="bigmsg" id="readyTitle">Are you ready?</div>
+ <p class="bigsub" id="readySub"></p>
+ <div class="countdown hidden" id="readyCount"></div>
 </div>
 
 <div id="stage" class="hidden">
- <p class="count" id="qProgress"></p>
+ <div class="qtop"><span id="qProgress"></span><span id="qPoints"></span></div>
  <div class="qtext" id="qText"></div>
- <div class="timerwrap"><div class="timerbar" id="timerBar"></div></div>
+ <img class="qimg hidden" id="qImg" alt="">
+ <div class="qmid">
+  <div class="circle" id="circle">20</div>
+  <div class="anscount"><b id="ansNum">0</b>已作答</div>
+ </div>
  <div class="answers" id="answers"></div>
- <p class="count" id="ansCount"></p>
- <button class="btn hot hidden" id="nextBtn">下一題 ➜</button>
+ <div class="bars hidden" id="bars"></div>
+ <button class="btn blue hidden" id="nextBtn" style="max-width:420px;margin:20px auto 0">Next ➜</button>
 </div>
 
-<div id="final" class="card hidden">
- <div class="bigmsg">🏆 最終排名 🏆</div>
+<div id="padStage" class="hidden">
+ <p class="count" id="padProgress" style="margin:0 0 14px"></p>
+ <div class="pad" id="pad"></div>
+ <p class="count" id="padMsg"></p>
+</div>
+
+<div id="feedback" class="hidden">
+ <div class="bigmsg" id="fbTitle"></div>
+ <p class="bigsub" id="fbPoints"></p>
+ <p class="bigsub" id="fbRank" style="margin-top:10px"></p>
+</div>
+
+<div id="boardStage" class="hidden">
+ <div class="bigmsg" style="font-size:clamp(32px,8vw,56px)">🏆 排行榜</div>
+ <ul class="board" id="boardList"></ul>
+ <button class="btn blue hidden" id="boardNext" style="max-width:420px;margin:22px auto 0">下一題 ➜</button>
+</div>
+
+<div id="final" class="hidden">
+ <div class="bigmsg" id="finalTitle">🏆 Top scorer!</div>
+ <div class="podium" id="podium"></div>
  <ul class="board" id="finalBoard"></ul>
- <button class="btn" onclick="location.reload()">再玩一場</button>
+ <button class="btn hidden" id="againBtn" style="max-width:420px;margin:24px auto 0" onclick="location.reload()">再玩一場</button>
 </div>
 </div>
 <button class="musicbtn" id="musicBtn" title="背景音樂開關">🔇</button>
 
 <script>
 const $=id=>document.getElementById(id);
-const SHAPES=["▲","◆","●","■"];
+const SHAPES=["▲","◆","●","■"],COLORS=["#e21b3c","#1368ce","#d89e00","#26890c"];
 const BROKER="wss://broker.hivemq.com:8884/mqtt";
-let client=null,role=null,code="",myName="",myId=Math.random().toString(36).slice(2,10);
-let questions=[],players={},scores={},qIdx=-1,answers={},qStart=0,qTimer=null,answered=false,myScore=0;
+let client=null,role="host",code="",myName="",myId=Math.random().toString(36).slice(2,10);
+let questions=[],players={},scores={},stats={},qIdx=-1,answers={},qStart=0,qTimer=null,answered=false,myScore=0,myCorrect=0;
+const screens=["home","lobby","ready","stage","padStage","feedback","boardStage","final"];
+function show(id,bg){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));
+ document.body.className=bg||""}
+(()=>{let h="";for(let i=0;i<22;i++){const s=16+Math.random()*52;
+ h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;border-radius:${i%3?"50%":"7px"};animation-duration:${10+Math.random()*14}s;animation-delay:-${Math.random()*16}s"></i>`}
+ $("shapes").innerHTML=h})();
 
-// floating shapes
-(()=>{const c=["#ffd400","#37d67a","#4da3ff","#ff5c8a","#fff"];let h="";
-for(let i=0;i<26;i++){const s=14+Math.random()*46;
-h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;background:${c[i%5]};border-radius:${i%3?"50%":"6px"};animation-duration:${9+Math.random()*14}s;animation-delay:-${Math.random()*16}s"></i>`}
-$("shapes").innerHTML=h})();
-
-// ---- music (WebAudio synth loop) ----
+// music
 let actx=null,musicOn=false,musicTimer=null,step=0;
 const BASS=[55,55,82.4,55,65.4,65.4,98,73.4],ARP=[440,523.25,659.25,880,659.25,523.25,587.33,783.99];
-function beep(f,t,dur,type,vol){const o=actx.createOscillator(),g=actx.createGain();
+function beep(f,t,dur,type,vol){if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();
  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
  o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur)}
 function musicStep(){if(!musicOn)return;const t=actx.currentTime+.02;
- beep(BASS[step%8],t,.22,"sawtooth",.10);beep(ARP[step%8],t,.16,"square",.045);
- if(step%2===0)beep(1200,t,.03,"square",.02);step++;
- musicTimer=setTimeout(musicStep,215)}
+ beep(BASS[step%8],t,.22,"sawtooth",.09);beep(ARP[step%8],t,.16,"square",.04);
+ if(step%2===0)beep(1200,t,.03,"square",.018);step++;musicTimer=setTimeout(musicStep,215)}
 $("musicBtn").onclick=()=>{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
  musicOn=!musicOn;$("musicBtn").textContent=musicOn?"🔊":"🔇";
  if(musicOn){actx.resume();musicStep()}else clearTimeout(musicTimer)};
-function sfx(kind){if(!actx)return;const t=actx.currentTime;
- if(kind==="right")[523,659,784,1047].forEach((f,i)=>beep(f,t+i*.09,.22,"triangle",.14));
- if(kind==="wrong")[330,262,196].forEach((f,i)=>beep(f,t+i*.11,.24,"sawtooth",.07));
- if(kind==="fanfare")[523,523,523,659,784,1047].forEach((f,i)=>beep(f,t+i*.13,.34,"triangle",.15))}
+function sfx(k){if(!actx)return;const t=actx.currentTime;
+ if(k==="right")[523,659,784,1047].forEach((f,i)=>beep(f,t+i*.09,.24,"triangle",.15));
+ if(k==="wrong")[330,262,196].forEach((f,i)=>beep(f,t+i*.12,.26,"sawtooth",.07));
+ if(k==="tick")beep(880,t,.08,"square",.06);
+ if(k==="go")[659,880,1319].forEach((f,i)=>beep(f,t+i*.08,.3,"triangle",.15));
+ if(k==="fanfare")[523,523,523,659,784,1047,1319].forEach((f,i)=>beep(f,t+i*.14,.4,"triangle",.16))}
 
-// ---- tabs ----
 $("tabHost").onclick=()=>{role="host";$("tabHost").classList.add("on");$("tabPlayer").classList.remove("on");
  $("hostPanel").classList.remove("hidden");$("playerPanel").classList.add("hidden")};
 $("tabPlayer").onclick=()=>{role="player";$("tabPlayer").classList.add("on");$("tabHost").classList.remove("on");
  $("playerPanel").classList.remove("hidden");$("hostPanel").classList.add("hidden")};
-role="host";
 
-// ---- question editor ----
 function qEditor(q={}){const d=document.createElement("div");d.className="qedit";
  d.innerHTML=`<h3>題目 <button style="float:right;background:none;border:none;color:#ffb3b3;font-size:15px;cursor:pointer" class="del">✕ 刪除</button></h3>
  <textarea class="qt" placeholder="輸入題目…">${q.q||""}</textarea>
+ <label>圖片網址（可留空）</label><input type="text" class="qimgurl" placeholder="https://…" value="${q.img||""}">
  ${[0,1,2,3].map(i=>`<div class="optrow"><span class="shape a${i}">${SHAPES[i]}</span>
  <input type="text" class="qo" placeholder="選項 ${i+1}" value="${(q.opts||[])[i]||""}">
- <input type="radio" name="r${Math.random()}" class="qc" ${q.correct===i?"checked":""} title="正確答案"></div>`).join("")}
+ <input type="radio" class="qc" ${q.correct===i?"checked":""} title="正確答案"></div>`).join("")}
  <div class="row2"><div><label>作答秒數</label><select class="qtime">
- ${[10,15,20,30,45,60].map(s=>`<option ${q.time===s?"selected":""}>${s}</option>`).join("")}</select></div></div>`;
+ ${[10,15,20,30,45,60].map(s=>`<option ${(q.time||20)===s?"selected":""}>${s}</option>`).join("")}</select></div>
+ <div><label>計分</label><select class="qpoints">
+ <option value="1000" ${q.points!==0?"selected":""}>最高 1,000 分</option>
+ <option value="0" ${q.points===0?"selected":""}>不計分</option></select></div></div>`;
  const name="r"+Math.random().toString(36).slice(2);
  d.querySelectorAll(".qc").forEach(r=>r.name=name);
  if(!d.querySelector(".qc:checked"))d.querySelector(".qc").checked=true;
- d.querySelector(".del").onclick=()=>d.remove();
- return d}
+ d.querySelector(".del").onclick=()=>d.remove();return d}
 $("addQ").onclick=()=>$("qlist").appendChild(qEditor());
 $("sampleQ").onclick=()=>{$("qlist").innerHTML="";[
- {q:"台灣最高的山是哪一座？",opts:["雪山","玉山","阿里山","合歡山"],correct:1,time:15},
- {q:"水在標準大氣壓下的沸點是幾度？",opts:["90°C","95°C","100°C","110°C"],correct:2,time:10},
- {q:"哪一個不是台灣的直轄市？",opts:["桃園市","台南市","新竹市","高雄市"],correct:2,time:15},
- {q:"奧運五環的顏色不包含哪一種？",opts:["藍色","綠色","紫色","紅色"],correct:2,time:15},
- {q:"一年之中，哪個月的天數最少？",opts:["2月","4月","6月","11月"],correct:0,time:10}
+ {q:"台灣最高的山是哪一座？",opts:["雪山","玉山","阿里山","合歡山"],correct:1,time:20},
+ {q:"水在標準大氣壓下的沸點是幾度？",opts:["90°C","95°C","100°C","110°C"],correct:2,time:15},
+ {q:"哪一個不是台灣的直轄市？",opts:["桃園市","台南市","新竹市","高雄市"],correct:2,time:20},
+ {q:"奧運五環的顏色不包含哪一種？",opts:["藍色","綠色","紫色","紅色"],correct:2,time:20,points:0},
+ {q:"一年之中，哪個月的天數最少？",opts:["2月","4月","6月","11月"],correct:0,time:15}
 ].forEach(q=>$("qlist").appendChild(qEditor(q)))};
 $("qlist").appendChild(qEditor());
 
 function collectQuestions(){const out=[];
  document.querySelectorAll(".qedit").forEach(d=>{
-  const q=d.querySelector(".qt").value.trim();
+  const q=d.querySelector(".qt").value.trim(),img=d.querySelector(".qimgurl").value.trim();
   const opts=[...d.querySelectorAll(".qo")].map(i=>i.value.trim());
   const correct=[...d.querySelectorAll(".qc")].findIndex(r=>r.checked);
-  const time=+d.querySelector(".qtime").value;
-  if(q&&opts.every(o=>o))out.push({q,opts,correct,time})});
+  if(q&&opts.every(o=>o))out.push({q,img,opts,correct,time:+d.querySelector(".qtime").value,points:+d.querySelector(".qpoints").value})});
  return out}
 
-// ---- MQTT ----
 function connect(cb){client=mqtt.connect(BROKER,{clientId:"quiz-"+myId,clean:true});
  client.on("connect",cb);
  client.on("message",(topic,payload)=>{let m;try{m=JSON.parse(payload)}catch(e){return}
-  const kind=topic.split("/").pop();onMsg(kind,m)})}
+  onMsg(topic.split("/").pop(),m)})}
 const topic=k=>`coshare-quiz/${code}/${k}`;
 function pub(k,obj){client.publish(topic(k),JSON.stringify(obj))}
 
@@ -201,94 +242,156 @@ $("createRoom").onclick=()=>{questions=collectQuestions();
  code=String(Math.floor(100000+Math.random()*900000));role="host";
  $("createRoom").disabled=true;$("createRoom").textContent="連線中…";
  connect(()=>{client.subscribe([topic("join"),topic("answer")]);
-  $("home").classList.add("hidden");$("lobby").classList.remove("hidden");
-  $("roomCode").textContent=code;$("startGame").classList.remove("hidden");
+  show("lobby","lobby-bg");$("roomCode").textContent=code;
+  $("startGame").classList.remove("hidden");
   if(!musicOn)$("musicBtn").click()})};
 
 $("joinBtn").onclick=()=>{code=$("joinCode").value.trim();myName=$("joinName").value.trim();
- if(code.length!==6||!myName){alert("請輸入 6 位比賽代碼和暱稱");return}
+ if(code.length!==6||!myName){alert("請輸入 6 位 Game PIN 和暱稱");return}
  role="player";$("joinBtn").disabled=true;$("joinBtn").textContent="連線中…";
- connect(()=>{client.subscribe([topic("state"),topic("question"),topic("reveal"),topic("final")]);
+ connect(()=>{client.subscribe([topic("state"),topic("ready"),topic("question"),topic("reveal"),topic("board"),topic("final")]);
   pub("join",{id:myId,name:myName});
-  $("home").classList.add("hidden");$("lobby").classList.remove("hidden");
-  $("roomCode").textContent=code;$("waitStart").classList.remove("hidden");
+  show("lobby","lobby-bg");$("roomCode").textContent=code;
+  $("waitStart").classList.remove("hidden");
   if(!musicOn)$("musicBtn").click()})};
 
-function renderLobby(){$("playerList").innerHTML=Object.values(players).map(n=>`<span>${n}</span>`).join("");
- $("playerCount").textContent=`已加入 ${Object.keys(players).length} / 25 人`}
+function renderLobby(names){$("playerList").innerHTML=names.map(n=>`<span>${n}</span>`).join("");
+ $("playerCount").textContent=names.length?`已加入 ${names.length} / 25 人`:"等待參與者加入…（0 / 25）"}
 
 function onMsg(kind,m){
  if(role==="host"){
-  if(kind==="join"&&Object.keys(players).length<25){players[m.id]=m.name;scores[m.id]=scores[m.id]||0;
-   renderLobby();pub("state",{players:Object.values(players)})}
+  if(kind==="join"&&Object.keys(players).length<25){players[m.id]=m.name;
+   scores[m.id]=scores[m.id]||0;stats[m.id]=stats[m.id]||{right:0,wrong:0};
+   renderLobby(Object.values(players));pub("state",{players:Object.values(players)})}
   if(kind==="answer"&&m.q===qIdx&&!(m.id in answers)){answers[m.id]=m;
-   $("ansCount").textContent=`已作答 ${Object.keys(answers).length} / ${Object.keys(players).length} 人`;
+   $("ansNum").textContent=Object.keys(answers).length;
    if(Object.keys(answers).length>=Object.keys(players).length)reveal()}
  }else{
-  if(kind==="state"){$("playerList").innerHTML=m.players.map(n=>`<span>${n}</span>`).join("");
-   $("playerCount").textContent=`已加入 ${m.players.length} / 25 人`}
-  if(kind==="question")showQuestion(m);
-  if(kind==="reveal")showReveal(m);
-  if(kind==="final")showFinal(m.board);
+  if(kind==="state")renderLobby(m.players);
+  if(kind==="ready"){if(m.q)showReadyQ(m,()=>{});else showReady(m)}
+  if(kind==="question")showPad(m);
+  if(kind==="reveal")showFeedback(m);
+  if(kind==="board")showBoard(m.board,false);
+  if(kind==="final")showFinal(m);
  }}
 
-// ---- game flow (host) ----
-$("startGame").onclick=()=>{qIdx=-1;nextQuestion()};
+$("startGame").onclick=()=>{qIdx=-1;
+ pub("ready",{total:questions.length});
+ showReady({total:questions.length},()=>nextQuestion())};
+
+function showReady(m,done){show("ready","ready-bg");
+ $("readyTitle").textContent="Are you ready?";
+ $("readySub").textContent=`共 ${m.total} 題`;
+ $("readyCount").classList.add("hidden");
+ setTimeout(()=>{let n=3;$("readySub").textContent="Get ready!";
+  $("readyCount").classList.remove("hidden");
+  const tick=()=>{$("readyCount").textContent=n;sfx("tick");
+   if(n--<=0){sfx("go");if(done)done()}else setTimeout(tick,800)};
+  tick()},1800)}
+
 function nextQuestion(){qIdx++;
- if(qIdx>=questions.length){const board=Object.entries(players)
-   .map(([id,name])=>({name,score:scores[id]||0})).sort((a,b)=>b.score-a.score);
-  pub("final",{board});showFinal(board);return}
+ if(qIdx>=questions.length){const board=boardData();
+  pub("final",{board,stats});showFinal({board,stats});return}
  answers={};const q=questions[qIdx];
- pub("question",{idx:qIdx,total:questions.length,q:q.q,opts:q.opts,time:q.time});
- showQuestion({idx:qIdx,total:questions.length,q:q.q,opts:q.opts,time:q.time})}
+ const m={idx:qIdx,total:questions.length,q:q.q,img:q.img,opts:q.opts,time:q.time,points:q.points};
+ pub("ready",{q:m.idx+1,total:m.total,final:qIdx===questions.length-1,points:q.points});
+ showReadyQ(m,()=>{pub("question",m);showStage(m)})}
 
-function showQuestion(m){$("lobby").classList.add("hidden");$("stage").classList.remove("hidden");
- $("nextBtn").classList.add("hidden");answered=false;
+function showReadyQ(m,done){show("ready","ready-bg");
+ $("readyTitle").textContent=m.final?"Final question":`Question ${m.q}`;
+ $("readySub").textContent=m.points?`最高可得 ${m.points.toLocaleString()} 分`:"這一題不計分";
+ $("readyCount").classList.add("hidden");
+ setTimeout(()=>{let n=3;$("readyCount").classList.remove("hidden");
+  const tick=()=>{$("readyCount").textContent=n;sfx("tick");
+   if(n--<=0){sfx("go");done()}else setTimeout(tick,700)};
+  tick()},1500)}
+
+function showStage(m){show("stage","q-bg");
  $("qProgress").textContent=`第 ${m.idx+1} / ${m.total} 題`;
+ $("qPoints").textContent=m.points?`最高 ${m.points.toLocaleString()} 分`:"不計分";
  $("qText").textContent=m.q;
- $("ansCount").textContent=role==="host"?`已作答 0 / ${Object.keys(players).length} 人`:"快選答案，越快分越高！";
+ $("qImg").classList.toggle("hidden",!m.img);if(m.img)$("qImg").src=m.img;
+ $("bars").classList.add("hidden");$("answers").classList.remove("hidden");
+ $("nextBtn").classList.add("hidden");$("ansNum").textContent="0";
  $("answers").innerHTML=m.opts.map((o,i)=>
-  `<button class="ans a${i}" data-i="${i}"><span class="sh">${SHAPES[i]}</span>${o}</button>`).join("");
- document.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{
-  if(role!=="player"||answered)return;answered=true;
-  b.classList.add("picked");
-  document.querySelectorAll(".ans").forEach(x=>{if(x!==b)x.classList.add("dim")});
+  `<div class="ans a${i}"><span class="sh">${SHAPES[i]}</span>${o}</div>`).join("");
+ qStart=Date.now();clearInterval(qTimer);
+ qTimer=setInterval(()=>{const left=Math.ceil(m.time-(Date.now()-qStart)/1000);
+  $("circle").textContent=Math.max(0,left);
+  $("circle").classList.toggle("urgent",left<=5);
+  if(left<=5&&left>0)sfx("tick");
+  if(left<=0){clearInterval(qTimer);reveal()}},200);
+ $("circle").textContent=m.time;$("circle").classList.remove("urgent")}
+
+function showPad(m){show("padStage","ready-bg");answered=false;
+ $("padProgress").textContent=`第 ${m.idx+1} / ${m.total} 題 — 看大螢幕，按顏色搶答！`;
+ $("padMsg").textContent="";
+ $("pad").innerHTML=SHAPES.map((s,i)=>`<button class="a${i}" data-i="${i}">${s}</button>`).join("");
+ qStart=Date.now();
+ document.querySelectorAll("#pad button").forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;b.classList.add("picked");
+  document.querySelectorAll("#pad button").forEach(x=>{if(x!==b)x.classList.add("dim")});
   pub("answer",{id:myId,name:myName,q:m.idx,choice:+b.dataset.i,elapsed:Date.now()-qStart});
-  $("ansCount").textContent="已送出！等待其他人…"});
- qStart=Date.now();const total=m.time*1000;
- clearInterval(qTimer);
- qTimer=setInterval(()=>{const left=total-(Date.now()-qStart);
-  $("timerBar").style.width=Math.max(0,left/total*100)+"%";
-  if(left<=0){clearInterval(qTimer);if(role==="host")reveal();
-   else if(!answered)$("ansCount").textContent="時間到！"}},100)}
+  $("padMsg").textContent="已送出！等待揭曉…"})}
 
-function reveal(){clearInterval(qTimer);const q=questions[qIdx];const gains={};
- Object.entries(answers).forEach(([id,a])=>{
-  gains[id]=a.choice===q.correct?500+Math.round(500*Math.max(0,1-a.elapsed/(q.time*1000))):0;
-  scores[id]=(scores[id]||0)+gains[id]});
- const board=Object.entries(players).map(([id,name])=>({name,score:scores[id]||0}))
-  .sort((a,b)=>b.score-a.score);
- pub("reveal",{correct:q.correct,gains,board});
- showReveal({correct:q.correct,gains,board})}
+function boardData(){return Object.entries(players)
+ .map(([id,name])=>({id,name,score:scores[id]||0})).sort((a,b)=>b.score-a.score)}
 
-function showReveal(m){clearInterval(qTimer);$("timerBar").style.width="0%";
- document.querySelectorAll(".ans").forEach((b,i)=>{
-  b.classList.toggle("right",i===m.correct);
-  if(i!==m.correct)b.classList.add("dim")});
- if(role==="player"){const g=m.gains[myId]||0;myScore+=g;
-  $("ansCount").innerHTML=g>0?`🎉 答對了！+${g} 分（目前 ${myScore} 分）`:"😢 答錯了，這題 0 分";
-  sfx(g>0?"right":"wrong")}
- else{$("ansCount").innerHTML="目前領先："+m.board.slice(0,3)
-   .map((p,i)=>`${["🥇","🥈","🥉"][i]} ${p.name} ${p.score} 分`).join("　");
-  $("nextBtn").classList.remove("hidden");
-  $("nextBtn").textContent=qIdx+1>=questions.length?"🏆 看最終排名":"下一題 ➜";
-  $("nextBtn").onclick=nextQuestion}}
+function reveal(){clearInterval(qTimer);const q=questions[qIdx];
+ const dist=[0,0,0,0],gains={};
+ Object.entries(answers).forEach(([id,a])=>{dist[a.choice]++;
+  const right=a.choice===q.correct;
+  gains[id]=right&&q.points?Math.round(q.points*(1-0.5*Math.min(1,a.elapsed/(q.time*1000)))):0;
+  scores[id]=(scores[id]||0)+gains[id];
+  stats[id]=stats[id]||{right:0,wrong:0};stats[id][right?"right":"wrong"]++});
+ Object.keys(players).forEach(id=>{if(!(id in answers)){gains[id]=0;
+  stats[id]=stats[id]||{right:0,wrong:0};stats[id].wrong++}});
+ const board=boardData();
+ pub("reveal",{correct:q.correct,dist,gains,board});
+ // host: distribution bars + correct highlight
+ $("answers").querySelectorAll(".ans").forEach((el,i)=>{
+  el.classList.toggle("right",i===q.correct);
+  if(i!==q.correct)el.classList.add("dim")});
+ const max=Math.max(1,...dist);
+ $("bars").innerHTML=dist.map((n,i)=>`<div class="barcol"><div class="n">${n}</div>
+  <div class="bar" style="background:${COLORS[i]};height:${Math.max(4,n/max*150)}px"></div>
+  <div class="sh" style="color:${COLORS[i]}">${SHAPES[i]}${i===q.correct?" ✓":""}</div></div>`).join("");
+ $("bars").classList.remove("hidden");
+ $("nextBtn").classList.remove("hidden");$("nextBtn").textContent="看排行榜 ➜";
+ $("nextBtn").onclick=()=>{pub("board",{board});showBoard(board,true)}}
 
-function showFinal(board){$("stage").classList.add("hidden");$("lobby").classList.add("hidden");
- $("final").classList.remove("hidden");sfx("fanfare");
- $("finalBoard").innerHTML=board.map((p,i)=>
-  `<li class="${i<3?"top"+(i+1):""}"><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} ${p.name}</span><span>${p.score} 分</span></li>`).join("")
-  ||'<li>沒有參與者</li>'}
+function showFeedback(m){const g=m.gains[myId]||0;
+ const rank=m.board.findIndex(p=>p.id===myId)+1;
+ const right=g>0||(answered&&m.correct!==undefined&&g===0&&false);
+ myScore+=g;
+ if(g>0){show("feedback","right-bg");$("fbTitle").textContent="🎉 Correct!";
+  $("fbPoints").textContent=`+${g.toLocaleString()} 分`;sfx("right")}
+ else{show("feedback","wrong-bg");$("fbTitle").textContent=answered?"😢 Incorrect":"⏰ 沒作答";
+  $("fbPoints").textContent="+0 分";sfx("wrong")}
+ $("fbRank").textContent=rank?`你目前第 ${rank} 名（共 ${myScore.toLocaleString()} 分）`:""}
+
+function showBoard(board,isHost){show("boardStage","ready-bg");
+ $("boardList").innerHTML=board.slice(0,8).map((p,i)=>
+  `<li class="${i===0?"top1":""}"><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} ${p.name}</span><span>${p.score.toLocaleString()}</span></li>`).join("")
+  ||'<li>尚無參與者</li>';
+ $("boardNext").classList.toggle("hidden",!isHost);
+ if(isHost){$("boardNext").textContent=qIdx+1>=questions.length?"🏆 最終結果":"下一題 ➜";
+  $("boardNext").onclick=nextQuestion}}
+
+function showFinal(m){show("final","final-bg");sfx("fanfare");
+ const board=m.board,st=m.stats||{};
+ const order=[1,0,2],heights=[120,175,90],medals=["🥈","🥇","🥉"];
+ $("podium").innerHTML=order.map((bi,k)=>{const p=board[bi];
+  return p?`<div class="pod"><div class="who">${medals[k]} ${p.name}</div>
+   <div class="pts">${p.score.toLocaleString()} 分</div>
+   <div class="block" style="height:${heights[k]}px">${bi+1}</div></div>`:""}).join("");
+ $("finalBoard").innerHTML=board.map((p,i)=>{const s=st[p.id]||{};
+  return `<li class="${i===0?"top1":""}"><span>${i+1}. ${p.name}</span>
+  <span>✓ ${s.right||0}　✗ ${s.wrong||0}　${p.score.toLocaleString()} 分</span></li>`}).join("")
+  ||'<li>沒有參與者</li>';
+ if(role==="player"){const rank=board.findIndex(p=>p.id===myId)+1;
+  $("finalTitle").textContent=rank===1?"🏆 你是冠軍！":`Game over — 你第 ${rank} 名`}
+ $("againBtn").classList.remove("hidden")}
 </script>
 <script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/quiz").catch(()=>{});</script>
 </body></html>
