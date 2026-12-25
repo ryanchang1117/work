@@ -4,6 +4,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1026">
 <meta name="apple-mobile-web-app-title" content="coSHARE">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="application-name" content="coSHARE">
 <title>coSHARE</title>
 <meta name="description" content="coSHARE — ETF 送件、信託修約、PCE 廣度與壽險申贖監看">
@@ -80,8 +82,18 @@ background:rgba(15,20,32,.92);border-bottom:1px solid #26314a}
 .homebar i{width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);cursor:pointer}
 @media(min-width:700px){body{display:grid;place-items:center}.phone{width:400px;height:min(844px,96dvh);
 border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.bell{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#ffd400;font-size:21px;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
+.bell:active{transform:scale(.92)}
+.phone{position:relative}
+.installmodal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.installmodal.show{display:flex}
+.installbox{background:#171e2e;color:#e8ecf4;border:1px solid #26314a;border-radius:20px;padding:24px;max-width:360px;width:100%}
+.installbox h3{font-size:19px;margin-bottom:12px}
+.installbox p{font-size:15px;line-height:1.75;color:#c4cfe2}
+.installbox button{width:100%;margin-top:18px;padding:14px;border:none;border-radius:13px;background:#2563eb;color:#fff;font-size:16.5px;font-weight:800;cursor:pointer}
 </style></head><body>
 <div class="phone">
+  <button class="bell" id="installBell" title="加到桌面" aria-label="把 coSHARE 加到桌面">🔔</button>
   <div class="head">
     <div class="date" id="dateline"></div>
     <h1>coSHARE</h1>
@@ -179,4 +191,23 @@ fetch("insurer-etf-flow.html").then(r=>r.text()).then(t=>{
  const m=t.match(/20\d\d\/\d\d\/\d\d–(20\d\d\/\d\d\/\d\d)/);
  setUnread("ins",[m?m[1]:"v1"]);
 }).catch(()=>{});
-</script><script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/home").catch(()=>{});</script></body></html>
+</script><script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/home").catch(()=>{});</script><div class="installmodal" id="installModal"><div class="installbox">
+<h3>🔔 把 coSHARE 加到桌面</h3><p id="installText"></p>
+<button id="installClose">知道了</button></div></div>
+<script>
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+document.getElementById("installClose").onclick=()=>document.getElementById("installModal").classList.remove("show");
+document.getElementById("installBell").onclick=async()=>{
+ if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
+  document.getElementById("installText").textContent="coSHARE 已經在你的桌面上了，直接點桌面圖示就能開啟。";
+ }else if(deferredPrompt){
+  deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;
+ }else if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+  document.getElementById("installText").innerHTML="在 Safari 點下方（或上方）的<b>分享按鈕</b> ⬆️，往下滑選<b>「加入主畫面」</b>，再按「新增」，coSHARE 圖示就會出現在桌面。";
+ }else{
+  document.getElementById("installText").innerHTML="點瀏覽器右上角的<b>選單（⋮）</b>，選<b>「安裝應用程式」</b>或<b>「加到主畫面」</b>，coSHARE 圖示就會出現在桌面。";
+ }
+ document.getElementById("installModal").classList.add("show");
+};
+</script></body></html>
