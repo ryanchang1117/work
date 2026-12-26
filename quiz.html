@@ -97,6 +97,9 @@ textarea{min-height:60px;resize:vertical}
   <button class="btn ghost" id="addQ">＋ 新增一題</button>
   <button class="btn ghost" id="sampleQ">載入範例題目（5 題）</button>
   <button class="btn ghost" id="clearDraft">🗑 清除已存草稿</button>
+  <button class="btn ghost" id="exportQ">⬇ 匯出題目備份</button>
+  <button class="btn ghost" id="importQ">⬆ 匯入題目備份</button>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
   <p class="note" id="draftNote">題目會自動存在這台裝置的瀏覽器裡（草稿），關掉頁面幾天後回來還在；其他人打開網頁看不到你的題目，只有你按下「建立比賽」產生 Game PIN 後，參與者才能加入。</p>
   <button class="btn" id="createRoom">▶ 建立比賽（產生 Game PIN）</button>
  </div>
@@ -201,12 +204,13 @@ $("tabHost").onclick=()=>{role="host";$("tabHost").classList.add("on");$("tabPla
 $("tabPlayer").onclick=()=>{role="player";$("tabPlayer").classList.add("on");$("tabHost").classList.remove("on");
  $("playerPanel").classList.remove("hidden");$("hostPanel").classList.add("hidden")};
 
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function qEditor(q={}){const d=document.createElement("div");d.className="qedit";
  d.innerHTML=`<h3>題目 <button style="float:right;background:none;border:none;color:#ffb3b3;font-size:15px;cursor:pointer" class="del">✕ 刪除</button></h3>
- <textarea class="qt" placeholder="輸入題目…">${q.q||""}</textarea>
- <label>圖片網址（可留空）</label><input type="text" class="qimgurl" placeholder="https://…" value="${q.img||""}">
+ <textarea class="qt" placeholder="輸入題目…">${esc(q.q)}</textarea>
+ <label>圖片網址（可留空）</label><input type="text" class="qimgurl" placeholder="https://…" value="${esc(q.img)}">
  ${[0,1,2,3].map(i=>`<div class="optrow"><span class="shape a${i}">${SHAPES[i]}</span>
- <input type="text" class="qo" placeholder="選項 ${i+1}" value="${(q.opts||[])[i]||""}">
+ <input type="text" class="qo" placeholder="選項 ${i+1}" value="${esc((q.opts||[])[i])}">
  <input type="radio" class="qc" ${q.correct===i?"checked":""} title="正確答案"></div>`).join("")}
  <div class="row2"><div><label>作答秒數</label><select class="qtime">
  ${[10,15,20,30,45,60].map(s=>`<option ${(q.time||20)===s?"selected":""}>${s}</option>`).join("")}</select></div>
@@ -244,6 +248,21 @@ document.addEventListener("input",e=>{if(e.target.closest("#qlist"))saveDraft()}
 document.addEventListener("change",e=>{if(e.target.closest("#qlist"))saveDraft()});
 $("clearDraft").onclick=()=>{if(confirm("確定清除已存草稿與目前題目？")){localStorage.removeItem(DRAFT_KEY);
  $("qlist").innerHTML="";$("qlist").appendChild(qEditor());saveDraft()}};
+$("exportQ").onclick=()=>{const qs=collectQuestions();
+ if(!qs.length){alert("目前沒有完整的題目可匯出（每題需題目＋4 個選項）");return}
+ const blob=new Blob([JSON.stringify({app:"熱血搶答王",version:1,exportedAt:new Date().toISOString(),questions:qs},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="熱血搶答王題目備份-"+new Date().toISOString().slice(0,10)+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("importQ").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(err){alert("這個檔案不是有效的題目備份");return}
+  const qs=Array.isArray(d)?d:d.questions;
+  const ok=Array.isArray(qs)&&qs.length&&qs.every(q=>q&&typeof q.q==="string"&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.every(o=>typeof o==="string"&&o.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4);
+  if(!ok){alert("備份內容不完整，沒有匯入");return}
+  if(collectQuestions().length&&!confirm(`匯入 ${qs.length} 題會取代目前編輯中的題目，確定嗎？`))return;
+  $("qlist").innerHTML="";qs.forEach(q=>$("qlist").appendChild(qEditor({q:q.q,img:typeof q.img==="string"?q.img:"",opts:q.opts,correct:q.correct,time:[10,15,20,30,45,60].includes(q.time)?q.time:20,points:q.points===0?0:1000})));
+  saveDraft();alert(`已匯入 ${qs.length} 題，並存成這台裝置的草稿`)})};
 (function(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"[]");
  if(d.length){$("qlist").innerHTML="";d.forEach(q=>$("qlist").appendChild(qEditor(q)))}}catch(e){}
  saveDraft()})();
