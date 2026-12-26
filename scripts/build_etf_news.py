@@ -20,7 +20,7 @@ page=f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETF 每日新聞｜GoShare</title>
 <meta property="og:title" content="ETF 每日新聞｜GoShare">
-<meta property="og:description" content="台灣 ETF／投信政策、產業、產品、市場交易動態，每日早上 6:00 更新">
+<meta property="og:description" content="台灣 ETF／投信政策、產業、產品、市場交易動態，每日早上 5:00 更新">
 <style>
 body{{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 48px}}
 .wrap{{max-width:760px;margin:0 auto}}h1{{font-size:26px;margin:6px 0 4px}}
@@ -34,7 +34,7 @@ h3{{font-size:17px;line-height:1.45;margin:0 0 8px}}p{{line-height:1.75;font-siz
 .foot{{color:#6d7aa3;font-size:12px;margin-top:32px;line-height:1.7}}
 </style></head><body><div class="wrap">
 <h1>📰 ETF 每日新聞</h1>
-<div class="sub">台灣 ETF／投信　政策・產業・產品・市場交易動態｜每日早上 6:00 更新｜最新一期 {d["updated"]}</div>
+<div class="sub">台灣 ETF／投信　政策・產業・產品・市場交易動態｜每日早上 5:00 更新｜最新一期 {d["updated"]}</div>
 <select id="sel">{opts}</select>
 {secs_html}
 <div class="foot">來源：金管會／證期局／證交所／櫃買中心等官方公告，及經濟日報、工商時報、鉅亨網、MoneyDJ、自由財經、中央社等台灣財金媒體。同事件多家報導合併為一則，廣告業配已排除。內容為新聞彙整，非投資建議。</div>

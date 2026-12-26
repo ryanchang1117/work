@@ -40,7 +40,7 @@ th{{background:#182040}}.tblwrap{{overflow-x:auto}}
 .foot{{color:#6d7aa3;font-size:12px;margin-top:32px;line-height:1.7}}
 </style></head><body><div class="wrap">
 <h1>📡 固定收益雷達 FI Trade Radar</h1>
-<div class="sub">Daily FI Radar（平日 7:30）｜Weekly FI Strategy（週一）｜Performance Tracker（全程記帳）<br>最新更新 {d["updated"]}</div>
+<div class="sub">Daily FI Radar（平日 6:00）｜Weekly FI Strategy（週一 7:45）｜Performance Tracker（全程記帳）<br>最新更新 {d["updated"]}</div>
 <div class="tabs"><button data-t="daily" class="on">Daily Radar</button><button data-t="weekly">Weekly Strategy</button><button data-t="tracker">Tracker</button></div>
 <div id="tab-daily">{daily}</div><div id="tab-weekly" style="display:none">{weekly}</div><div id="tab-tracker" style="display:none">{tracker}</div>
 <div class="foot">數據：Yahoo Finance、FRED OAS、美國財政部殖利率、公開彙整；CDX 與資金流為公開轉述，非即時付費數據。預期報酬為估計，研究彙整非投資建議。</div>
