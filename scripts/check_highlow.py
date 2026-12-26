@@ -9,7 +9,7 @@ ETF 淨值：官網 etf/ETFINav 僅即時預估淨值、GetNAV 不接受 ETF 代
 輸出 ticker-data.json（僅當日觸發）與 history.json（累積）。
 用法：python3 check_highlow.py [--refresh-funds]
 """
-import json, re, subprocess, sys, time, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -75,7 +75,13 @@ class CtbcClient:
                                "-c", CTBC_JAR, "-b", CTBC_JAR] + args,
                               capture_output=True, text=True, timeout=100).stdout
     def _auth(self):
+        # 舊 cookie 會讓新 token 被判無效（2026-12-26 實測）：取 token 前先清 jar
+        try:
+            os.remove(CTBC_JAR)
+        except FileNotFoundError:
+            pass
         self._curl(["https://www.ctbcinvestments.com/"])
+        time.sleep(2)  # cookie 生效需要一點時間，太快取 token 會被判無效
         r = self._post_raw("home/AuthToken", {}, "www.ctbcinvestments.com")
         self.token = r["Data"]["token"]
     def _post_raw(self, path, body, token):
@@ -90,8 +96,10 @@ class CtbcClient:
         if not self.token:
             self._auth()
         r = self._post_raw(path, body, self.token)
-        if r.get("ResultCode") != 0:  # token 失效：重取後重試一次
-            time.sleep(1)
+        for _ in range(3):  # token 失效：清 cookie 重取後重試（官網偶爾連續拒絕）
+            if r.get("ResultCode") == 0:
+                break
+            time.sleep(3)
             self._auth()
             r = self._post_raw(path, body, self.token)
         if r.get("ResultCode") != 0:
