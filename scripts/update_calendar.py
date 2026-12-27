@@ -28,13 +28,15 @@ def fetch_ff():
 
 def main():
     curated = json.loads((HERE / "curated.json").read_text())
+    hp = HERE / "holidays.json"
+    holidays = json.loads(hp.read_text()) if hp.exists() else []
     try:
         ff = fetch_ff()
     except Exception as ex:
         print(f"FF fetch failed: {ex}", file=sys.stderr); ff = []
     events = sorted(curated + ff, key=lambda e: (e["date"], e.get("time", "")))
     now = datetime.now(TPE)
-    payload = {"updated": now.strftime("%Y-%m-%d %H:%M"), "events": events}
+    payload = {"updated": now.strftime("%Y-%m-%d %H:%M"), "events": events, "holidays": holidays}
     (OUT / "calendar-data.json").write_text(json.dumps(payload, ensure_ascii=False))
     html = TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False))
     (OUT / "calendar.html").write_text(html)
@@ -83,8 +85,11 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 .tag.macro{background:rgba(77,163,255,.2);color:#bcd9ff}.tag.fed{background:rgba(255,107,107,.22);color:#ffc4c4}
 .tag.earnings{background:rgba(255,179,64,.22);color:#ffe0ae}.tag.political{background:rgba(176,127,232,.25);color:#e2ccff}
 .imp{color:#ff8a8a;font-weight:700}
+.holiday{background:linear-gradient(135deg,#3a2a12,#2a1f3a);border:1px solid #8a6a2a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.65}
+.holiday b{color:#ffd27a}
 @media(max-width:560px){.cell{min-height:58px;font-size:10px}.item .when{min-width:70px}}
 </style></head><body><div class="wrap">
+<div id="holidayBanner"></div>
 <h1>財經行事曆</h1>
 <p class="sub" id="sub"></p>
 <div class="filters">
@@ -96,14 +101,14 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 </div>
 <div id="list"></div>
 <p class="sub" style="margin-top:18px">來源：
-<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
+<a href="https://www.bloomberg.com/markets/economic-calendar" target="_blank" rel="noopener">Bloomberg 經濟日曆</a>、<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
 <a href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Investing.com</a>、
 <a href="https://www.federalreserve.gov/newsevents/calendar.htm" target="_blank" rel="noopener">Federal Reserve</a>、
 <a href="https://www.earningswhispers.com/calendar" target="_blank" rel="noopener">Earnings Whispers</a>、
 <a href="https://www.tradingview.com/markets/stocks-usa/earnings-calendar/" target="_blank" rel="noopener">TradingView</a>、
 <a href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">Trading Economics</a>、
 <a href="https://www.cfr.org" target="_blank" rel="noopener">CFR</a>。
-每週一早上 5:00 更新；總經事件僅列高／中重要性（紅／橘標），時間為台北時間。</p>
+每週一早上 5:00 更新；🐂🐂🐂 為三牛等級重要指標（Bloomberg 經濟日曆三牛為準，讀不到時以 Forex Factory High impact 等價替代並非 Bloomberg 原始評級），總經事件僅列高／中重要性，時間為台北時間。休市日橫幅依瀏覽裝置日期顯示。</p>
 </div>
 <script>
 const DATA=__DATA__;
@@ -114,6 +119,12 @@ const pad=n=>String(n).padStart(2,"0");
 const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const todayK=key(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById("sub").textContent=`總經數據、聯準會官員談話、主要企業財報與國際政治峰會，整合於一頁。更新時間 ${DATA.updated}（台北）。`;
+(function(){const hs=(DATA.holidays||[]).filter(h=>h.date===todayK);
+ const up=(DATA.holidays||[]).filter(h=>h.date>todayK).slice(0,8);
+ const el=document.getElementById("holidayBanner");
+ if(hs.length){el.innerHTML=`<div class="holiday">🏖️ <b>今日休市日（${todayK.slice(5).replace("-","/")}）</b>：`+hs.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}
+ else if(up.length){const nd=up[0].date;const same=up.filter(h=>h.date===nd);
+  el.innerHTML=`<div class="holiday">🏖️ 今日主要市場無休市；下一個休市日 <b>${nd.slice(5).replace("-","/")}</b>：`+same.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}})();
 function visible(){return DATA.events.filter(e=>cat==="all"||e.cat===cat)}
 function render(){
  const up=visible().filter(e=>(e.end||e.date)>=todayK);
@@ -124,7 +135,7 @@ function render(){
  const item=e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
   return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${range}</b><br>${e.time||"全天"}</div>
-  <div><div class="t">${e.impact==="High"?'<span class="imp">●</span> ':""}${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
+  <div><div class="t">${e.impact==="High"?'<span class="imp" title="三牛等級重要指標（Bloomberg 三牛／Forex Factory High 等價）">🐂🐂🐂</span> ':""}${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
  document.getElementById("list").innerHTML=groups.map(([label,a,b])=>{
   const evs=up.filter(e=>e.date>=a&&e.date<=b).slice(0,60);
