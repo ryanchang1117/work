@@ -85,7 +85,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 .tag.macro{background:rgba(77,163,255,.2);color:#bcd9ff}.tag.fed{background:rgba(255,107,107,.22);color:#ffc4c4}
 .tag.earnings{background:rgba(255,179,64,.22);color:#ffe0ae}.tag.political{background:rgba(176,127,232,.25);color:#e2ccff}
 .imp{color:#ff8a8a;font-weight:700}
-.item .bull{min-width:64px;text-align:center;font-size:15px;letter-spacing:1px;padding-top:2px}
+.item .bull{min-width:64px;text-align:center;font-size:15px;letter-spacing:2px;padding-top:2px;color:#ffd27a}
 @media(max-width:560px){.item .bull{min-width:52px;font-size:13px}}
 .holiday{background:linear-gradient(135deg,#3a2a12,#2a1f3a);border:1px solid #8a6a2a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.65}
 .holiday b{color:#ffd27a}
@@ -110,7 +110,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <a href="https://www.tradingview.com/markets/stocks-usa/earnings-calendar/" target="_blank" rel="noopener">TradingView</a>、
 <a href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">Trading Economics</a>、
 <a href="https://www.cfr.org" target="_blank" rel="noopener">CFR</a>。
-每週一早上 5:00 更新；🐂🐂🐂 為三牛等級重要指標（Bloomberg 經濟日曆三牛為準，讀不到時以 Forex Factory High impact 等價替代並非 Bloomberg 原始評級），總經事件僅列高／中重要性，時間為台北時間。休市日橫幅依瀏覽裝置日期顯示。</p>
+每週一早上 5:00 更新；★★★／★★／★ 為重要程度（★★★ 對應 Bloomberg 經濟日曆三牛等級，讀不到時以 Forex Factory High impact 等價替代並非 Bloomberg 原始評級；★★ 中等、★ 一般），總經事件僅列高／中重要性，時間為台北時間。休市日橫幅依瀏覽裝置日期顯示。</p>
 </div>
 <script>
 const DATA=__DATA__;
@@ -137,7 +137,7 @@ function render(){
  const item=e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
   return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${range}</b><br>${e.time||"全天"}</div>
-  <div class="bull">${e.impact==="High"?'<span class="imp" title="三牛等級重要指標（Bloomberg 三牛／Forex Factory High 等價）">🐂🐂🐂</span>':""}</div>
+  <div class="bull" title="重要程度">${e.impact==="High"?"★★★":e.impact==="Medium"?"★★":"★"}</div>
   <div><div class="t">${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
  document.getElementById("list").innerHTML=groups.map(([label,a,b])=>{
