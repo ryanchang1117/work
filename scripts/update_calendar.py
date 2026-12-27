@@ -118,15 +118,17 @@ const CAT={macro:"總經",fed:"聯準會",earnings:"財報",political:"峰會"};
 let cat="all";
 const now=new Date();let vy=now.getFullYear(),vm=now.getMonth();
 const pad=n=>String(n).padStart(2,"0");
+const WD=["日","一","二","三","四","五","六"];
+const wd=ds=>"（週"+WD[new Date(ds+"T00:00:00+08:00").getDay()]+"）";
 const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const todayK=key(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById("sub").textContent=`總經數據、聯準會官員談話、主要企業財報與國際政治峰會，整合於一頁。更新時間 ${DATA.updated}（台北）。`;
 (function(){const hs=(DATA.holidays||[]).filter(h=>h.date===todayK);
  const up=(DATA.holidays||[]).filter(h=>h.date>todayK).slice(0,8);
  const el=document.getElementById("holidayBanner");
- if(hs.length){el.innerHTML=`<div class="holiday">🏖️ <b>今日休市日（${todayK.slice(5).replace("-","/")}）</b>：`+hs.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}
+ if(hs.length){el.innerHTML=`<div class="holiday">🏖️ <b>今日休市日（${todayK.slice(5).replace("-","/")}${wd(todayK)}）</b>：`+hs.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}
  else if(up.length){const nd=up[0].date;const same=up.filter(h=>h.date===nd);
-  el.innerHTML=`<div class="holiday">🏖️ 今日主要市場無休市；下一個休市日 <b>${nd.slice(5).replace("-","/")}</b>：`+same.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}})();
+  el.innerHTML=`<div class="holiday">🏖️ 今日主要市場無休市；下一個休市日 <b>${nd.slice(5).replace("-","/")}${wd(nd)}</b>：`+same.map(h=>`${h.country} — ${h.name}`).join("；")+"</div>";}})();
 function visible(){return DATA.events.filter(e=>cat==="all"||e.cat===cat)}
 function render(){
  const up=visible().filter(e=>(e.end||e.date)>=todayK);
@@ -136,7 +138,7 @@ function render(){
  const groups=[["本週",fmt(mon),fmt(add(mon,6))],["下週",fmt(add(mon,7)),fmt(add(mon,13))],["即將到來",fmt(add(mon,14)),"9999-12-31"]];
  const item=e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
-  return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${range}</b><br>${e.time||"全天"}</div>
+  return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${wd(e.date)}${range}</b><br>${e.time||"全天"}</div>
   <div class="bull" title="重要程度">${e.impact==="High"?"★★★":e.impact==="Medium"?"★★":"★"}</div>
   <div><div class="t">${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
