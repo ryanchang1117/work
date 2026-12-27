@@ -16,8 +16,11 @@ h2{font-size:19px;margin:0 0 12px}
 .tabs button.on{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border-color:transparent}
 .panel{display:none}.panel.on{display:block}
 .dayhead{font-size:20px;font-weight:800;margin:6px 0 2px}
-.act{padding:12px 0;border-bottom:1px solid #26314a;line-height:1.75;font-size:15px;color:#c4cfe2}
+.act{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #26314a;line-height:1.75;font-size:15px;color:#c4cfe2}
+.act .time{font-weight:800;color:#ffd27a;font-size:14.5px;white-space:nowrap;padding-top:1px}
+.act .what{min-width:0;overflow-wrap:break-word}
 .act b{color:#e8ecf4}
+@media(max-width:480px){.act{grid-template-columns:82px 1fr;gap:10px}.act .time{font-size:13.5px}}
 .hotel{background:#12233a;border:1px solid #2a4a73;border-radius:14px;padding:14px 16px;margin-top:16px;line-height:1.75;font-size:15px;color:#c4cfe2}
 .hotel .t{font-weight:800;color:#fff;font-size:16px}
 ul{margin:0;padding-left:20px;line-height:1.85;color:#c4cfe2;font-size:14.5px}
@@ -40,57 +43,57 @@ a{color:#4da3ff}.warn{background:#2a2113;border:1px solid #8a6a2a;border-radius:
 
 <div class="card panel on" id="d22">
 <div class="dayhead">1/22（週五）抵達首爾</div>
-<div class="act">✈️ <b>09:20 台北松山（TSA）1 航廈 → 12:50 首爾金浦（GMP）I 航廈</b>，直飛、經濟艙<br>座位：Shengyuan Chang 24H、Chinpei Fan 24J、Shaoen Chang 24K</div>
-<div class="act">🏨 <b>15:00 入住</b> SL Hotel Myeongdong（明洞）</div>
-<div class="act">🎭 <b>20:00 明洞 NANTA 亂打秀</b>，S 席 ×3（Klook 已訂，建議提前 30 分鐘到場換票）<br><a href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%82%9C%ED%83%80%EA%B7%B9%EC%9E%A5" target="_blank" rel="noopener">📍 地圖（Naver Map）</a>・<a href="https://www.google.com/maps/search/?api=1&query=Myeongdong+NANTA+Theatre+Seoul" target="_blank" rel="noopener">Google 地圖</a></div>
+<div class="act"><div class="time">09:20–12:50</div><div class="what">✈️ <b>長榮航空 EVA Air BR 156</b>（AIRBUS A321）<br>台北松山（TSA）1 航廈 → 首爾金浦（GMP）I 航廈，直飛 2 小時 30 分、經濟艙<br>座位：Shengyuan Chang 24H、Chinpei Fan 24J、Shaoen Chang 24K</div></div>
+<div class="act"><div class="time">15:00</div><div class="what">🏨 <b>入住</b> SL Hotel Myeongdong（明洞）</div></div>
+<div class="act"><div class="time">20:00</div><div class="what">🎭 <b>明洞 NANTA 亂打秀</b>，S 席 ×3（Klook 已訂，建議提前 30 分鐘到場換票）<br></div></div><a href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%82%9C%ED%83%80%EA%B7%B9%EC%9E%A5" target="_blank" rel="noopener">📍 地圖（Naver Map）</a>・<a href="https://www.google.com/maps/search/?api=1&query=Myeongdong+NANTA+Theatre+Seoul" target="_blank" rel="noopener">Google 地圖</a></div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：SL Hotel Myeongdong（明洞）</div>Family Room，1/22 15:00 入住、1/25 11:00 退房，Agoda 已確認<br><a href="https://map.naver.com/p/search/SL%ED%98%B8%ED%85%94%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener">📍 Naver Map</a>・<a href="https://www.google.com/maps/search/?api=1&query=SL+Hotel+Myeongdong+Seoul" target="_blank" rel="noopener">Google 地圖</a></div>
 </div>
 
 <div class="card panel" id="d23">
 <div class="dayhead">1/23（週六）首爾市區</div>
-<div class="act">行程待定（NANTA 已訂 1/22 20:00）</div>
+<div class="act"><div class="time">全天</div><div class="what">行程待定（NANTA 已訂 1/22 20:00）</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：SL Hotel Myeongdong（明洞）</div>Family Room（連住）<br><a href="https://map.naver.com/p/search/SL%ED%98%B8%ED%85%94%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener">📍 Naver Map</a>・<a href="https://www.google.com/maps/search/?api=1&query=SL+Hotel+Myeongdong+Seoul" target="_blank" rel="noopener">Google 地圖</a></div>
 </div>
 
 <div class="card panel" id="d24">
 <div class="dayhead">1/24（週日）首爾市區</div>
-<div class="act">行程待定（樂天世界候選，日期未定、尚未訂票）</div>
+<div class="act"><div class="time">全天</div><div class="what">行程待定（樂天世界候選，日期未定、尚未訂票）</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：SL Hotel Myeongdong（明洞）</div>Family Room（連住，明日 11:00 退房）<br><a href="https://map.naver.com/p/search/SL%ED%98%B8%ED%85%94%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener">📍 Naver Map</a>・<a href="https://www.google.com/maps/search/?api=1&query=SL+Hotel+Myeongdong+Seoul" target="_blank" rel="noopener">Google 地圖</a></div>
 </div>
 
 <div class="card panel" id="d25">
 <div class="dayhead">1/25（週一）前往 Vivaldi Park</div>
-<div class="act">🏨 <b>11:00 前退房</b> SL Hotel Myeongdong</div>
-<div class="act">🚌 搭接駁巴士前往 Vivaldi Park（去程班次待定：07:00 東大門歷史文化公園 或 10:00 建國大學站，需事先線上預約）</div>
-<div class="act">🎿 滑雪日候選（1/25 或 1/26）、Snowy Land</div>
+<div class="act"><div class="time">11:00 前</div><div class="what">🏨 <b>退房</b> SL Hotel Myeongdong</div></div>
+<div class="act"><div class="time">待定</div><div class="what">🚌 搭接駁巴士前往 Vivaldi Park（去程班次待定：07:00 東大門歷史文化公園 或 10:00 建國大學站，需事先線上預約）</div></div>
+<div class="act"><div class="time">—</div><div class="what">🎿 滑雪日候選（1/25 或 1/26）、Snowy Land</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：Vivaldi Park 度假酒店</div>1/25 入住、1/27 退房</div>
 </div>
 
 <div class="card panel" id="d26">
 <div class="dayhead">1/26（週二）Vivaldi Park</div>
-<div class="act">🏂 單板滑雪 2 小時課程候選日（曾提議 11:00–13:00，教練廠商未定、尚未預訂）</div>
-<div class="act">☃️ Snowy Land（09:00–18:00）</div>
+<div class="act"><div class="time">11:00–13:00</div><div class="what">🏂 單板滑雪 2 小時課程候選日（曾提議此時段，教練廠商未定、尚未預訂）</div></div>
+<div class="act"><div class="time">09:00–18:00</div><div class="what">☃️ Snowy Land</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：Vivaldi Park 度假酒店</div>連住（明日退房）</div>
 </div>
 
 <div class="card panel" id="d27">
 <div class="dayhead">1/27（週三）返回首爾</div>
-<div class="act">🏨 退房 Vivaldi Park</div>
-<div class="act">🚌 接駁巴士回首爾（建議 17:00 發車、停建國大學站，待定）</div>
-<div class="act">🏨 入住 THE CLASSIC 500 Pentaz</div>
+<div class="act"><div class="time">—</div><div class="what">🏨 退房 Vivaldi Park</div></div>
+<div class="act"><div class="time">17:00（建議）</div><div class="what">🚌 接駁巴士回首爾（停建國大學站，待定）</div></div>
+<div class="act"><div class="time">—</div><div class="what">🏨 入住 THE CLASSIC 500 Pentaz</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：THE CLASSIC 500 Pentaz Executive Residence</div>建國大學一帶，1/27 入住、1/29 退房</div>
 </div>
 
 <div class="card panel" id="d28">
 <div class="dayhead">1/28（週四）首爾市區</div>
-<div class="act">行程待定（樂天世界候選）</div>
+<div class="act"><div class="time">全天</div><div class="what">行程待定（樂天世界候選）</div></div>
 <div class="hotel"><div class="t">🏨 今晚住宿：THE CLASSIC 500 Pentaz Executive Residence</div>連住（明日退房）</div>
 </div>
 
 <div class="card panel" id="d29">
 <div class="dayhead">1/29（週五）返程</div>
-<div class="act">🏨 退房 THE CLASSIC 500 Pentaz</div>
-<div class="act">✈️ <b>13:50 首爾金浦（GMP）I 航廈 → 15:35 台北松山（TSA）1 航廈</b>，直飛、經濟艙（回程座位待確認）</div>
+<div class="act"><div class="time">—</div><div class="what">🏨 退房 THE CLASSIC 500 Pentaz</div></div>
+<div class="act"><div class="time">13:50–15:35</div><div class="what">✈️ <b>長榮航空 EVA Air BR 155</b>（AIRBUS A321）<br>首爾金浦（GMP）I 航廈 → 台北松山（TSA）1 航廈，直飛 2 小時 45 分、經濟艙（回程座位待確認）</div></div>
 <div class="hotel"><div class="t">🏠 今晚返家，無住宿</div></div>
 </div>
 
