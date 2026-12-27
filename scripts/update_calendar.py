@@ -138,8 +138,8 @@ function render(){
  const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
  const groups=[["本週",fmt(mon),fmt(add(mon,6))],["下週",fmt(add(mon,7)),fmt(add(mon,13))],["即將到來",fmt(add(mon,14)),"9999-12-31"]];
  const item=e=>{
-  const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
-  return `<div class="item"><div class="when"><b><span class="d1">${e.date.slice(5).replace("-","/")}</span><br><span class="d2">${wd(e.date)}${range}</span></b><br>${e.time||"全天"}</div>
+  const range=e.end&&e.end!==e.date?`<br><span class="d2">– ${e.end.slice(5).replace("-","/")}${wd(e.end)}</span>`:"";
+  return `<div class="item"><div class="when"><b><span class="d1">${e.date.slice(5).replace("-","/")}</span><br><span class="d2">${wd(e.date)}</span>${range}</b><br>${e.time||"全天"}</div>
   <div class="bull" title="重要程度">${e.impact==="High"?"★★★":e.impact==="Medium"?"★★":"★"}</div>
   <div><div class="t">${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
