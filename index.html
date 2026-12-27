@@ -166,7 +166,20 @@ const appEls=APPS.map(a=>{const el=appEl(a);el.dataset.cat=a.cat;grid.appendChil
 function showCat(c){appEls.forEach(el=>el.style.display=el.dataset.cat===c?"":"none");
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showCat(b.dataset.cat));
+let curCat="invest";
+const _showCat=showCat;showCat=c=>{curCat=c;_showCat(c);};
 showCat("invest");
+/* 左右滑動切換頁籤 */
+const CATORDER=["product","invest","event"];
+let _tx=null,_ty=null;
+document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;},{passive:true});
+document.addEventListener("touchend",e=>{
+ if(_tx===null||view.classList.contains("open"))return;
+ const t=e.changedTouches[0],dx=t.clientX-_tx,dy=t.clientY-_ty;_tx=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ const i=CATORDER.indexOf(curCat),j=dx<0?i+1:i-1;
+ if(j>=0&&j<CATORDER.length)showCat(CATORDER[j]);
+},{passive:true});
 const view=document.getElementById("appview"),frame=document.getElementById("frame");
 function openApp(a){
  document.getElementById("apptitle").textContent=a.title;
