@@ -55,7 +55,8 @@ textarea{min-height:60px;resize:vertical}
 .ans{border:none;border-radius:12px;padding:24px 18px;font-size:clamp(19px,4.6vw,28px);font-weight:900;color:#fff;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.28);line-height:1.3;display:flex;align-items:center;gap:14px}
 .ans .sh{font-size:34px}
 .a0{background:#e21b3c}.a1{background:#1368ce}.a2{background:#d89e00}.a3{background:#26890c}
-.ans.dim{opacity:.3}.ans.right{outline:6px solid #222;transform:scale(1.02)}
+.ans .cnt{margin-left:auto;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 14px;font-size:.72em;white-space:nowrap}
+.ans.dim{opacity:.55}.ans.right{outline:6px solid #222;transform:scale(1.02)}
 .padq{grid-column:1/-1;font-size:clamp(20px,5.5vw,30px);font-weight:900;text-align:center;line-height:1.4;padding:6px 4px 2px}
 .pad button{display:flex;align-items:center;gap:12px;text-align:left;padding:16px}
 .padsh{font-size:30px;flex:none}.padopt{font-size:clamp(17px,4.6vw,24px);font-weight:800;line-height:1.35}
@@ -149,6 +150,7 @@ textarea{min-height:60px;resize:vertical}
 <div id="feedback" class="hidden">
  <div class="bigmsg" id="fbTitle"></div>
  <p class="bigsub" id="fbPoints"></p>
+ <p class="bigsub" id="fbDist" style="margin-top:14px;font-size:17px;line-height:1.7"></p>
  <p class="bigsub" id="fbRank" style="margin-top:10px"></p>
 </div>
 
@@ -366,7 +368,8 @@ function showStage(m){show("stage","q-bg");
   qTimer=setTimeout(tick,Math.min(200,remain))};
  qTimer=setTimeout(tick,200)}
 
-function showPad(m){show("padStage","ready-bg");answered=false;
+let lastOpts=[];
+function showPad(m){show("padStage","ready-bg");answered=false;lastOpts=m.opts;
  $("padProgress").textContent=`第 ${m.idx+1} / ${m.total} 題`;
  $("padMsg").textContent="";
  $("pad").innerHTML=`<div class="padq">${m.q}</div>`+m.opts.map((o,i)=>
@@ -395,7 +398,9 @@ function reveal(){if(revealed)return;revealed=true;clearInterval(qTimer);clearTi
  // host: distribution bars + correct highlight
  $("answers").querySelectorAll(".ans").forEach((el,i)=>{
   el.classList.toggle("right",i===q.correct);
-  if(i!==q.correct)el.classList.add("dim")});
+  if(i!==q.correct)el.classList.add("dim");
+  const c=document.createElement("span");c.className="cnt";
+  c.textContent=dist[i]+" 人"+(i===q.correct?" ✓":"");el.appendChild(c)});
  $("bars").classList.add("hidden");$("bars").innerHTML="";
  $("nextBtn").classList.remove("hidden");$("nextBtn").textContent="看排行榜 ➜";
  $("nextBtn").onclick=()=>{pub("board",{board});showBoard(board,true)}}
@@ -408,6 +413,8 @@ function showFeedback(m){const g=m.gains[myId]||0;
   $("fbPoints").textContent=`+${g.toLocaleString()} 分`;sfx("right")}
  else{show("feedback","wrong-bg");$("fbTitle").textContent=answered?"😢 Incorrect":"⏰ 沒作答";
   $("fbPoints").textContent="+0 分";sfx("wrong")}
+ $("fbDist").innerHTML=(m.dist||[]).map((n,i)=>
+  `${SHAPES[i]} ${esc(lastOpts[i]||"")}：<b>${n} 人</b>${i===m.correct?" ✓ 正確":""}`).join("<br>");
  $("fbRank").textContent=rank?`你目前第 ${rank} 名（共 ${myScore.toLocaleString()} 分）`:""}
 
 function showBoard(board,isHost){show("boardStage","ready-bg");
