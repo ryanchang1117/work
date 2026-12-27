@@ -34,6 +34,15 @@ def main():
         ff = fetch_ff()
     except Exception as ex:
         print(f"FF fetch failed: {ex}", file=sys.stderr); ff = []
+    # Merge: drop FF rows that duplicate a curated same-day/same-time event
+    # (curated carries the Chinese title and merged forecast/previous values).
+    def dup(f):
+        keys = [("FOMC", "FOMC"), ("Unemployment Claims", "初領失業金"),
+                ("Manufacturing PMI", "製造業 PMI")]
+        return any(f["date"] == c["date"] and f.get("time") == c.get("time")
+                   and any(a in f["title"] and b in c["title"] for a, b in keys)
+                   for c in curated)
+    ff = [f for f in ff if not dup(f)]
     events = sorted(curated + ff, key=lambda e: (e["date"], e.get("time", "")))
     now = datetime.now(TPE)
     payload = {"updated": now.strftime("%Y-%m-%d %H:%M"), "events": events, "holidays": holidays}

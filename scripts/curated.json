@@ -13,7 +13,7 @@
   "end": "2027-01-27",
   "cat": "fed",
   "title": "FOMC 會議（1/27 公布利率決策）",
-  "detail": "美東 14:00 公布，14:30 記者會",
+  "detail": "台北 1/28 03:00 公布利率決策（美東 1/27 14:00），03:30 記者會",
   "impact": "High",
   "source": "Federal Reserve"
  },
@@ -138,15 +138,15 @@
   "date": "2027-01-06",
   "cat": "earnings",
   "title": "Constellation Brands (STZ) 財報",
-  "detail": "盤後 AMC",
+  "detail": "盤後 AMC；EPS 預期 $2.72，營收預期 $21.8億",
   "impact": "Medium",
   "source": "Earnings calendar"
  },
  {
-  "date": "2027-01-08",
+  "date": "2027-01-12",
   "cat": "earnings",
-  "title": "Delta Air Lines (DAL) 財報（預估）",
-  "detail": "",
+  "title": "Delta Air Lines (DAL) 財報",
+  "detail": "盤前 BMO；EPS 預期 $1.39",
   "impact": "Medium",
   "source": "Earnings calendar"
  },
@@ -162,23 +162,23 @@
   "date": "2027-01-14",
   "cat": "earnings",
   "title": "JPMorgan Chase (JPM) 財報",
-  "detail": "盤前 BMO，銀行財報季開跑",
+  "detail": "盤前 BMO，銀行財報季開跑；EPS 預期 $5.81",
   "impact": "High",
   "source": "Earnings calendar"
  },
  {
-  "date": "2027-01-20",
+  "date": "2027-01-21",
   "cat": "earnings",
-  "title": "Netflix (NFLX) 財報（預估）",
-  "detail": "",
+  "title": "Netflix (NFLX) 財報",
+  "detail": "盤後 AMC",
   "impact": "High",
   "source": "Earnings calendar"
  },
  {
   "date": "2027-01-27",
   "cat": "earnings",
-  "title": "Microsoft (MSFT) 財報",
-  "detail": "",
+  "title": "Microsoft (MSFT) 財報（預估）",
+  "detail": "日期待公司確認",
   "impact": "High",
   "source": "Earnings calendar"
  },
@@ -228,7 +228,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD 初領失業金人數",
-  "detail": "前值 18.1萬",
+  "detail": "預期 18.5萬　前值 18.1萬",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -255,7 +255,7 @@
   "time": "21:15",
   "cat": "macro",
   "title": "USD ADP 就業人數（12月）",
-  "detail": "",
+  "detail": "預期 +3.9萬（早期預估）　前值 +7.6萬",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -264,7 +264,7 @@
   "time": "21:30",
   "cat": "macro",
   "title": "USD 初領失業金人數",
-  "detail": "前值 18.1萬",
+  "detail": "前值待 12/31 公布",
   "impact": "Medium",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -273,7 +273,7 @@
   "time": "23:00",
   "cat": "macro",
   "title": "USD ISM 服務業 PMI（12月）",
-  "detail": "前值 55.2",
+  "detail": "預期 55.3　前值 55.8",
   "impact": "High",
   "source": "BLS/BEA/ISM/Fed"
  },
@@ -303,5 +303,154 @@
   "detail": "預期 49.3　前值 49.4（Bloomberg 三牛指標，截圖 Cons/Prev；台北 09:30 公布）",
   "impact": "High",
   "source": "Bloomberg（截圖）／國家統計局"
+ },
+ {
+  "date": "2027-01-02",
+  "cat": "earnings",
+  "title": "Tesla (TSLA) Q4 交車數據（預估）",
+  "detail": "預估 1/2 前後公布，日期待公司確認",
+  "impact": "High",
+  "source": "Earnings calendar"
+ },
+ {
+  "date": "2026-12-31",
+  "time": "09:30",
+  "cat": "macro",
+  "title": "CNY 非製造業 PMI（12月）",
+  "detail": "預期 49.7　前值 49.7",
+  "impact": "Medium",
+  "source": "國家統計局"
+ },
+ {
+  "date": "2027-01-06",
+  "time": "18:00",
+  "cat": "macro",
+  "title": "EUR 歐元區 CPI（12月）",
+  "detail": "預期 年增 3.7%（核心 2.4%）　前值 年增 3.7%（核心 2.4%）",
+  "impact": "High",
+  "source": "Eurostat／TradingView"
+ },
+ {
+  "date": "2027-01-07",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 貿易帳（11月）",
+  "detail": "預期 -1,184億美元　前值 -1,203億美元",
+  "impact": "Medium",
+  "source": "BEA／Census"
+ },
+ {
+  "date": "2027-01-14",
+  "time": "03:00",
+  "cat": "fed",
+  "title": "聯準會褐皮書（Beige Book）",
+  "detail": "美東 1/13 14:00 公布",
+  "impact": "Medium",
+  "source": "Federal Reserve"
+ },
+ {
+  "date": "2027-01-14",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD PPI（12月）",
+  "detail": "前值 年增 5.7%",
+  "impact": "High",
+  "source": "BLS"
+ },
+ {
+  "date": "2027-01-15",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 零售銷售（12月）",
+  "detail": "前值 月增 0.0%",
+  "impact": "High",
+  "source": "Census Bureau"
+ },
+ {
+  "date": "2027-01-28",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD GDP（Q4 初估）",
+  "detail": "前值 季增年率 4.3%",
+  "impact": "High",
+  "source": "BEA"
+ },
+ {
+  "date": "2027-01-28",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD PCE 物價指數（12月）",
+  "detail": "前值 年增 3.8%（核心 3.4%）",
+  "impact": "High",
+  "source": "BEA"
+ },
+ {
+  "date": "2027-01-14",
+  "cat": "earnings",
+  "title": "Morgan Stanley (MS)／Wells Fargo (WFC) 財報",
+  "detail": "盤前 BMO；MS EPS 預期 $2.83，WFC EPS 預期 $1.82",
+  "impact": "High",
+  "source": "Earnings calendar"
+ },
+ {
+  "date": "2027-01-21",
+  "cat": "earnings",
+  "title": "台積電 TSMC (TSM) 財報",
+  "detail": "",
+  "impact": "High",
+  "source": "Earnings calendar"
+ },
+ {
+  "date": "2027-01-27",
+  "cat": "earnings",
+  "title": "Meta Platforms (META) 財報（預估）",
+  "detail": "盤後 AMC，日期待公司確認",
+  "impact": "High",
+  "source": "Earnings calendar"
+ },
+ {
+  "date": "2027-01-30",
+  "end": "2027-01-31",
+  "cat": "political",
+  "title": "非洲聯盟峰會",
+  "detail": "Addis Ababa, Ethiopia",
+  "impact": "Medium",
+  "source": "African Union"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "21:30",
+  "cat": "macro",
+  "title": "USD 商品貿易帳（11月）",
+  "detail": "預期 -1,458億美元　前值 -1,497億美元",
+  "impact": "Medium",
+  "source": "Census Bureau"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "23:30",
+  "cat": "macro",
+  "title": "USD 達拉斯聯儲製造業指數（12月）",
+  "detail": "預期 6.5　前值 6.8",
+  "impact": "Medium",
+  "source": "Dallas Fed"
+ },
+ {
+  "date": "2026-12-29",
+  "time": "22:00",
+  "cat": "macro",
+  "title": "USD S&P/Case-Shiller 房價指數（10月）",
+  "detail": "預期 年增 2.4%　前值 年增 2.6%",
+  "impact": "Medium",
+  "source": "S&P Dow Jones Indices"
+ },
+ {
+  "date": "2026-12-30",
+  "time": "22:45",
+  "cat": "macro",
+  "title": "USD 芝加哥 PMI（12月）",
+  "detail": "預期 56.1　前值 57.4",
+  "impact": "Medium",
+  "source": "ISM-Chicago"
  }
 ]
