@@ -77,9 +77,9 @@ button[data-cat=political].on{background:var(--pol)}
 .more{color:var(--muted)}
 h2.sec{font-size:17px;margin:20px 0 10px}
 .item{display:grid;grid-template-columns:86px 64px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:9px}
-.item .when{color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
+.item .when{min-width:0;overflow:hidden;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
 .item .when b{color:var(--text);font-size:14.5px}
-.item .when .d1,.item .when .d2{display:inline-block;white-space:nowrap}
+.item .when .d1,.item .when .d2{display:inline-block;white-space:nowrap;max-width:100%}
 .item .t{font-weight:600;font-size:15px;line-height:1.45}
 .item .x{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}
 .tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 7px;margin-left:7px;vertical-align:2px}
