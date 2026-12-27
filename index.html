@@ -170,10 +170,16 @@ function openApp(a){
 }
 function closeApp(){
  view.classList.add("closing");
- setTimeout(()=>view.classList.remove("open","closing"),260);
+ setTimeout(()=>{view.classList.remove("open","closing");
+  frame.src="about:blank";delete frame.dataset.url;},260);
 }
-document.getElementById("back").onclick=()=>history.back();
-document.getElementById("homebar").onclick=()=>history.back();
+function goHome(){ /* 回主畫面：直接關閉分頁，不走瀏覽器上一頁 */
+ if(!view.classList.contains("open"))return;
+ closeApp();
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+}
+document.getElementById("back").onclick=goHome;
+document.getElementById("homebar").onclick=goHome;
 addEventListener("popstate",()=>{if(view.classList.contains("open"))closeApp();});
 function tick(){
  const n=new Date();
