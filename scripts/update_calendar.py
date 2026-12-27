@@ -76,6 +76,9 @@ button[data-cat=political].on{background:var(--pol)}
 .ev.earnings{background:rgba(255,179,64,.2);color:#ffe0ae}.ev.political{background:rgba(176,127,232,.22);color:#e2ccff}
 .more{color:var(--muted)}
 h2.sec{font-size:17px;margin:20px 0 10px}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}
+.tabs button{flex:1;background:var(--card);color:var(--muted);border:1px solid var(--border);border-radius:12px;padding:10px 0;font-size:15px;font-weight:600;cursor:pointer}
+.tabs button.on{background:#3a4a6b;color:#fff;border-color:transparent}
 .item{display:grid;grid-template-columns:86px 64px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:9px}
 .item .when{min-width:0;overflow:hidden;color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
 .item .when b{color:var(--text);font-size:14.5px}
@@ -102,6 +105,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <button data-cat="earnings">財報法說</button>
 <button data-cat="political">政治峰會</button>
 </div>
+<div class="tabs" id="tabs"></div>
 <div id="list"></div>
 <p class="sub" style="margin-top:18px">來源：
 <a href="https://www.bloomberg.com/markets/economic-calendar" target="_blank" rel="noopener">Bloomberg 經濟日曆</a>、<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
@@ -116,7 +120,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <script>
 const DATA=__DATA__;
 const CAT={macro:"總經",fed:"聯準會",earnings:"財報",political:"峰會"};
-let cat="all";
+let cat="all",tab=null;
 const now=new Date();let vy=now.getFullYear(),vm=now.getMonth();
 const pad=n=>String(n).padStart(2,"0");
 const WD=["日","一","二","三","四","五","六"];
@@ -143,10 +147,15 @@ function render(){
   <div class="bull" title="重要程度">${e.impact==="High"?"★★★":e.impact==="Medium"?"★★":"★"}</div>
   <div><div class="t">${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
- document.getElementById("list").innerHTML=groups.map(([label,a,b])=>{
-  const evs=up.filter(e=>e.date>=a&&e.date<=b).slice(0,60);
-  return evs.length?`<h2 class="sec">${label}</h2>`+evs.map(item).join(""):"";
- }).join("")||'<p class="sub">此分類目前沒有即將到來的事件。</p>';
+ const counts=groups.map(([label,a,b])=>up.filter(e=>e.date>=a&&e.date<=b).length);
+ if(tab===null)tab=counts[0]>0?0:1;
+ document.getElementById("tabs").innerHTML=groups.map(([label],i)=>
+  `<button data-tab="${i}" class="${i===tab?"on":""}">${label}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render();});
+ const [label,a,b]=groups[tab];
+ const evs=up.filter(e=>e.date>=a&&e.date<=b).slice(0,60);
+ document.getElementById("list").innerHTML=evs.length?evs.map(item).join("")
+  :`<p class="sub">${label}目前沒有事件。</p>`;
 }
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));
