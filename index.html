@@ -55,8 +55,8 @@ border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);display:flex;jus
 .widget .w b{display:block;font-size:24px;font-weight:700}
 .widget .w span{font-size:11.5px;color:rgba(255,255,255,.72)}
 .widget .sep{width:1px;background:rgba(255,255,255,.18);margin:2px 6px}
-.tabs{display:flex;gap:8px;margin:0 4px 22px}
-.tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 0;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs{display:flex;gap:8px;margin:0 4px 16px}
+.tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 0;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
 .app{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
@@ -145,9 +145,9 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
  {cat:"event",name:"熱血搶答王",title:"熱血搶答王",url:"quiz.html",cls:"ic-gold",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>'},
- {cat:"invest",name:"中信ETF聲量",title:"中信ETF FB聲量指數",url:"ctbc-etf-voice.html",cls:"ic-pink",badge:"voice",
+ {cat:"product",name:"中信ETF聲量",title:"中信ETF FB聲量指數",url:"ctbc-etf-voice.html",cls:"ic-pink",badge:"voice",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'},
- {cat:"invest",name:"ETF每日新聞",title:"ETF 每日新聞",url:"etf-news.html",cls:"ic-blue",badge:"news",
+ {cat:"product",name:"ETF每日新聞",title:"ETF 每日新聞",url:"etf-news.html",cls:"ic-blue",badge:"news",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>'},
  {cat:"invest",name:"固定收益研究",title:"固定收益研究三家彙整",url:"fi-research.html",cls:"ic-purple",badge:"fi",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
