@@ -119,7 +119,7 @@ let cat="all";
 const now=new Date();let vy=now.getFullYear(),vm=now.getMonth();
 const pad=n=>String(n).padStart(2,"0");
 const WD=["日","一","二","三","四","五","六"];
-const wd=ds=>"（週"+WD[new Date(ds+"T00:00:00+08:00").getDay()]+"）";
+const wd=ds=>"（週"+WD[new Date(ds+"T00:00:00Z").getUTCDay()]+"）";
 const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const todayK=key(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById("sub").textContent=`總經數據、聯準會官員談話、主要企業財報與國際政治峰會，整合於一頁。更新時間 ${DATA.updated}（台北）。`;
