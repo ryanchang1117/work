@@ -79,13 +79,14 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 .item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:9px}
 .item .when{min-width:86px;color:var(--muted);font-size:13px;line-height:1.5}
 .item .when b{color:var(--text);font-size:14.5px}
+.item .when .d1,.item .when .d2{display:inline-block;white-space:nowrap}
 .item .t{font-weight:600;font-size:15px;line-height:1.45}
 .item .x{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}
 .tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 7px;margin-left:7px;vertical-align:2px}
 .tag.macro{background:rgba(77,163,255,.2);color:#bcd9ff}.tag.fed{background:rgba(255,107,107,.22);color:#ffc4c4}
 .tag.earnings{background:rgba(255,179,64,.22);color:#ffe0ae}.tag.political{background:rgba(176,127,232,.25);color:#e2ccff}
 .imp{color:#ff8a8a;font-weight:700}
-.item .bull{min-width:64px;text-align:center;font-size:15px;letter-spacing:2px;padding-top:2px;color:#ffd27a}
+.item .bull{min-width:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;letter-spacing:2px;padding-top:2px;color:#ffd27a}
 @media(max-width:560px){.item .bull{min-width:52px;font-size:13px}}
 .holiday{background:linear-gradient(135deg,#3a2a12,#2a1f3a);border:1px solid #8a6a2a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.65}
 .holiday b{color:#ffd27a}
@@ -138,7 +139,7 @@ function render(){
  const groups=[["本週",fmt(mon),fmt(add(mon,6))],["下週",fmt(add(mon,7)),fmt(add(mon,13))],["即將到來",fmt(add(mon,14)),"9999-12-31"]];
  const item=e=>{
   const range=e.end&&e.end!==e.date?` – ${e.end.slice(5).replace("-","/")}`:"";
-  return `<div class="item"><div class="when"><b>${e.date.slice(5).replace("-","/")}${wd(e.date)}${range}</b><br>${e.time||"全天"}</div>
+  return `<div class="item"><div class="when"><b><span class="d1">${e.date.slice(5).replace("-","/")}</span><span class="d2">${wd(e.date)}${range}</span></b><br>${e.time||"全天"}</div>
   <div class="bull" title="重要程度">${e.impact==="High"?"★★★":e.impact==="Medium"?"★★":"★"}</div>
   <div><div class="t">${e.title}<span class="tag ${e.cat}">${CAT[e.cat]}</span></div>
   ${e.detail?`<div class="x">${e.detail}</div>`:""}<div class="x">${e.source||""}</div></div></div>`};
