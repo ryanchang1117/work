@@ -24,6 +24,7 @@ h1{margin:0;font-size:40px;letter-spacing:.12em}
 .btns a{flex:1;min-width:150px;text-align:center;text-decoration:none;padding:15px 10px;border-radius:14px;font-weight:800;font-size:16px}
 .menu{background:linear-gradient(100deg,#b8912f,#d4af37);color:#1a1405}
 .nav{background:rgba(255,255,255,.08);color:#f2ead9;border:1px solid rgba(212,175,55,.5)}
+.cal{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border:0;cursor:pointer;font-family:inherit;flex:1;min-width:150px;padding:15px 10px;border-radius:14px;font-weight:800;font-size:16px}
 .foot{text-align:center;color:#8a8271;font-size:13px;margin-top:22px}
 </style>
 </head>
@@ -44,12 +45,33 @@ h1{margin:0;font-size:40px;letter-spacing:.12em}
 </div>
 <div class="map"><iframe title="攏玥彡地圖" loading="lazy" src="https://www.google.com/maps?q=25.055122,121.6151(%E6%94%8F%E7%8E%A5%E5%BD%A1)&z=17&output=embed"></iframe></div>
 <div class="btns">
+<button class="cal" id="addCal" type="button">📅 加入行事曆</button>
+<a class="nav" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E8%81%9A%E9%A4%90%EF%BD%9C%E6%94%8F%E7%8E%A5%E5%BD%A1&dates=20270115T100000Z/20270115T130000Z&details=%E6%94%8F%E7%8E%A5%E5%BD%A1%EF%BD%9CBistro%E3%83%BB%E5%B0%8F%E9%85%8C%E3%83%BB%E5%A4%9C%E9%A3%9F%0A%E8%8F%9C%E5%96%AE%EF%BC%9Ahttps%3A%2F%2Fshop.ichefpos.com%2Fstore%2FiGWL7_D9%2Fordering%0A%E9%9B%BB%E8%A9%B1%EF%BC%9A02-2653-6338&location=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8D%97%E6%B8%AF%E5%8D%80%E5%8D%97%E6%B8%AF%E8%B7%AF%E4%B8%80%E6%AE%B587%E8%99%9F" target="_blank" rel="noopener">加入 Google 日曆</a>
+</div>
+<div class="btns">
 <a class="menu" href="https://shop.ichefpos.com/store/iGWL7_D9/ordering" target="_blank" rel="noopener">查看菜單</a>
 <a class="nav" href="https://www.google.com/maps/dir/?api=1&destination=25.055122,121.6151" target="_blank" rel="noopener">Google 地圖導航</a>
 </div>
 </div>
 <p class="foot">GoShare 活動</p>
 </div>
+<script>
+document.getElementById("addCal").onclick=function(){
+ var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GoShare//Dinner//ZH","BEGIN:VEVENT",
+ "UID:goshare-dinner-20270115@ryanchang1117.github.io",
+ "DTSTAMP:20261228T060000Z","DTSTART:20270115T100000Z","DTEND:20270115T130000Z",
+ "SUMMARY:聚餐｜攏玥彡",
+ "LOCATION:攏玥彡｜Bistro・小酌・夜食（台北市南港區南港路一段87號）",
+ "DESCRIPTION:捷運南港展覽館站5號出口步行約5分鐘。電話 02-2653-6338。菜單：https://shop.ichefpos.com/store/iGWL7_D9/ordering",
+ "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:明天晚上6:00聚餐｜攏玥彡","END:VALARM",
+ "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:今晚6:00聚餐｜攏玥彡","END:VALARM",
+ "END:VEVENT","END:VCALENDAR"].join("\r\n");
+ var blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="聚餐-攏玥彡-20270115.ics";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+};
+</script>
 <script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/dinner").catch(()=>{});</script>
 </body>
 </html>
