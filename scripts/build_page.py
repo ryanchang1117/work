@@ -15,32 +15,38 @@ def main():
     etfs = data["etfs"]
     for e in etfs:
         e["raw"] = [raw(w) for w in e["weekly"]]
-    # relative score per week: log scale vs week max
+    # statistics window: trailing past month (latest 4 weekly buckets)
+    for e in etfs:
+        e["mraw"] = [sum(e["raw"][max(0, wi - 3):wi + 1]) for wi in range(len(weeks))]
     for wi in range(len(weeks)):
-        mx = max((e["raw"][wi] for e in etfs), default=0)
+        mx = max((e["mraw"][wi] for e in etfs), default=0)
         for e in etfs:
-            rel = 100 * math.sqrt(e["raw"][wi] / mx) if mx > 0 and e["raw"][wi] > 0 else 0
-            prior = e["raw"][:wi]
-            avg = sum(prior) / len(prior) if prior else None
-            if avg is None:
+            cur = e["mraw"][wi]
+            rel = 100 * math.sqrt(cur / mx) if mx > 0 and cur > 0 else 0
+            prior = e["raw"][max(0, wi - 7):max(0, wi - 3)]
+            if not prior:
                 growth_score, growth_pct = 50.0, None
-            elif avg == 0:
-                growth_score, growth_pct = (80.0 if e["raw"][wi] > 0 else 50.0), None
             else:
-                growth_pct = (e["raw"][wi] / avg - 1) * 100
-                growth_score = max(0.0, min(100.0, 50 + growth_pct / 4))
+                cur_avg = cur / len(e["raw"][max(0, wi - 3):wi + 1])
+                prior_avg = sum(prior) / len(prior)
+                if prior_avg == 0:
+                    growth_score, growth_pct = (80.0 if cur > 0 else 50.0), None
+                else:
+                    growth_pct = (cur_avg / prior_avg - 1) * 100
+                    growth_score = max(0.0, min(100.0, 50 + growth_pct / 4))
             e.setdefault("rel", []).append(round(rel, 1))
             e.setdefault("growth", []).append(round(growth_score, 1))
             e.setdefault("growth_pct", []).append(None if growth_pct is None else round(growth_pct))
-            damp = min(1.0, math.log1p(e["raw"][wi]) / math.log1p(2000)) if e["raw"][wi] > 0 else 0
-            eff_growth = (50 + (growth_score - 50) * damp) if e["raw"][wi] > 0 else 0
+            damp = min(1.0, math.log1p(cur) / math.log1p(8000)) if cur > 0 else 0
+            eff_growth = (50 + (growth_score - 50) * damp) if cur > 0 else 0
             e.setdefault("index", []).append(round(0.6 * rel + 0.4 * eff_growth, 1))
     for e in etfs:
-        e["posts_total"] = sum(w["posts"]+w.get("ig_posts",0)+w.get("th_posts",0) for w in e["weekly"])
-        e["fb_posts"] = sum(w["posts"] for w in e["weekly"])
-        e["ig_posts"] = sum(w.get("ig_posts",0) for w in e["weekly"])
-        e["th_posts"] = sum(w.get("th_posts",0) for w in e["weekly"])
-        e["eng_total"] = sum(w["engagement"]+w.get("ig_eng",0)+w.get("th_eng",0) for w in e["weekly"])
+        month = e["weekly"][-4:]  # past month only
+        e["posts_total"] = sum(w["posts"]+w.get("ig_posts",0)+w.get("th_posts",0) for w in month)
+        e["fb_posts"] = sum(w["posts"] for w in month)
+        e["ig_posts"] = sum(w.get("ig_posts",0) for w in month)
+        e["th_posts"] = sum(w.get("th_posts",0) for w in month)
+        e["eng_total"] = sum(w["engagement"]+w.get("ig_eng",0)+w.get("th_eng",0) for w in month)
     etfs.sort(key=lambda e: -e["index"][-1])
     for i, e in enumerate(etfs):
         e["rank"] = i + 1
@@ -54,8 +60,8 @@ def main():
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中信ETF FB聲量指數｜GoShare</title>
-<meta property="og:title" content="中信ETF FB聲量指數｜GoShare">
+<title>中信ETF聲量指數｜GoShare</title>
+<meta property="og:title" content="中信ETF聲量指數｜GoShare">
 <meta property="og:description" content="中信投信全部ETF的FB／IG／Threads 社群聲量趨勢、排名與正負聲量來源，每週一更新">
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--border:#26314a;--pos:#37d67a;--neg:#ff6b6b}
@@ -88,17 +94,17 @@ tr{cursor:pointer}tr:hover td{background:rgba(255,255,255,.04)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:680px){.grid2{grid-template-columns:1fr}canvas{height:260px}.hideS{display:none}}
 </style></head><body><div class="wrap">
-<h1>中信 ETF FB 聲量指數</h1>
+<h1>中信 ETF 聲量指數</h1>
 <p class="sub" id="sub"></p>
 
 <div class="card"><h2>聲量趨勢線（指數 0–100）</h2>
 <select id="pick"></select>
 <canvas id="chart"></canvas>
 <div class="legend" id="legend"></div>
-<p class="sub" style="margin:12px 0 0">聲量指數＝60% 相對聲量（與當週最高者比，平方根轉換，避免單篇爆文壟斷）＋40% 成長分（與自己前幾週平均比）。點圖例或下拉選單可切換顯示的 ETF。</p>
+<p class="sub" style="margin:12px 0 0">統計期間為過去一個月（最近四個週桶合計，FB＋IG＋Threads 三平台合併）。聲量指數＝60% 相對聲量（過去一個月與最高者比，平方根轉換，避免單篇爆文壟斷）＋40% 成長分（過去一個月週均與再前一個月週均比）。點圖例或下拉選單可切換顯示的 ETF。</p>
 </div>
 
-<div class="card"><h2>聲量排名（最新一週）</h2>
+<div class="card"><h2>聲量排名（過去一個月）</h2>
 <div style="overflow-x:auto"><table id="rankTable"></table></div></div>
 
 <div class="grid2">
@@ -106,7 +112,7 @@ tr{cursor:pointer}tr:hover td{background:rgba(255,255,255,.04)}
 <div class="card"><h2>🔴 負面聲量來源</h2><div id="negSrc"></div></div>
 </div>
 
-<p class="sub">方法：每週一 05:00 在 Facebook、Instagram、Threads 逐檔搜尋代碼＋名稱，統計抽樣貼文數與互動量（讚＋留言），三平台合併計算聲量指數，逐篇判斷正面／負面／中性，排名表列平台別貼文數。各平台不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。2026-12-26 起加入 IG／Threads，18 檔限流未補者已於 2026-12-28 補齊歷史週數據。最新週桶 2026-12-25 起，週一清晨更新時僅涵蓋 12/25–12/27（週五至週日，未滿一週），與前四個完整週（週五至週四）比較時請留意天數差異。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
+<p class="sub">方法：每週一 05:00 在 Facebook、Instagram、Threads 逐檔搜尋代碼＋名稱，統計抽樣貼文數與互動量（讚＋留言），三平台合併、以過去一個月為統計期間計算聲量指數，逐篇判斷正面／負面／中性，排名表列平台別貼文數。各平台不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。2026-12-26 起加入 IG／Threads，18 檔限流未補者已於 2026-12-28 補齊歷史週數據。最新週桶 2026-12-25 起，週一清晨更新時僅涵蓋 12/25–12/27（週五至週日，未滿一週），與前四個完整週（週五至週四）比較時請留意天數差異。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
 </div>
 <script>
 const DATA=__DATA__;
