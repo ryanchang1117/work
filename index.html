@@ -108,6 +108,11 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
 .installbox h3{font-size:19px;margin-bottom:12px}
 .installbox p{font-size:15px;line-height:1.75;color:#c4cfe2}
 .installbox button{width:100%;margin-top:18px;padding:14px;border:none;border-radius:13px;background:#2563eb;color:#fff;font-size:16.5px;font-weight:800;cursor:pointer}
+.cheer{position:fixed;right:-6px;bottom:-4px;width:min(46vw,230px);pointer-events:none;z-index:1;opacity:.92}
+.cheer .bob{animation:bob 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+.cheer .bob2{animation:bob 1.35s ease-in-out -.4s infinite alternate;transform-origin:50% 100%}
+.cheer .bob3{animation:bob .95s ease-in-out -.7s infinite alternate;transform-origin:50% 100%}
+@keyframes bob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
 </style></head><body>
 <div class="phone">
   <button class="bell" id="installBell" title="加到桌面" aria-label="把 GoShare 加到桌面">🔔</button>
@@ -279,4 +284,25 @@ document.getElementById("installBell").onclick=async()=>{
  }
  document.getElementById("installModal").classList.add("show");
 };
-</script></body></html>
+</script><div class="cheer" aria-hidden="true"><svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg">
+<g fill="#05070d" stroke="#05070d" stroke-linecap="round">
+<g class="bob3" opacity=".75">
+<path d="M28 190 L34 138 Q36 124 50 124 Q64 124 66 138 L72 190 Z" stroke="none"/>
+<circle cx="50" cy="112" r="13" stroke="none"/>
+<path d="M38 132 L16 92" stroke-width="11"/><circle cx="14" cy="88" r="8" stroke="none"/>
+<path d="M62 132 L84 96" stroke-width="11"/><circle cx="86" cy="92" r="8" stroke="none"/>
+</g>
+<g class="bob2" opacity=".88">
+<path d="M86 190 L94 128 Q97 112 114 112 Q131 112 134 128 L142 190 Z" stroke="none"/>
+<circle cx="114" cy="98" r="15" stroke="none"/>
+<path d="M100 120 L72 66" stroke-width="13"/><circle cx="70" cy="60" r="9.5" stroke="none"/>
+<path d="M128 120 L158 72" stroke-width="13"/><circle cx="161" cy="66" r="9.5" stroke="none"/>
+</g>
+<g class="bob">
+<path d="M150 190 L160 118 Q164 100 184 100 Q204 100 208 118 L218 190 Z" stroke="none"/>
+<circle cx="184" cy="84" r="17" stroke="none"/>
+<path d="M168 110 L134 44" stroke-width="15"/><circle cx="131" cy="37" r="11" stroke="none"/>
+<path d="M200 110 L232 52" stroke-width="15"/><circle cx="235" cy="45" r="11" stroke="none"/>
+</g>
+</g></svg></div>
+</body></html>
