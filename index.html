@@ -143,6 +143,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>'},
  {cat:"invest",name:"財經行事曆",title:"財經行事曆",url:"calendar.html",cls:"ic-red",badge:"cal",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
+ {cat:"event",name:"聚餐邀請",title:"聚餐邀請｜攏玥彡 2027/1/15",url:"dinner.html",cls:"ic-pink",badge:"dinner",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 13v8M17 3c-1.7 1.8-2.5 4.5-2.5 7 0 2 .8 3 2.5 3v8M17 3v18"/></svg>'},
  {cat:"event",name:"熱血搶答王",title:"熱血搶答王",url:"quiz.html",cls:"ic-gold",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>'},
  {cat:"product",name:"中信ETF聲量",title:"中信ETF FB聲量指數",url:"ctbc-etf-voice.html",cls:"ic-pink",badge:"voice",
@@ -246,6 +248,7 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
 fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
 fetch("fi-research-data.json").then(r=>r.json()).then(d=>{setUnread("fi",[d.updated]);}).catch(()=>{});
+setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("ctbc-etf-voice-data.json").then(r=>r.json()).then(d=>{
  setUnread("voice",[d.updated]);
