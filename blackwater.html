@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackwater｜中文全文翻譯｜GoShare</title>
+<meta property="og:title" content="Blackwater｜中文全文翻譯｜GoShare">
+<meta property="og:description" content="Mike from Blackwater 電子報文章中文全文翻譯，依日期收錄，點選閱讀">
+<style>
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px}
+.wrap{max-width:760px;margin:0 auto}
+.home{display:inline-block;color:#c9d6ff;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+h1{font-size:26px;margin:14px 0 4px}
+.sub{color:#9aa7c7;font-size:14px;line-height:1.7;margin-bottom:14px}
+#q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit}
+#q::placeholder{color:#8b97bb}
+h2.month{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid #37d67a;color:#dbe4ff}
+.item{display:block;width:100%;text-align:left;background:#141b36;border:1px solid #26315c;border-radius:14px;padding:14px 16px;margin:10px 0;color:#e8ecf8;cursor:pointer;font-family:inherit}
+.item:active{background:#1a2347}
+.item .d{color:#8b97bb;font-size:12.5px;margin-bottom:4px}
+.item .t{font-size:16.5px;font-weight:700;line-height:1.45}
+.item .e{color:#9aa7c7;font-size:13px;margin-top:3px;line-height:1.4}
+.none{color:#8b97bb;padding:18px 4px}
+#article{display:none}
+.back{display:inline-block;color:#c9d6ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#article h2{font-size:23px;line-height:1.4;margin:16px 0 4px}
+#article .meta{color:#8b97bb;font-size:13px;line-height:1.6;margin-bottom:14px}
+#body{background:#111831;border:1px solid #26315c;border-radius:16px;padding:18px 18px 8px}
+#body p{line-height:1.85;font-size:15.5px;margin:0 0 14px}
+#body h3{font-size:17px;line-height:1.5;margin:22px 0 10px;color:#dbe4ff}
+#body ul,#body ol{line-height:1.85;font-size:15.5px;margin:0 0 14px;padding-left:22px}
+#body li{margin:4px 0}
+#body a{color:#4da3ff}
+#body blockquote{border-left:3px solid #33406e;margin:0 0 14px;padding:2px 0 2px 14px;color:#c9d6ff}
+.foot{color:#6d7aa3;font-size:12px;margin-top:32px;line-height:1.7}
+.homebar{display:block;text-align:center;margin-top:28px}
+</style></head><body><div class="wrap">
+<a class="home" href="./" target="_top">⌂ 主畫面</a>
+<h1>🌊 Blackwater｜中文全文翻譯</h1>
+<div class="sub">來源：Mike from Blackwater 電子報（enquiries@blackwateretf.com）｜日期為寄送日（台北時間）｜中文全文翻譯僅供參考，內容以原文為準<span id="count"></span></div>
+
+<div id="listview">
+<input id="q" type="search" placeholder="搜尋標題（中文或英文）…">
+<div id="list"><div class="none">載入中…</div></div>
+</div>
+
+<div id="article">
+<button class="back" id="back">← 回文章清單</button>
+<h2 id="atitle"></h2>
+<div class="meta" id="ameta"></div>
+<div id="body"></div>
+<div class="homebar"><button class="back" id="back2">← 回文章清單</button></div>
+</div>
+
+<div class="foot">Blackwater 電子報文章由 Chang 訂閱收信後翻譯收錄；新文章寄達後自動加入本頁。翻譯保留原文數字與專有名詞，圖片請見原文。</div>
+<a class="home homebar" href="./" target="_top">⌂ 主畫面</a>
+</div>
+<script>
+let ARTICLES=[];
+const listEl=document.getElementById("list"),qEl=document.getElementById("q");
+function monthLabel(d){const[y,m]=d.split("-");return y+" 年 "+parseInt(m,10)+" 月";}
+function renderList(){
+  const q=qEl.value.trim().toLowerCase();
+  const items=ARTICLES.filter(a=>!q||a.title_zh.toLowerCase().includes(q)||a.title_en.toLowerCase().includes(q)||a.date.includes(q));
+  listEl.innerHTML="";
+  if(!items.length){listEl.innerHTML='<div class="none">沒有符合的文章。</div>';return;}
+  let curMonth="";
+  items.forEach(a=>{
+    const ml=monthLabel(a.date);
+    if(ml!==curMonth){curMonth=ml;const h=document.createElement("h2");h.className="month";h.textContent=ml;listEl.appendChild(h);}
+    const b=document.createElement("button");b.className="item";
+    const d=document.createElement("div");d.className="d";d.textContent=a.date;
+    const t=document.createElement("div");t.className="t";t.textContent=a.title_zh;
+    const e=document.createElement("div");e.className="e";e.textContent=a.title_en;
+    b.append(d,t,e);b.onclick=()=>openArticle(a);listEl.appendChild(b);
+  });
+}
+function openArticle(a){
+  document.getElementById("listview").style.display="none";
+  document.getElementById("article").style.display="block";
+  document.getElementById("atitle").textContent=a.title_zh;
+  document.getElementById("ameta").textContent=a.date+"｜"+a.title_en;
+  document.getElementById("body").innerHTML=a.body_html;
+  history.replaceState(null,"","#"+a.date);
+  window.scrollTo(0,0);
+}
+function backToList(){
+  document.getElementById("article").style.display="none";
+  document.getElementById("listview").style.display="block";
+  history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo(0,0);
+}
+document.getElementById("back").onclick=backToList;
+document.getElementById("back2").onclick=backToList;
+qEl.addEventListener("input",renderList);
+fetch("blackwater-data.json").then(r=>r.json()).then(d=>{
+  ARTICLES=(Array.isArray(d)?d:d.articles||[]).slice().sort((x,y)=>y.date.localeCompare(x.date));
+  document.getElementById("count").textContent="｜共 "+ARTICLES.length+" 篇，最新 "+(ARTICLES[0]?ARTICLES[0].date:"—");
+  renderList();
+  const h=location.hash.slice(1);
+  const hit=ARTICLES.find(a=>a.date===h);
+  if(hit)openArticle(hit);
+}).catch(()=>{listEl.innerHTML='<div class="none">文章載入失敗，請重新整理。</div>';});
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/blackwater").catch(()=>{});</script>
+</body></html>

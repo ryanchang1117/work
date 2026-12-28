@@ -55,8 +55,8 @@ border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);display:flex;jus
 .widget .w b{display:block;font-size:24px;font-weight:700}
 .widget .w span{font-size:11.5px;color:rgba(255,255,255,.72)}
 .widget .sep{width:1px;background:rgba(255,255,255,.18);margin:2px 6px}
-.tabs{display:flex;gap:8px;margin:0 4px 16px}
-.tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 0;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs{display:flex;gap:6px;margin:0 4px 16px}
+.tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
 .app{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
@@ -76,6 +76,7 @@ box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .ic-red{background:linear-gradient(150deg,#ff7a7a,#d92b2b)}
 .ic-gold{background:linear-gradient(150deg,#ffcf3f,#ff7a00)}
 .ic-pink{background:linear-gradient(150deg,#ff8ac2,#c2185b)}
+.ic-black{background:linear-gradient(150deg,#46587e,#0b1026)}
 .spacer{flex:1}
 .dots{display:flex;gap:7px;justify-content:center;margin-bottom:14px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
@@ -118,7 +119,7 @@ border:1px solid rgba(255,255,255,.18);border-radius:48px;box-shadow:0 30px 80px
     <div class="date" id="dateline"></div>
     <h1 class="logo"><span class="go">Go</span><span class="share">Share</span></h1>
       </div>
-  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest" class="on">投資</button><button data-cat="event">活動</button></div>
+  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest" class="on">投資</button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
   <div class="grid" id="grid"></div>
   <div class="spacer"></div>
 </div>
@@ -159,6 +160,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
  {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html",cls:"ic-teal",badge:"firadar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>'},
+ {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html",cls:"ic-black",badge:"blackwater",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
 ];
 function appEl(a){
  const b=document.createElement("button");b.className="app";
@@ -174,7 +177,7 @@ let curCat="invest";
 const _showCat=showCat;showCat=c=>{curCat=c;_showCat(c);};
 showCat("invest");
 /* 左右滑動切換頁籤 */
-const CATORDER=["product","invest","event"];
+const CATORDER=["product","invest","event","levelup"];
 let _tx=null,_ty=null;
 document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;},{passive:true});
 document.addEventListener("touchend",e=>{
@@ -252,6 +255,7 @@ fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.upda
 fetch("fi-research-data.json").then(r=>r.json()).then(d=>{setUnread("fi",[d.updated]);}).catch(()=>{});
 setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
+fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
 fetch("ctbc-etf-voice-data.json").then(r=>r.json()).then(d=>{
  setUnread("voice",[d.updated]);
 }).catch(()=>{});
