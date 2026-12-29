@@ -154,8 +154,6 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'},
  {cat:"product",name:"ETF每日新聞",title:"ETF 每日新聞",url:"etf-news.html",cls:"ic-blue",badge:"news",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>'},
- {cat:"invest",name:"固定收益研究",title:"固定收益研究三家彙整",url:"fi-research.html",cls:"ic-purple",badge:"fi",
-  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
  {cat:"invest",name:"美股雷達",title:"美股雷達 US Equity Radar",url:"us-radar.html",cls:"ic-red",badge:"radar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
  {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html",cls:"ic-teal",badge:"firadar",
@@ -260,7 +258,6 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
-fetch("fi-research-data.json").then(r=>r.json()).then(d=>{setUnread("fi",[d.updated]);}).catch(()=>{});
 setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
