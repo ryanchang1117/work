@@ -63,10 +63,10 @@ function render(){
  rows.forEach(a=>{
   const m=a.date.slice(0,7);
   if(m!==month){month=m;html+=`<h2 class="month">${m.replace("-"," 年 ")} 月</h2>`}
-  html+=`<button class="item" data-d="${a.date}"><div class="d">${a.date}</div><div class="t">${esc(a.name)}</div><div class="e">${esc(a.issue)}</div></button>`;
+  html+=`<button class="item" data-i="${DATA.indexOf(a)}"><div class="d">${a.date}</div><div class="t">${esc(a.name)}</div><div class="e">${esc(a.issue)}</div></button>`;
  });
  $("items").innerHTML=html;
- document.querySelectorAll(".item").forEach(el=>el.onclick=()=>open(DATA.find(a=>a.date===el.dataset.d)));
+ document.querySelectorAll(".item").forEach(el=>el.onclick=()=>open(DATA[+el.dataset.i]));
 }
 function open(a){
  $("list").style.display="none";$("article").style.display="block";scrollTo(0,0);
