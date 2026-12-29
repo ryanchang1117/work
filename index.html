@@ -162,6 +162,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>'},
  {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html",cls:"ic-black",badge:"blackwater",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
+ {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html",cls:"ic-teal",badge:"semianalysis",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>'},
 ];
 function appEl(a){
  const b=document.createElement("button");b.className="app";
@@ -256,6 +258,7 @@ fetch("fi-research-data.json").then(r=>r.json()).then(d=>{setUnread("fi",[d.upda
 setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
+fetch("semianalysis-data.json").then(r=>r.json()).then(d=>{setUnread("semianalysis",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.url));}).catch(()=>{});
 fetch("ctbc-etf-voice-data.json").then(r=>r.json()).then(d=>{
  setUnread("voice",[d.updated]);
 }).catch(()=>{});

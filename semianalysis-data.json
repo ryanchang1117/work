@@ -1,0 +1,2993 @@
+{
+  "updated": "2026-12-29",
+  "source": "https://newsletter.semianalysis.com/archive",
+  "articles": [
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Daniel Nishball",
+        "Jordan Nanos",
+        "Chaim Eisenberg"
+      ],
+      "date": "2026-12-23",
+      "implications_zh": "摘要推論：半導體設備、東南亞 GPU 雲與中國供應鏈曝險的政策風險顯著上升；若中國反制，稀土、磁材與設備維修會成為市場重新定價的焦點。",
+      "key_data": [
+        "BIS 12 月 18 日新增 47 個實體，涵蓋 12 個國家",
+        "眾議院以 331 比 0 通過 S.6088",
+        "中國在 2024 年占 ASML 設備銷售高達 41%"
+      ],
+      "key_points": [
+        "管制由晶片出貨擴大到遠端算力、設備與維修服務",
+        "作者認為美國原有領先優勢使全面升級的邊際收益有限",
+        "最大風險是中國反制造成供應鏈與 AI 建置中斷"
+      ],
+      "subtitle_en": "The Biggest Export Control Package of All Time: MATCH, BLADE, Super RASA and More",
+      "summary_zh": "文章盤點 11 月下旬至 12 月下旬美國一連串出口管制升級，包括 BIS 遠端存取規則、兩輪實體清單，以及國會通過整合 MATCH、BLADE、Super RASA 等內容的 S.6088。作者認為美國原本在晶片、晶圓廠、模型與資料四方面都領先，現行制度也大致有效；如今把管制擴及設備銷售與既有設備維修授權，可能逼出中國以稀土、磁材等籌碼反制，反而拖慢全球 AI 建設。",
+      "tags": [
+        "出口管制",
+        "美中科技戰",
+        "半導體設備",
+        "ASML"
+      ],
+      "title_en": "Congress Is Sleepwalking Into War With China",
+      "title_zh": "美國國會正夢遊般走向與中國的衝突",
+      "url": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Everlyn Tan",
+        "Xiaopeng Laoban",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "date": "2026-12-20",
+      "implications_zh": "摘要推論：中國 AI 基礎設施需求並非只有空置園區，電力設備、液冷、國產加速器與園區營運商仍有實質訂單能見度，但 34GW 不能直接視為已建成容量。",
+      "key_data": [
+        "內蒙古承諾容量約 34GW，烏蘭察布約 25GW",
+        "約 4GW 已交付、約 4GW 施工中",
+        "烏蘭察布資料中心用電約占全市 9%"
+      ],
+      "key_points": [
+        "內蒙古承諾容量規模足以重建目前中國資料中心市場",
+        "低電價、再生能源與免費冷卻是核心優勢",
+        "瓶頸逐漸由發電量轉向輸配電、土地與晶片"
+      ],
+      "subtitle_en": "Busy racks, full substations, the world’s tallest cooling tower and a large pipeline waiting on chips, power, and land",
+      "summary_zh": "SemiAnalysis 實地走訪烏蘭察布與和林格爾，估計內蒙古已承諾的資料中心容量約 34GW，遠高於過去外界引用數字。當地靠煤、風電、太陽能、寒冷氣候與東數西算政策吸引超大規模業者，機櫃使用率也不低；但承諾容量中真正交付與施工中的比例仍有限，電力送達園區、土地配額與晶片供應將決定後續兌現速度。",
+      "tags": [
+        "中國資料中心",
+        "內蒙古",
+        "電力",
+        "東數西算"
+      ],
+      "title_en": "China’s West Texas: Inside Inner Mongolia’s 34GW Datacenter Market",
+      "title_zh": "中國的西德州：內蒙古 34GW 資料中心市場",
+      "url": "https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Chaim Eisenberg",
+        "Robert Boswall",
+        "Wega Chu",
+        "Simi Sherman",
+        "Dylan Patel"
+      ],
+      "date": "2026-12-17",
+      "implications_zh": "摘要推論：美國太陽能製造可能迎來由 Tesla 與 SpaceX 帶動的新一輪資本支出，中國設備商短期受惠，但貿易限制與專案執行進度是主要變數。",
+      "key_data": [
+        "7 至 10 月出口 2,102 台拉晶爐，價值約 6.24 億美元",
+        "同期線鋸 507 台，價值約 1.57 億美元",
+        "Tesla Fort Bend 專案申請規模約 101 億美元"
+      ],
+      "key_points": [
+        "設備組合顯示垂直整合的晶錠與矽片產線正在成形",
+        "多項公開線索指向 Tesla 為主要買家",
+        "德州多個據點與招募、申請文件互相印證"
+      ],
+      "subtitle_en": "ChipBook, Tesla's Fort Bend and SpaceX's Bastrop solar fabs, why the tools arrived years early, the HJT and TOPCon split, and what 2,102 crystal pullers…",
+      "summary_zh": "文章用海關與供應鏈資料追蹤異常進口：2026 年 7 至 10 月，中國向美國出口 2,102 台單晶矽拉晶爐，連同線鋸與磨方機，構成完整的晶錠到矽片產線。價格、重量、數量與缺少半導體拋光設備等線索指向太陽能用途，買家則被推測主要與 Tesla、部分可能與 SpaceX 有關，顯示馬斯克陣營的美國太陽能製造布局已由口號進入設備進場階段。",
+      "tags": [
+        "Tesla",
+        "SpaceX",
+        "太陽能",
+        "供應鏈情報"
+      ],
+      "title_en": "Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy",
+      "title_zh": "晶錠為證：馬斯克衝刺美國太陽能主導權",
+      "url": "https://newsletter.semianalysis.com/p/ingot-we-trust-musks-moves-towards"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Nicolas Bontigui",
+        "Jeremie Eliahou Ontiveros",
+        "Reyk Knuhtsen",
+        "Dylan Patel"
+      ],
+      "date": "2026-12-12",
+      "implications_zh": "摘要推論：電氣與機電承包商、模組化設備商的訂單與毛利能見度較佳；同時，人工成本會拉大不同地區資料中心專案的報酬差距，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "美國關鍵 IT 容量預估由 2025 年底 39GW 增至 2030 年 269GW",
+        "2028 年 12 月現場技術工人需求約 51 萬人",
+        "只靠加薪時，電工溢價估計達州中位工資的 +160%"
+      ],
+      "key_points": [
+        "勞動短缺本質上是區域與工地層級的錯配",
+        "模組化能把現場工時移回工廠",
+        "承包商因掌握稀缺人力而取得定價權"
+      ],
+      "subtitle_en": "The Labor Is There, Can You Get It On Site? How Many Electricians Are Needed, Wage Premiums, The Million-Dollar Electrician, Labor and Capex/MW by State",
+      "summary_zh": "文章認為美國整體技術工人並非絕對不足，真正問題是工人不在資料中心集中的州與工地附近。若只靠加薪搶人，2028 年底電工溢價可能進一步升高；若同時推動模組化施工、工人住宿與交通、擴大師徒比例並改善留任，所需溢價反而可能下降。勞動力因此不只是成本項目，也會決定各州建置速度與承包商議價能力。",
+      "tags": [
+        "資料中心",
+        "勞動力",
+        "模組化",
+        "美國基建"
+      ],
+      "title_en": "Is the US Running Out of People to Build Datacenters?",
+      "title_zh": "美國快沒人蓋資料中心了嗎？",
+      "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Afzal Ahmad",
+        "Hemanth Ajithkumar",
+        "Tanj Bennett",
+        "TC",
+        "Dylan Patel"
+      ],
+      "date": "2026-12-10",
+      "implications_zh": "摘要推論：AI/HPC 晶片的效能差距將更多來自供電、封裝與 IP 生態，而非單一節點名稱；台積電的整合能力仍是競爭核心。",
+      "key_data": [
+        "台積電 A16 預計 2026 年第 4 季量產",
+        "A16 相對 N2P 速度提升 8–10%、同速功耗降低約 20%",
+        "Intel 18A-P 相對 18A 同功耗性能提升逾 9%"
+      ],
+      "key_points": [
+        "先進製程競爭由電晶體架構轉向供電與設計協同最佳化",
+        "台積電 A16 的背面供電最激進，Intel 強調相容性",
+        "記憶體與互連創新成為延續微縮的重要配套"
+      ],
+      "subtitle_en": "VLSI 2026 Roundup",
+      "summary_zh": "VLSI 2026 顯示三大邏輯晶圓廠都已進入 GAA nanosheet 世代，競爭焦點轉向半代改良與背面供電。台積電 A16 直接採用背面直接接觸，Intel 18A-P 保留 PowerVia 並強化高性能電晶體，三星 SF2P 則仍用正面供電、靠通道與佈線最佳化。會議也涵蓋 High-NA EUV 拼接、CFET、後銅互連、SRAM、千層 NAND 與 3D DRAM 等較長期技術。",
+      "tags": [
+        "台積電",
+        "Intel",
+        "三星",
+        "先進製程",
+        "VLSI"
+      ],
+      "title_en": "TSMC A16 vs. Intel 18A-P & Samsung SF2P, High-NA EUV Stitching, CFETs, 1000L NAND, 3D & Z-Angle DRAM, and More",
+      "title_zh": "VLSI 2026：台積電 A16、Intel 18A-P 與三星 SF2P 對決",
+      "url": "https://newsletter.semianalysis.com/p/vlsi2026"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Myron Xie",
+        "Afzal Ahmad",
+        "Wega Chu",
+        "Julien Martin-Prin",
+        "Kimbo Chen",
+        "Clara Ee",
+        "Dylan Patel"
+      ],
+      "date": "2026-12-04",
+      "implications_zh": "摘要推論：雲端巨頭自研晶片外售會壓縮商用加速器毛利池，推論市場的競爭將由單晶片算力轉向延遲、軟體與整體 TCO，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "Ergo 為 1.1 兆參數 MoE，啟用參數 550 億",
+        "每顆 Trn3SR 封裝含 4GB SRAM",
+        "Amazon 展示 Ergo 達每使用者每秒 2,200 tokens"
+      ],
+      "key_points": [
+        "Amazon 自研晶片走向對外商用銷售",
+        "Trn3SR 專攻低延遲 decode，與 HBM 型 Trainium 搭配",
+        "Ergo 顯示 Amazon 同時布局開放權重前沿模型"
+      ],
+      "subtitle_en": "AWS Re:Invent 2026 Wrap, Amazon Enters the Low Latency Arena with Trainium3SR, Trainium4, Graviton5, Ergo",
+      "summary_zh": "Amazon 在 Re:Invent 2026 展示 Trainium3、低延遲 SRAM 解碼晶片 Trn3SR、Trainium4、Graviton5 與開放權重模型 Ergo。文章重點是 Annapurna 不再只服務 AWS 內部，而準備把 Trainium 與 Graviton 對外銷售；Trn3SR 以大容量 SRAM 換取極低推論延遲，顯示自研晶片正升級為商用產品線。",
+      "tags": [
+        "Amazon",
+        "AWS",
+        "Trainium",
+        "AI推論"
+      ],
+      "title_en": "The Everything Store Now Sells Annapurna Silicon",
+      "title_zh": "萬能商店開始賣 Annapurna 晶片",
+      "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Jordan Nanos",
+        "Dylan Patel",
+        "Simi Sherman",
+        "Chaim Eisenberg",
+        "Sagar Kumathe",
+        "Jeremie Eliahou Ontiveros",
+        "Doug",
+        "Nigel Chiang"
+      ],
+      "date": "2026-12-04",
+      "implications_zh": "摘要推論：東南亞 GPU 雲、伺服器供應鏈與中國模型公司的算力成本面臨重估，國產加速器與合規雲端容量相對受惠，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "作者估計逾 1.5GW 受管制 Nvidia 晶片最終進入中國",
+        "公開貿易統計可見金額至少約 110 億美元",
+        "逾 125.8 億美元 AI 雲業務被延遲或取消"
+      ],
+      "key_points": [
+        "公開貿易數據顯示 GPU 流向與申報目的地明顯不一致",
+        "遠端存取漏洞被關閉，海外租算力模式受衝擊",
+        "中國實驗室可能轉向境內訓練、境外推論"
+      ],
+      "subtitle_en": "Mr. Huang, Meet Washington! GPU Smuggling Undeniable, Implications of the BIS IFR, More Legislation On The Way (RASA, MATCH), China’s Response, and…",
+      "summary_zh": "文章以貿易統計與伺服器平均售價推論，大量受管制 Nvidia 晶片仍經東南亞等地流入中國，並指出供應鏈、銀行與資料中心營運商已開始收縮相關業務。美國 BIS 新規把遠端存取納入出口定義、擴大受限國家並收緊中國設計公司海外投片，代表過去靠中介地與遠端租用維持的模式正在瓦解，晶片、晶圓廠與模型競爭都將重組。",
+      "tags": [
+        "Nvidia",
+        "出口管制",
+        "GPU走私",
+        "BIS"
+      ],
+      "title_en": "No Red Flags: Jensen Is Back, But Things Have Changed",
+      "title_zh": "沒有紅旗：黃仁勳回來了，但局勢已變",
+      "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Jordan Nanos",
+        "Evan Cloutier",
+        "Sam Harshe",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-30",
+      "implications_zh": "摘要推論：資安預算將加速流向 AI 防禦、身分與供應鏈安全；同時，加密敏捷性會成為金融、雲端與關鍵基礎設施的估值風險因子。",
+      "key_data": [
+        "2026 年 CVE 數量在 11 月突破 10 萬個",
+        "每月揭露量由 1 月至 10 月增至約 4 倍",
+        "作者估計模型公司 2027 年資安收入可達 500 億美元以上"
+      ],
+      "key_points": [
+        "AI 讓攻擊成本下降，防禦與修補速度跟不上",
+        "加密遷移本身可能引發大規模營運事故",
+        "模型公司可能成為企業資安支出的主要受益者"
+      ],
+      "subtitle_en": "Cracking Encryption, AI-Driven Asymmetry, Rising CVE Counts, Software Supply Chain Attacks, Data Breaches, Bungled Upgrades, and Implications",
+      "summary_zh": "文章警告 AI 模型能力快速提升，正在同時放大漏洞挖掘、供應鏈攻擊、API 金鑰竊取與加密演算法風險。近期多起外洩與升級事故被視為早期訊號；若 RSA 或後量子演算法出現重大突破，企業將被迫倉促遷移，反而製造更多停機與安全漏洞。作者也認為，前沿模型公司可能一邊製造新的攻擊面，一邊向企業出售防禦服務。",
+      "tags": [
+        "資安",
+        "AI模型",
+        "加密",
+        "CVE"
+      ],
+      "title_en": "Cybersecurity Monday: The COVID Moment Is Here",
+      "title_zh": "資安星期一：COVID 時刻來了",
+      "url": "https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Kimbo Chen",
+        "Bryan Shan",
+        "Wenyao Gao",
+        "Cam Quilici",
+        "Alec Ibarra",
+        "Daniel Nishball",
+        "Tony Sung",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-27",
+      "implications_zh": "摘要推論：推論市場將更重視每 token 成本與延遲，AWS 自研晶片若能外售或擴大內部採用，會對 Nvidia 高毛利推論需求形成壓力。",
+      "key_data": [
+        "Trainium3 FP4 算力約為 Blackwell Ultra 的 17%",
+        "每晶片 HBM 頻寬 4.9TB/s，約為 GB300 的 61%",
+        "特定互動速度下推論毛利率估計 73.5%，高於 GB300 的 53%"
+      ],
+      "key_points": [
+        "Trainium3 的優勢來自架構與成本，而非峰值算力",
+        "prefill 延遲仍是相對弱點",
+        "較小 HBM 容量在目標延遲下反而可能更符合經濟性"
+      ],
+      "subtitle_en": "Better Perf TCO vs NVIDIA GB300, First Principles Physics-Based Architecture, High MFU and MBU, UBenchX, Low Latency, Alisa Liu vs Eileen Gu",
+      "summary_zh": "文章以 InferenceX/AgentX 的真實代理工作負載與 UBenchX 微基準測試 Trainium3，認為其專為機器學習設計的 tile 架構、資料搬移引擎與軟體堆疊已能把硬體優勢轉化為推論成本優勢。Trainium3 理論算力遠低於 GB300，但在 decode 的記憶體頻寬與 TCO 上更有效率，整體每美元效能僅次於 Vera Rubin，顯示 Nvidia 的推論護城河正被自研晶片侵蝕。",
+      "tags": [
+        "AWS",
+        "Trainium3",
+        "InferenceX",
+        "AI推論"
+      ],
+      "title_en": "AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive",
+      "title_zh": "AWS 挑戰者：Trainium3 推論與微架構深挖",
+      "url": "https://newsletter.semianalysis.com/p/trainium3-inferencex"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Max Kan",
+        "Andrew Megalaa",
+        "Adam Holter",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-26",
+      "implications_zh": "摘要推論：模型採購將更重視特定領域的成功率與每任務成本，單純榜單名次或使用者口碑不足以支撐企業級定價，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "GPT-6.2 Astra GDPx 總分 19.3%，Fable 5.2 為 16.4%",
+        "Gemini 4 Neon 為 10.1%",
+        "Fable 5.2 每任務成本約為 GPT-6.2 Astra 的 1.9 倍"
+      ],
+      "key_points": [
+        "前沿模型競爭應看困難專業任務，而非聊天體驗",
+        "OpenAI 與 Anthropic 仍屬第一梯隊，Google 為第三梯隊",
+        "安全拒答與快取效率會影響能力與成本判讀"
+      ],
+      "subtitle_en": "GPT-6.2 Astra takes the crown but bad at SWE, Gemini 4 Neon is an impressive improvement from Google but still overrated, Fable 5.2 is smart but…",
+      "summary_zh": "文章用 GDPx 的高價值專業領域任務比較新一代模型，結論是 OpenAI 的 GPT-6.2 Astra 在整體與成本效益上領先，Anthropic Fable 5.2 次之但成本高昂，Google Gemini 4 系列雖明顯進步，仍與前兩者有距離。作者強調，社群對模型好用程度的感受不等於困難專業任務的原始能力，安全分類器與提示快取也會扭曲表面排名與實際成本。",
+      "tags": [
+        "GDPx",
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "AI模型"
+      ],
+      "title_en": "Evaluating Recent Model Releases on GDPx",
+      "title_zh": "用 GDPx 評估近期模型發布",
+      "url": "https://newsletter.semianalysis.com/p/evaluating-recent-model-releases"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Doug",
+        "Wayne Ma",
+        "Jordan Nanos"
+      ],
+      "date": "2026-11-12",
+      "implications_zh": "摘要推論：Nvidia 的估值溢價部分建立在創辦人執行力與生態系信用上，領導層不確定性會放大供應鏈與客戶融資風險，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "作者估計逾 1.5GW 受管制 Nvidia 晶片最終進入中國",
+        "Nvidia 員工約 4.2 萬人，黃仁勳約有 60 名直接下屬",
+        "表外保證揭露由 1,840 億美元增至 5,300 億美元"
+      ],
+      "key_points": [
+        "Nvidia 的組織與決策高度創辦人中心化",
+        "接班風險涵蓋供應鏈、配貨與生態系信用",
+        "出口管制與開源合作可能同步收緊"
+      ],
+      "subtitle_en": "Is NVIDIA Over? Export Controls, RASA, Open Source Implications, Supply Chain Implications, Affair, US Still Dependent On China",
+      "summary_zh": "文章討論黃仁勳離開 Nvidia 後的治理、接班與產業影響，認為公司高度圍繞創辦人決策運作，短期內難以由單一接班人複製其產品判斷、供應鏈談判、客戶配貨與生態系背書。作者同時把人事變化與 GPU 流入中國、美國出口管制升級連結，警告開源模型、中國實驗室合作與 neocloud 融資模式都可能因此收縮。",
+      "tags": [
+        "Nvidia",
+        "黃仁勳",
+        "接班風險",
+        "出口管制"
+      ],
+      "title_en": "Nvidia and the World Without Jensen",
+      "title_zh": "Nvidia 與沒有黃仁勳的世界",
+      "url": "https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Everlyn Tan",
+        "Jeremie Eliahou Ontiveros",
+        "Xiaopeng Laoban",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-07",
+      "implications_zh": "摘要推論：電力架構升級將帶動 SST、儲能、液冷與配電設備需求；能同時取得綠電與算力客戶的整合商議價能力上升，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "Galaxy 規劃 IT 容量 800MW，首期 120MW",
+        "首期成本約為美國同類專案的五分之一",
+        "800V SST 試點規模 5MW"
+      ],
+      "key_points": [
+        "能源業者跨入資料中心，垂直整合程度高",
+        "800V DC 與 SST 已在中國實際試點",
+        "低建置成本與低電價是中國園區的核心優勢"
+      ],
+      "subtitle_en": "A wind-powered 800MW campus, 120MW built within a year, a 5MW SST-native 800V DC pilot and a cooling design without central chillers",
+      "summary_zh": "SemiAnalysis 參觀遠景能源在烏蘭察布規劃 800MW 的 Galaxy 資料中心，指出首期 120MW 在一年內交付、成本約為美國的五分之一。園區結合自建風電、儲能、專線、800V 直流與固態變壓器試點，並以無中央冰水主機的冷卻設計降低成本。文章認為中國資料中心競爭正由單純蓋機房，轉向能源、電力電子與營運的垂直整合。",
+      "tags": [
+        "中國資料中心",
+        "遠景能源",
+        "800VDC",
+        "儲能"
+      ],
+      "title_en": "We Visited China’s Stargate in Inner Mongolia",
+      "title_zh": "走訪中國版 Stargate：內蒙古 Galaxy 園區",
+      "url": "https://newsletter.semianalysis.com/p/we-visited-chinas-stargate-in-inner"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Bryan Shan",
+        "Alec Ibarra",
+        "Cam Quilici",
+        "Kimbo Chen",
+        "Wenyao Gao",
+        "Dylan Patel",
+        "Myron Xie"
+      ],
+      "date": "2026-11-05",
+      "implications_zh": "摘要推論：Google TPU 外售會擴大推論晶片供給並壓縮 Nvidia 定價空間，軟體生態成熟度將決定其市占上限，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "先前 FP8 比較中，TPUv7 每美元效能最高比 B200/B300 高約 50%",
+        "GLM-5.2 測試中，每美元 token 產出為對手的 1.2 至 2.7 倍",
+        "Kimi K3 測試中，每美元 token 產出為對手的 1.15 至 2.5 倍"
+      ],
+      "key_points": [
+        "TPU 外部客戶化已由傳聞變成實際採用",
+        "Ironwood 在代理推論的成本效益具競爭力",
+        "開源推論生態整合是 TPU 擴張關鍵"
+      ],
+      "subtitle_en": "Viable Alternative of CUDA Moat, NVIDIA Working Nights & Weekends, Jensen’s Counter Submission, Kimi K3, Meta Muse Spark Open, GLM5.3, TorchTPU, SGLang, vLLM, llm-d, Ray",
+      "summary_zh": "文章指出 Google TPU 已由內部晶片轉為對外銷售產品，Oracle、OpenAI、Anthropic 與 Meta 等客戶陸續採用。最新長上下文、多輪代理推論基準顯示，TPUv7 Ironwood 在多種模型與互動速度下具備競爭力，甚至在部分 FP8 工作負載提供最佳每美元 token 產出。Google 同時與 PyTorch、vLLM、SGLang 等生態系合作，試圖補上過去軟體易用性的短板。",
+      "tags": [
+        "Google",
+        "TPU",
+        "Ironwood",
+        "AI推論"
+      ],
+      "title_en": "The Iron(wood) Throne: Google's TPU Stakes Its Claim on Inference",
+      "title_zh": "Ironwood 王座：Google TPU 進攻推論市場",
+      "url": "https://newsletter.semianalysis.com/p/tpu-strikes-the-king"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Reyk Knuhtsen",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-03",
+      "implications_zh": "摘要推論：AI 算力供給可能比市場預期更快增加，利好晶片與電力設備需求，但也可能壓低 GPU 租賃價格與 neocloud 報酬。",
+      "key_data": [
+        "2027 年目標約 13GW",
+        "已辨識施工中容量約 3.6GW",
+        "作者已辨識逾 9GW 潛在容量"
+      ],
+      "key_points": [
+        "SpaceX 的建置速度可能超越傳統雲端業者",
+        "既有工業園區與能源設備被快速轉用",
+        "容量目標若兌現，將重塑 AI 雲供給"
+      ],
+      "subtitle_en": "Making 13GW in 1.5 Years A Reality, Repurposing Rocket Ship Campuses, A Datacenter at TeraFab?",
+      "summary_zh": "文章估計 SpaceX 已把 2027 年資料中心目標由 10GW 上修至約 13GW，且多個據點合計已有 3.6GW 施工中。作者認為 SpaceX 把火箭工廠、既有園區、儲能、移動式燃氣輪機與快速施工能力轉用於資料中心，可能成為全球最快的建置者；若兌現，其一年半新增容量將接近 Google 多年累積規模，並改變 AI 雲供給與定價。",
+      "tags": [
+        "SpaceX",
+        "AI雲",
+        "資料中心",
+        "馬斯克"
+      ],
+      "title_en": "Elon Is Doing It Again: SpaceX Will Be The World’s Biggest AI Cloud",
+      "title_zh": "馬斯克又來了：SpaceX 將成全球最大 AI 雲",
+      "url": "https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Max Kan",
+        "Andrew Megalaa",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-02",
+      "implications_zh": "摘要推論：企業模型採購將由通用榜單轉向領域任務成功率與成本，具備專有評測與資料的機構影響力上升，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "GDPx 涵蓋 11 個領域",
+        "共 206 項任務、14 個專業資料夥伴",
+        "發布時最高分模型僅約 12%"
+      ],
+      "key_points": [
+        "基準設計聚焦 AI 最可能創造價值的專業領域",
+        "高難度任務保留長期區分模型能力的空間",
+        "專業資料夥伴參與確保任務貼近真實工作"
+      ],
+      "subtitle_en": "A comprehensive benchmark spanning RSI, hardware design, cyber, bio, finance, legal, quant trading, chip design, software engineering, materials science, and alignment",
+      "summary_zh": "GDPx 是 SemiAnalysis 推出的前沿模型基準，聚焦晶片設計、資安、生物、金融、法律、量化交易、硬體設計、材料科學與遞迴自我改進等高經濟價值領域，而非依 GDP 占比平均選題。後續文章揭露其任務由多個專業資料夥伴共同設計，且難度刻意拉高，讓頂尖模型仍有大量進步空間，以避免傳統基準快速飽和、失去區分度。",
+      "tags": [
+        "GDPx",
+        "AI基準",
+        "前沿模型",
+        "評測"
+      ],
+      "title_en": "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains",
+      "title_zh": "GDPx：衡量前沿模型在高價值領域的能力",
+      "url": "https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Maya Barkin",
+        "Wayne Ma",
+        "Reyk Knuhtsen",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "date": "2026-11-01",
+      "implications_zh": "摘要推論：資料中心開發商的土地、電力與許可組合價值上升，政治友善州的園區與電力資產可能取得溢價，值得持續追蹤後續兌現情況。",
+      "key_data": [
+        "前 20 州 2027 年到期容量 33.8GW，約四分之三已施工",
+        "模型估計美國 2028 年淨新增容量 62.2GW",
+        "13 個重點州占 2028 年新增量約 70%"
+      ],
+      "key_points": [
+        "2027 年容量能見度高，2028 年才是政策風險集中期",
+        "州級選舉與許可制度會改變專案地理分布",
+        "政治反彈主要造成延遲與遷移，而非全面停止"
+      ],
+      "subtitle_en": "2027 is largely locked in. 2028 is less secure: a prolonged Texas permit freeze is now the biggest single risk to the US buildout, and both parties are running on tighter rules",
+      "summary_zh": "文章認為 2027 年資料中心建置多數已開工，期中選舉難以立即逆轉；真正的政治戰場是 2028 年尚未施工的大量容量。地方暫停令、許可凍結與州長選舉結果將影響專案落點與時程，其中德州許可審查被視為最大風險。作者主張，資料中心反彈不會終結美國建置，但會把容量推向政治與電力條件更友善的地區。",
+      "tags": [
+        "資料中心",
+        "美國政治",
+        "許可",
+        "電力"
+      ],
+      "title_en": "The Datacenter Backlash Goes Bipartisan: Next Week's Midterms and the 2028 Buildout",
+      "title_zh": "資料中心反彈跨黨派化：期中選舉與 2028 年建置",
+      "url": "https://newsletter.semianalysis.com/p/the-datacenter-backlash-goes-bipartisan"
+    },
+    {
+      "date": "2026-10-23",
+      "title_en": "Amazon’s Trainium Takes a Strike at the Training King",
+      "subtitle_en": "Trainium Best for Inference? But now good for Training too, Native Trainium PyTorch, High Quality CI, TorchTitan, GPU Impossible Profiler",
+      "authors": [
+        "Kimbo Chen",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/amazons-trainium-takes-a-strike-at",
+      "access": "partial",
+      "title_zh": "亞馬遜 Trainium 向訓練之王出擊",
+      "summary_zh": "文章認為 Trainium 已在推論與強化學習站穩，下一步是補上研究訓練體驗。AWS 以原生 PyTorch 的 TorchNeuron 取代較陌生的 XLA 流程，讓 eager mode、torch.compile 與分散式介面更接近 CUDA 習慣，生態支援也降低遷移門檻。實測方向正確，但編譯過久、部分 MoE 通訊介面未齊，成熟度尚不及 CUDA；大規模自動品質控管與細粒度 Neuron Explorer 分析器則是優勢。",
+      "key_points": [
+        "TorchNeuron 主打原生 PyTorch 訓練體驗，減少研究者改寫訓練迴圈的成本",
+        "TorchTitan 等生態支援擴大，但編譯等待與部分介面仍是摩擦點",
+        "大規模 CI 與 Neuron Explorer 細粒度效能分析是 Trainium 的差異化強項"
+      ],
+      "key_data": [
+        "自動化品質控管最高使用 80,000 個實體核心",
+        "Qwen3-32B 測試：eager mode 11,099 tokens/s、MFU 23.89%；compiled mode 14,156 tokens/s、MFU 30.47%",
+        "FlexAttention 測試通過 89/96 案例，通過率 93%"
+      ],
+      "implications_zh": "摘要推論：若原生 PyTorch 體驗持續改善，Trainium 的競爭將從單一推論成本擴大到研究訓練工作負載，AWS 可望提高自研晶片採用率，並對 Nvidia 的軟體護城河形成更直接壓力；但編譯與生態成熟度仍決定遷移速度。",
+      "tags": [
+        "Amazon",
+        "AWS",
+        "Trainium",
+        "PyTorch",
+        "AI訓練"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "title_en": "The Huawei-DeepSeek Symbiosis",
+      "subtitle_en": "Huawei Ascend 950PR Deep dive & µbenchmarks, DSv4.1 Flash Analysis, DeepSeek support for Ascend",
+      "authors": [
+        "Bryan Shan",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/huawei-deepseek",
+      "access": "partial",
+      "title_zh": "華為與 DeepSeek 的共生關係",
+      "summary_zh": "文章把華為與 DeepSeek 描述為互補組合：華為提供 Ascend 硬體與原生軟體堆疊，卻需要前沿模型證明平台價值；DeepSeek 擁有模型與工程能力，卻受限於可取得的算力。DeepSeek 多個開源儲存庫新增 Ascend 支援，顯示合作已深入 kernel 語言、通訊與資料布局。微基準顯示 950PR 在部分矩陣運算可達高利用率，但絕對效能仍落後領先產品，軟體可用性與非 DeepSeek 使用者的泛用性仍待補強。",
+      "key_points": [
+        "華為補硬體與平台，DeepSeek 補前沿工作負載與底層工程，雙方需求高度互補",
+        "Ascend 支援進入 TileLang 等多個 DeepSeek 儲存庫，合作由模型延伸到編譯器與 kernel",
+        "950PR 利用率表現亮眼，但絕對效能、生態成熟度與泛用性仍是限制"
+      ],
+      "key_data": [
+        "測試用 Ascend 950PR_9579 具 28 個 Cube 核心與 128 GiB HBM",
+        "950PR 峰值記憶體頻寬為 1.6384 TB/s",
+        "1,055 種 BF16 GEMM 形狀測試中，華為最佳 kernel 達上限的 99.7%"
+      ],
+      "implications_zh": "摘要推論：中國本土 AI 堆疊的競爭力愈來愈取決於模型廠與晶片廠共同最佳化，而非單顆晶片規格；若 DeepSeek 的優化能外溢至其他使用者，Ascend 生態採用率可望提升，否則仍可能停留在少數深度合作案例。",
+      "tags": [
+        "Huawei",
+        "DeepSeek",
+        "Ascend",
+        "中國AI",
+        "AI晶片"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "title_en": "Datacenters 2027: The Year of Acceleration, +50GW in a Single Year",
+      "subtitle_en": "60GW Under Construction, SemiAnalysis Leading Indicators, 1.3T of Lease Contracts Signed YTD, The Shortage Could Move to Chips",
+      "authors": [
+        "Jeremie Eliahou Ontiveros",
+        "Reyk Knuhtsen",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration",
+      "access": "partial",
+      "title_zh": "2027 年資料中心加速年：單年新增逾 50GW",
+      "summary_zh": "文章反駁資料中心建設將因電力、人力、供應鏈與資本限制而大幅放緩的看法，主張 2027 年全球容量將明顯加速。作者以自建工程開工與資料中心租賃兩項領先指標佐證：大型租約已簽署並支撐融資，模組化與預製設計縮短施工時間，表後發電也緩解併網等待。建設同時向美國以外地區擴散，以分散勞動、電力與許可限制。公開預覽亦提醒，當資料中心與電力瓶頸緩解後，記憶體與邏輯晶片可能成為下一階段的主要約束。",
+      "key_points": [
+        "自建開工與 GW 級租賃被視為 2027 年加速交付的領先指標",
+        "模組化、預製化設計與表後發電正在縮短建設與供電時程",
+        "瓶頸可能由資料中心與電力轉向記憶體與邏輯晶片供應"
+      ],
+      "key_data": [
+        "標題預估 2027 年單年新增逾 50GW",
+        "公開預覽稱 40 個園區已有逾 24GW 處於進階施工階段",
+        "2026 年迄今已簽署並完成逾 1 兆美元資料中心租賃價值"
+      ],
+      "implications_zh": "摘要推論：若交付如期加速，AI 算力供給、模型進步與 token 服務收入可能同步放大，資本支出與融資需求也將維持高檔；投資焦點可能由電力與建設轉向 HBM、記憶體與先進邏輯晶片的供給彈性。",
+      "tags": [
+        "資料中心",
+        "AI基礎建設",
+        "電力",
+        "租賃",
+        "資本支出"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "title_en": "ASML Is Building a Hybrid Bonding Tool!",
+      "subtitle_en": "",
+      "authors": [
+        "Sherry Zhang",
+        "Gerald Wong",
+        "Steven Lee",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/asml-is-building-a-hybrid-bonding",
+      "access": "partial",
+      "title_zh": "ASML 正在打造混合鍵合設備",
+      "summary_zh": "文章根據專利、新聞報導與 ASML 自身路線圖推測，ASML 尚未正式宣布、但很可能正在開發 die-to-wafer 混合鍵合設備。專利設計採用軌道式架構，讓每顆晶粒停留在獨立載具上依序通過檢查、清潔、活化與量測站，再完成鍵合，藉此提高站點利用率並支援異質整合。作者認為 ASML 在微影累積的對準精度與粒子控制經驗，正好對應混合鍵合良率的兩大關鍵；先進邏輯可能率先採用，進而威脅目前領先的 Besi。",
+      "key_points": [
+        "專利顯示軌道式 die-to-wafer 設計，晶粒在獨立載具上完成多站製程",
+        "對準精度與粒子控制是 ASML 可由微影經驗遷移的核心優勢",
+        "先進邏輯可能率先採用，Besi 的既有領先地位面臨挑戰"
+      ],
+      "key_data": [
+        "ASML 於 2022 年 12 月至 2024 年 11 月提交 27 個鍵合專利家族",
+        "台積電 SoIC 目前鍵合間距約 6µm，目標約 2029 年達 4.5µm",
+        "文章預期 HBM 不會在 2029 年前採用 die-to-wafer 混合鍵合"
+      ],
+      "implications_zh": "摘要推論：若 ASML 成功進入混合鍵合，設備競爭將由前段微影延伸至先進封裝，ASML 可藉客戶關係與精度優勢擴大每座晶圓廠的設備價值；Besi 則需證明其量產經驗與成本仍足以守住邏輯與 HBM 市場。",
+      "tags": [
+        "ASML",
+        "混合鍵合",
+        "先進封裝",
+        "Besi",
+        "半導體設備"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "title_en": "Beijing Will Not Pace the Frontier: China’s Speed-First AI Safety Regime",
+      "subtitle_en": "",
+      "authors": [
+        "Mark Chen",
+        "Doug",
+        "Dylan Patel",
+        "Lynn Shen"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/beijing-will-not-pace-the-frontier",
+      "access": "partial",
+      "title_zh": "北京不會放慢前沿：中國速度優先的 AI 安全制度",
+      "summary_zh": "文章主張，中國官方文件雖愈來愈明確談及失控、欺騙評估與遞迴自我改進等前沿風險，實際制度仍以促進發展與快速部署為先。監管重點集中在內容、應用、代理與面向公眾的服務，而非依訓練算力或模型能力觸發的前沿風險義務。作者盤點九家領先開發者的模型發布，發現附有可核對安全評估結果的比例極低，且多數並非在發布時同步公開。技術科學家較常提出前沿治理要求，但法律與政策圈更貼近發展優先的官方路線，具約束力的建議至今未被採納。",
+      "key_points": [
+        "官方論述承認前沿風險，但制度設計仍把創新與部署速度放在首位",
+        "監管嚴格管控內容與應用，卻缺少依算力或能力觸發的前沿義務",
+        "模型安全評估揭露稀少，且常在發布後才補上，難以形成發布前約束"
+      ],
+      "key_data": [
+        "盤點 857 次模型發布，僅 31 次、即 3.6% 附有已發表的安全結果",
+        "僅 9 次、即 1.1% 在模型發布時或之前提供安全結果",
+        "813 次發布、即 94.9% 沒有任何安全揭露"
+      ],
+      "implications_zh": "摘要推論：中國 AI 競爭策略較可能維持快速發布與價格競爭，而非主動放慢前沿模型；對投資與政策而言，風險不在缺少安全話術，而在發布前評估、事故通報與強制審查等機制尚未形成可驗證的約束。",
+      "tags": [
+        "中國AI",
+        "AI安全",
+        "AI治理",
+        "DeepSeek",
+        "政策"
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "title_en": "Anthropic Subscriptions Offer 5x+ More Value Than OpenAI",
+      "subtitle_en": "Limit testing every AI subscription plan from Anthropic, OpenAI, Meta, SpaceXAI, MiniMax, Moonshot, Z.ai, Cursor, and Cognition",
+      "authors": [
+        "Andrew Megalaa",
+        "Max Kan",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "access": "partial",
+      "title_zh": "Anthropic 訂閱價值高出 OpenAI 五倍以上",
+      "summary_zh": "SemiAnalysis 以實驗量測各訂閱方案在不同模型與 token 類型下消耗額度的速度，再換算為 API 等值價值。公開預覽指出，中階主力模型比較中，Anthropic 方案約提供 OpenAI 五倍的 API 等值價值；訂閱雖高度補貼，卻是獲客工具，也會顯著影響推論算力占用與每 MW 收入。作者強調方案價值必須連同模型與工作負載一起評估，且額度可能被業者悄悄調整。",
+      "key_points": [
+        "以分離 input、cache 與 output token 的實驗推估訂閱額度成本",
+        "中階模型 Opus 5.5 對 GPT 6.1 Sol，Anthropic 約有五倍 API 等值價值",
+        "OpenAI 調降 200 美元方案價值並推出 500 美元級距後，差距更明顯"
+      ],
+      "key_data": [
+        "Anthropic 訂閱約占總收入 10%，卻可能占用逾 40% 推論算力",
+        "訂閱補貼估計使混合每 MW 收入降低約 3,600 萬美元",
+        "OpenAI 200 美元方案的 API 等值價值被削減約 50%"
+      ],
+      "implications_zh": "摘要推論：訂閱補貼強度會影響模型實驗室的毛利與算力配置，投資人評估 AI 收入品質時，不能只看訂閱用戶數，還要看額度慷慨程度與實際推論成本。",
+      "tags": [
+        "Anthropic",
+        "OpenAI",
+        "訂閱定價",
+        "Tokenomics"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "title_en": "How GLM5.3 Sparse Attention Affects HBM Memory Usage",
+      "subtitle_en": "GLM-5.3, KV Cache Offloading, HiSparse, AgentX TileRT, InferenceX DeepSeek Sparse Attention, IndexShare, Single-rollout Asynchronous Optimization, Cybersecurity",
+      "authors": [
+        "Kimbo Chen",
+        "Alec Ibarra",
+        "Wenyao Gao",
+        "Pratt Bhatt",
+        "Bryan Shan",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/sparse-savings-persistent-demand-inside-glm53",
+      "access": "partial",
+      "title_zh": "GLM-5.3 稀疏注意力如何影響 HBM 記憶體用量",
+      "summary_zh": "文章解析 GLM-5.3 的稀疏注意力：它只挑選最相關的 top-k token 參與注意力運算，能降低單次運算讀取的 KV cache 與頻寬需求，卻不代表整體記憶體容量需求同步下降，因為挑選過程仍需要完整上下文。SGLang 的 HiSparse 因此把 KV cache 分層放在 HBM 與主機 DRAM 之間，以 LRU 方式搬移，換取高並發與長上下文下的吞吐量。",
+      "key_points": [
+        "稀疏注意力主要省頻寬，不直接消除容量瓶頸",
+        "HiSparse 將 KV cache 在 HBM 與主機 DRAM 間分層管理",
+        "IndexShare 讓多層共用 indexer，降低索引成本"
+      ],
+      "key_data": [
+        "GLM-5 系列為 744B 總參數、40B 啟用參數的 MoE 模型",
+        "B200 並發由 8 增至 16 時，主機記憶體重用占比由 6.0% 升至 40.3%",
+        "IndexShare 使 indexer cache 與 FLOPs 各減少約 75%"
+      ],
+      "implications_zh": "摘要推論：模型效率提升未必壓低記憶體總需求，反而可能把需求由 HBM 擴散到主機 DRAM 與儲存層，記憶體供應鏈的受惠範圍比單看 HBM 更廣。",
+      "tags": [
+        "GLM-5.3",
+        "稀疏注意力",
+        "HBM",
+        "KV cache",
+        "DRAM"
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "title_en": "Intel Panther Lake Teardown",
+      "subtitle_en": "Looking inside Intel 18A and Intel’s Panther Lake. A free SemiAnalysis STEEL teardown.",
+      "authors": [
+        "Adith Shankar",
+        "Daniel Sanchez",
+        "Allison Elliott",
+        "Sarah Lawrence",
+        "Afzal Ahmad",
+        "Andrew Wagner",
+        "STEEL Team",
+        "Dylan Patel",
+        "Hemanth Ajithkumar"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/intel-panther-lake-teardown",
+      "access": "partial",
+      "title_zh": "Intel Panther Lake 拆解：18A 量產實測",
+      "summary_zh": "SemiAnalysis STEEL 實驗室拆解 Panther Lake，檢視 Intel 18A 的 RibbonFET 環繞式閘極電晶體、PowerVia 背面供電與 Foveros-S 先進封裝。公開內容認為，這是 Intel 製程由路線圖走向實際出貨矽晶片的重要里程碑；量測顯示 18A 運算邏輯密度與台積電 N3E 相近，但峰值密度仍未領先台積電 N3P、N2 或三星 SF2，高階 GPU 仍採用台積電製程。",
+      "key_points": [
+        "Panther Lake 導入背面供電與 Intel 首代 GAA 電晶體",
+        "18A 邏輯密度約與台積電 N3E 相當，未領先更新節點",
+        "運算、GPU 與 I/O tile 以 Foveros-S 組裝，製程來源混合"
+      ],
+      "key_data": [
+        "Xe3 GPU 有 Intel 3 的 4 核 GT1 與台積電 N3E 的 12 核 GT2 兩種版本",
+        "I/O tile 採用台積電 N6",
+        "正面訊號金屬為 M0–M14，背面電源金屬為 BM0–BM5"
+      ],
+      "implications_zh": "摘要推論：18A 出貨證明 Intel 製程執行力改善，但密度未居領先，代工競爭力仍須看良率、成本與外部客戶採用，不能只憑技術首發判斷反攻成功。",
+      "tags": [
+        "Intel",
+        "18A",
+        "Panther Lake",
+        "先進封裝",
+        "GAAFET"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "title_en": "The Chinese AI Infrastructure Boom: Introducing the SemiAnalysis China Datacenter Model",
+      "subtitle_en": "1,000+ facilities across 60+ operators mapped, built retail-first and flipped by AI, largest hyperscaler leases 1/5 national capacity, 100MW in 12 months, Eastern Data Western Compute",
+      "authors": [
+        "Everlyn Tan",
+        "Dylan Patel",
+        "Patrick Schaabi"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/the-chinese-ai-infrastructure-boom",
+      "access": "partial",
+      "title_zh": "中國 AI 基礎設施熱潮：SemiAnalysis 中國資料中心模型登場",
+      "summary_zh": "SemiAnalysis 推出逐棟追蹤的中國資料中心模型，認為外界對中國容量規模與空置率的估計落差極大。公開預覽指出，中國已交付容量逾 24GW，市場由早期電信主導、低密度零售機櫃，轉向 AI 驅動的大型批發設施；舊容量利用率偏低與 AI 容量短缺同時存在。東數西算政策與能耗配額，正把新建案推向西部電力資源較豐富的樞紐。",
+      "key_points": [
+        "中國資料中心容量規模大於 EMEA 與亞洲其他地區",
+        "舊零售容量空置與 AI 批發容量吃緊形成雙速市場",
+        "字節跳動是最大租戶，電信業者市占結構性下滑"
+      ],
+      "key_data": [
+        "模型追蹤逾 1,000 座設施、60 多家營運商，中國容量逾 24GW",
+        "阿里巴巴、騰訊與百度 2026 年第二季資本支出合計約 200 億美元",
+        "字節跳動約占用中國已交付容量的五分之一，且幾乎全數租賃"
+      ],
+      "implications_zh": "摘要推論：中國 AI 基建需求比上市業者訂單所顯示的更廣，批發資料中心、電力與西部樞紐受惠較明確；但舊資產空置與價格競爭仍會壓抑部分營運商報酬。",
+      "tags": [
+        "中國資料中心",
+        "AI基礎設施",
+        "東數西算",
+        "字節跳動"
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "title_en": "ClusterMAX 3.0: The Industry Standard GPU Cloud Rating System Returns",
+      "subtitle_en": "In gory detail: reliability, performance, support, pricing—and, of course, security—in our most thorough analysis of GPU cloud providers globally.",
+      "authors": [
+        "Jordan Nanos",
+        "Sam Harshe",
+        "Samuel Kruse",
+        "Pratt Bhatt",
+        "Billy Cao",
+        "Jack Carson",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/clustermax-30-the-industry-standard",
+      "access": "partial",
+      "title_zh": "ClusterMAX 3.0：GPU 雲端評級標準回歸",
+      "summary_zh": "ClusterMAX 3.0 擴大評測 GPU 雲端與 neocloud 業者，檢視運算、網路、儲存、編排、監控、支援與安全性。公開預覽顯示，本輪標準明顯提高，Nebius 加入 CoreWeave 的 Platinum 等級，Google Cloud 與 Oracle 同列 Gold，Azure 降至 Silver；全球僅少數業者取得 Medallion 評級，並新增 Participation Ribbon 等級區分僅達最低門檻者。",
+      "key_points": [
+        "評測聚焦受管理 GPU 叢集，而非單純機房或 token API",
+        "Nebius 與 CoreWeave 同列 Platinum，Google Cloud 升至 Gold",
+        "本輪提高門檻，多家業者評級下滑"
+      ],
+      "key_data": [
+        "本輪涵蓋 77 家供應商，市場追蹤範圍擴至 323 家",
+        "研究訪談逾 200 名 neocloud 終端用戶",
+        "全球僅 19 家 neocloud 取得 Medallion 評級"
+      ],
+      "implications_zh": "摘要推論：GPU 供給緊俏時，營運品質、安全與支援能力將決定 neocloud 能否收取溢價並留住客戶，單有硬體規模不足以支撐估值。",
+      "tags": [
+        "ClusterMAX",
+        "GPU雲端",
+        "neocloud",
+        "CoreWeave",
+        "Nebius"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "title_en": "Computation and Data Movement for Inference",
+      "subtitle_en": "Mapping MoE models onto inference hardware: structure, flow, and efficient serving",
+      "authors": [
+        "Tanj Bennett",
+        "Bryan Shan",
+        "Dylan Patel",
+        "Lynn Shen"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/computation-and-data-movement-for",
+      "access": "partial",
+      "title_zh": "推論的計算與資料移動",
+      "summary_zh": "混合專家模型（MoE）普及後，推論不只是參數變多，而是每個 token 啟用的張量、必須就近存放的狀態與可容忍的網路延遲都改變。本文把服務拆成 prefill、midfill、decode attention 與 decode experts 四種狀態，指出它們的算術強度、KV cache 需求與批次共享方式各異；有效吞吐取決於排程、儲存、網路與加速器如何共同移動可重用的對話狀態，而非單看 GPU 算力。",
+      "key_points": [
+        "Prefill 算術強度高，midfill 需讀取既有 KV cache，decode 兩階段則多受資料移動限制，四者不宜用同一種配置服務。",
+        "Agent 工作會反覆在工具呼叫、上下文延伸與生成之間循環，KV 狀態成為可移動、可共享的服務物件。",
+        "把階段分離到合適 worker、共享張量讀取並善用分層儲存，可提高 token 工廠的整體效率。"
+      ],
+      "key_data": [
+        "長跑 agent 每小時可產生數千個 turn（公開預覽所述）",
+        "約 50 萬 token 的既有上下文，可能只新增數百至數千個 token"
+      ],
+      "implications_zh": "摘要推論：推論競爭將從單卡算力擴展到 KV cache 儲存、網路頻寬與排程軟體，利好能提供整體系統整合的加速器與資料中心供應商，也提高 HBM 以外記憶體階層的價值。",
+      "tags": [
+        "MoE",
+        "推論服務",
+        "KV cache",
+        "資料移動",
+        "排程"
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "title_en": "Engrams Embedding Entendre: Codesign for Efficient DRAM/SSD Offloading",
+      "subtitle_en": "New Model Architecture Implications for TAM of DRAM/NVMe, DeepSeek V4.1 Flash, AgentX, InferenceX, NVMe experiments",
+      "authors": [
+        "Bryan Shan",
+        "Cam Quilici",
+        "Alec Ibarra",
+        "Kimbo Chen",
+        "Myron Xie",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/engrams-embedding-entendre-codesign",
+      "access": "partial",
+      "title_zh": "Engram 嵌入雙關：為 DRAM／SSD 卸載而生的協同設計",
+      "summary_zh": "Engram 以可學習的多 token 查表擴充傳統嵌入，讓重複的局部模式直接取回向量，減少注意力與前饋層重建的負擔。因查表位址只取決於 token ID，runtime 可在前層計算時預取少數列，把龐大表格放在主機 DRAM 而非 HBM，釋放空間給權重與 KV cache。公開預覽的實驗顯示 DRAM 卸載可維持甚至改善效能，SSD 卸載則在吞吐與互動性上明顯落後。",
+      "key_points": [
+        "Engram 把部分記憶功能移到查表，相同品質下可降低所需 HBM 容量，但不代表 HBM 需求消失。",
+        "表格雖大、每次查表卻小，適合預取與 DRAM 卸載，並可能減少每副本所需 GPU 數。",
+        "SSD 雖便宜，未優化的卸載路徑帶來 CPU 往返與協調成本，公開預覽認為生產服務多半不划算。"
+      ],
+      "key_data": [
+        "DeepSeek-V4.1-Flash 配置的 Engram 約占 189 GiB",
+        "每 token 位置約讀取 12.4 KiB，四張 GPU 分攤時每張約 3.1 KiB",
+        "接近 125 tokens/s/user 時，DRAM 約 1.21 億 total tokens/美元，SSD 約 5,200 萬"
+      ],
+      "implications_zh": "摘要推論：模型架構創新可把瓶頸從 HBM 容量轉向頻寬與主機 DRAM，推論成本結構將更重視記憶體階層設計；SSD 供應商需更成熟的卸載路徑才可能分食價值。",
+      "tags": [
+        "Engram",
+        "DeepSeek",
+        "HBM",
+        "DRAM卸載",
+        "SSD"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "title_en": "Everyone Says Datacenter Moratoriums Are Killing the US Buildout. We disagree",
+      "subtitle_en": "20GW sits inside a restricted local boundary, 1,525MW actually slips, 2.3GW nationwide including New York",
+      "authors": [
+        "Maya Barkin",
+        "Reyk Knuhtsen",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/everyone-says-datacenter-moratoriums",
+      "access": "partial",
+      "title_zh": "都說資料中心禁令扼殺美國建設，我們不同意",
+      "summary_zh": "美國多州與三百多個地方政府祭出資料中心暫停令，看似建設被立法喊停，但本文逐案比對限制邊界、專案地塊、既有核准與時程後認為，真正被延誤的容量遠小於名目暴露量。原因包括郡級禁令常不及市界、禁令多凍結新申請而非撤銷已核准案、短期禁令可能在專案需要核准前到期，以及其他因素本就卡住進度。作者因此維持美國建設加速的判斷。",
+      "key_points": [
+        "禁令數量是實際受影響 MW 的差勁代理指標，必須逐專案、逐容量批次檢驗。",
+        "已施工或已取得核准的專案多不受新禁令影響，覆蓋 2026 年全部與 2027 年多數容量。",
+        "德州併網審查放慢可能反而加速表後（behind-the-meter）自備電力需求。"
+      ],
+      "key_data": [
+        "預估 2027 年美國交付資料中心 IT 容量增加 38GW，逾 2026 年兩倍",
+        "地方限制邊界內約 20GW，實際延誤僅 1,525MW",
+        "含紐約行政命令，全美真正延誤約 2.3GW"
+      ],
+      "implications_zh": "摘要推論：投資判斷應看專案層級的核准與施工狀態而非禁令新聞數量；電力設備、表後發電與能快速取得用地的開發商，短期受政策衝擊可能小於市場恐慌。",
+      "tags": [
+        "資料中心",
+        "禁令",
+        "美國建設",
+        "電力",
+        "政策"
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "title_en": "Vera Rubin NVL72 Agentic Inference: 67x better Performance per Dollar",
+      "subtitle_en": "Jensen Sandbagging Performance Again, 2x more Annual Profit Per GigaWatt, The More you Buy, The More you Earn, AgentX, InferenceX, Extreme Co-Design",
+      "authors": [
+        "Bryan Shan",
+        "Alec Ibarra",
+        "Cam Quilici",
+        "Wenyao Gao",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-agentic-inference",
+      "access": "partial",
+      "title_zh": "Vera Rubin NVL72 代理式推論：每美元效能最高 67 倍",
+      "summary_zh": "本文公布 Rubin 平台在 AgentX 代理式推論基準的首批驗證結果。代理工作負載具多輪對話、長上下文、高前綴重用與子代理突發等特性，即使軟體仍是早期預發布版，Vera Rubin NVL72 在高互動性區間的每美元吞吐仍大幅領先 GB300，在較常見的服務區間優勢較小但依然明顯。作者認為六項產品的極致協同設計，使每 MW 與每 GW 利潤同步提升。",
+      "key_points": [
+        "67 倍是特定高互動性點的比較，常見 60–100 TPS 區間對 GB300 的優勢約 1.4–3 倍，解讀時須看工作點。",
+        "Rubin 由 GPU、Vera CPU、NVLink 6、ConnectX-9、BlueField-4 與 Spectrum-6 協同設計。",
+        "早期軟體已展現優勢，作者預期核心函式庫與社群優化成熟後差距可能再擴大。"
+      ],
+      "key_data": [
+        "170 TPS 時，每 TCO 總吞吐約為 GB300 的 67 倍",
+        "60–100 TPS 區間，每 TCO 吞吐約為 GB300 的 1.4–3 倍",
+        "每 MW token 吞吐最高約提升 7 倍，高於 GTC 宣稱的 3 倍"
+      ],
+      "implications_zh": "摘要推論：若量產軟體維持此差距，Rubin 將壓低代理推論的單位 token 成本並提高電力受限資料中心的獲利，利好 NVIDIA 平台與能取得配額的雲端業者，但也加劇舊世代設備的經濟淘汰。",
+      "tags": [
+        "Vera Rubin",
+        "NVL72",
+        "代理式推論",
+        "AgentX",
+        "NVIDIA"
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "title_en": "A Brain Too Big to Carry — On-Device vs Datacenter Inference",
+      "subtitle_en": "Robot Models, Silicon Efficiency, Jetson Thor vs. B300 TCO, Deployments, The Network Wall",
+      "authors": [
+        "Ivan Chiam",
+        "Gianluca Bencomo",
+        "Zane Fong",
+        "Bryan Shan",
+        "Reyk Knuhtsen"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/a-brain-too-big-to-carry-on-device",
+      "access": "partial",
+      "title_zh": "大到帶不走的大腦——裝置端與資料中心推論之爭",
+      "summary_zh": "通用機器人與大型語言模型不同，硬體先被即時控制期限與每台製造成本鎖定，模型必須配合可量產的機上算力。高頻動作與伺服迴路不可能離開機器人，但約 20Hz 以下的規劃層有機會卸載到資料中心，關鍵障礙是網路抖動而非平均延遲。本文比較 Jetson Thor 與共享資料中心 GPU 的矽、DRAM 與成本效率，認為未來將是機上與雲端混合的級聯架構。",
+      "key_points": [
+        "約 100Hz 以上迴路必須留在機上；規劃層頻率較低，才有卸載空間。",
+        "前沿機器人模型已大到需機外 GPU，顯示模型規模與機上預算之間存在拉扯。",
+        "共享 GPU 服務夠多機器人後，每台所需的矽面積與 DRAM 可低於每台內建晶片。"
+      ],
+      "key_data": [
+        "Jetson Thor 算力約為 GB200 的 1/10，記憶體頻寬約 1/30",
+        "矽效率交叉點約為每張 GPU 服務 7 台機器人，DRAM 交叉點約 5 台",
+        "公開預覽重建測試中，一張 B300 可在期限內服務 12 台機器人"
+      ],
+      "implications_zh": "摘要推論：機器人算力價值可能同時流向機上模組與雲端推論，網路品質與共享率將決定分工；NVIDIA 的 Jetson 與資料中心 GPU 可能互補而非單純替代。",
+      "tags": [
+        "機器人",
+        "裝置端推論",
+        "Jetson Thor",
+        "資料中心",
+        "延遲"
+      ]
+    },
+    {
+      "date": "2026-09-13",
+      "title_en": "Long Live the Short King: Why 4-hi HBM Wins",
+      "subtitle_en": "Same Bandwidth, Fewer Dies: How 4-hi HBM Cuts Inference Costs and Makes Scarce DRAM Go Further",
+      "authors": [
+        "Myron Xie",
+        "Bryan Shan",
+        "Harrison Barclay",
+        "Minjae Kang",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi",
+      "access": "partial",
+      "title_zh": "矮個子稱王：為何 4-hi HBM 勝出",
+      "summary_zh": "文章認為 AI 加速器不斷堆高 HBM 容量與堆疊層數的趨勢正在反轉。下一代先由 12-hi 降至 8-hi，而推論工作負載更看重頻寬而非容量，4-hi 已能取得完整介面頻寬，單位頻寬成本最低。機櫃級系統擴大後，彙總記憶體容量相對模型權重更充裕，額外容量容易閒置，因此較矮堆疊可同時改善每 token 成本與稀缺 HBM 晶圓的利用效率。",
+      "key_points": [
+        "推論解碼主要受記憶體頻寬限制，預訓練占比下降使容量敏感度降低",
+        "4-hi 是能用滿 HBM4／HBM4e 全部資料 I/O 的最低堆疊高度",
+        "機櫃級擴展與低精度量化降低單晶片容量壓力，過剩容量邊際效益遞減"
+      ],
+      "key_data": [
+        "Rubin Ultra 每顆 GPU HBM 為 192GB，低於標準 Rubin 與 B300 的 288GB",
+        "HBM4e 每堆疊名目頻寬 3,328GB/s；4-hi／8-hi／12-hi 容量分別為 16GB／32GB／48GB",
+        "GB300 NVL72 約 21TB HBM，Kimi K3 以 MXFP4 儲存約 1,561GB、不到其 8%"
+      ],
+      "implications_zh": "摘要推論：若矮堆疊成為主流，HBM 需求將由容量競賽轉向頻寬與晶圓效率，記憶體供應商的產品組合、定價與產能配置都需調整；ASIC 設計者也可能以較低物料成本換取推論競爭力。",
+      "tags": [
+        "HBM",
+        "推論",
+        "Nvidia Rubin",
+        "記憶體供應鏈"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "title_en": "Nvidia’s Backstop Universe – Heads I Win, Tails Who Loses?",
+      "subtitle_en": "The $11T AI Buildout, Nvidia’s Backstop Economics, and the Limits of Nvidia’s Balance Sheet",
+      "authors": [
+        "Daniel Nishball",
+        "Oliver Kennon",
+        "Terence Ong"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/nvidias-backstop-universe-heads-i",
+      "access": "partial",
+      "title_zh": "Nvidia 的兜底宇宙：贏面歸我，輸面歸誰？",
+      "summary_zh": "文章檢視 Nvidia 快速擴大的表外承諾，包括供應與產能承諾、資料中心擔保、AI 雲端收入下限及待轉讓租約。作者認為這些兜底讓非投資級 Neocloud 能以接近投資級條件融資，Nvidia 則先賺 GPU 銷售、再分享下限以上收入；需求轉弱時收入下限可保護放款人，但若產業下行同時衝擊 Nvidia 現金流，風險將高度相關。",
+      "key_points": [
+        "兜底機制繞過大型雲端業者對投資級資本的把關，協助 Neocloud 與 Neolab 融資",
+        "風險報酬在 Nvidia 資產負債表強健時不對稱地有利於 Nvidia",
+        "真正危險情境是客戶違約與 Nvidia 自身現金生成同步惡化"
+      ],
+      "key_data": [
+        "2Q F1/27 表外保證總額 5,300 億美元，高於前一季 1,840 億美元",
+        "同期表內負債 910 億美元；供應與產能承諾由 1,190 億增至 2,790 億美元",
+        "Nvidia 當時約兜底 6.5GW 產能，多數尚未建成"
+      ],
+      "implications_zh": "摘要推論：投資人評估 Nvidia 時不能只看表內債務，還須追蹤表外承諾的結構與觸發條件；兜底可加速 AI 基礎建設融資，但也把產業週期風險更集中到單一公司的信用上。",
+      "tags": [
+        "Nvidia",
+        "表外承諾",
+        "Neocloud",
+        "AI 融資"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "title_en": "What is So Hard About Behind-The-Meter Power For Datacenters? Part 1",
+      "subtitle_en": "Dumb Science Experiments vs. Money Printing Machines",
+      "authors": [
+        "Ellie Holbrook",
+        "Robert Boswall",
+        "Jeremie Eliahou Ontiveros",
+        "Nicolas Bontigui",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/what-is-so-hard-about-behind-the",
+      "access": "partial",
+      "title_zh": "資料中心表後供電到底難在哪裡？（上）",
+      "summary_zh": "文章指出，現場燃氣與其他表後供電已從實驗變成 AI 實驗室和超大規模業者繞過電網瓶頸的主流方案，原因是推論收入使每 MW 電力的價值極高，速度比效率更重要。但從設備訂單到穩定供電仍須跨越合約與可融資性、許可、燃料、設備、人力及孤島運轉物理等六道關卡，執行風險正在浮現。",
+      "key_points": [
+        "電網建設與併網太慢，促使業者採用現場發電、微電網或完全離網配置",
+        "表後方案型態多元，不能只以是否併網粗略分類",
+        "許可、管線、可靠度與勞動力短缺已造成專案轉向或延誤"
+      ],
+      "key_data": [
+        "SemiAnalysis 追蹤的表後 AI 運算確定訂單達 75GW，其中約 20GW 於 2026 年第二季訂購",
+        "預估年底約 3GW 美國資料中心 IT 容量由表後電力供應",
+        "文章稱 1GW IT 容量的推論 API 收入可達每年 1,000 億美元、毛利率逾 90%"
+      ],
+      "implications_zh": "摘要推論：受惠者不限於傳統大型渦輪機廠，往復式引擎、燃料電池與電力設備供應商也可能擴大訂單；但專案能否準時併入營運，將決定資料中心產能預估的可信度。",
+      "tags": [
+        "表後供電",
+        "資料中心",
+        "燃氣發電",
+        "電網瓶頸"
+      ]
+    },
+    {
+      "date": "2026-09-07",
+      "title_en": "TPU Inference Externalization Full Steam Ahead - InferenceX",
+      "subtitle_en": "InferenceX, Up to 50% Better Performance per Dollar, Rapid Externalization of TPU stack, Growing Customer Base, Ironwood, TPUv8i, Reducing CUDA Moat",
+      "authors": [
+        "Alec Ibarra",
+        "Cam Quilici",
+        "Bryan Shan",
+        "Wenyao Gao",
+        "Daniel Nishball",
+        "Zane Fong",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/tpu-inferencex-full-steam",
+      "access": "partial",
+      "title_zh": "TPU 推論外部化全速前進：InferenceX 實測",
+      "summary_zh": "文章公布 TPUv7 Ironwood 首批第三方推論結果，認為在 FP8、相同條件比較下，其每美元效能可優於 Nvidia B200／B300，關鍵在較低總持有成本而非全面領先的原始吞吐。Google 正以 TorchTPU 取代舊轉譯路徑，讓 vLLM 與 SGLang 更原生支援 TPU；不過 FP4、分解式服務與推測解碼等功能仍是外部軟體堆疊待補齊之處。",
+      "key_points": [
+        "Ironwood 的優勢主要來自成本，原始效能並非在所有區間領先",
+        "TorchTPU 讓 TPU 成為原生 PyTorch 裝置，有助主流推論框架支援",
+        "TPUv7 無原生 FP4，分解式服務最佳化也尚未完成"
+      ],
+      "key_data": [
+        "相同條件 FP8 比較下，Ironwood 每美元效能最高約優於 B200／B300 50%",
+        "每位使用者 100 tokens/s 時，每百萬 tokens 成本約 Ironwood 0.181 美元、B200 0.222 美元、B300 0.276 美元",
+        "Anthropic 已承諾逾 100 萬顆 TPU，含約 40 萬顆以上直接採購與 60 萬顆以上經 GCP 租用"
+      ],
+      "implications_zh": "摘要推論：若外部軟體成熟度跟上，TPU 將從 Google 內部優勢轉為可對外銷售的推論平台，進一步侵蝕 CUDA 生態護城河；但實際競爭力仍取決於模型支援速度與延遲條件。",
+      "tags": [
+        "Google TPU",
+        "InferenceX",
+        "推論成本",
+        "CUDA"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "title_en": "Korea’s Trillion-Dollar Sovereign AI Investment: Nvidia Wins, Hynix Loses",
+      "subtitle_en": "Korea hosts a Squid Games, National AI Tournament, the best non-Chinese open source model gets eliminated, why Nvidia needs open source, implications for Hynix and Samsung",
+      "authors": [
+        "Max Kan",
+        "Ray Wang",
+        "Myron Xie",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/koreas-trillion-dollar-sovereign",
+      "access": "partial",
+      "title_zh": "韓國兆美元主權 AI 投資：Nvidia 贏、Hynix 輸",
+      "summary_zh": "文章以韓國獨立 AI 基礎模型競賽為例，說明各國為降低對美國前沿模型與 API 的依賴，正投入自建模型與運算基礎設施。競賽採淘汰制並補助運算、資料與人才，但表現突出的新創 Motif 仍因專家與使用者評分被淘汰，凸顯評選透明度問題。作者並主張主權 AI 擴張最直接的受惠者是 Nvidia，而韓國記憶體大廠股東利益未必同步受惠。",
+      "key_points": [
+        "前沿模型存取可能受政府與實驗室政策限制，推動主權 AI 需求",
+        "韓國以競賽淘汰制分配資源，但非基準評分方法不透明",
+        "開放權重與各國自建運算擴大 GPU 市場，卻可能改變記憶體廠的議價與資本配置"
+      ],
+      "key_data": [
+        "韓國政府競賽總預算約 3.5 億美元，第一輪提供約 3,000 顆 H100 等效運算",
+        "Motif 以 768 顆 B200 訓練，文章估計含實驗的運算成本約 1,500 萬美元",
+        "韓國宣布 9,190 億美元投資，目標 2029 年 8.4GW、2035 年 18.4GW"
+      ],
+      "implications_zh": "摘要推論：主權 AI 可能成為 Nvidia 的新需求來源，也讓各國政府成為算力採購的重要買家；對 Samsung 與 SK hynix 而言，國家戰略與股東報酬之間可能出現落差，需留意政策導向的投資負擔。",
+      "tags": [
+        "主權 AI",
+        "韓國",
+        "Nvidia",
+        "SK hynix"
+      ]
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Jordan Nanos",
+        "Sam Harshe",
+        "Pratt Bhatt",
+        "Billy Cao",
+        "Jack Carson",
+        "Dylan Patel"
+      ],
+      "date": "2026-08-30",
+      "implications_zh": "摘要推論：GPU 雲採購若只比價格與供貨速度，會低估跨租戶外洩與憑證被竊的尾部風險；安全稽核可能成為 neocloud 競爭與定價的新門檻。",
+      "key_data": [
+        "5 種安全問題模式",
+        "ClusterMAX 測試分稽核、效能、可靠性 3 階段",
+        "2026 年 8 月為 Linux kernel 成為獨立 CNA 後最忙碌月份"
+      ],
+      "key_points": [
+        "ClusterMAX 3.0 測試揭露五類 neocloud 安全問題模式",
+        "公開 CVE 數據尚未證明 AI 已造成揭露量全面暴增",
+        "提供 ClusterMAX CLI 免費檢查叢集軟體是否過期"
+      ],
+      "subtitle_en": "OpenAI vs HuggingFace, Container Escapes, Kernel Bypass, Network Policies, Security Keys, Multi-tenant Grafana, and a ClusterMAX 3.0 Preview",
+      "summary_zh": "SemiAnalysis 在 ClusterMAX 3.0 測試中發現，多數 GPU neocloud 的安全防護明顯不足，並歸納五種令人不安的模式。文章同時檢視 AI 是否已推升漏洞揭露量，指出多數 CVE 統計尚未呈現顯著變化，Glasswing 成員的增加也可能受申報誘因影響。作者呼籲業者與客戶先更新軟體，並提供免費稽核工具檢查已知漏洞版本。",
+      "tags": [
+        "neocloud",
+        "資安",
+        "ClusterMAX",
+        "CVE"
+      ],
+      "title_en": "Most Neoclouds Suck At Security",
+      "title_zh": "多數 Neocloud 的資安都很糟",
+      "url": "https://newsletter.semianalysis.com/p/most-neoclouds-suck-at-security"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Bryan Shan",
+        "Myron Xie",
+        "Jordan Nanos"
+      ],
+      "date": "2026-08-25",
+      "implications_zh": "摘要推論：若量產與軟體成熟度跟上，OpenAI 可把推論成本與電力效率內化，削弱對 Nvidia 的議價依賴；但工程樣品成績仍需生產環境驗證。",
+      "key_data": [
+        "約 16 個月從組隊到 tape-out",
+        "TDP 700W，HBM4 頻寬 15.4TB/s",
+        "DeepSeek R1 單用戶逾 700 tokens/s"
+      ],
+      "key_points": [
+        "Jalapeño 為通用 LLM 推論 ASIC，非僅供 OpenAI 模型",
+        "未用推測解碼仍領先 Blackwell 每瓦效能，與 Rubin TCO 接近",
+        "限制：OpenAI 提供數字、未完成完整 InferenceX 與 AgentX"
+      ],
+      "subtitle_en": "OpenAI’s self-designed ASIC compared with Rubin, Jalapeño’s TCO, throughput per MW, and spicy deets",
+      "summary_zh": "OpenAI 與 Broadcom 合作的自研推論晶片 Jalapeño，在 SemiAnalysis 於實驗室見證的 InferenceX 測試中，每瓦效能勝過 Blackwell，且未用推測解碼便在每 MW 輸出吞吐上超過 Vera Rubin 已公布結果，TCO 則大致打平。文章強調它並非只為 OpenAI 模型特化，而是通用推論晶片；但數據由 OpenAI 提供、未跑完整套件，也尚無 AgentX 結果。",
+      "tags": [
+        "OpenAI",
+        "Jalapeño",
+        "ASIC",
+        "InferenceX",
+        "Nvidia"
+      ],
+      "title_en": "OpenAI Jalapeño: Better Than Nvidia Blackwell",
+      "title_zh": "OpenAI Jalapeño：勝過 Nvidia Blackwell",
+      "url": "https://newsletter.semianalysis.com/p/openai-jalapeno-better-than-nvidia"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Cam Quilici",
+        "Bryan Shan",
+        "Alec Ibarra",
+        "Daniel Nishball",
+        "Zane Fong",
+        "Kimbo Chen",
+        "Dylan Patel"
+      ],
+      "date": "2026-08-24",
+      "implications_zh": "摘要推論：未來加速器競爭將更取決於整套 serving 軟體與 cache 管理，單看峰值 FLOPS 或固定長度 benchmark 容易誤判生產成本。",
+      "key_data": [
+        "資料集投入逾 300 萬美元",
+        "約 2MW 持續運算、逾 1,000 顆晶片",
+        "70+ 個上游優化 PR"
+      ],
+      "key_points": [
+        "AgentX 以 393 條匿名 Claude Code 軌跡重播代理工作負載",
+        "路由、KV cache 傳輸與卸載成為效能關鍵",
+        "B200 與 MI355X 每美元效能競賽接近且快速變動"
+      ],
+      "subtitle_en": "$3 Million USD dataset open sourced, 1 Mil+ Context Length, Multiturn, Sub Agents 95%+ KVCache HitRate, GB300 NVL72, MI355, B200",
+      "summary_zh": "SemiAnalysis 發布開源 AgentX 1.0，以真實多輪、長上下文程式代理流量取代固定長度推論測試，納入高前綴重用、子代理突發與 KV cache 卸載。公開預覽顯示 Nvidia 多數前沿模型表現強，AMD 在部分比較有競爭力；8 月 21 日後 vLLM 優化使 B200 每美元效能反超 MI355X。文章認為代理推論已是系統問題，不只是晶片與 kernel 競賽。",
+      "tags": [
+        "AgentX",
+        "InferenceX",
+        "CUDA",
+        "AMD",
+        "代理推論"
+      ],
+      "title_en": "AgentX - InferenceXv3: Does CUDA Moat Hold up in Agentic Inferencing?",
+      "title_zh": "AgentX InferenceX v3：CUDA 護城河在代理推論還成立嗎？",
+      "url": "https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Evan Cloutier",
+        "Max Kan",
+        "Jordan Nanos",
+        "Dylan Patel",
+        "Andrew Megalaa"
+      ],
+      "date": "2026-08-21",
+      "implications_zh": "摘要推論：開放模型會持續壓縮閉源實驗室的定價空間，但若閉源方不斷開啟新能力時代並做好產品整合，仍可能維持溢價。價格競爭將更激烈。",
+      "key_data": [
+        "Kimi K2.6 追上 Opus 4.5：4.8 個月",
+        "GLM-5.2 越過 GPT-5.2：6 個月",
+        "Fireworks 每日處理逾 40 兆 tokens"
+      ],
+      "key_points": [
+        "開放與閉源差距呈現每逢新時代先拉開、再快速收斂的循環",
+        "追趕時間在三個時代逐代約減半",
+        "高 benchmark 分數不保證工具穩定性與產品體驗"
+      ],
+      "subtitle_en": "Comparing open vs. closed models across the eras of frontier models, Is the gap narrowing?",
+      "summary_zh": "文章把 LLM 發展分為早期擴展、推理與代理三個時代，分別用當代 benchmark 組成綜合分數，發現開放模型追上各時代首個閉源前沿模型的時間逐代約減半。代理時代 Kimi K2.6 用 4.8 個月超越 Opus 4.5，GLM-5.2 用 6 個月越過 GPT-5.2。不過作者提醒 benchmark 不等於日常產品體驗，SemiAnalysis 仍偏好使用 Fable。",
+      "tags": [
+        "開放模型",
+        "閉源模型",
+        "benchmark",
+        "Kimi",
+        "GLM"
+      ],
+      "title_en": "Are Open Models Catching Up?",
+      "title_zh": "開放模型追上來了嗎？",
+      "url": "https://newsletter.semianalysis.com/p/are-open-models-catching-up"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Myron Xie",
+        "Bryan Shan",
+        "Wega Chu"
+      ],
+      "date": "2026-08-19",
+      "implications_zh": "摘要推論：CS-4 的賣點是同成本下提高互動速度與 token 收入，而非能效躍升；能否擴大市場取決於高價快速模式需求與解耦架構落地。",
+      "key_data": [
+        "每機櫃 3 片 WSE，功耗估 125–135kW",
+        "晶片上記憶體頻寬 43PB/s",
+        "前沿模型估近 4,000 tokens/s/user"
+      ],
+      "key_points": [
+        "同晶片靠供電、散熱與時脈提升達成約兩倍效能",
+        "新機櫃與 I/O 支援異質解耦推論，Cerebras 主攻 decode",
+        "44GB SRAM 與網路延遲限制長上下文和專家平行"
+      ],
+      "subtitle_en": "Double the Performance, Double the Power, Double the Fun",
+      "summary_zh": "CS-4 沿用 5nm WSE-3 晶圓級引擎，靠更高功耗、時脈與機櫃密度把每片晶圓的 tokens/s/user 約翻倍，成本則估計與前代相近。模組化 backpack 與新 I/O 介面有助部署，並為與 HBM 系統做異質、解耦推論鋪路；但每片 SRAM 容量仍為 44GB，長上下文 KV cache 與跨晶圓延遲仍是主要限制。",
+      "tags": [
+        "Cerebras",
+        "CS-4",
+        "晶圓級晶片",
+        "推論"
+      ],
+      "title_en": "Cerebras's Next Generation CS-4: Fast Just Got Faster",
+      "title_zh": "Cerebras 新一代 CS-4：快上加快",
+      "url": "https://newsletter.semianalysis.com/p/cerebrass-next-generation-cs-4-fast"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Robert Boswall",
+        "Reyk Knuhtsen",
+        "Jeremie Eliahou Ontiveros",
+        "Oliver Kennon",
+        "Dylan Patel",
+        "Dashboard American"
+      ],
+      "date": "2026-08-16",
+      "implications_zh": "摘要推論：資料中心電價爭議不只源於新增負載，市場設計與模型誤差也可能製造稀缺；改革容量認定將影響新負載接入與電費分配。後續拍賣設計值得追蹤。",
+      "key_data": [
+        "2025–2027 年估浪費約 120 億美元",
+        "額外可靠電力估 3.8GW",
+        "四次拍賣總成本約 630 億美元"
+      ],
+      "key_points": [
+        "PJM 低估既有電廠可靠容量約 4GW",
+        "容量市場不分新舊電廠，放大價格尖峰並轉嫁用戶",
+        "建議修正模型、調查超支並拆分新舊容量拍賣"
+      ],
+      "subtitle_en": "American Grid design needs an overhaul, Why it is good to be full of cold air.",
+      "summary_zh": "SemiAnalysis 逆向重建 PJM 的 Reserve Requirement Study，認為模型未計入冬季冷空氣提升燃氣機組效率，也未反映 Storm Elliott 後的防寒投資，因而低估既有可靠容量約 4GW，造成 2025 至 2027 年約 120 億美元多餘容量成本。文章並警告，缺乏已承諾買家的緊急拍賣可能再把長期成本轉嫁給一般用戶。",
+      "tags": [
+        "PJM",
+        "電力市場",
+        "資料中心",
+        "容量拍賣"
+      ],
+      "title_en": "$12B of US ratepayers' money wasted on a modeling mistake and PJM wants to do it again",
+      "title_zh": "建模錯誤浪費美國用戶 120 億美元，PJM 還想重蹈覆轍",
+      "url": "https://newsletter.semianalysis.com/p/12b-of-us-ratepayers-money-wasted"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Bryan Shan",
+        "Daniel Nishball",
+        "Cam Quilici"
+      ],
+      "date": "2026-08-10",
+      "implications_zh": "摘要推論：軟體優化可能侵蝕 Cerebras、Groq LPU 等專用低延遲晶片的部分市場，但批次與總吞吐限制決定它更像快速模式專用層。",
+      "key_data": [
+        "GLM5 FP8 達 500 tokens/s/user",
+        "8k/1k 場景 340 tokens/s/user",
+        "同成本互動速度最高約 2 倍"
+      ],
+      "key_points": [
+        "GPU 超低延遲瓶頸主要是 kernel 與記憶體延遲，非頻寬不足",
+        "persistent kernel 讓運算、搬移與通訊在 tile 層級重疊",
+        "適合與 vLLM 等 prefill 引擎組成解耦推論"
+      ],
+      "subtitle_en": "Can TileRT software on NVIDIA GPU compete with Cerebras, Groq LPU, SambaNova? Batch Size 1, Disaggregated engine, high throughput prefill engine, high interactivity decode engine",
+      "summary_zh": "TileRT 把整個 decode 圖靜態編譯成單一 persistent kernel，減少大量 kernel 啟動、同步與中間結果寫回 HBM 的延遲。InferenceX 顯示單台 B200 decode 伺服器在 GLM5 FP8 測試達 500 tokens/s/user，約為傳統引擎 GB300 NVL72 的三倍；同成本下互動速度最高約兩倍。但它犧牲總吞吐，公開版本也只支援單一在途請求。",
+      "tags": [
+        "TileRT",
+        "Nvidia",
+        "InferenceX",
+        "低延遲推論"
+      ],
+      "title_en": "Ultra-High Interactivity on NVIDIA GPUs? - TileRT InferenceX",
+      "title_zh": "Nvidia GPU 也能超高互動？TileRT InferenceX",
+      "url": "https://newsletter.semianalysis.com/p/ultra-high-interactivity-on-nvidia"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Jeremie Eliahou Ontiveros",
+        "Reyk Knuhtsen",
+        "Jordan Nanos",
+        "Max Kan",
+        "Dylan Patel",
+        "Muhammad Zuhair"
+      ],
+      "date": "2026-08-07",
+      "implications_zh": "摘要推論：若交付與需求同時成立，算力稀缺租金將重塑雲端競爭；但資本支出、晶片與電力設備供應仍是 10GW 論述的主要執行風險。",
+      "key_data": [
+        "2027 年目標約 10GW",
+        "推論收入估逾 1,000 億美元/GW/年",
+        "Microsoft 年初至今已簽約逾 10GW"
+      ],
+      "key_points": [
+        "推論單位經濟性支撐 SpaceX 高價快速算力模式",
+        "Microsoft 是最能把額外算力變現的潛在最大買家",
+        "速度優先的建設與自備電力繞過傳統資料中心瓶頸"
+      ],
+      "subtitle_en": "Inference at 100B/GW/year, SpaceX's stellar pace, Microsoft's 10GW 2026 Awakening, Azure Can Grow Triple-Digits",
+      "summary_zh": "SemiAnalysis 認為 SpaceX 到 2027 年底建置約 10GW 算力並非空談，關鍵在前沿模型 API 推論每 GW 年收入可逾 1,000 億美元，使高價、快速交付的算力仍具經濟性。Microsoft 因可使用 OpenAI 模型且不再支付舊有 20% 營收分成，採購誘因最強。文章也指出融資可能結合 Nvidia 供應商融資與高價短期合約現金流。",
+      "tags": [
+        "SpaceX",
+        "Microsoft",
+        "資料中心",
+        "算力經濟"
+      ],
+      "title_en": "SpaceX 10GW in 2027 – Why It’s Real, Will Drive $500B ARR for SpaceX, and Why Microsoft Will Be the Largest Offtaker",
+      "title_zh": "SpaceX 2027 年 10GW 為何可行，Microsoft 將成最大買家",
+      "url": "https://newsletter.semianalysis.com/p/spacex-10gw-in-2027-why-its-real"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Max Kan",
+        "Joey Brookhart",
+        "Doug O’Laughlin",
+        "Dylan Patel"
+      ],
+      "date": "2026-08-07",
+      "implications_zh": "摘要推論：Google 可能以算力房東與 TPU 供應商身分賺取短期高利潤，但長期模型競爭力若持續落後，平台議價與生態主導權將受考驗。",
+      "key_data": [
+        "Gemini 排名約第 8 或第 9",
+        "GCP 上季成長 82%",
+        "TPU 系統積壓訂單逾 1,500 億美元"
+      ],
+      "key_points": [
+        "人才流失與算力配置顯示 Google 對 Gemini 缺乏決心",
+        "GCP 靠第三方模型與 TPU 系統銷售加速成長",
+        "外部 TPU 銷售規模遠大於 Gemini 自有 API 業務"
+      ],
+      "subtitle_en": "GCP YoY rev growth >100%, DeepMind's long term failure is Google Cloud's short term gain",
+      "summary_zh": "DeepMind 高層改組與 Jeff Dean 等人離開後，SemiAnalysis 判斷 DeepMind 已不再是前沿實驗室，Gemini 重返 SOTA 的機會接近零。相對地，Google 把大量 TPU 算力賣給 Anthropic 等外部客戶，GCP 受惠於算力配置轉向雲端；文章估計 TPU 系統銷售將推升 GCP 2027 年成長，並為 Google 帶來約每股 3 美元 EPS 增益。",
+      "tags": [
+        "Google",
+        "Gemini",
+        "GCP",
+        "TPU",
+        "DeepMind"
+      ],
+      "title_en": "Gemini is Cooked but GCP is Cooking",
+      "title_zh": "Gemini 沒救了，但 GCP 正火熱",
+      "url": "https://newsletter.semianalysis.com/p/gemini-is-cooked-but-gcp-is-cooking"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Kimbo Chen",
+        "Shubham Choudhari",
+        "Bryan Shan",
+        "Dylan Patel"
+      ],
+      "date": "2026-08-03",
+      "implications_zh": "摘要推論：開放前沿模型的競爭已深入注意力與 serving 共同設計；架構若不能配合前綴快取和代理流量，理論記憶體優勢難以完整變現。",
+      "key_data": [
+        "KDA:MLA 比例 3:1",
+        "MLA 每 token KV 記憶體約減少 42.67 倍",
+        "MQA 模式 SDPA 約 4 倍 FLOPs"
+      ],
+      "key_points": [
+        "KDA 來自線性注意力、DeltaNet 與逐通道衰減門控",
+        "KDA 與 MLA 以 3:1 混合，兼顧壓縮記憶與全注意力",
+        "MLA 在代理 append-prefill 情境存在記憶體或 FLOPs 代價"
+      ],
+      "subtitle_en": "Kimi K3’s architecture: compressed memory, attention across depth, latent expert routing, and serving performance",
+      "summary_zh": "這篇入門文拆解 Kimi K3 的混合注意力：Kimi Delta Attention 以固定狀態壓縮歷史，與全注意力 MLA 以 3:1 交錯，並用 FlashKDA 讓 prefill 隨序列線性擴展、decode 近乎常數。文章也指出 MLA 雖大幅縮小 KV cache，但在代理工作常見的長快取加長 prefill 情境，兩種運算模式都不理想，實際 serving 效率不能只看 cache 大小。",
+      "tags": [
+        "Kimi K3",
+        "KDA",
+        "MLA",
+        "MoE",
+        "推論架構"
+      ],
+      "title_en": "Kimi K3: The Manos, The Mythos, The Legendos",
+      "title_zh": "Kimi K3：架構解析",
+      "url": "https://newsletter.semianalysis.com/p/kimi-k3-the-manos-the-mythos-the"
+    },
+    {
+      "date": "2026-07-29",
+      "title_en": "The Wild Wild West Of LEGO Datacenters",
+      "subtitle_en": "Everyone Says They're Modular, Do The Vendor Claims Hold Up? Zuck's Tents, AWS's Houdini, 60GW+ Modular Capacity Tracked, Full Vendor Landscape Mapping, Vertiv's 2x Content Uplift Per MW",
+      "authors": [
+        "Nicolas Bontigui",
+        "Eric (Junqi) Wen",
+        "Jeremie Eliahou Ontiveros",
+        "Nigel Chiang",
+        "Reyk Knuhtsen",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/the-wild-wild-west-of-lego-datacenters",
+      "access": "partial",
+      "title_zh": "樂高式資料中心的狂野西部",
+      "summary_zh": "文章把模組化資料中心視為因應技工短缺的建造方式轉變：牆板、機電房甚至整座資料廳在工廠預製後運到現場組裝。作者以自建追蹤資料盤點全球模組化容量與八十多家業者，並由下而上檢驗供應商宣稱的速度與成本，認為模組化確能縮短工期、降低每MW資本支出，但各家「模組化」定義不一，實際效益仍須逐案驗證。",
+      "key_points": [
+        "技工與電工短缺是推動預製與模組化建造的主要壓力",
+        "作者盤點八十多家業者，試圖釐清模組化的不同型態",
+        "由下而上模型顯示工期與每MW成本均有改善空間"
+      ],
+      "key_data": [
+        "追蹤逾61GW模組化容量、1,000多個場址",
+        "模組化可壓縮工期約36%，即7至9個月",
+        "每MW資本支出約低8%"
+      ],
+      "implications_zh": "摘要推論：若工期優勢可複製，資料中心競爭將更重視工廠產能、供應鏈整合與現場技工調度，能提供完整模組方案的設備商可望取得更高每MW價值含量。",
+      "tags": [
+        "資料中心",
+        "模組化建造",
+        "Meta",
+        "AWS",
+        "Vertiv"
+      ]
+    },
+    {
+      "date": "2026-07-25",
+      "title_en": "Can AMD break the CUDA Moat? AMD Advancing AI 2026",
+      "subtitle_en": "Up to 105% Equity Rebate Discounts for OpenAI, Agentic Kernel Generation, Improvement in Software Quality, Unstable Internal Development Clusters, Helios MI455X Production Ramp Hell",
+      "authors": [
+        "Bryan Shan",
+        "Daniel Nishball",
+        "Myron Xie",
+        "Wega Chu",
+        "Ivan Chiam",
+        "Cam Quilici",
+        "Cheang Kang Wen",
+        "Kimbo Chen",
+        "Gerald Wong",
+        "Zane Fong",
+        "Jordan Nanos",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/can-amd-break-the-cuda-moat-amd-advancing",
+      "access": "partial",
+      "title_zh": "AMD 能否打破 CUDA 護城河？",
+      "summary_zh": "作者第三度上調對 AMD 的看法，認為其軟體品質與代理式工程文化已有明顯進步，開源編譯器與核心程式也有利於 AI 代理協助開發，因而有很大機會縮小與 Nvidia 的差距。但前提是解決兩大風險：Helios 機櫃量產爬坡緩慢，以及內部缺乏穩定 GPU 叢集供軟體開發與自動化測試，後者正限制工程與代理工具的產出。",
+      "key_points": [
+        "AMD 軟體與工程文化改善，作者上調其成功機會",
+        "Helios 非無線纜托盤設計，機櫃量產爬坡是主要風險",
+        "內部穩定 GPU 叢集不足，拖慢開發與自動化測試"
+      ],
+      "key_data": [
+        "Anthropic 已宣布部署2GW AMD 晶片",
+        "Meta 與 OpenAI 可獲接近105%的股權回饋折扣",
+        "Helios 每櫃需逾550顆 Broadcom 乙太網路 retimer"
+      ],
+      "implications_zh": "摘要推論：AMD 的瓶頸正從晶片規格轉向系統量產與軟體測試基礎設施；若能補齊穩定叢集並改善 Helios 良率與交付，CUDA 的人力與生態優勢將面臨更實質挑戰。",
+      "tags": [
+        "AMD",
+        "CUDA",
+        "Helios",
+        "MI455X",
+        "AI加速器"
+      ]
+    },
+    {
+      "date": "2026-07-23",
+      "title_en": "Vera Rubin NVL72 vs GB200 NVL72? Inference TCO & Architecture Analysis",
+      "subtitle_en": "Rubin LUT Based Tensor Core, Feynman, Rack Scale, Perf Per MegaWatt, Perf Per Dollar, Software Improvements, Public Rubin Software, PyTorch, vLLM, OpenAI Triton",
+      "authors": [
+        "Alec Ibarra",
+        "Bryan Shan",
+        "Daniel Nishball",
+        "Zane Fong",
+        "Cam Quilici",
+        "Kimbo Chen",
+        "Jordan Nanos",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-vs-gb200-nvl72-inference",
+      "access": "partial",
+      "title_zh": "Vera Rubin NVL72 對決 GB200：推論 TCO 與架構",
+      "summary_zh": "文章以 CoreWeave 工程樣品的早期結果，比較 Vera Rubin NVL72 與不同時期 GB200、GB300 基準在 DeepSeek R1 推論上的每MW與每美元效能，並拆解 Rubin 的微架構與軟體成熟度。作者提醒早期數字尚未獨立驗證，且與2025年舊基準相比會放大差距；隨著軟體最佳化，Rubin 的領先幅度仍可能擴大。",
+      "key_points": [
+        "Rubin 是 Oberon 機櫃架構第二代，強調極端共同設計",
+        "早期工程樣品顯示每MW與每美元效能大幅領先 GB200",
+        "比較基準的年份與軟體版本會顯著影響倍數"
+      ],
+      "key_data": [
+        "DeepSeek R1：每MW效能為 GB200 的5.4倍",
+        "DeepSeek R1：每美元效能為 GB200 的5倍",
+        "CoreWeave 宣稱約150 tok/s/user 時每MW吞吐量達10倍"
+      ],
+      "implications_zh": "摘要推論：若可驗證基準證實早期結果，Rubin 將同時壓低推論單位成本與電力需求，進一步鞏固 Nvidia 機櫃級系統優勢；但量產時程與軟體成熟度仍是關鍵變數。",
+      "tags": [
+        "Nvidia",
+        "Vera Rubin",
+        "GB200",
+        "推論",
+        "TCO"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "title_en": "Meta’s Infrastructure Team Needs A Culture Reset",
+      "subtitle_en": "Meta Infrastructure has become bloated, with middle managers expending resources on over-engineered technology solutions that lose sight of broader organizational needs.",
+      "authors": [
+        "Wayne Ma",
+        "Myron Xie",
+        "Julien Martin-Prin",
+        "Daniel Nishball",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/metas-infrastructure-team-needs-a",
+      "access": "partial",
+      "title_zh": "Meta 基礎設施團隊需要文化重置",
+      "summary_zh": "文章延續對 Meta 超級智慧實驗室的樂觀看法，卻指出支撐它的基礎設施組織已變得臃腫，中階主管傾向推動過度工程化的方案，忽略整體需求。作者把昂貴失誤歸因於組織誘因，包括半年一次、淘汰後段員工的績效制度，並以 Rivos 收購與奇特硬體架構選擇為例，主張基礎設施文化必須重置。",
+      "key_points": [
+        "MSL 前景看好，但基礎設施組織成為弱點",
+        "半年績效週期與淘汰制度扭曲工程誘因",
+        "Rivos 收購與硬體選擇被列為昂貴失誤案例"
+      ],
+      "key_data": [
+        "績效制度每輪淘汰後段10%至15%員工",
+        "Rivos 收購投入逾25億美元"
+      ],
+      "implications_zh": "摘要推論：Meta 即使擁有龐大算力與人才，若基礎設施決策持續受組織政治與短期績效驅動，資本效率仍可能落後競爭對手，文化改革將影響其 AI 投資報酬。",
+      "tags": [
+        "Meta",
+        "基礎設施",
+        "組織文化",
+        "Rivos",
+        "MSL"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "title_en": "The Future of Meta Superintelligence: A 1 Year Progress Update",
+      "subtitle_en": "A top tier RL environment startup spawns out of thin air, the most aggressive compute ramp we've ever seen, 2000km+ scale-across, and some advice for Google DeepMind",
+      "authors": [
+        "Max Kan",
+        "Julien Martin-Prin",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/the-future-of-meta-superintelligence",
+      "access": "partial",
+      "title_zh": "Meta 超級智慧的未來：一年進展更新",
+      "summary_zh": "文章回顧 Llama 4 失利後 Meta 重建 AI 組織的一年，認為前沿模型需要資料、人才與算力三者兼備，而 Meta 是少數三方面都有機會達到世界級的業者，因此最有機會追趕 Anthropic 與 OpenAI。作者同時強調 MSL 仍處早期，現有模型表現不等於已追上領先者，未來半年的進展速度才是觀察重點。",
+      "key_points": [
+        "資料、人才、算力是 Meta 追趕前沿模型的三支柱",
+        "MSL 以高薪招募與快速擴充算力重建組織",
+        "作者看好方向，但強調 MSL 仍在第一步"
+      ],
+      "key_data": [
+        "Scale AI 投資達143億美元",
+        "同時興建5座1GW以上的 Titan 叢集",
+        "Mercor、Surge、Handshake 年化營收均逾10億美元"
+      ],
+      "implications_zh": "摘要推論：Meta 的優勢在於能同時投入人才、資料工廠與超大規模算力；若模型能力跟上硬體擴張，AI 競爭可能形成更穩固的三強格局，並加劇資料與人才價格競爭。",
+      "tags": [
+        "Meta",
+        "MSL",
+        "超級智慧",
+        "RL環境",
+        "算力"
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "title_en": "Anthropic 3Q26 Profit Over $1B: The Anthropic IPO Financials Sneak Peak",
+      "subtitle_en": "Anthropic’s Opportunity is Theirs to Lose",
+      "authors": [
+        "Joey Brookhart",
+        "Crystal Huang",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/anthropic-3q26-profit-over-1b-the",
+      "access": "partial",
+      "title_zh": "Anthropic 2026年第三季獲利逾10億美元：IPO 財務搶先看",
+      "summary_zh": "在 Anthropic 秘密申請 IPO 後，作者以 Tokenomics 模型由下而上拆解其產品、層級與客戶類型，推估公司財務、毛利結構與長期展望，並與 OpenAI 對照。公開預覽主張 Anthropic 已握有難得的獲利與成長機會，文章重點不在模型技術，而在財務品質、定價能力及對 AI 價值鏈的影響。",
+      "key_points": [
+        "以 Tokenomics 模型由下而上推估 Anthropic 財務",
+        "聚焦毛利經濟、與 OpenAI 的對照及長期展望",
+        "作者認為 Anthropic 的機會掌握在自己手中"
+      ],
+      "key_data": [
+        "標題推估2026年第三季獲利逾10億美元",
+        "Anthropic 於6月1日秘密申請 IPO"
+      ],
+      "implications_zh": "摘要推論：若 Anthropic 能在高速成長同時轉盈，將改寫市場對前沿實驗室燒錢模式的評價，並提高 IPO 定價與算力採購的議價能力；實際數字仍待公開申報驗證。",
+      "tags": [
+        "Anthropic",
+        "IPO",
+        "Tokenomics",
+        "AI實驗室",
+        "獲利"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "title_en": "Nvidia GPU Debt Backstop Unleashes the AI Project Trinity: Capital, Offtake and Datacenters",
+      "subtitle_en": "Over 7T AI debt by 2029, There can be no Neoclouds without the Trinity. Nvidia's Backstop Economics Explained. AI Debt Needs Quantified. Nvidia's Objective is to Broaden Compute Access",
+      "authors": [
+        "Daniel Nishball",
+        "Cheang Kang Wen",
+        "Zane Fong",
+        "Reyk Knuhtsen",
+        "Sebastian Orejas",
+        "Jordan Nanos",
+        "Terence Ong",
+        "Dylan Patel",
+        "Hemanth Ajithkumar"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/nvidia-gpu-debt-backstop-unleashes",
+      "access": "partial",
+      "title_zh": "Nvidia GPU 債務托底引爆 AI 專案三位一體",
+      "summary_zh": "文章提出 AI 專案需要資本、承購與資料中心三者同時到位，缺一不可。Nvidia 開始為新雲端業者的 GPU 租賃提供最低收入保證，換取超過托底水準的部分收入分成，藉此讓貸款人更願意融資、擴大算力買家與租期選擇。作者預期 AI 債務將成長為數兆美元的信用市場，成為建置資金主來源。",
+      "key_points": [
+        "資本、承購、資料中心構成 AI 專案三位一體",
+        "Nvidia 以最低收入保證托底新雲端業者租賃",
+        "目標包括擴大買家、租期選擇並教育貸款市場"
+      ],
+      "key_data": [
+        "預估2029年 AI 債務餘額逾7兆美元",
+        "2024至2029年累計 AI 資本支出約11.1兆美元"
+      ],
+      "implications_zh": "摘要推論：Nvidia 的角色正從晶片供應商擴展為信用與需求托底者，可加速新雲端擴張，但也使 GPU 殘值、租賃價格與 Nvidia 自身承諾成為系統性風險觀察點。",
+      "tags": [
+        "Nvidia",
+        "GPU融資",
+        "新雲端",
+        "AI債務",
+        "資料中心"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title_en": "Meta Compute: Everyone Wants To Be A Neocloud",
+      "subtitle_en": "Zuck Takes Plan B? SpaceX 2.0, Bedrock 2.0, MSL Isn't Giving Up, Scaling RecSys by 10x... ClusterMAX ranking coming soon?",
+      "authors": [
+        "Jeremie Eliahou Ontiveros",
+        "Max Kan",
+        "Joey Brookhart"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be",
+      "access": "partial",
+      "title_zh": "Meta 算力：人人都想成為新雲端",
+      "summary_zh": "市場因 Meta 可能出租算力而擔心供給過剩，作者卻認為這是誤讀：Meta 的資料中心與算力採購將加速而非放緩，2027年資本支出可能高得驚人。新增算力有四種高價值用途，包括前沿模型、擴大廣告推薦系統、私有 Claude 實例，以及高溢價的彈性算力交易，因此不需要以產能過剩解釋。",
+      "key_points": [
+        "作者反駁 Meta 算力過剩與採購放緩兩種說法",
+        "四種高價值用途支撐持續擴大採購",
+        "Meta 傳與 Anthropic 談判私有 Claude 實例"
+      ],
+      "key_data": [
+        "2026年上半年已簽約逾5GW雲端與託管容量",
+        "廣告推薦系統複雜度目標擴大逾10倍"
+      ],
+      "implications_zh": "摘要推論：若 Meta 同時是大型算力買家與潛在賣家，新雲端業者的需求與競爭將一起上升；關鍵不在總量過剩，而在算力能否轉化為模型、廣告與外部收入。",
+      "tags": [
+        "Meta",
+        "新雲端",
+        "算力",
+        "RecSys",
+        "Anthropic"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title_en": "EMIB-T Roadmap, Custom HBM, HBM4 Packaging Challenges, Microfluidic Cooling, Photonic Interconnects, and More",
+      "subtitle_en": "ECTC 2026 Roundup, Intel, TSMC, SK Hynix, Samsung, Micron, Marvell, Lightmatter, Microsoft",
+      "authors": [
+        "Afzal Ahmad",
+        "TC",
+        "Gerald Wong",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/ectc2026",
+      "access": "partial",
+      "title_zh": "EMIB-T 路線圖、客製 HBM 與 HBM4 封裝挑戰",
+      "summary_zh": "文章整理 ECTC 2026 最可能影響未來 AI 加速器封裝的技術，包括 Intel EMIB-T 的整合與擴展路線、Marvell 客製 HBM 如何把介面邏輯移出加速器並縮短封裝走線，以及 TSMC 與 Microsoft 的矽內冷卻、Marvell 與 Lightmatter 的封裝內光互連。封裝正成為晶片擴展的主要戰場。",
+      "key_points": [
+        "Intel EMIB-T 朝更密凸點、更大封裝與橋上功能演進",
+        "客製 HBM 可縮短走線並改變加速器面積配置",
+        "微流體冷卻與光互連進入封裝層級競爭"
+      ],
+      "key_data": [
+        "EMIB-T 已在2倍光罩矽面積封裝驗證36/35µm凸點間距",
+        "橋上電容密度達500 nF/mm²",
+        "客製介面使中介層通道由6.5mm縮短至1.5mm"
+      ],
+      "implications_zh": "摘要推論：當封裝尺寸、HBM 介面與散熱同時成為瓶頸，Intel、台積電與記憶體廠的封裝路線將直接影響加速器成本與供應，客製 HBM 也可能重分配價值。",
+      "tags": [
+        "ECTC 2026",
+        "EMIB-T",
+        "HBM4",
+        "先進封裝",
+        "光互連"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "title_en": "TokenBudgeting: Our Conversations with Enterprises on Token Spend",
+      "subtitle_en": "Was Widespread TokenMaxxing Ever Really Here?",
+      "authors": [
+        "Crystal Huang",
+        "Joey Brookhart",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/tokenbudgeting-our-conversations",
+      "access": "partial",
+      "title_zh": "Token 預算化：企業如何管理 AI 用量支出",
+      "summary_zh": "SemiAnalysis 訪談五十多家企業後認為，Meta、Uber 等「tokenmaxxing」失控案例多源於誘因與配額設計不良，並非普遍現象。企業現已普遍設立預算，但金額差距極大，也會降級預設模型、關閉高價方案來控管成本。作者判斷，下半年企業 AI 預算並無明顯崩落風險，程式開發仍是 API 成長主引擎。",
+      "key_points": [
+        "失控用量多是誘因與配額問題，而非企業普遍浪費",
+        "預算已成常態，但金額與管理方式尚無共識",
+        "程式開發占主要 token 支出，支撐 API 持續成長"
+      ],
+      "key_data": [
+        "訪談 50 多家企業客戶",
+        "Uber 設每名員工每月 1,500 美元上限",
+        "程式開發估計占 OpenAI 與 Anthropic 合計 ARR 逾 70%"
+      ],
+      "implications_zh": "摘要推論：企業支出由無上限試用轉向預算治理，模型實驗室需證明每單位 token 的生產力；能兼顧速度、品質與成本的方案較能守住企業預算。",
+      "tags": [
+        "Tokenomics",
+        "企業AI",
+        "Anthropic",
+        "OpenAI",
+        "程式助理"
+      ]
+    },
+    {
+      "date": "2026-06-25",
+      "title_en": "US Grid Constraints: Towards 40GW+ of Behind-The-Meter Datacenter by 2028?",
+      "subtitle_en": "Why the Grid Can't Keep Up, and Why that Drives Behind-The-Meter 50%+ of DCs/Year By 2028",
+      "authors": [
+        "Jeremie Eliahou Ontiveros",
+        "Sebastian Orejas",
+        "Ellie Holbrook",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw",
+      "access": "partial",
+      "title_zh": "美國電網吃緊：表後供電將撐起資料中心擴張",
+      "summary_zh": "文章指出美國資料中心新增需求遠快於電網有效容量擴充，併網排隊與已簽約容量也不等於能如期供電。燃氣新增有限，太陽能與儲能名目容量高但有效容量貢獻較低，因此自備電源的表後方案將成為主流。作者預期 2028 年起過半新資料中心由表後供電，設備市場快速放大。",
+      "key_points": [
+        "電網有效容量增速落後資料中心需求",
+        "併網研究與協議容量高估實際可交付電力",
+        "表後供電由備援選項轉為主要擴張路徑"
+      ],
+      "key_data": [
+        "美國資料中心新增量估由 2026 年 21GW 增至 2030 年 84GW",
+        "表後設備市場規模估 2029 年跨越每年 50GW",
+        "每年淨新增有效容量約 15GW"
+      ],
+      "implications_zh": "摘要推論：電力設備、燃氣機組、儲能與現場整合能力將成為 AI 基礎設施瓶頸的受益環節；只看併網公告容易高估資料中心實際上線速度。",
+      "tags": [
+        "資料中心",
+        "電力",
+        "表後供電",
+        "美國電網"
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "title_en": "China’s CXMT Is Set to Challenge DRAM Incumbents",
+      "subtitle_en": "CXMT IPO, SK Hynix, Micron, Samsung Competition, Process Node Deficit, China HBM, Wafer Adds, Memory LTAs",
+      "authors": [
+        "Ray Wang",
+        "Myron Xie",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/chinas-cxmt-is-set-to-challenge-dram",
+      "access": "partial",
+      "title_zh": "長鑫存儲挑戰 DRAM 巨頭：獲利主要靠景氣",
+      "summary_zh": "長鑫存儲憑藉專利與人才基礎、合肥國資長期耐心，成長為全球第四大 DRAM 業者並準備上市。公開預覽顯示其營收與獲利在記憶體漲價周期中暴增，但出貨量增幅遠小於售價漲幅，顯示盈餘品質高度受景氣驅動。市占率雖可望提升，技術與成本競爭力仍需在下行周期驗證。",
+      "key_points": [
+        "國資耐心與人才、專利基礎支撐長鑫崛起",
+        "2026 年初獲利暴增主要來自 DRAM 漲價",
+        "市占提升不等於已具備跨周期成本優勢"
+      ],
+      "key_data": [
+        "2025 年營收約 86 億美元、淨利約 10 億美元",
+        "2026 年第一季營收約 73 億美元",
+        "位元出貨市占估由 2025 年 9% 升至 2027 年 12%"
+      ],
+      "implications_zh": "摘要推論：長鑫上市將提高中國 DRAM 供給與資本能見度，但投資評價應區分周期性暴利與結構性競爭力，並留意價格反轉時的獲利彈性。",
+      "tags": [
+        "CXMT",
+        "DRAM",
+        "中國半導體",
+        "記憶體"
+      ]
+    },
+    {
+      "date": "2026-06-18",
+      "title_en": "Stop Saying Half of 2026 US Datacenter Capacity Is Canceled",
+      "subtitle_en": "Don't Believe The Vibecoded Estimates, Go Through Every Individual Filing Instead",
+      "authors": [
+        "Reyk Knuhtsen",
+        "Maya Barkin",
+        "Jeremie Eliahou Ontiveros",
+        "Ellie Holbrook",
+        "Nicolas Bontigui",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter",
+      "access": "partial",
+      "title_zh": "別再說 2026 年美國資料中心一半被取消",
+      "summary_zh": "文章反駁「2026 年美國資料中心容量一半延遲或取消」的說法，認為問題出在把投機性公告專案當成確定上線容量，分母被嚴重灌水。其追蹤模型顯示大型雲端業者自建與託管容量預測半年來僅小幅修正。個別專案確實延遲，但不足以推論整體建置崩塌。公開預覽的重點在於辨識趨勢，而非完整結論。",
+      "key_points": [
+        "取消率敘事源於分母混入投機性公告",
+        "主要業者 2026 年容量預測僅小幅下修",
+        "真實延遲存在，但屬個案而非全面崩塌"
+      ],
+      "key_data": [
+        "超大規模業者自建預測半年約修正 1%",
+        "託管容量預測修正低於 5%"
+      ],
+      "implications_zh": "摘要推論：評估 AI 資料中心供給應看施工、電力與設備證據，而非公告總量；錯誤分母會同時扭曲供需、電力與設備需求判斷。後續仍需以實際數據驗證。",
+      "tags": [
+        "資料中心",
+        "AI基礎設施",
+        "容量預測",
+        "美國"
+      ]
+    },
+    {
+      "date": "2026-06-16",
+      "title_en": "RL Systems Mind the Gap: Matching Trainer and Generator Throughput",
+      "subtitle_en": "RL Training Infrastructure, GRPO, PipelineRL, Async RL, Policy Staleness, RL Sandbox Infra, CPU Requirements, TCO Analysis, Thinking Machines Tinker",
+      "authors": [
+        "Kimbo Chen",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/rl-systems-mind-the-gap-matching",
+      "access": "partial",
+      "title_zh": "RL 系統的關鍵：讓生成與訓練吞吐量對齊",
+      "summary_zh": "強化學習後訓練是程式代理能力提升的重要來源，但系統效率不只取決於 GPU 數量。文章強調生成 rollout 的產出速度必須與 trainer 消耗速度匹配，否則同步等待會浪費算力；非同步方法雖能提高利用率，卻帶來政策過時問題。沙盒延遲、獎勵分布與 KV cache 等因素也會改變有效吞吐。",
+      "key_points": [
+        "RL 效率核心是 generator 與 trainer 速率匹配",
+        "非同步訓練提高利用率但引入政策過時",
+        "沙盒、獎勵與快取設計共同決定有效吞吐"
+      ],
+      "key_data": [
+        "六大程式助理合計 ARR 逾 300 億美元",
+        "Claude Opus 4.8 SWE-bench Pro 69.2%"
+      ],
+      "implications_zh": "摘要推論：後訓練競爭將由模型架構擴展到排程、沙盒與 CPU 基礎設施，能降低每單位有效 rollout 成本者可更快迭代代理能力。",
+      "tags": [
+        "強化學習",
+        "後訓練",
+        "程式助理",
+        "AI基礎設施"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "title_en": "Is SMIC N+3’s Metal Pitch Smaller than Intel 18A’s?",
+      "subtitle_en": "SMIC N+3 Node Deep Dive vs TSMC N6, TechInsights Private Equity Sale, SemiAnalysis Teardown Engineering & Evaluation Lab, HiSilicon Kirin 9030, Process Technology, Patterning, Cell Architecture",
+      "authors": [
+        "Afzal Ahmad",
+        "Andrew Wagner"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/steel-smic-n3-teardown",
+      "access": "partial",
+      "title_zh": "中芯 N+3 金屬間距更小，不代表製程全面領先",
+      "summary_zh": "拆解顯示華為麒麟 9030 採用的中芯 N+3，最小金屬間距比 Intel 18A 更緊，並以多重曝光與設計協同最佳化達到接近台積電 N6 的密度。但這種作法付出複雜度、效率、良率控制與成本代價，實際效能仍落後當代旗艦。出口管制未阻止進展，卻迫使中國走更昂貴的路徑。",
+      "key_points": [
+        "N+3 單項金屬間距領先 Intel 18A",
+        "密度靠 DUV 多重曝光與 DTCO 換取",
+        "效能、效率與成本仍是主要落差"
+      ],
+      "key_data": [
+        "N+3 最小金屬間距 32.5nm",
+        "Intel 18A 對照值 36nm"
+      ],
+      "implications_zh": "摘要推論：中國先進製程的投資判斷不能只看節點名稱或單一尺寸；製造成本、良率與能效決定其能否擴大到高階 AI 晶片。後續仍需以實際數據驗證。",
+      "tags": [
+        "SMIC",
+        "華為",
+        "Intel 18A",
+        "半導體製程"
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "title_en": "Intel Should Raise Capital",
+      "subtitle_en": "Intel's woes are behind them. The heavy spending is ahead of them. Why an equity issuance in a hot equity market could make Intel so much better sooner.",
+      "authors": [
+        "Doug",
+        "Sravan Kundojjala",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/intel-should-raise-capital",
+      "access": "partial",
+      "title_zh": "Intel 應趁股價強勢增資，而非買回股票",
+      "summary_zh": "文章認為 Intel 營運與治理已改善，並取得政府與策略投資人資金，但晶圓廠與大型專案的資本支出才正要開始。與其買回股票，不如趁市場熱絡發行新股，以有限稀釋換取大幅降低財務風險的資金。作者主張充足資本能讓 Intel 更快投資製程與產能，而非被債務束縛。",
+      "key_points": [
+        "轉型初步見效，但重資本支出尚在前方",
+        "趁高估值增資的稀釋成本相對有限",
+        "資本充足有助製程、產能與專案執行"
+      ],
+      "key_data": [
+        "先前已籌得約 200 億美元",
+        "債務約 450 億美元，含橋樑融資約 515 億美元",
+        "稀釋 4–5% 估可籌約 250 億美元"
+      ],
+      "implications_zh": "摘要推論：Intel 的關鍵不只是技術路線，而是能否以低成本資本支撐多年投資；增資雖稀釋股東，卻可能降低財務尾部風險。後續仍需以實際數據驗證。",
+      "tags": [
+        "Intel",
+        "資本支出",
+        "晶圓代工",
+        "融資"
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "title_en": "DeepSeekV4 1.6T Day 0 to Day 43 Performance Over Time - Huawei, GB300 NVL72, MI355X, B200",
+      "subtitle_en": "Day 0 Inference Performance, InferenceX, 100x performance improvement in 26 Days, Cost per Million Tokens, Huawei 950DT Inference Trace Analysis",
+      "authors": [
+        "Bryan Shan",
+        "Cam Quilici",
+        "Kimbo Chen",
+        "Alec Ibarra",
+        "Dylan Patel",
+        "Daniel Nishball",
+        "Cheang Kang Wen"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/deepseekv4-16t-day-0-to-day-43-performance",
+      "access": "partial",
+      "title_zh": "DeepSeek V4 上線 43 天：推論效能如何快速改善",
+      "summary_zh": "文章追蹤 DeepSeek V4 發布後在 Nvidia、AMD 與華為硬體上的推論表現，指出首日可用性高度取決於開源引擎成熟度。CUDA 上的 vLLM、SGLang 很快可用，AMD ROCm 初期幾乎不可部署，但數週內靠原生 kernel 與 FP4 支援大幅改善。結論是軟體生態決定新模型能否即時轉化為可銷售算力。",
+      "key_points": [
+        "開源推論引擎是新模型首日支援的主力",
+        "AMD 初期落後，但軟體優化帶來逾百倍改善",
+        "TensorRT-LLM 的小錯誤曾造成隱藏的正確性風險"
+      ],
+      "key_data": [
+        "AMD MI355X 效能至第 26 天改善逾 100 倍",
+        "MI355X 首日僅約每位使用者每秒 1–2 token"
+      ],
+      "implications_zh": "摘要推論：加速器競爭不只看峰值算力，首日軟體支援與持續優化速度直接影響雲端業者收入；開源生態已成 Nvidia 護城河的重要部分。",
+      "tags": [
+        "DeepSeek",
+        "推論",
+        "AMD",
+        "Nvidia",
+        "華為"
+      ]
+    },
+    {
+      "date": "2026-06-08",
+      "title_en": "Unitree's Impossible Trajectory Is Still Overlooked",
+      "subtitle_en": "The Fastest Iteration Cycle In Next-Gen Robotics Should See Unprecedented Acceleration",
+      "authors": [
+        "Reyk Knuhtsen",
+        "Niko Ciminelli",
+        "Jacob Rintamaki",
+        "Robert Ghilduta",
+        "Joe Ryu",
+        "Jeremie Eliahou Ontiveros",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/chinas-unitree-will-dominate-global",
+      "access": "partial",
+      "title_zh": "宇樹的驚人軌跡仍被低估",
+      "summary_zh": "宇樹由四足機器人擴展到人形機器人，靠自製關鍵致動器、快速迭代與降價，逐步把產品推向研究、愛好者與實際勞動場景。文章以比亞迪與大疆路徑類比，認為掌握瓶頸零件並藉生態擴大市場，是其優勢。當部署成本低於人力時，人形機器人可能由展示品轉為經濟工具。",
+      "key_points": [
+        "自製致動器掌握人形機器人成本瓶頸",
+        "快速降價與迭代擴大研究及勞動部署",
+        "商業化關鍵是總部署成本能否低於人力"
+      ],
+      "key_data": [
+        "G1 價格由 5 萬美元以上降至約 2.73 萬美元",
+        "致動器占人形機器人物料成本約 50–70%",
+        "估計逾 250 台已部署於勞動場景"
+      ],
+      "implications_zh": "摘要推論：機器人競爭可能重演中國電動車與無人機的成本曲線，零組件整合與量產速度比單一 AI 展示更能決定市場份額。後續仍需以實際數據驗證。",
+      "tags": [
+        "Unitree",
+        "人形機器人",
+        "中國科技",
+        "致動器"
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "title_en": "To Boldly Go: The Case for Space Datacenters",
+      "subtitle_en": "Space DC Total Cost of Ownership Explained. Unpacking constraints from Terrestrial DCs and Chip Production.",
+      "authors": [
+        "Daniel Nishball",
+        "Pranav Myana",
+        "Ellie Holbrook"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/to-boldly-go-the-case-for-space-datacenters",
+      "access": "partial",
+      "title_zh": "太空資料中心：現在昂貴，長期才可能平價",
+      "summary_zh": "文章建立太空資料中心成本模型，認為軌道運算目前比地面貴數倍，發射、散熱、太陽能、可靠度與維修都是障礙。即使假設發射成本大降，成本平價也要到約 2040 年；若地面容量受限且晶片供給擴大，2030 年代初差距才可能縮小。太空方案是長期選項，不是近期電力解方。",
+      "key_points": [
+        "軌道運算現階段成本顯著高於地面",
+        "發射降價不足以單獨解決散熱與維修問題",
+        "晶片供給仍是太空與地面共同瓶頸"
+      ],
+      "key_data": [
+        "2026 年太空成本估逾地面 4 倍",
+        "GPU 小時總成本估 8.64 美元對地面 2.37 美元",
+        "基準情境約 2040 年達成本平價"
+      ],
+      "implications_zh": "摘要推論：太空資料中心更像長期期權而非近期 AI 電力解方，投資應關注發射、散熱與在軌維修的實際里程碑，而非概念敘事。後續仍需以實際數據驗證。",
+      "tags": [
+        "太空資料中心",
+        "AI基礎設施",
+        "SpaceX",
+        "電力"
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "title_en": "AI Dark Output: The Visible Cost of Invisible Output",
+      "subtitle_en": "Why AI's increasing output is going to be one of the hardest economic measurement problems in history. AI \"Dark Output\" could end up being the majority of economic activity, but a challenge to measure",
+      "authors": [
+        "Malcolm Spittler",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/ai-dark-output-the-visible-cost-of",
+      "access": "free",
+      "title_zh": "AI 暗產出：看不見的產出也有真實成本",
+      "summary_zh": "文章提出 AI 已創造真實經濟價值，但許多成果在 GDP、價格與勞動統計中難以顯現。暗產出包括以更低成本取代既有服務，以及過去太貴而未被執行的新任務；服務業會計甚至可能把效率提升記成收入下降。作者認為目前證據較支持增強人類，而非全面取代。公開預覽的重點在於辨識趨勢，而非完整結論。",
+      "key_points": [
+        "AI 價值可能先出現，統計測量卻落後",
+        "暗產出分取代型與新增型兩類",
+        "現階段證據較偏向增強而非全面取代"
+      ],
+      "key_data": [
+        "約 1.5 兆美元任務可能被 AI 大幅增強或自動化",
+        "2026 年 3 月 Anthropic 數據中 37% token 用於電腦與數學"
+      ],
+      "implications_zh": "摘要推論：若 AI 生產力被統計低估，政策與投資人可能誤判通膨、勞動需求與企業獲利；需同時觀察價格、用量與任務完成量。後續仍需以實際數據驗證。",
+      "tags": [
+        "AI經濟學",
+        "生產力",
+        "GDP",
+        "勞動市場"
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "title_en": "Finding Miscompiles for Fun, Not Profit",
+      "subtitle_en": "Or: You don’t need access to Claude Mythos to spend $10,000 in an afternoon.",
+      "authors": [
+        "Justin Lebar"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/finding-miscompiles-for-fun-not-profit",
+      "access": "partial",
+      "title_zh": "用 AI 代理找編譯器錯誤：昂貴但可行",
+      "summary_zh": "作者以 AI 代理與模糊測試檢查 LLVM 與 Nvidia ptxas，短時間找出大量誤編譯案例，顯示過去需要專家長時間投入的低階軟體審查，現在可由大量 token 換取。問題是成本高、誤報與嚴重程度不一，仍需人類篩選。這也凸顯能負擔算力者與不能者之間的生產力差距。",
+      "key_points": [
+        "AI 代理能快速擴大低階編譯器審查範圍",
+        "找到的缺陷數量多，但嚴重程度差異大",
+        "高 token 成本使能力差距轉化為預算差距"
+      ],
+      "key_data": [
+        "三天找到 40 個 ptxas 誤編譯程式",
+        "數小時代理支出逾 1 萬美元"
+      ],
+      "implications_zh": "摘要推論：AI 程式審查可能成為軟體品質與資安的新生產函數，價值取決於缺陷嚴重度與驗證成本，而非單純發現數量。後續仍需以實際數據驗證。",
+      "tags": [
+        "AI代理",
+        "編譯器",
+        "LLVM",
+        "Nvidia",
+        "軟體品質"
+      ]
+    },
+    {
+      "date": "2026-05-27",
+      "title_en": "Anthropic Growth and Bedrock Mix Drive AWS Margins Higher While Peers Lag",
+      "subtitle_en": "Amazon’s Bedrock Mix and Anthropic Deal Terms Combine to Show Greater Operating Leverage",
+      "authors": [
+        "Jeremie Eliahou Ontiveros",
+        "Joey Brookhart",
+        "Crystal Huang",
+        "Dylan Patel"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/anthropic-growth-and-bedrock-mix",
+      "access": "partial",
+      "title_zh": "Anthropic 與 Bedrock 組合推升 AWS 利潤率",
+      "summary_zh": "文章認為 AWS 利潤率改善不只來自規模，而是 Bedrock 第三方模型 API 的收入組合，尤其 Anthropic Claude 用量快速成長。相較單純出租 GPU 基礎設施，token 服務與合作條款帶來更高營運槓桿。即使 AWS 的 AI 收入占比低於同業，組合品質可能更佳。",
+      "key_points": [
+        "Bedrock 占比上升改善 AWS 收入組合",
+        "Anthropic 是 Bedrock 成長的主要驅動力",
+        "AI 收入品質比占比更能解釋利潤率"
+      ],
+      "key_data": [
+        "AWS EBIT 利潤率季增 213 個基點",
+        "Bedrock 占 AWS AI 收入由 9% 升至 37%",
+        "Anthropic ARR 增至約 300 億美元"
+      ],
+      "implications_zh": "摘要推論：雲端業者競爭應同時看 AI 收入占比與毛利結構，模型合作條款可能比自有算力規模更影響短期獲利。後續仍需以實際數據驗證。",
+      "tags": [
+        "AWS",
+        "Anthropic",
+        "Bedrock",
+        "雲端運算"
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "title_en": "Inside the 800VDC Revolution – Part 1",
+      "subtitle_en": "Four-Phase 800VDC Transition, Power Rack Economics, SST, Equipment Content/MW Build, Supplier Implications",
+      "authors": [
+        "Nicolas Bontigui",
+        "Jeremie Eliahou Ontiveros",
+        "K. Wang"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/inside-the-800vdc-revolution-part",
+      "access": "partial",
+      "title_zh": "800VDC 革命（上）：資料中心供電架構重寫",
+      "summary_zh": "隨著機櫃功率邁向數百 kW，傳統低壓配電的銅材、電流與轉換損失逐漸不可承受。文章把 800VDC 轉型分為四階段：先以列級電源櫃改造既有機房，再走向全設施直流配電與固態變壓器。轉型不只是效率升級，也會重新分配 UPS、配電與電源設備的價值。",
+      "key_points": [
+        "高密度機櫃使低壓配電的銅材與電流失控",
+        "800VDC 分四階段由電源櫃走向全設施配電",
+        "設備價值將在供應商之間重新分配"
+      ],
+      "key_data": [
+        "800VDC 可降低設施用電約 5%",
+        "1GW IT 負載可省逾 50MW",
+        "800VDC 容量估 2030 年達約 39GW"
+      ],
+      "implications_zh": "摘要推論：電源架構轉型將創造新設備品類並淘汰部分舊環節，投資重點是誰掌握電源櫃、固態變壓器與系統整合，而非只看總電力需求。",
+      "tags": [
+        "800VDC",
+        "資料中心",
+        "電力設備",
+        "固態變壓器"
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "title_en": "EDA Market Primer - Market Dynamics, Cadence, Synopsys, Siemens, China EDA Rise",
+      "subtitle_en": "EDA Market size, Share, Business Models, Drivers, Changing Customer Base, Competitive Dynamics Across Synopsys, Cadence, and Siemens, China EDA, IP, Hardware, CoT, Lock-In Economics, Disruptive Forces",
+      "authors": [
+        "Gerald Wong",
+        "Dylan Patel",
+        "Sravan Kundojjala"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/eda-market-primer",
+      "access": "partial",
+      "title_zh": "EDA 市場入門：高黏著的寡占生意",
+      "summary_zh": "文章解析 Synopsys、Cadence 與 Siemens EDA 主導的晶片設計軟體市場。EDA 收入規模不大，卻因流程綁定、驗證複雜度與高續約率形成強護城河，成長也快於半導體研發支出。系統公司自研晶片擴大客戶基礎，中國 EDA 則在出口管制與本土需求下崛起。",
+      "key_points": [
+        "三大業者掌握逾八成 EDA 市場",
+        "驗證複雜度與流程綁定形成高續約率",
+        "系統公司與中國本土需求擴大市場"
+      ],
+      "key_data": [
+        "三大業者合計市占逾 85%",
+        "EDA 加 IP 市場約 180 億美元",
+        "EDA 成長率估約 13% CAGR"
+      ],
+      "implications_zh": "摘要推論：EDA 是 AI 晶片複雜度上升的直接受益者，評價重點在續約、價格調整與 IP 附加銷售，而非單看半導體景氣。",
+      "tags": [
+        "EDA",
+        "Cadence",
+        "Synopsys",
+        "Siemens",
+        "晶片設計"
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "title_en": "Cerebras — Faster Tokens Please",
+      "subtitle_en": "OpenAI and AWS Partnerships, Tokenomics Explainer, Architecture Deep Dive, Datacenter Ramp, Technical Roadmap",
+      "authors": [
+        "Myron Xie",
+        "Jordan Nanos",
+        "Max Kan"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/cerebras-faster-tokens-please",
+      "access": "partial",
+      "title_zh": "Cerebras：市場開始願意為更快 token 付費",
+      "summary_zh": "文章認為 Cerebras 的晶圓級 SRAM 架構過去因容量與網路限制被低估，但使用者已證明願意為更高互動速度付費，OpenAI 大型算力合作因此改變公司前景。WSE-3 具極高記憶體頻寬，卻受 SRAM 容量與對外 I/O 限制。速度優勢能否轉為可擴張生意，取決於交付與單位經濟。",
+      "key_points": [
+        "快速 token 已成為可收費的產品層級",
+        "晶圓級 SRAM 帶來極高頻寬與低延遲",
+        "容量與網路 I/O 仍是架構主要限制"
+      ],
+      "key_data": [
+        "OpenAI 合作規模 750MW",
+        "WSE-3 具 44GB SRAM",
+        "SRAM 頻寬約 21PB/s"
+      ],
+      "implications_zh": "摘要推論：推論市場將分層定價，速度專用硬體有機會取得溢價；但大型客戶交付、產能與毛利仍是 Cerebras 估值的核心風險。",
+      "tags": [
+        "Cerebras",
+        "推論",
+        "SRAM",
+        "OpenAI",
+        "AI晶片"
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "title_en": "The EDA Primer: From RTL to Silicon",
+      "subtitle_en": "Laying the Groundwork of the Current Chip Design Paradigm",
+      "authors": [
+        "Gerald Wong",
+        "Dylan Patel",
+        "Sravan Kundojjala"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/the-eda-primer-from-rtl-to-silicon",
+      "access": "partial",
+      "title_zh": "EDA 入門：從 RTL 到矽晶片的設計流程",
+      "summary_zh": "文章說明現代晶片如何由 RTL 描述經合成、布局、驗證走向製造，並指出複雜度成長遠快於設計生產力。驗證占專案工作的大部分，人力老化與時程壓縮進一步放大瓶頸。EDA 工具因此不只是軟體，而是決定先進晶片能否準時上市的關鍵基礎設施。公開預覽的重點在於辨識趨勢，而非完整結論。",
+      "key_points": [
+        "晶片複雜度成長快於設計生產力",
+        "驗證是設計流程最大工作量來源",
+        "EDA 決定先進晶片上市速度與風險"
+      ],
+      "key_data": [
+        "驗證可占專案工作約 70%",
+        "晶片複雜度年增約 50%，生產力年增約 20%",
+        "美國半導體人力逾三分之一超過 55 歲"
+      ],
+      "implications_zh": "摘要推論：AI 加速器越複雜，EDA、IP 與驗證硬體的戰略價值越高；設計流程瓶頸也可能限制新進晶片公司的迭代速度。後續仍需以實際數據驗證。",
+      "tags": [
+        "EDA",
+        "晶片設計",
+        "驗證",
+        "半導體"
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "title_en": "AI Value Capture - The Shift To Model Labs",
+      "subtitle_en": "Vera Rubin VR NVL72: V for Value - Rubin delivers a step jump in performance per TCO. ROI accruing to users, Neoclouds, Hyperscalers, AI Labs, Memory Vendors or GPU Manufacturers?",
+      "authors": [
+        "Daniel Nishball",
+        "Dylan Patel",
+        "Cheang Kang Wen",
+        "Crystal Huang",
+        "Max Kan",
+        "Ray Wang",
+        "Myron Xie",
+        "Zane Fong",
+        "Clara Ee"
+      ],
+      "url": "https://newsletter.semianalysis.com/p/ai-value-capture-the-shift-to-model",
+      "access": "partial",
+      "title_zh": "AI 價值捕獲轉向模型實驗室",
+      "summary_zh": "文章認為代理式 AI 使 token 價值上升、生產成本下降，利潤池正由基礎設施供應商轉向模型實驗室。Anthropic 收入與推論毛利快速改善，顯示定價權不只在 GPU 與晶圓廠。Nvidia、台積電雖掌握瓶頸，卻未完全重新定價，記憶體與雲端業者也分得價值。",
+      "key_points": [
+        "代理需求提高 token 的經濟價值",
+        "模型實驗室收入與推論毛利同步改善",
+        "瓶頸供應商尚未完全捕獲新增價值"
+      ],
+      "key_data": [
+        "Anthropic ARR 由約 90 億增至逾 440 億美元",
+        "推論毛利率由 38% 升至逾 70%",
+        "記憶體價格一年上漲約 6 倍"
+      ],
+      "implications_zh": "摘要推論：AI 投資需追蹤利潤池移動，而非假設硬體永遠拿走最多價值；模型定價、推論效率與供應瓶頸共同決定分配。後續仍需以實際數據驗證。",
+      "tags": [
+        "AI價值鏈",
+        "Anthropic",
+        "Nvidia",
+        "台積電",
+        "Tokenomics"
+      ]
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Max Kan",
+        "Jordan Nanos",
+        "Samuel Kruse",
+        "Crystal Huang",
+        "Sam Harshe",
+        "Dylan Patel",
+        "Doug"
+      ],
+      "date": "2026-04-24",
+      "implications_zh": "摘要推論：模型競爭將更看重任務完成成本與代理框架效率，能降低 token 消耗、提高工具呼叫品質的實驗室與推論供應商，議價力可能高於只拚 benchmark 者。",
+      "key_data": [
+        "GPT-5.5 API 價格為每百萬輸入 token 5 美元、輸出 token 30 美元",
+        "Opus 4.7 新 tokenizer 估計最多增加約 35% token 用量",
+        "DeepSeek-V4-Pro 為 1.6T 總參數、49B 啟用參數，上下文擴至 1M token"
+      ],
+      "key_points": [
+        "GPT-5.5 在部分程式任務明顯變強，並被納入作者日常工作流程",
+        "Opus 4.7 的 tokenizer 可能增加 token 用量，實際價格效應需一併計算",
+        "DeepSeek V4 強化長上下文與開源生態，但能力仍落後封閉前沿模型"
+      ],
+      "subtitle_en": "Hands On With GPT 5.5, Opus 4.7, DeepSeek V4, Why Benchmarks Are Bad, and Who’s Going To Win",
+      "summary_zh": "文章比較 GPT-5.5、Claude Opus 4.7 與 DeepSeek V4 等新模型，認為 OpenAI 已重返程式任務前沿，但領先並非全面壓倒；Opus 4.7 只是小幅進步，DeepSeek V4 則以開源與低成本逼近前沿。作者強調公開 benchmark 受題目選擇與測試框架影響，真正應看完成同一任務所需的總 token、速度與成功率，而非單一分數或每 token 標價。",
+      "tags": [
+        "AI模型",
+        "程式助理",
+        "Anthropic",
+        "OpenAI",
+        "DeepSeek"
+      ],
+      "title_en": "The Coding Assistant Breakdown: More Tokens Please",
+      "title_zh": "程式助理大盤點：競爭從每 token 價格轉向每任務成本",
+      "url": "https://newsletter.semianalysis.com/p/the-coding-assistant-breakdown-more"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Jordan Nanos",
+        "Bryan Shan",
+        "Cheang Kang Wen"
+      ],
+      "date": "2026-04-20",
+      "implications_zh": "摘要推論：GPU 雲競爭將從標價轉向可用產出與服務品質，能證明低故障率、快速修復與成熟支援的供應商較有能力維持溢價，值得持續追蹤後續驗證。",
+      "key_data": [
+        "同 GPU 價格下，金級供應商大型訓練 TCO 約比銀級低 5–15%",
+        "容錯推論工作負載的等級 TCO 差距接近零",
+        "研究基礎包括測試 80 多家 neocloud 與訪談 150 多名客戶"
+      ],
+      "key_points": [
+        "TCO 應拆成 GPU、儲存、網路、控制平面、支援與三類隱性成本",
+        "故障、重啟與 checkpoint 損失會隨叢集與工作規模放大",
+        "ClusterMAX 等級差異主要反映可靠性、網路、儲存與支援品質"
+      ],
+      "subtitle_en": "Calculating Cluster TCO, The Real Impact of Downtime, The Grand Unifying Theory Of Goodput, and a ClusterMAX 2.1 Update",
+      "summary_zh": "文章提出 GPU 叢集總持有成本框架，指出每 GPU 小時租金只是帳面成本，儲存、網路、控制平面、支援、安裝調校、除錯與故障造成的有效產出損失都會改變排名。大型訓練工作對中斷特別敏感，因此高品質供應商即使租金不低，整體成本仍可能更低；容錯性高的單節點推論則較不受供應商品質差距影響。",
+      "tags": [
+        "GPU雲",
+        "TCO",
+        "ClusterMAX",
+        "AI基礎設施"
+      ],
+      "title_en": "How Much Do GPU Clusters Really Cost?",
+      "title_zh": "GPU 叢集真正成本：便宜租金可能被停機與除錯吃掉",
+      "url": "https://newsletter.semianalysis.com/p/how-much-do-gpu-clusters-really-cost"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Gerald Wong",
+        "SemiAnalysis"
+      ],
+      "date": "2026-04-15",
+      "implications_zh": "摘要推論：HBM 競爭將同時比效能、良率與成本，三星若改善量產穩定度可挑戰 SK 海力士；CPO 與封裝供應鏈的重要性也會上升。",
+      "key_data": [
+        "三星展示 36GB、12 層 HBM4，頻寬 3.3 TB/s",
+        "HBM4 每 pin 速度最高達 13 Gb/s，高於 JEDEC 標準 6.4 Gb/s",
+        "三星 1c 製程 2025 年前端良率約 50%，其後逐步改善"
+      ],
+      "key_points": [
+        "三星是三大記憶體廠中唯一發表 HBM4 技術論文者",
+        "邏輯 base die 提升速度與測試能力，但製程成本高於同業方案",
+        "CPO、UCIe-S 與先進封裝成為 AI 系統擴展的重要拼圖"
+      ],
+      "subtitle_en": "ISSCC 2026 Round-Up",
+      "summary_zh": "文章整理 ISSCC 2026 與 AI 直接相關的電路與整合技術，涵蓋 HBM4、LPDDR6、GDDR7、NAND、共封裝光學、晶粒間介面與處理器。公開內容特別指出三星 HBM4 以先進邏輯製程做 base die，效能追近甚至超越同業，但成本與 1c 製程良率仍是毛利風險；會議焦點已從單一電路創新轉向能否量產與整合。",
+      "tags": [
+        "ISSCC",
+        "HBM4",
+        "CPO",
+        "先進封裝",
+        "記憶體"
+      ],
+      "title_en": "ISSCC 2026: NVIDIA & Broadcom CPO, HBM4 & LPDDR6, TSMC Active LSI, Logic-Based SRAM, UCIe-S and More",
+      "title_zh": "ISSCC 2026：HBM4、CPO 與先進封裝走向量產競賽",
+      "url": "https://newsletter.semianalysis.com/p/isscc-2026-nvidia-and-broadcom-cpo"
+    },
+    {
+      "access": "free",
+      "authors": [
+        "Daniel Nishball",
+        "Jordan Nanos",
+        "Cheang Kang Wen"
+      ],
+      "date": "2026-04-02",
+      "implications_zh": "摘要推論：擁有可快速重定價合約、現成 H100 機隊或近期新增容量的 GPU 雲，短期毛利與資產價值較有支撐；買方則需更早鎖定容量。",
+      "key_data": [
+        "H100 一年租金由 2025 年 10 月每 GPU 小時 1.70 美元升至 2026 年 3 月 2.35 美元，漲幅近 40%",
+        "指數每月調查 100 多名市場參與者",
+        "文章稱至 2026 年 8–9 月上線的市場容量大致已被預訂"
+      ],
+      "key_points": [
+        "按需 GPU 容量幾乎售罄，Blackwell 新容量也被提前預訂",
+        "代理與多代理工作使 token 需求對價格較不敏感",
+        "租金上漲延長舊 GPU 經濟壽命並改善 neocloud 資本報酬"
+      ],
+      "subtitle_en": "GPU Rental Pricing Dashboard Launch",
+      "summary_zh": "文章推出 H100 一年期租賃價格指數，指出代理工作負載、開源模型與 AI 實驗室擴張使 GPU 需求急升，連舊一代 Hopper 也供不應求。記憶體漲價推高伺服器成本、延後部分新容量上線，進一步收緊市場。作者認為在 token 投資報酬仍高、供給受矽與記憶體限制下，租金上行機率大於下跌，短約與既有 H100 機隊受惠最明顯。",
+      "tags": [
+        "GPU租賃",
+        "H100",
+        "Neocloud",
+        "AI算力"
+      ],
+      "title_en": "The Great GPU Shortage – Rental Capacity – Launching our H100 1 Year Rental Price Index",
+      "title_zh": "GPU 大缺貨：H100 一年租金指數顯示賣方市場回來了",
+      "url": "https://newsletter.semianalysis.com/p/the-great-gpu-shortage-rental-capacity"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Kimbo Chen",
+        "Dylan Patel"
+      ],
+      "date": "2026-03-31",
+      "implications_zh": "摘要推論：當官方規格不足以判斷實際吞吐時，獨立微基準與開源工具會影響客戶選型，也能揭露軟體最佳化仍可挖掘的空間，值得持續追蹤後續驗證。",
+      "key_data": [],
+      "key_points": [
+        "Blackwell 是多年來幅度很大的 GPU 微架構變化",
+        "研究聚焦 PTX 指令實測效能與理論峰值差距",
+        "開源工具使外部開發者可重現與延伸測試"
+      ],
+      "subtitle_en": "Microbenchmarking, tcgen05, 2SM MMA, UMMA, TMA, LDGSTS, UBLKCP, Speed of Light, Distributed Shared Memory, GPC Floorsweeps, SM Yield",
+      "summary_zh": "由於 Nvidia 未提供 Blackwell 資料中心 GPU 的詳細白皮書，文章以數月工程測試拆解其 Tensor Core、PTX 指令與低階組語行為，試圖建立實際效能上限而非只看官方峰值。作者同時開源微基準測試工具，並預告後續將擴展到 Blackwell Ultra 與更多指令，讓開發者能用可重現方法比較硬體能力。",
+      "tags": [
+        "Nvidia",
+        "Blackwell",
+        "GPU架構",
+        "基準測試"
+      ],
+      "title_en": "Dissecting Nvidia Blackwell - Tensor Cores, PTX Instructions, SASS, Floorsweep, Yield",
+      "title_zh": "解剖 Blackwell：用微基準測試量出架構上限",
+      "url": "https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Myron Xie",
+        "Daniel Nishball",
+        "Gerald Wong",
+        "Kimbo Chen",
+        "Clara Ee",
+        "Wega Chu",
+        "Michael Chen",
+        "Ivan Chiam",
+        "Jordan Nanos"
+      ],
+      "date": "2026-03-24",
+      "implications_zh": "摘要推論：Nvidia 正把競爭從單顆 GPU 擴大到推論系統、記憶體層級與互連，整體方案整合能力可能比單點效能更影響市占。",
+      "key_data": [],
+      "key_points": [
+        "Nvidia 同年推出三套全新系統，推論成為擴張主軸",
+        "Groq 技術被納入機櫃級產品組合",
+        "CPO 路線圖顯示光互連將進入更核心的系統設計"
+      ],
+      "subtitle_en": "Groq LP30, LPX Rack, Attention FFN Disaggregation, Oberon & Kyber Updates, Nvidia's CPO Roadmap, Vera ETL256, CMX & STX",
+      "summary_zh": "文章回顧 GTC 2026，指出 Nvidia 一次推出 Groq LPX、Vera ETL256 與 STX 等新系統，顯示其產品節奏仍快，競爭焦點更集中在推論效率與整櫃整合。公開內容也提到 Nvidia 公布 CPO 路線圖，並由執行長在財務分析師問答補充。作者試圖回答發表會未說清的架構、部署與供應鏈問題。",
+      "tags": [
+        "GTC",
+        "Nvidia",
+        "推論",
+        "CPO"
+      ],
+      "title_en": "Nvidia – The Inference Kingdom Expands",
+      "title_zh": "GTC 2026：Nvidia 把推論版圖擴到新系統與光互連",
+      "url": "https://newsletter.semianalysis.com/p/nvidia-the-inference-kingdom-expands"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Ivan Chiam",
+        "Myron Xie",
+        "Ray Wang",
+        "Sravan Kundojjala",
+        "Gerald Wong",
+        "Dylan Patel"
+      ],
+      "date": "2026-03-12",
+      "implications_zh": "摘要推論：先進製程、HBM 與封裝的稀缺價值上升，台積電與記憶體廠議價力增強；消費電子則可能面臨成本與供貨壓力，值得持續追蹤後續驗證。",
+      "key_data": [
+        "Anthropic 2026 年 2 月單月增加約 60 億美元 ARR",
+        "作者預期 2026 年下半年 N3 有效利用率超過 100%",
+        "調撥 5% 手機 N3 投片約可多生產 10 萬顆 Rubin GPU 或 30 萬顆 TPU v7"
+      ],
+      "key_points": [
+        "台積電 N3 是 AI 加速器擴產的關鍵瓶頸之一",
+        "HBM 每 bit 消耗的晶圓產能遠高於一般 DRAM",
+        "AI 客戶在產能分配上優先於消費電子"
+      ],
+      "subtitle_en": "TSMC N3 Wafer Shortages, Memory Constraints, Datacenter Bottlenecks, Supply Chain Wars Winner",
+      "summary_zh": "文章認為 token 需求與代理應用快速成長，使先進邏輯與記憶體產能跟不上 AI 部署速度。2026 年主要 AI 加速器陸續轉向台積電 N3，AI 占 N3 需求比重上升，消費電子產能可能被排擠；同時 HBM 消耗更多晶圓產能，擠壓一般 DRAM。即使調撥手機晶圓，也仍受 HBM 與先進封裝限制，無法單靠邏輯產能解決缺貨。",
+      "tags": [
+        "台積電",
+        "N3",
+        "HBM",
+        "AI晶片",
+        "產能"
+      ],
+      "title_en": "The Great AI Silicon Shortage",
+      "title_zh": "AI 矽晶片大缺貨：瓶頸回到台積電 N3 與記憶體",
+      "url": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Aishwarya Mahesh",
+        "Jeremie Eliahou Ontiveros",
+        "Ajey Pandey",
+        "Dylan Patel",
+        "Reyk Knuhtsen"
+      ],
+      "date": "2026-03-03",
+      "implications_zh": "摘要推論：資料中心選址與政治風險將受電力制度影響，能自備電源、彈性用電或避開容量成本高漲市場的業者較具優勢，值得持續追蹤後續驗證。",
+      "key_data": [
+        "PJM 約 6,700 萬居民 2026 年電費估計較 AI 資料中心時代前平均上升約 15%",
+        "PJM 2025/26 容量拍賣價格較前一年上升 9.3 倍",
+        "監測機構估計資料中心增量需求 2025/26 約 7.9GW、2026/27 約 12GW"
+      ],
+      "key_points": [
+        "PJM 與 ERCOT 的制度差異造成截然不同的價格結果",
+        "容量拍賣是 PJM 家庭電費上升的重要傳導機制",
+        "資料中心負載預測若過度樂觀，會放大容量成本"
+      ],
+      "subtitle_en": "Power prices misconception, PJM's poor market design, Capacity prices 9.3x growth, ERCOT vs PJM grid reliability and expansion",
+      "summary_zh": "文章比較美國 PJM 與德州 ERCOT 兩大電力市場，認為家庭電費上升不能簡單歸咎 AI 資料中心。PJM 容量拍賣價格暴漲，反映市場設計與負載預測問題；德州在資料中心快速成長下價格相對穩定。作者主張先區分實際負載、預測誤差與制度誘因，才能判斷資料中心對居民帳單的真正影響。",
+      "tags": [
+        "資料中心",
+        "電力市場",
+        "PJM",
+        "ERCOT"
+      ],
+      "title_en": "Are AI Datacenters Increasing Electric Bills for American Households?",
+      "title_zh": "AI 資料中心推高電費嗎？問題更像電力市場設計",
+      "url": "https://newsletter.semianalysis.com/p/are-ai-datacenters-increasing-electric"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Wega Chu",
+        "Dylan Patel",
+        "Daniel Nishball"
+      ],
+      "date": "2026-02-25",
+      "implications_zh": "摘要推論：整櫃共設計提高 Nvidia 系統價值，也把競爭壓力傳到 HBM、PCB、連接器、液冷與電源供應鏈，零組件份額將重新分配。",
+      "key_data": [
+        "Rubin dense FP4 達 35 PFLOPS，約為 GB200 的 3.5 倍",
+        "HBM4 目標頻寬 22 TB/s、容量 288GB，初期出貨可能接近 20 TB/s",
+        "Rubin GPU 功耗上限提高至 2,300W"
+      ],
+      "key_points": [
+        "Nvidia 以完整矽產品組合強化整櫃控制力",
+        "Rubin 優先提升 FP4/FP8 與記憶體頻寬，而非 HBM 容量",
+        "自適應壓縮能否兌現宣傳效能仍待實測"
+      ],
+      "subtitle_en": "Vera, Rubin, NVLink 6 Switch, ConnectX-9, BlueField-4, Spectrum-6, Seamless Cableless Compute Tray Design, Power Rack, VR NVL72 TCO and BoM",
+      "summary_zh": "文章解析 Nvidia Vera Rubin 平台六項矽產品與 VR NVL72 整櫃設計，認為 Nvidia 進一步掌控系統層級整合，讓機櫃成為運算單位。Rubin 強化低精度運算與 HBM 頻寬，Vera CPU、NVLink 6、網卡與 DPU 同步升級；但更高功耗、HBM4 速度要求與供應商資格認證，將決定實際出貨效能與成本。",
+      "tags": [
+        "Nvidia",
+        "Vera Rubin",
+        "HBM4",
+        "AI伺服器"
+      ],
+      "title_en": "Vera Rubin – Extreme Co-Design: An Evolution from Grace Blackwell Oberon",
+      "title_zh": "Vera Rubin 極致共設計：整櫃就是一顆分散式加速器",
+      "url": "https://newsletter.semianalysis.com/p/vera-rubin-extreme-co-design-an-evolution"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Cam Quilici",
+        "Bryan Shan",
+        "Alec Ibarra",
+        "Kimbo Chen",
+        "Daniel Nishball",
+        "Cheang Kang Wen"
+      ],
+      "date": "2026-02-16",
+      "implications_zh": "摘要推論：推論市占不只取決晶片規格，軟體生態與最佳化組合能力會直接影響每 token 成本，AMD 需持續投入上游開源。",
+      "key_data": [
+        "完整測試使用接近 1,000 顆前沿 GPU",
+        "GB300 NVL72 對強 H100 基準最高宣稱約 100 倍 FP8 對 FP4 效能差",
+        "AMD 軟體在約兩個月內於相同互動水準近乎倍增吞吐"
+      ],
+      "key_points": [
+        "基準以吞吐—互動延遲曲線呈現，而非單一峰值",
+        "AMD 單項最佳化進步快，組合使用時效能不穩定",
+        "Nvidia 在分離式推論、FP4 與整櫃系統仍占優勢"
+      ],
+      "subtitle_en": "The Artist Known as InferenceMAX. GB300 NVL72, MI355X, B200, H100, Disaggregated Serving, Wide Expert Parallelism, Large Mixture of Experts, SGLang, vLLM, TRTLLM",
+      "summary_zh": "文章發布開源推論基準 InferenceX v2，擴大測試 Nvidia 與 AMD 多代 GPU，並納入分離式 prefill、寬專家平行與 FP4/FP8 等前沿部署方式。結果顯示 Blackwell 整櫃在高階推論與能源效率明顯領先；AMD 在部分 FP8 與單節點情境具成本競爭力，但多項最佳化同時啟用時，軟體可組合性仍是主要落差。",
+      "tags": [
+        "InferenceX",
+        "推論",
+        "Nvidia",
+        "AMD",
+        "基準測試"
+      ],
+      "title_en": "InferenceX v2: NVIDIA Blackwell Vs AMD vs Hopper - Formerly InferenceMAX",
+      "title_zh": "InferenceX v2：Blackwell 推論領先，AMD 軟體組合是關鍵",
+      "url": "https://newsletter.semianalysis.com/p/inferencex-v2-nvidia-blackwell-vs"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Gerald Wong",
+        "Dylan Patel"
+      ],
+      "date": "2026-02-09",
+      "implications_zh": "摘要推論：AI 資本支出將更廣泛外溢至 CPU、DRAM 與儲存，Intel 能否抓住需求回升，仍取決產品競爭力與產能配置。",
+      "key_data": [
+        "Microsoft Fairwater 以 48MW CPU 與儲存建築支援 295MW GPU 叢集",
+        "新一代 cloud-native CPU 可達 10:1 以上 socket 整併比",
+        "Intel 在 2022 年 ChatGPT 發布前五年出貨超過 1 億顆 Xeon Scalable"
+      ],
+      "key_points": [
+        "強化學習與 vibe coding 是 CPU 需求回升的主要驅動力",
+        "Intel 面對 AMD 與雲端自研 Arm CPU 的雙重競爭",
+        "CPU 分化為 GPU head node 與高效率 cloud-native 兩類"
+      ],
+      "subtitle_en": "RL and Agent Usage, Context Memory Storage, DRAM Pricing Impacts, CPU Interconnect Evolution, AMD Venice, Verano, Florence, Intel Diamond Rapids, Coral Rapids, Arm Phoenix + Venom, Graviton 5, Axion",
+      "summary_zh": "文章回顧資料中心 CPU 從雲端主力、被 GPU 邊緣化，到因強化學習、代理工具呼叫與資料處理而重新升溫的過程。2026 年 Intel、AMD 與 Arm 陣營都有新產品，雲端業者自研 CPU 也持續擴張。CPU 不再只是 GPU 的主機配角，而是處理環境執行、儲存、索引與一般運算的重要容量來源。",
+      "tags": [
+        "CPU",
+        "Intel",
+        "AMD",
+        "Arm",
+        "AI資料中心"
+      ],
+      "title_en": "CPUs are Back: The Datacenter CPU Landscape in 2026",
+      "title_zh": "CPU 回來了：代理與強化學習把需求推回資料中心",
+      "url": "https://newsletter.semianalysis.com/p/cpus-are-back-the-datacenter-cpu"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Ray Wang",
+        "Myron Xie",
+        "Doug",
+        "Jeff Koch"
+      ],
+      "date": "2026-02-06",
+      "implications_zh": "摘要推論：記憶體廠短期議價與毛利有支撐，但越接近價格高峰，越要監控擴產、製程轉換帶來的 bit 供給與需求彈性，值得持續追蹤後續驗證。",
+      "key_data": [
+        "過去十年 DRAM 密度僅約增至 2 倍，遠低於巔峰期每十年約 100 倍",
+        "DRAM 供應商由 1990 年代中約 20 家降至今日約 3–4 家主要業者",
+        "三星 1c 節點每片晶圓 bit 產出約比 1a 高 70%"
+      ],
+      "key_points": [
+        "DRAM 微縮放緩削弱長期成本下降力量",
+        "供給擴張需要多年建廠、良率學習與爬坡",
+        "AI 平台轉換造成記憶體含量與需求跳升"
+      ],
+      "subtitle_en": "Pricing doubles again, Supercycle is bigger, and could last longer than you think",
+      "summary_zh": "文章從 DRAM 微縮放緩、產業整併與資本密集特性，解釋本輪記憶體超級循環為何可能比過去更大、更久。密度提升變慢使每 bit 成本下降不再自動發生，供給更依賴新增產能與製程轉換；AI 又帶來非線性需求。作者以歷史週期提醒，價格與獲利高峰最終仍會刺激擴產，投資判斷需同時看供需與資本紀律。",
+      "tags": [
+        "DRAM",
+        "HBM",
+        "記憶體週期",
+        "半導體"
+      ],
+      "title_en": "Memory Mania: How a Once-in-Four-Decades Shortage Is Fueling a Memory Boom",
+      "title_zh": "記憶體狂潮：四十年一遇缺貨背後的結構變化",
+      "url": "https://newsletter.semianalysis.com/p/memory-mania-how-a-once-in-four-decades"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Doug O'Laughlin",
+        "Jeremie Eliahou Ontiveros",
+        "Jordan Nanos",
+        "Dylan Patel",
+        "Daniel Nishball"
+      ],
+      "date": "2026-02-05",
+      "implications_zh": "摘要推論：代理普及會同時擴大 token、CPU、儲存與資料中心需求，模型公司的競爭也將延伸到工作流程整合與算力取得能力。",
+      "key_data": [
+        "Claude Code 當時約占 GitHub 公開 commit 的 4%",
+        "作者預測 2026 年底占比可超過 20%",
+        "文章引述自主任務時間跨度約每 4–7 個月翻倍"
+      ],
+      "key_points": [
+        "Claude Code 以終端代理形式完成規劃、執行與驗證",
+        "程式開發是資訊工作自動化的灘頭堡",
+        "Anthropic 成長瓶頸可能從需求轉為可用算力"
+      ],
+      "subtitle_en": "What It Is, How We Use It, Industry Repercussions, Microsoft's Dilemma, Why Anthropic Is Winning",
+      "summary_zh": "文章認為 Claude Code 不只是寫程式工具，而是能讀取環境、規劃多步驟任務並執行驗證的通用代理雛形。它在軟體開發的快速採用，預示競爭將從模型 benchmark 轉向工具、記憶、子代理與驗證迴圈的整體編排。作者並推論 Anthropic 收入成長將受算力供給限制，代理需求會同步推升雲端與晶片資本支出。",
+      "tags": [
+        "Claude Code",
+        "AI代理",
+        "Anthropic",
+        "軟體"
+      ],
+      "title_en": "Claude Code is the Inflection Point",
+      "title_zh": "Claude Code 是拐點：代理開始吃下資訊工作",
+      "url": "https://newsletter.semianalysis.com/p/claude-code-is-the-inflection-point"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Nicolas Bontigui",
+        "Dylan Patel"
+      ],
+      "date": "2026-01-15",
+      "implications_zh": "摘要推論：資料中心環評與選址將更重視在地水資源、回收能力與每單位產出效率，單一總量數字不足以判斷衝擊，值得持續追蹤後續驗證。",
+      "key_data": [
+        "Colossus 2 估計年水足跡約 3.46 億加侖",
+        "一家 In-N-Out 門市漢堡藍水足跡估計約每年 1.47 億加侖",
+        "作者估計每加侖水足跡可產出約 890 萬個輸出 token"
+      ],
+      "key_points": [
+        "用水量高度取決冷卻方式、氣候與電力來源",
+        "晶片製造的嵌入式用水也應納入完整足跡",
+        "水回收廠可能使 Colossus 2 接近淨零用水"
+      ],
+      "subtitle_en": "A different perspective on the datacenter water debate, forget tokens/watt or tokens/dollar, it's about tokens/burger, how many In-N-Outs is equivalent to the world's largest datacenter",
+      "summary_zh": "文章以 xAI Colossus 2 與一家 In-N-Out 門市比較藍水足跡，指出資料中心用水常被脫離冷卻架構、電力來源、地點與其他產業脈絡討論。作者估算大型資料中心年用水約相當於 2.5 家漢堡店，並認為應同時衡量 token 產出的經濟價值與回收水措施，而非只看絕對加侖數。",
+      "tags": [
+        "資料中心",
+        "用水",
+        "Colossus",
+        "永續"
+      ],
+      "title_en": "From Tokens to Burgers – A Water Footprint Face-Off",
+      "title_zh": "從 token 到漢堡：資料中心用水爭議需要分母",
+      "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Gerald Wong",
+        "Jeff Koch",
+        "Randy Chiang",
+        "TC",
+        "Dylan Patel"
+      ],
+      "date": "2026-01-13",
+      "implications_zh": "摘要推論：記憶體與邏輯微縮難度上升，使設備、材料與新架構的價值提高，但實驗室成果到量產成本之間仍有距離，值得持續追蹤後續驗證。",
+      "key_data": [
+        "SK 海力士 321 層 NAND 每片晶圓記憶體量較 238 層多 44%",
+        "321 層產品密度約 21 Gb/mm2",
+        "三星改用鉬字線宣稱接觸電阻降低 40%、讀取時間改善逾 30%"
+      ],
+      "key_points": [
+        "NAND 垂直堆疊仍是最具成本效益的密度提升方式",
+        "SK 海力士展示 5 bit/cell 的 multi-site 架構",
+        "CFET 與新互連材料是後 GAA 時代的重要候選"
+      ],
+      "subtitle_en": "IEDM 2025 Round-Up",
+      "summary_zh": "文章整理 IEDM 2025 的製程創新，背景是 AI 超級循環需求強勁，但微縮、功耗與成本改善趨緩。公開內容聚焦 3D NAND 堆疊、材料與每 cell 多 bit 架構，也提及 CFET、2D 材料與銅以外互連金屬。作者認為短期供給受潔淨室與密度提升限制，長期則需新電晶體與互連技術接棒。",
+      "tags": [
+        "IEDM",
+        "NAND",
+        "CFET",
+        "半導體製程"
+      ],
+      "title_en": "Interconnects Beyond Copper, 1,000 CFETs, SK Hynix Next-Gen NAND, 2D Materials, and More",
+      "title_zh": "IEDM 2025：NAND、CFET 與超越銅互連的下一程",
+      "url": "https://newsletter.semianalysis.com/p/interconnects-beyond-copper-1000"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Sravan Kundojjala",
+        "Gerald Wong",
+        "Dylan Patel",
+        "Jeff Koch"
+      ],
+      "date": "2026-01-08",
+      "implications_zh": "摘要推論：台積電議價力來自同時服務 Apple 與 AI 客戶的能力，節點設計與產能分配將更需要在手機與 HPC 間平衡。",
+      "key_data": [
+        "Apple 在台積電年支出由 2014 年 20 億美元增至 2025 年 240 億美元",
+        "Apple 占台積電營收高峰約 25%，2025 年約 20%",
+        "台積電 HPC 營收占比由 2020 年 36% 升至 2025 年 58%"
+      ],
+      "key_points": [
+        "Apple 長期是台積電先進節點的錨定客戶",
+        "自研晶片提升 Apple 毛利並形成供應鏈槓桿",
+        "HPC 成長改變台積電客戶與節點權力結構"
+      ],
+      "subtitle_en": "Wafer demand model, node economics, and the shifting power dynamics as AI reshapes the foundry landscape",
+      "summary_zh": "文章追溯 Apple 與台積電自 2013 年以來的合作，認為 Apple 以龐大且可預測的需求，資助台積電先進製程的良率學習與產能擴張，雙方形成深度互賴。如今 Nvidia 與 HPC 需求崛起，Apple 在新節點的占比下降，但作者認為這部分源於節點設計取向，未必代表 Apple 永久失去影響力。",
+      "tags": [
+        "Apple",
+        "台積電",
+        "晶圓代工",
+        "先進製程"
+      ],
+      "title_en": "Apple-TSMC: The Partnership That Built Modern Semiconductors",
+      "title_zh": "Apple 與台積電：錨定客戶如何改寫晶圓代工權力",
+      "url": "https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "AJ",
+        "Dylan Patel"
+      ],
+      "date": "2026-01-06",
+      "implications_zh": "摘要推論：資料標註、環境建置與專家任務設計將形成新的 AI 供應鏈，擁有高品質私有工作流程資料者也更具模型訓練優勢，值得持續追蹤後續驗證。",
+      "key_data": [
+        "已有 35 多家公司投入 RL 環境供應",
+        "單一網站 UI gym 成本約 2 萬美元",
+        "GDPval 涵蓋 44 種職業、1,000 多項任務"
+      ],
+      "key_points": [
+        "RL 任務與環境需從零建構，供給成為擴展瓶頸",
+        "程式環境是最熱門的 RL 環境類型之一",
+        "GDPval 等評測開始衡量真實職業任務效用"
+      ],
+      "subtitle_en": "Worker Automation, RL as a Service, Anthropic's next big bet, GDPval and Utility Evals, Computer Use Agents, LLMs in Biology, Mid-Training, Lab Procurement Patterns, Platform Politics and Access",
+      "summary_zh": "文章認為模型能力增益愈來愈來自強化學習與後訓練，而非只靠擴大預訓練。RL 需要大量可評分任務與模擬環境，催生網站複刻、軟體平台、程式碼任務與專家標註等新供應鏈。評測也從知識問答轉向真實工作產出，資料與環境品質逐漸成為實驗室競爭的基礎設施。整體而言，",
+      "tags": [
+        "強化學習",
+        "後訓練",
+        "AI資料",
+        "代理"
+      ],
+      "title_en": "RL Environments and RL for Science: Data Foundries and Multi-Agent Architectures",
+      "title_zh": "RL 環境成為新資料工廠：後訓練需要可驗證任務",
+      "url": "https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science"
+    },
+    {
+      "access": "partial",
+      "authors": [
+        "Dylan Patel",
+        "Daniel Nishball",
+        "Myron Xie",
+        "Ivan Chiam",
+        "Clara Ee",
+        "Patrick Zhou"
+      ],
+      "date": "2026-01-01",
+      "implications_zh": "摘要推論：CPO 採用節奏將影響光模組、雷射、封裝與連接器供應鏈價值分配，scale-up 應用可能比 scale-out 更具長期增量。",
+      "key_data": [
+        "NVLink 銅線頻寬由每 GPU 7.2 Tbit/s 走向 Rubin 世代 14.4 Tbit/s",
+        "800G DSP 光模組約 16–17W，CPO 光引擎加雷射估計約 4–5W",
+        "三層 GB300 網路中，光模組約占網路成本 60%、網路功耗 45%"
+      ],
+      "key_points": [
+        "銅線 scale-up 受距離與 SerDes 微縮限制",
+        "CPO 可降低每 bit 傳輸能耗並擴大連接規模",
+        "TSMC COUPE、光纖耦合與雷射供應是量產關鍵"
+      ],
+      "subtitle_en": "Co-Packaged Optics (CPO) Book – Scaling with Light for the Next Wave of Interconnect",
+      "summary_zh": "文章系統整理 CPO 的成本、架構、量產技術、產品與供應鏈，認為可插拔光模組短期仍是主流，但 AI 網路對頻寬、距離、密度與可靠性的要求，將使 CPO 在 scale-out 逐步普及，並成為 scale-up 擴大域規模的關鍵。光引擎靠近 ASIC 可省下 DSP 與長距離電訊號功耗，但雷射、光纖耦合與封裝良率仍是量產門檻。",
+      "tags": [
+        "CPO",
+        "光互連",
+        "AI網路",
+        "先進封裝"
+      ],
+      "title_en": "Co-Packaged Optics (CPO) Book – Scaling with Light for the Next Wave of Interconnect",
+      "title_zh": "共封裝光學：光互連將接手 AI 系統擴展",
+      "url": "https://newsletter.semianalysis.com/p/co-packaged-optics-cpo-book-scaling"
+    }
+  ]
+}
