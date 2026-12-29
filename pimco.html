@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIMCO｜固定收益研究中文整理｜GoShare</title>
+<meta property="og:title" content="PIMCO｜固定收益研究中文整理｜GoShare">
+<meta property="og:description" content="PIMCO The Credit Market Lens 每期中文整理翻譯，依日期收錄，點選閱讀">
+<style>
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px}
+.wrap{max-width:760px;margin:0 auto}
+.home{display:inline-block;color:#c9d6ff;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+h1{font-size:26px;margin:14px 0 4px}
+.sub{color:#9aa7c7;font-size:14px;line-height:1.7;margin-bottom:14px}
+#q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit}
+#q::placeholder{color:#8b97bb}
+h2.month{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid #37d67a;color:#dbe4ff}
+.item{display:block;width:100%;text-align:left;background:#141b36;border:1px solid #26315c;border-radius:14px;padding:14px 16px;margin:10px 0;color:#e8ecf8;cursor:pointer;font-family:inherit}
+.item:active{background:#1a2347}
+.item .d{color:#8b97bb;font-size:12.5px;margin-bottom:4px}
+.item .t{font-size:16.5px;font-weight:700;line-height:1.45}
+.item .e{color:#9aa7c7;font-size:13px;margin-top:3px;line-height:1.4}
+.none{color:#8b97bb;padding:18px 4px}
+#article{display:none}
+.back{display:inline-block;color:#c9d6ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#article h2{font-size:23px;line-height:1.4;margin:16px 0 4px}
+#article .meta{color:#8b97bb;font-size:13px;line-height:1.6;margin-bottom:14px}
+#body{background:#111831;border:1px solid #26315c;border-radius:16px;padding:18px 18px 8px}
+#body p{line-height:1.85;font-size:15.5px;margin:0 0 14px}
+#body h3{font-size:17px;line-height:1.5;margin:22px 0 10px;color:#dbe4ff}
+#body ul{line-height:1.85;font-size:15.5px;margin:0 0 14px;padding-left:22px}
+#body li{margin:4px 0}
+#body a{color:#4da3ff}
+#body table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 14px}
+#body td{border-bottom:1px solid #26315c;padding:8px 6px;line-height:1.6;vertical-align:top}
+#body td:first-child{color:#9aa7c7;white-space:nowrap;width:96px}
+.note{background:rgba(255,200,60,.08);border:1px solid rgba(255,200,60,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#ffe1a8;margin:0 0 14px}
+.foot{color:#8b97bb;font-size:12.5px;line-height:1.7;margin-top:22px}
+</style></head><body><div class="wrap">
+<a class="home" href="./">‹ 主畫面</a>
+<div id="list">
+<h1>PIMCO</h1>
+<p class="sub">The Credit Market Lens 每期中文整理翻譯，依日期收錄，點選閱讀。共 <span id="cnt"></span> 期，最新 <span id="latest"></span>。每週二早上檢查新期，有新期自動加入。</p>
+<input id="q" type="search" placeholder="搜尋標題或內容…">
+<div id="items"></div>
+<p class="foot">中文內容為公開資料的整理翻譯，僅供參考；完整論述與數字以原文為準，原文連結附於每期文末。研究觀點不構成投資建議。</p>
+</div>
+<div id="article">
+<button class="back" id="backBtn">‹ 返回列表</button>
+<h2 id="aTitle"></h2>
+<div class="meta" id="aMeta"></div>
+<div id="body"></div>
+</div>
+</div>
+<script>
+const DATA=[{"date": "2026-12-29", "name": "PIMCO The Credit Market Lens《11 Charts Worth a Thousand Words》", "org": "PIMCO（Lotfi Karoui 主筆，Michael Puempel、Gabriel Cazaubieilh 參與）", "issue": "休刊中，沿用 2026-12-21《11 Charts Worth a Thousand Words》（2026 回顧與 2027 展望圖表特輯），欄目休刊至 2027-01-08", "links": [{"name": "本期原文", "url": "https://www.pimco.com/au/en/insights/the-credit-market-lens-11-charts-worth-a-thousand-words"}, {"name": "前期《How Stressed Are the Weakest Credit Markets?》12/07", "url": "https://www.pimco.com/nl/en/insights/the-credit-market-lens-how-stressed-are-the-weakest-credit-markets"}, {"name": "更前期《Making Sense of Diverging Signals》", "url": "https://www.pimco.com/ch/en/insights/the-credit-market-lens-making-sense-of-diverging-signals-in-investment-grade-and-high-yield-credit"}], "completeness": "休刊期間沿用上一期；三期均取得官網全文，以 12/21 最新一期為主，CCC 細節補 12/07 期、IG/HY 分化機制補更前期，均已標明。", "points": [{"t": "AI 融資 2026 年突破 1 兆美元", "b": "約為 2025 年四倍，報酬分配極不均：晶片商自由現金流攀升，hyperscaler 轉負。共識預期 hyperscaler 與 SpaceX 資本支出 2027 年成長約 65%、2028 年僅約 10%，capex 高峰開始可見，發債能見度改善。"}, {"t": "AI 借款人開始付溢價，溢價可能收窄", "b": "hyperscaler 2024–2025 年多數時間借款成本低於其他 IG 非金融發行人，如今高出約 70bp（12/11）；發行能見度提高後，高品質借款人的溢價有收窄空間。2027 年供給可能再增，但更可預測。"}, {"t": "AI 風險已是宏觀風險", "b": "AI 情緒與成長情緒趨同，板塊分散保護力減弱；存續期避險仍具吸引力，但履約門檻更高——實質殖利率對 AI 股弱勢保持韌性，需要更大宏觀衝擊避險才兌現。"}, {"t": "資本成本回歸，實質殖利率近 25 年高位", "b": "美國 10 年期實質利率接近 3%，資本競爭持續支撐實質殖利率上行壓力；高起始殖利率提供 carry 與正不對稱性。G4 長天期遠期利率普遍上升，全球存續期機會集擴大，支持全球分散。"}, {"t": "信用底部已在衰退，但壓力集中", "b": "CCC 相對整體 HY 額外利差約 790bp（12/16），僅 2008 與 2020 衰退期被超越；但全 HY 僅約 5% 面額交易於 Treasury+1,000bp 以上，約 810 億美元受壓債券近 40% 集中電信與媒體。CCC 再融資票息跳升約 9–10 個百分點，惟 2028 年前到期面額僅約 100 億美元，到期牆不足以拖垮大盤。除非衰退或 AI 放緩擴散，壓力料維持集中。"}, {"t": "HY 指數品質今非昔比，槓桿貸款較脆弱（12/07 期）", "b": "BB 佔 HY 指數 54.2%、有擔保債 37.6%，均近歷史高位；槓桿貸款 BB 僅 27.6%，槓桿更高、浮動利率曝險大、集中於受 AI 衝擊的軟體業。HY 加權違約率自 2023 年以來約在長期均值 4% 附近，未見加速。"}, {"t": "IG 分化是供給故事，HY 分化是基本面故事", "b": "BBB–AA 利差壓縮至歷史最窄，主因 AA 被 hyperscaler 佔約 35% 且存續期較長、發行量龐大；AI 發行人佔 BBB 僅約 4.6%。IG 分界是 AI vs 非 AI，AA 相對 BBB 有正常化空間。"}, {"t": "美國例外論延續，私募信用條款轉向貸款人", "b": "外國資金持續買入美債、公司債與股票，「Sell America」未出現；但高估值與財政脆弱性使容錯空間變小。私募信用新承作量自 2024 年高峰下滑，條款向投資人傾斜。2027 年共同主題是「分化」：投資人被付費去耐心與精選。"}], "positions": [["存續期", "建設性（高實質殖利率緩衝；避險兌現門檻提高）"], ["全球利率", "全球分散，G4 長端機會擴大"], ["IG 信用", "精選、避擁擠 AI 長天期供給；AA 相對 BBB 有價值"], ["HY", "避 CCC 尾部；壓力集中不擴散為基準情境"], ["槓桿貸款／私募信用", "謹慎；私募新交易條款轉向貸款人，精選承作"], ["EM／證券化", "本期未公布明確立場"]], "numbers": ["Fed 路徑：未公布（不押注政策路徑）", "關鍵水準：10Y 實質利率接近 3%、CCC 額外利差約 790bp、hyperscaler 利差溢價約 70bp", "AI 資本支出共識：2027 年約 +65%、2028 年約 +10%", "殖利率／利差量化目標：未公布"], "method": "從信用異常出發——先看利差分化而非指數平均，拆解基本面 vs 供給技術面，用再融資數學與指數成分驗證壓力會否擴散，從擁擠主題找低相關替代利差。"}, {"date": "2026-12-25", "name": "PIMCO The Credit Market Lens《11 Charts Worth a Thousand Words》", "org": "PIMCO（Lotfi Karoui 主筆，Michael Puempel、Gabriel Cazaubieilh 參與）", "issue": "2026-12-21，2026 回顧與 2027 展望圖表特輯，欄目休刊至 2027-01-08", "links": [{"name": "本期原文", "url": "https://www.pimco.com/au/en/insights/the-credit-market-lens-11-charts-worth-a-thousand-words"}, {"name": "前期《How Stressed Are the Weakest Credit Markets?》12/07", "url": "https://www.pimco.com/nl/en/insights/the-credit-market-lens-how-stressed-are-the-weakest-credit-markets"}, {"name": "更前期《Making Sense of Diverging Signals》", "url": "https://www.pimco.com/ch/en/insights/the-credit-market-lens-making-sense-of-diverging-signals-in-investment-grade-and-high-yield-credit"}], "completeness": "三期均取得官網全文；以 12/21 最新一期為主，CCC 細節補 12/07 期、IG/HY 分化機制補更前期，均已標明。", "points": [{"t": "AI 融資 2026 年突破 1 兆美元", "b": "約為 2025 年四倍，報酬分配極不均：晶片商自由現金流攀升，hyperscaler 轉負。共識預期 hyperscaler 與 SpaceX 資本支出 2027 年成長約 65%、2028 年僅約 10%，capex 高峰開始可見，發債能見度改善。"}, {"t": "AI 借款人開始付溢價，溢價可能收窄", "b": "hyperscaler 2024–2025 年多數時間借款成本低於其他 IG 非金融發行人，如今高出約 70bp（12/11）；發行能見度提高後，高品質借款人的溢價有收窄空間。2027 年供給可能再增，但更可預測。"}, {"t": "AI 風險已是宏觀風險", "b": "AI 情緒與成長情緒趨同，板塊分散保護力減弱；存續期避險仍具吸引力，但履約門檻更高——實質殖利率對 AI 股弱勢保持韌性，需要更大宏觀衝擊避險才兌現。"}, {"t": "資本成本回歸，實質殖利率近 25 年高位", "b": "美國 10 年期實質利率接近 3%，資本競爭持續支撐實質殖利率上行壓力；高起始殖利率提供 carry 與正不對稱性。G4 長天期遠期利率普遍上升，全球存續期機會集擴大，支持全球分散。"}, {"t": "信用底部已在衰退，但壓力集中", "b": "CCC 相對整體 HY 額外利差約 790bp（12/16），僅 2008 與 2020 衰退期被超越；但全 HY 僅約 5% 面額交易於 Treasury+1,000bp 以上，約 810 億美元受壓債券近 40% 集中電信與媒體。CCC 再融資票息跳升約 9–10 個百分點，惟 2028 年前到期面額僅約 100 億美元，到期牆不足以拖垮大盤。除非衰退或 AI 放緩擴散，壓力料維持集中。"}, {"t": "HY 指數品質今非昔比，槓桿貸款較脆弱（12/07 期）", "b": "BB 佔 HY 指數 54.2%、有擔保債 37.6%，均近歷史高位；槓桿貸款 BB 僅 27.6%，槓桿更高、浮動利率曝險大、集中於受 AI 衝擊的軟體業。HY 加權違約率自 2023 年以來約在長期均值 4% 附近，未見加速。"}, {"t": "IG 分化是供給故事，HY 分化是基本面故事", "b": "BBB–AA 利差壓縮至歷史最窄，主因 AA 被 hyperscaler 佔約 35% 且存續期較長、發行量龐大；AI 發行人佔 BBB 僅約 4.6%。IG 分界是 AI vs 非 AI，AA 相對 BBB 有正常化空間。"}, {"t": "美國例外論延續，私募信用條款轉向貸款人", "b": "外國資金持續買入美債、公司債與股票，「Sell America」未出現；但高估值與財政脆弱性使容錯空間變小。私募信用新承作量自 2024 年高峰下滑，條款向投資人傾斜。2027 年共同主題是「分化」：投資人被付費去耐心與精選。"}], "positions": [["存續期", "建設性（高實質殖利率緩衝；避險兌現門檻提高）"], ["全球利率", "全球分散，G4 長端機會擴大"], ["IG 信用", "精選、避擁擠 AI 長天期供給；AA 相對 BBB 有價值"], ["HY", "避 CCC 尾部；壓力集中不擴散為基準情境"], ["槓桿貸款／私募信用", "謹慎；私募新交易條款轉向貸款人，精選承作"], ["EM／證券化", "本期未公布明確立場"]], "numbers": ["Fed 路徑：未公布（不押注政策路徑）", "關鍵水準：10Y 實質利率接近 3%、CCC 額外利差約 790bp、hyperscaler 利差溢價約 70bp", "AI 資本支出共識：2027 年約 +65%、2028 年約 +10%", "殖利率／利差量化目標：未公布"], "method": "從信用異常出發——先看利差分化而非指數平均，拆解基本面 vs 供給技術面，用再融資數學與指數成分驗證壓力會否擴散，從擁擠主題找低相關替代利差。"}];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("cnt").textContent=DATA.length;
+$("latest").textContent=DATA.length?DATA[0].date:"—";
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const rows=DATA.filter(a=>!q||(a.name+a.issue+a.points.map(p=>p.t+p.b).join("")).toLowerCase().includes(q));
+ if(!rows.length){$("items").innerHTML='<div class="none">沒有符合的期數</div>';return}
+ let html="",month="";
+ rows.forEach(a=>{
+  const m=a.date.slice(0,7);
+  if(m!==month){month=m;html+=`<h2 class="month">${m.replace("-"," 年 ")} 月</h2>`}
+  html+=`<button class="item" data-d="${a.date}"><div class="d">${a.date}</div><div class="t">${esc(a.name)}</div><div class="e">${esc(a.issue)}</div></button>`;
+ });
+ $("items").innerHTML=html;
+ document.querySelectorAll(".item").forEach(el=>el.onclick=()=>open(DATA.find(a=>a.date===el.dataset.d)));
+}
+function open(a){
+ $("list").style.display="none";$("article").style.display="block";scrollTo(0,0);
+ $("aTitle").textContent=a.name;
+ $("aMeta").textContent=`${a.date}｜${a.org}`;
+ let h=`<div class="note">${esc(a.issue)}<br>${esc(a.completeness)}</div>`;
+ a.points.forEach(p=>{h+=`<h3>${esc(p.t)}</h3><p>${esc(p.b)}</p>`});
+ if(a.positions&&a.positions.length){
+  h+="<h3>配置觀點</h3><table>"+a.positions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")+"</table>";
+ }
+ if(a.numbers&&a.numbers.length){
+  h+="<h3>關鍵數字</h3><ul>"+a.numbers.map(n=>`<li>${esc(n)}</li>`).join("")+"</ul>";
+ }
+ if(a.method)h+=`<h3>方法論</h3><p>${esc(a.method)}</p>`;
+ if(a.links&&a.links.length){
+  h+="<h3>原文連結</h3><ul>"+a.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`).join("")+"</ul>";
+ }
+ $("body").innerHTML=h;
+}
+$("backBtn").onclick=()=>{$("article").style.display="none";$("list").style.display="block";scrollTo(0,0)};
+$("q").addEventListener("input",render);
+render();
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/pimco").catch(()=>{});</script>
+</body></html>

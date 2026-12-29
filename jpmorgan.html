@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPMorgan｜固定收益研究中文整理｜GoShare</title>
+<meta property="og:title" content="JPMorgan｜固定收益研究中文整理｜GoShare">
+<meta property="og:description" content="JPMorgan Weekly Bond Bulletin 每期中文整理翻譯，依日期收錄，點選閱讀">
+<style>
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px}
+.wrap{max-width:760px;margin:0 auto}
+.home{display:inline-block;color:#c9d6ff;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+h1{font-size:26px;margin:14px 0 4px}
+.sub{color:#9aa7c7;font-size:14px;line-height:1.7;margin-bottom:14px}
+#q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit}
+#q::placeholder{color:#8b97bb}
+h2.month{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid #37d67a;color:#dbe4ff}
+.item{display:block;width:100%;text-align:left;background:#141b36;border:1px solid #26315c;border-radius:14px;padding:14px 16px;margin:10px 0;color:#e8ecf8;cursor:pointer;font-family:inherit}
+.item:active{background:#1a2347}
+.item .d{color:#8b97bb;font-size:12.5px;margin-bottom:4px}
+.item .t{font-size:16.5px;font-weight:700;line-height:1.45}
+.item .e{color:#9aa7c7;font-size:13px;margin-top:3px;line-height:1.4}
+.none{color:#8b97bb;padding:18px 4px}
+#article{display:none}
+.back{display:inline-block;color:#c9d6ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#article h2{font-size:23px;line-height:1.4;margin:16px 0 4px}
+#article .meta{color:#8b97bb;font-size:13px;line-height:1.6;margin-bottom:14px}
+#body{background:#111831;border:1px solid #26315c;border-radius:16px;padding:18px 18px 8px}
+#body p{line-height:1.85;font-size:15.5px;margin:0 0 14px}
+#body h3{font-size:17px;line-height:1.5;margin:22px 0 10px;color:#dbe4ff}
+#body ul{line-height:1.85;font-size:15.5px;margin:0 0 14px;padding-left:22px}
+#body li{margin:4px 0}
+#body a{color:#4da3ff}
+#body table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 14px}
+#body td{border-bottom:1px solid #26315c;padding:8px 6px;line-height:1.6;vertical-align:top}
+#body td:first-child{color:#9aa7c7;white-space:nowrap;width:96px}
+.note{background:rgba(255,200,60,.08);border:1px solid rgba(255,200,60,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#ffe1a8;margin:0 0 14px}
+.foot{color:#8b97bb;font-size:12.5px;line-height:1.7;margin-top:22px}
+</style></head><body><div class="wrap">
+<a class="home" href="./">‹ 主畫面</a>
+<div id="list">
+<h1>JPMorgan</h1>
+<p class="sub">Weekly Bond Bulletin 每期中文整理翻譯，依日期收錄，點選閱讀。共 <span id="cnt"></span> 期，最新 <span id="latest"></span>。每週二早上檢查新期，有新期自動加入。</p>
+<input id="q" type="search" placeholder="搜尋標題或內容…">
+<div id="items"></div>
+<p class="foot">中文內容為公開資料的整理翻譯，僅供參考；完整論述與數字以原文為準，原文連結附於每期文末。研究觀點不構成投資建議。</p>
+</div>
+<div id="article">
+<button class="back" id="backBtn">‹ 返回列表</button>
+<h2 id="aTitle"></h2>
+<div class="meta" id="aMeta"></div>
+<div id="body"></div>
+</div>
+</div>
+<script>
+const DATA=[{"date": "2026-12-29", "name": "JPMorgan Weekly Bond Bulletin", "org": "J.P. Morgan Asset Management（GFICC 團隊）", "issue": "本週查無新期（聖誕週），沿用 Weekly Bond Bulletin 約 2026-12-17《Hawks, doves…and a partridge in a pear tree》＋ Global Fixed Income Views 1Q 2027（2026-12-15）", "links": [{"name": "Global Fixed Income Views 1Q 2027 原文", "url": "https://am.jpmorgan.com/gb/en/asset-management/liq/insights/portfolio-insights/asset-class-views/fixed-income/"}, {"name": "Fixed Income Insights 目錄頁", "url": "https://am.jpmorgan.com/au/en/asset-management/institutional/insights/portfolio-insights/fixed-income/"}, {"name": "媒體轉述：JPMorgan 兩次升息路徑（Unhidea，2026-12-23）", "url": "https://unhidea.com/en/articles/topic-brief-t-0432eec6f7-2026-12-23-en"}], "completeness": "2026-12-29 查官網目錄與搜尋，最新一期仍為《Hawks, doves…》，無 12/24 期；季刊取得官網全文，Weekly 本期僅目錄頁摘要，論點以季刊全文為主。Fed 升息月份為媒體轉述 JPMorgan 賣方研究，非 AM 本刊，已標明。", "points": [{"t": "本期主題：焦點由通膨轉向 AI 支出與成長（目錄頁摘要）", "b": "《Hawks, doves…》指出，2026 年將盡之際，債券投資人關注點已由通膨憂慮，轉向 AI 支出超級週期與經濟成長的不確定性。本週無新期，以下配置與數字沿用 1Q 2027 季刊，未變。"}, {"t": "情境機率下修擴張", "b": "12 月 Investment Quarterly 會議將 Expansion 機率由 85% 降至 80%，Recession 由 5% 升至 10%，Crisis 維持 10%。理由：Fed 轉鷹、金融條件收緊、借貸成本上升；但消費者韌性、擴張性財政與 AI 建設限制下行空間。"}, {"t": "AI 資本支出是本輪週期核心變數", "b": "AI 投資週期難以找到歷史對照（最接近鐵路建設，但跨越數十年）；近 50% 美國企業尚未付費使用 AI，採用仍在早期。企業幾乎別無選擇必須投資 AI 與資安，政治與地方對資料中心的反彈料不致使建設脫軌。"}, {"t": "勞動市場全球分化", "b": "美國失業率約 4% 仍穩健；歐元區與澳洲走弱，澳洲已升息 5 次共 125bp。能源價格與央行緊縮對歐洲成長的壓力明顯大於美國。"}, {"t": "Fed 再升兩次，10Y 區間交易", "b": "預期 Fed 再升息兩次，10 年期美債殖利率在 4.50%–5.25% 區間交易。公債在 risk-off 情境仍是良好對沖，但多數與會者偏好 neutral duration。"}, {"t": "最佳想法：短存續期信用與 agency MBS", "b": "偏好結構良好的短存續期公司債與證券化信用（如 GPU 融資、封閉式第二順位貸款），以及高品質存續期與 agency MBS；增持 MBS 的資金來自減持長存續期 IG——後者須消化 AI 相關債務供給潮。"}, {"t": "HY 與貸款靠 carry 獲部分支持", "b": "高收益債與貸款因高 carry 與強健信用基本面獲得部分票數，但非團隊首選。"}, {"t": "尾部風險雙向放大", "b": "一邊是央行過度緊縮的政策錯誤（Fed、ECB、BoE、BoJ 可能同月升息）；另一邊是資料中心延遲或 AI 變現不如預期，引發更深修正與去通膨式去槓桿。基準情境仍偏建設性，企業 EBITDA 預期高個位數成長。"}], "positions": [["存續期", "neutral（相對組合目標）"], ["曲線", "未公布明確交易；短存續期信用與高品質存續期並存"], ["IG 信用", "減持長存續期 IG，偏好短存續期公司債"], ["HY／貸款", "部分支持，非首選"], ["證券化", "偏好 agency MBS 與結構化證券化信用"], ["EM／貨幣", "本期未公布"]], "numbers": ["Fed 路徑：再升息兩次（AM 本刊未公布月份；媒體轉述 JPMorgan 賣方研究為 2027/1 與 3 月各 25bp）", "10Y 美債殖利率：4.50%–5.25% 區間", "情境機率：Expansion 80%、Recession 10%、Crisis 10%", "企業 EBITDA：高個位數成長", "利差目標：未公布（賣方研究轉述 IG 90bp、HY 365bp，非本刊內容）"], "method": "FQT 框架——基本面、量化估值、技術面跨板塊排序；情境機率定方向、板塊相對價值定落點。"}, {"date": "2026-12-25", "name": "JPMorgan Weekly Bond Bulletin", "org": "J.P. Morgan Asset Management（GFICC 團隊）", "issue": "Weekly Bond Bulletin 約 2026-12-17《Hawks, doves…and a partridge in a pear tree》＋ Global Fixed Income Views 1Q 2027（2026-12-15）", "links": [{"name": "Global Fixed Income Views 1Q 2027 原文", "url": "https://am.jpmorgan.com/gb/en/asset-management/liq/insights/portfolio-insights/asset-class-views/fixed-income/"}, {"name": "Fixed Income Insights 目錄頁", "url": "https://am.jpmorgan.com/au/en/asset-management/institutional/insights/portfolio-insights/fixed-income/"}], "completeness": "季刊取得官網全文；Weekly Bond Bulletin 本期僅目錄頁摘要，論點以季刊全文為主。", "points": [{"t": "情境機率下修擴張", "b": "12 月 Investment Quarterly 會議將 Expansion 機率由 85% 降至 80%，Recession 由 5% 升至 10%，Crisis 維持 10%。理由：Fed 轉鷹、金融條件收緊、借貸成本上升；但消費者韌性、擴張性財政與 AI 建設限制下行空間。"}, {"t": "AI 資本支出是本輪週期核心變數", "b": "AI 投資週期難以找到歷史對照（最接近鐵路建設，但跨越數十年）；近 50% 美國企業尚未付費使用 AI，採用仍在早期。企業幾乎別無選擇必須投資 AI 與資安，政治與地方對資料中心的反彈料不致使建設脫軌。"}, {"t": "勞動市場全球分化", "b": "美國失業率約 4% 仍穩健；歐元區與澳洲走弱，澳洲已升息 5 次共 125bp。能源價格與央行緊縮對歐洲成長的壓力明顯大於美國。"}, {"t": "Fed 再升兩次，10Y 區間交易", "b": "預期 Fed 再升息兩次，10 年期美債殖利率在 4.50%–5.25% 區間交易。公債在 risk-off 情境仍是良好對沖，但多數與會者偏好 neutral duration。"}, {"t": "最佳想法：短存續期信用與 agency MBS", "b": "偏好結構良好的短存續期公司債與證券化信用（如 GPU 融資、封閉式第二順位貸款），以及高品質存續期與 agency MBS；增持 MBS 的資金來自減持長存續期 IG——後者須消化 AI 相關債務供給潮。"}, {"t": "HY 與貸款靠 carry 獲部分支持", "b": "高收益債與貸款因高 carry 與強健信用基本面獲得部分票數，但非團隊首選。"}, {"t": "尾部風險雙向放大", "b": "一邊是央行過度緊縮的政策錯誤（Fed、ECB、BoE、BoJ 可能同月升息）；另一邊是資料中心延遲或 AI 變現不如預期，引發更深修正與去通膨式去槓桿。基準情境仍偏建設性，企業 EBITDA 預期高個位數成長。"}], "positions": [["存續期", "neutral（相對組合目標）"], ["曲線", "未公布明確交易；短存續期信用與高品質存續期並存"], ["IG 信用", "減持長存續期 IG，偏好短存續期公司債"], ["HY／貸款", "部分支持，非首選"], ["證券化", "偏好 agency MBS 與結構化證券化信用"], ["EM／貨幣", "本期未公布"]], "numbers": ["Fed 路徑：再升息兩次（月份未公布）", "10Y 美債殖利率：4.50%–5.25% 區間", "情境機率：Expansion 80%、Recession 10%、Crisis 10%", "企業 EBITDA：高個位數成長", "利差目標：未公布（賣方研究轉述 IG 90bp、HY 365bp，非本刊內容）"], "method": "FQT 框架——基本面、量化估值、技術面跨板塊排序；情境機率定方向、板塊相對價值定落點。"}];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("cnt").textContent=DATA.length;
+$("latest").textContent=DATA.length?DATA[0].date:"—";
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const rows=DATA.filter(a=>!q||(a.name+a.issue+a.points.map(p=>p.t+p.b).join("")).toLowerCase().includes(q));
+ if(!rows.length){$("items").innerHTML='<div class="none">沒有符合的期數</div>';return}
+ let html="",month="";
+ rows.forEach(a=>{
+  const m=a.date.slice(0,7);
+  if(m!==month){month=m;html+=`<h2 class="month">${m.replace("-"," 年 ")} 月</h2>`}
+  html+=`<button class="item" data-d="${a.date}"><div class="d">${a.date}</div><div class="t">${esc(a.name)}</div><div class="e">${esc(a.issue)}</div></button>`;
+ });
+ $("items").innerHTML=html;
+ document.querySelectorAll(".item").forEach(el=>el.onclick=()=>open(DATA.find(a=>a.date===el.dataset.d)));
+}
+function open(a){
+ $("list").style.display="none";$("article").style.display="block";scrollTo(0,0);
+ $("aTitle").textContent=a.name;
+ $("aMeta").textContent=`${a.date}｜${a.org}`;
+ let h=`<div class="note">${esc(a.issue)}<br>${esc(a.completeness)}</div>`;
+ a.points.forEach(p=>{h+=`<h3>${esc(p.t)}</h3><p>${esc(p.b)}</p>`});
+ if(a.positions&&a.positions.length){
+  h+="<h3>配置觀點</h3><table>"+a.positions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")+"</table>";
+ }
+ if(a.numbers&&a.numbers.length){
+  h+="<h3>關鍵數字</h3><ul>"+a.numbers.map(n=>`<li>${esc(n)}</li>`).join("")+"</ul>";
+ }
+ if(a.method)h+=`<h3>方法論</h3><p>${esc(a.method)}</p>`;
+ if(a.links&&a.links.length){
+  h+="<h3>原文連結</h3><ul>"+a.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`).join("")+"</ul>";
+ }
+ $("body").innerHTML=h;
+}
+$("backBtn").onclick=()=>{$("article").style.display="none";$("list").style.display="block";scrollTo(0,0)};
+$("q").addEventListener("input",render);
+render();
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/jpmorgan").catch(()=>{});</script>
+</body></html>

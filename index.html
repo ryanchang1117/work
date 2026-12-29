@@ -164,6 +164,12 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
  {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html",cls:"ic-teal",badge:"semianalysis",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>'},
+ {cat:"levelup",name:"JPMorgan",title:"JPMorgan｜固定收益研究中文整理",url:"jpmorgan.html",cls:"ic-blue",badge:"jpmorgan",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
+ {cat:"levelup",name:"Goldman Sachs",title:"Goldman Sachs｜固定收益研究中文整理",url:"goldman.html",cls:"ic-gold",badge:"goldman",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'},
+ {cat:"levelup",name:"PIMCO",title:"PIMCO｜固定收益研究中文整理",url:"pimco.html",cls:"ic-purple",badge:"pimco",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>'},
 ];
 function appEl(a){
  const b=document.createElement("button");b.className="app";
@@ -259,6 +265,7 @@ setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
 fetch("semianalysis-data.json").then(r=>r.json()).then(d=>{setUnread("semianalysis",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.url));}).catch(()=>{});
+["jpmorgan","goldman","pimco"].forEach(k=>{fetch(k+"-data.json").then(r=>r.json()).then(d=>{setUnread(k,(Array.isArray(d)?d:[]).map(a=>a.date+"|"+a.name));}).catch(()=>{});});
 fetch("ctbc-etf-voice-data.json").then(r=>r.json()).then(d=>{
  setUnread("voice",[d.updated]);
 }).catch(()=>{});
