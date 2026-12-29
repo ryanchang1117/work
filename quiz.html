@@ -285,7 +285,7 @@ function subscriptions(){return role==="host"?[topic("join"),topic("answer")]:
  [topic("state"),topic("ready"),topic("question"),topic("reveal"),topic("board"),topic("final"),topic("sync")]}
 function connect(cb){let first=true;
  client=mqtt.connect(BROKER,{clientId:"quiz-"+role+"-"+myId+"-"+Math.random().toString(36).slice(2,8),
-  clean:true,keepalive:30,reconnectPeriod:1000,connectTimeout:10000});
+  clean:true,keepalive:30,reconnectPeriod:1500+Math.floor(Math.random()*3500),connectTimeout:30000});
  client.on("connect",()=>{$("connStatus").classList.add("hidden");
   if(first){first=false;cb()}
   else{client.subscribe(subscriptions());
