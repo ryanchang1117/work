@@ -58,11 +58,11 @@ def main():
 
 
 TEMPLATE = r"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8">
+<html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-voice").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中信ETF聲量指數｜GoShare</title>
 <meta property="og:title" content="中信ETF聲量指數｜GoShare">
-<meta property="og:description" content="中信投信全部ETF的FB／IG／Threads 社群聲量趨勢、排名與正負聲量來源，每週一更新">
+<meta property="og:description" content="中信投信全部ETF的FB／IG／Threads 社群聲量趨勢、排名與正負聲量來源，每日早上 6:00 更新">
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--border:#26314a;--pos:#37d67a;--neg:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -112,13 +112,13 @@ tr{cursor:pointer}tr:hover td{background:rgba(255,255,255,.04)}
 <div class="card"><h2>🔴 負面聲量來源</h2><div id="negSrc"></div></div>
 </div>
 
-<p class="sub">方法：每週一 05:00 在 Facebook、Instagram、Threads 逐檔搜尋代碼＋名稱，統計抽樣貼文數與互動量（讚＋留言），三平台合併、以過去一個月為統計期間計算聲量指數，逐篇判斷正面／負面／中性，排名表列平台別貼文數。各平台不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。2026-12-26 起加入 IG／Threads，18 檔限流未補者已於 2026-12-28 補齊歷史週數據。最新週桶 2026-12-25 起，週一清晨更新時僅涵蓋 12/25–12/27（週五至週日，未滿一週），與前四個完整週（週五至週四）比較時請留意天數差異。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
+<p class="sub">方法：每日早上 6:00 在 Facebook、Instagram、Threads 逐檔搜尋代碼＋名稱，只計上次更新後新發的貼文並累加進當前週桶（週五起算），統計抽樣貼文數與互動量（讚＋留言），三平台合併、以過去一個月（最近四個週桶合計）為統計期間計算聲量指數，逐篇判斷正面／負面／中性，排名表列平台別貼文數。各平台不公開全站總量，本指數為抽樣相對聲量，適合看排名與趨勢；零聲量代表抽樣未找到相關討論。圖片型貼文會點開確認內容再判斷是否相關。搜尋限流時未完成的檔不會以 0 計入新貼文，當日回報會註明，待下次補齊。ETF 清單依中信投信官網 ETF 總覽。以上為社群聲量研究整理，不構成投資建議。</p>
 </div>
 <script>
 const DATA=__DATA__;
 const COLORS=["#4da3ff","#37d67a","#ffb340","#ff6b6b","#b07fe8","#2fd4b6","#ff8ac2","#ffd400","#7ee787","#ffa657"];
 let shown=new Set(DATA.etfs.slice(0,6).map(e=>e.code));
-document.getElementById("sub").textContent=`中信投信 ${DATA.etfs.length} 檔 ETF｜更新 ${DATA.updated}｜每週一早上 5:00 更新｜週桶起始：${DATA.weeks.join("、")}`;
+document.getElementById("sub").textContent=`中信投信 ${DATA.etfs.length} 檔 ETF｜更新 ${DATA.updated}｜每日早上 6:00 更新｜週桶起始：${DATA.weeks.join("、")}`;
 const pick=document.getElementById("pick");
 pick.innerHTML='<option value="">＋ 加入一檔到趨勢圖…</option>'+DATA.etfs.map(e=>`<option value="${e.code}">${e.code} ${e.name}（指數 ${e.index.at(-1)}）</option>`).join("");
 pick.onchange=()=>{if(pick.value){shown.add(pick.value);draw()}pick.value=""};

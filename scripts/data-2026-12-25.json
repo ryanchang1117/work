@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "weeks": [
   "2026-11-27",
   "2026-12-04",
@@ -46,20 +46,32 @@
      "th_eng": 849
     },
     {
-     "posts": 16,
-     "engagement": 2046,
-     "ig_posts": 1,
-     "ig_eng": 0,
-     "th_posts": 19,
-     "th_eng": 778
+     "posts": 26,
+     "engagement": 4080,
+     "ig_posts": 11,
+     "ig_eng": 123,
+     "th_posts": 28,
+     "th_eng": 1510
     }
    ],
    "sentiment": {
-    "pos": 21,
-    "neg": 9,
-    "neu": 67
+    "pos": 28,
+    "neg": 10,
+    "neu": 88
    },
    "pos_sources": [
+    {
+     "author": "[Threads] CHI",
+     "date": "2026-12-30",
+     "summary": "轉貼並力挺00406A至少配0.138元、反駁批評者。",
+     "url": "https://www.threads.com/@tchi_27/post/Dhjl5sPmL1Q"
+    },
+    {
+     "author": "中國信託投信 CTBC Investments",
+     "date": "2026-12-30",
+     "summary": "官方粉專公告00406A最新配息，月配0.138元。",
+     "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid0phXuS15vkB66n19M58SHVWC96NJ2n16uLs9pobX3ZoxybWKgDxc7ug9NA128gDaXl"
+    },
     {
      "author": "[Threads] 蘇文平（老蘇Lao Su)",
      "date": "2026-12-26",
@@ -95,15 +107,15 @@
      "date": "2026-11-30",
      "summary": "官方粉專公告00406A最新配息出爐。",
      "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid0zUyM5f6ryBo9Jefu1HxNZhiogQLWoU3dT7eN71PECArSE4sEm1Esuerd4sqN11E3l"
-    },
-    {
-     "author": "[Threads] Leo Lai",
-     "date": "2026-11-27",
-     "summary": "曬出00406A基金配息入帳215,270元的存摺紀錄。",
-     "url": "https://www.threads.com/@drleolai/post/DgO0UfIgWWg"
     }
    ],
    "neg_sources": [
+    {
+     "author": "[IG] Kim投資筆記",
+     "date": "2026-12-29",
+     "summary": "影片分析00406A配0.138元但股價自7.24元下跌。",
+     "url": "https://www.instagram.com/reel/Dhh_0XRzhtn/"
+    },
     {
      "author": "V大投資生活：我用四年就財富自由",
      "date": "2026-12-26",
@@ -708,6 +720,12 @@
    "neg_sources": [],
    "pos_sources": [
     {
+     "author": "莊富傑",
+     "date": "2026-12-28",
+     "summary": "00882走勢圖截圖，喊「沒有要突破區間嗎？加油」。",
+     "url": "https://www.facebook.com/groups/1174688642940209/permalink/2548152962260430/"
+    },
+    {
      "author": "[Threads] 朱冠洲",
      "date": "2026-12-17",
      "summary": "分享00882中信中國高股息的法人買賣超數據截圖。",
@@ -717,7 +735,7 @@
    "sentiment": {
     "neg": 0,
     "neu": 5,
-    "pos": 0
+    "pos": 1
    },
    "type": "海外ETF",
    "weekly": [
@@ -754,8 +772,8 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 19,
      "ig_posts": 0,
      "ig_eng": 0,
      "th_posts": 0,
@@ -830,6 +848,12 @@
    ],
    "pos_sources": [
     {
+     "author": "[Threads] 阿吉",
+     "date": "2026-12-28",
+     "summary": "庫存紀錄：存200張00891已達成、目標300張。",
+     "url": "https://www.threads.com/@new_life0820/post/DhfT3Keo9au"
+    },
+    {
      "author": "[Threads] 生活/投資理財/存股/退休/ETF持續買進0050",
      "date": "2026-12-27",
      "summary": "曬出中信關鍵半導體現金股息239,208元的入帳通知截圖。",
@@ -870,18 +894,12 @@
      "date": "2026-12-10",
      "summary": "曬出將收到中信關鍵半導體現金股息239,208元的通知。",
      "url": "https://www.threads.com/@chen919_878/post/Dgwx4HXEqzh"
-    },
-    {
-     "author": "[Threads] 景丞",
-     "date": "2026-12-02",
-     "summary": "曬出00891中信關鍵半導體29.74元上漲報價截圖。",
-     "url": "https://www.threads.com/@cheng_1010.c/post/DgbaDLIoIWC"
     }
    ],
    "sentiment": {
     "neg": 1,
-    "neu": 32,
-    "pos": 24
+    "neu": 47,
+    "pos": 26
    },
    "type": "國內ETF",
    "weekly": [
@@ -918,12 +936,12 @@
      "th_eng": 285
     },
     {
-     "posts": 4,
-     "engagement": 1,
-     "ig_posts": 3,
-     "ig_eng": 0,
-     "th_posts": 7,
-     "th_eng": 49
+     "posts": 10,
+     "engagement": 90,
+     "ig_posts": 6,
+     "ig_eng": 7,
+     "th_posts": 15,
+     "th_eng": 92
     }
    ]
   },
@@ -1095,10 +1113,17 @@
   {
    "code": "00902",
    "name": "中信電池及儲能",
-   "neg_sources": [],
+   "neg_sources": [
+    {
+     "author": "[Threads] dd9.45",
+     "date": "2026-12-29",
+     "summary": "投資揭露00902均價15元、-29.77%，反思電池供過於求與價格戰。",
+     "url": "https://www.threads.com/@dd9.45/post/DhiVLyAms5T"
+    }
+   ],
    "pos_sources": [],
    "sentiment": {
-    "neg": 0,
+    "neg": 1,
     "neu": 0,
     "pos": 0
    },
@@ -1141,8 +1166,8 @@
      "engagement": 0,
      "ig_posts": 0,
      "ig_eng": 0,
-     "th_posts": 0,
-     "th_eng": 0
+     "th_posts": 1,
+     "th_eng": 2
     }
    ]
   },
@@ -1299,8 +1324,8 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 50,
      "ig_posts": 0,
      "ig_eng": 0,
      "th_posts": 0,
@@ -1310,7 +1335,7 @@
    "sentiment": {
     "pos": 0,
     "neg": 0,
-    "neu": 0
+    "neu": 1
    },
    "pos_sources": [],
    "neg_sources": []
@@ -1353,20 +1378,26 @@
      "th_eng": 1639
     },
     {
-     "posts": 2,
-     "engagement": 164,
+     "posts": 3,
+     "engagement": 174,
      "ig_posts": 2,
      "ig_eng": 0,
-     "th_posts": 2,
+     "th_posts": 3,
      "th_eng": 4
     }
    ],
    "sentiment": {
-    "pos": 27,
+    "pos": 28,
     "neg": 0,
-    "neu": 22
+    "neu": 23
    },
    "pos_sources": [
+    {
+     "author": "洪文雄",
+     "date": "2026-12-30",
+     "summary": "比較11檔高息ETF下半年表現，00934跌幅最小、含息總報酬最佳。",
+     "url": "https://www.facebook.com/groups/561075319155490/permalink/1639039504692394/"
+    },
     {
      "author": "[IG] 鼎欣財富傳承顧問",
      "date": "2026-12-26",
@@ -1408,12 +1439,6 @@
      "date": "2026-12-15",
      "summary": "以月領1,000元為主題彙整含00934在內的月配息ETF。",
      "url": "https://www.threads.com/@goodtea055361730/post/Dg-ACrjEtSN"
-    },
-    {
-     "author": "[Threads] 股得大叔",
-     "date": "2026-12-14",
-     "summary": "00934配息來源公告圖卡，每單位月配0.4元。",
-     "url": "https://www.threads.com/@uncle__good/post/Dg65qDKkf_W"
     }
    ],
    "neg_sources": []
@@ -1564,8 +1589,8 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 1,
      "ig_posts": 0,
      "ig_eng": 0,
      "th_posts": 0,
@@ -1575,7 +1600,7 @@
    "sentiment": {
     "pos": 0,
     "neg": 0,
-    "neu": 0
+    "neu": 1
    },
    "pos_sources": [],
    "neg_sources": []
@@ -1618,8 +1643,8 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 4900,
      "ig_posts": 0,
      "ig_eng": 0,
      "th_posts": 0,
@@ -1627,11 +1652,17 @@
     }
    ],
    "sentiment": {
-    "pos": 1,
+    "pos": 2,
     "neg": 0,
     "neu": 0
    },
    "pos_sources": [
+    {
+     "author": "吃土鋁繩-巴逆逆",
+     "date": "2026-12-30",
+     "summary": "圖片型貼文，截圖為委託買進00955，稱「果然在我的督促之下，日股有撐住」；讚約1,800、留言約3,100。",
+     "url": "https://www.facebook.com/DieWithoutBang/posts/pfbid02wXCaRox8xNZJWJS1NQtgQPfaccwENA9hYhVw3ubneQRQLbLUFDuZJ9H4H3xNeXUEl"
+    },
     {
      "author": "要不要來點稀飯套餐",
      "date": "2026-12-01",
@@ -1679,20 +1710,26 @@
      "th_eng": 0
     },
     {
-     "posts": 1,
-     "engagement": 16,
-     "ig_posts": 0,
-     "ig_eng": 0,
+     "posts": 2,
+     "engagement": 17,
+     "ig_posts": 2,
+     "ig_eng": 8,
      "th_posts": 0,
      "th_eng": 0
     }
    ],
    "sentiment": {
-    "pos": 2,
+    "pos": 4,
     "neg": 0,
-    "neu": 7
+    "neu": 8
    },
    "pos_sources": [
+    {
+     "author": "[IG] 玥琉璃",
+     "date": "2026-12-30",
+     "summary": "教育基金投資日記「今日布局00956」。",
+     "url": "https://www.instagram.com/p/Dhj26DBo5VR/"
+    },
     {
      "author": "[Threads] Morgan",
      "date": "2026-12-01",
@@ -2070,20 +2107,26 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 74,
      "ig_posts": 0,
      "ig_eng": 0,
-     "th_posts": 0,
-     "th_eng": 0
+     "th_posts": 2,
+     "th_eng": 118
     }
    ],
    "sentiment": {
-    "pos": 1,
-    "neg": 1,
-    "neu": 2
+    "pos": 2,
+    "neg": 2,
+    "neu": 3
    },
    "pos_sources": [
+    {
+     "author": "[Threads] 林一翰",
+     "date": "2026-12-30",
+     "summary": "日本載板龍頭訂單排到2035年，期待009828再現單日飆漲。",
+     "url": "https://www.threads.com/@lyihan301/post/DhjgmjME9bR"
+    },
     {
      "author": "東森新聞",
      "date": "2026-12-14",
@@ -2092,6 +2135,12 @@
     }
    ],
    "neg_sources": [
+    {
+     "author": "[Threads] yukki.0409",
+     "date": "2026-12-28",
+     "summary": "男友結婚資金全買009828，質疑「這個婚可以結嗎」。",
+     "url": "https://www.threads.com/@yukki.0409/post/DheZzYan_bd"
+    },
     {
      "author": "下班後的投資所",
      "date": "2026-11-27",
@@ -2290,8 +2339,8 @@
      "th_eng": 0
     },
     {
-     "posts": 0,
-     "engagement": 0,
+     "posts": 1,
+     "engagement": 2,
      "ig_posts": 0,
      "ig_eng": 0,
      "th_posts": 0,
@@ -2301,7 +2350,7 @@
    "sentiment": {
     "pos": 0,
     "neg": 0,
-    "neu": 0
+    "neu": 1
    },
    "pos_sources": [],
    "neg_sources": []
