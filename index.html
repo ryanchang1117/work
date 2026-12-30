@@ -136,15 +136,17 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
 <script>
 (function(){
  var gate=document.getElementById("loginGate"),inp=document.getElementById("loginInput"),err=document.getElementById("loginErr");
- function loggedIn(){try{return localStorage.getItem("goshare-login")==="ryan"}catch(e){return false}}
+ var ACCTS=["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris"];
+ function loggedIn(){try{return ACCTS.indexOf(localStorage.getItem("goshare-login"))>=0}catch(e){return false}}
  function nextPage(){
   var n=new URLSearchParams(location.search).get("next")||"";
   return /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(n)?n:"";
  }
  if(!loggedIn()){gate.hidden=false;setTimeout(function(){inp.focus()},300);}
  function tryLogin(){
-  if(inp.value.trim().toLowerCase()==="ryan"){
-   try{localStorage.setItem("goshare-login","ryan")}catch(e){}
+  var acct=inp.value.trim().toLowerCase();
+  if(ACCTS.indexOf(acct)>=0){
+   try{localStorage.setItem("goshare-login",acct)}catch(e){}
    var n=nextPage();
    if(n){location.replace(n);return;}
    gate.hidden=true;
@@ -195,47 +197,47 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
 
 <script>
 const APPS=[
- {cat:"product",name:"ETF 送件",title:"ETF 送件受理申報案件",url:"etf-registration.html?v=20261230f",cls:"ic-blue",badge:"reg",
+ {cat:"product",name:"ETF 送件",title:"ETF 送件受理申報案件",url:"etf-registration.html?v=20261230g",cls:"ic-blue",badge:"reg",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4.5"/></svg>'},
- {cat:"product",name:"信託修約",title:"ETF 修訂公開說明書／信託契約",url:"etf-prospectus.html?v=20261230f",cls:"ic-purple",badge:"pro",
+ {cat:"product",name:"信託修約",title:"ETF 修訂公開說明書／信託契約",url:"etf-prospectus.html?v=20261230g",cls:"ic-purple",badge:"pro",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>'},
- {cat:"invest",name:"PCE 廣度",title:"PCE 199 項通膨擴散指標",url:"pce-breadth.html?v=20261230f",cls:"ic-orange",badge:"pce",
+ {cat:"invest",name:"PCE 廣度",title:"PCE 199 項通膨擴散指標",url:"pce-breadth.html?v=20261230g",cls:"ic-orange",badge:"pce",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>'},
- {cat:"product",name:"壽險申贖",title:"壽險 ETF 申購／贖回查詢",url:"insurer-etf-flow.html?v=20261230f",cls:"ic-teal",badge:"ins",
+ {cat:"product",name:"壽險申贖",title:"壽險 ETF 申購／贖回查詢",url:"insurer-etf-flow.html?v=20261230g",cls:"ic-teal",badge:"ins",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>'},
- {cat:"invest",name:"財經行事曆",title:"財經行事曆",url:"calendar.html?v=20261230f",cls:"ic-red",badge:"cal",
+ {cat:"invest",name:"財經行事曆",title:"財經行事曆",url:"calendar.html?v=20261230g",cls:"ic-red",badge:"cal",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
- {cat:"event",name:"聚餐邀請",title:"聚餐邀請｜攏玥彡 2027/1/15",url:"dinner.html?v=20261230f",cls:"ic-pink",badge:"dinner",
+ {cat:"event",name:"聚餐邀請",title:"聚餐邀請｜攏玥彡 2027/1/15",url:"dinner.html?v=20261230g",cls:"ic-pink",badge:"dinner",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 13v8M17 3c-1.7 1.8-2.5 4.5-2.5 7 0 2 .8 3 2.5 3v8M17 3v18"/></svg>'},
- {cat:"event",name:"熱血搶答王",title:"熱血搶答王",url:"quiz.html?v=20261230f",cls:"ic-gold",
+ {cat:"event",name:"熱血搶答王",title:"熱血搶答王",url:"quiz.html?v=20261230g",cls:"ic-gold",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>'},
- {cat:"product",name:"中信ETF聲量",title:"中信ETF聲量指數",url:"ctbc-etf-voice.html?v=20261230f",cls:"ic-pink",badge:"voice",
+ {cat:"product",name:"中信ETF聲量",title:"中信ETF聲量指數",url:"ctbc-etf-voice.html?v=20261230g",cls:"ic-pink",badge:"voice",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'},
- {cat:"product",name:"ETF每日新聞",title:"ETF 每日新聞",url:"etf-news.html?v=20261230f",cls:"ic-blue",badge:"news",
+ {cat:"product",name:"ETF每日新聞",title:"ETF 每日新聞",url:"etf-news.html?v=20261230g",cls:"ic-blue",badge:"news",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>'},
- {cat:"product",name:"ETF市場規模",title:"ETF 市場規模分析",url:"etf-market-scale.html?v=20261230f",cls:"ic-orange",badge:"etfscale",
+ {cat:"product",name:"ETF市場規模",title:"ETF 市場規模分析",url:"etf-market-scale.html?v=20261230g",cls:"ic-orange",badge:"etfscale",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>'},
- {cat:"product",name:"基金績效風險",title:"基金績效與風險分析儀表板",url:"fund-performance-risk.html?v=20261230f",cls:"ic-purple",badge:"fundrisk",
+ {cat:"product",name:"基金績效風險",title:"基金績效與風險分析儀表板",url:"fund-performance-risk.html?v=20261230g",cls:"ic-purple",badge:"fundrisk",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>'},
- {cat:"product",name:"公會規模",title:"公會規模",url:"sitca-scale.html?v=20261230f",cls:"ic-teal",badge:"sitcascale",
+ {cat:"product",name:"公會規模",title:"公會規模",url:"sitca-scale.html?v=20261230g",cls:"ic-teal",badge:"sitcascale",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
- {cat:"product",name:"基金下單",title:"基金下單",url:"sitca-orders.html?v=20261230f",cls:"ic-orange",badge:"sitcaorders",
+ {cat:"product",name:"基金下單",title:"基金下單",url:"sitca-orders.html?v=20261230g",cls:"ic-orange",badge:"sitcaorders",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>'},
- {cat:"invest",name:"美股雷達",title:"美股雷達 US Equity Radar",url:"us-radar.html?v=20261230f",cls:"ic-red",badge:"radar",
+ {cat:"invest",name:"美股雷達",title:"美股雷達 US Equity Radar",url:"us-radar.html?v=20261230g",cls:"ic-red",badge:"radar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
- {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html?v=20261230f",cls:"ic-teal",badge:"firadar",
+ {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html?v=20261230g",cls:"ic-teal",badge:"firadar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>'},
- {cat:"invest",name:"基金持股",title:"基金持股",url:"sitca-holdings.html?v=20261230f",cls:"ic-purple",badge:"sitcaholdings",
+ {cat:"invest",name:"基金持股",title:"基金持股",url:"sitca-holdings.html?v=20261230g",cls:"ic-purple",badge:"sitcaholdings",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l6.5 3.5"/><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 6.5 12.5"/></svg>'},
- {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html?v=20261230f",cls:"ic-black",badge:"blackwater",
+ {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html?v=20261230g",cls:"ic-black",badge:"blackwater",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
- {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html?v=20261230f",cls:"ic-teal",badge:"semianalysis",
+ {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html?v=20261230g",cls:"ic-teal",badge:"semianalysis",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>'},
- {cat:"levelup",name:"JPMorgan",title:"JPMorgan｜固定收益研究中文整理",url:"jpmorgan.html?v=20261230f",cls:"ic-blue",badge:"jpmorgan",
+ {cat:"levelup",name:"JPMorgan",title:"JPMorgan｜固定收益研究中文整理",url:"jpmorgan.html?v=20261230g",cls:"ic-blue",badge:"jpmorgan",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></svg>'},
- {cat:"levelup",name:"Goldman Sachs",title:"Goldman Sachs｜固定收益研究中文整理",url:"goldman.html?v=20261230f",cls:"ic-gold",badge:"goldman",
+ {cat:"levelup",name:"Goldman Sachs",title:"Goldman Sachs｜固定收益研究中文整理",url:"goldman.html?v=20261230g",cls:"ic-gold",badge:"goldman",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'},
- {cat:"levelup",name:"PIMCO",title:"PIMCO｜固定收益研究中文整理",url:"pimco.html?v=20261230f",cls:"ic-purple",badge:"pimco",
+ {cat:"levelup",name:"PIMCO",title:"PIMCO｜固定收益研究中文整理",url:"pimco.html?v=20261230g",cls:"ic-purple",badge:"pimco",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/></svg>'},
 ];
 function appEl(a){
