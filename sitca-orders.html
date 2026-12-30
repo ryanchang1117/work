@@ -95,7 +95,7 @@ th:first-child,td:first-child{text-align:left}
  <div class="legend" id="detNote"></div>
 </div>
 
-<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw。投信與資產類別以基金名稱對照「投信投顧月規模」資料庫補上（對照率 <span id="cov">—</span>）；歸類：國內股票（AA1/AH11/AL11/AI1 等）、海外股票（AA2/AH21/AL21/AI2 等）、債券（AH22/AL22/AC 類等）、貨幣基金（AD1/AD2，本資料無股票委託紀錄故多為空）、其餘平衡/多重資產/組合等歸「其他」。券商名稱去除關係人註記後合併；手續費與交易金額皆為 0 的列不列入。平均費率＝手續費÷交易金額，以 bp 整數呈現。</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw。投信與資產類別以基金名稱對照「投信投顧月規模」資料庫補上（對照率 <span id="cov">—</span>）；歸類：國內股票（AA1/AH11/AL11/AI1 等）、海外股票（AA2/AH21/AL21/AI2 等）、債券（AH22/AL22/AC 類等）、貨幣基金（AD1/AD2，本資料無股票委託紀錄故多為空）、其餘平衡/多重資產/組合等歸「其他」。券商名稱去除關係人註記後合併；債券 ETF 等買賣債券不經股票下單，手續費與交易金額為 0 仍列出券商、金額掛 0（無股票下單金額）。平均費率＝手續費÷交易金額，以 bp 整數呈現。</div>
 
 <script>
 let D=null,cat=-1;
@@ -103,7 +103,7 @@ const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-fetch('sitca-orders-data.json?v=20261231a').then(r=>r.json()).then(d=>{D=d;init();});
+fetch('sitca-orders-data.json?v=20261231b').then(r=>r.json()).then(d=>{D=d;init();});
 
 function init(){
  $('upd').textContent=D.updated;
@@ -119,7 +119,7 @@ function init(){
  $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
  const btot=new Array(D.brokers.length).fill(0);
  D.rows.forEach(r=>btot[r[2]]+=r[3]);
- const border=D.brokers.map((b,i)=>i).filter(i=>btot[i]>0).sort((a,b)=>btot[b]-btot[a]);
+ const border=D.brokers.map((b,i)=>i).sort((a,b)=>btot[b]-btot[a]);
  $('brk').innerHTML='<option value="-1">全部券商</option>'+border.map(i=>`<option value="${i}">${esc(D.brokers[i])}</option>`).join('');
  $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
