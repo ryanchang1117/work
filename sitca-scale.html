@@ -29,8 +29,14 @@ th:first-child,td:first-child{text-align:left}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .check input{width:auto}
 .ranktitle{font-size:15px;font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rankwrap{max-height:420px}
-.rankwrap td:nth-child(2){text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.rankwrap{max-height:420px;overflow-x:hidden}
+.rankwrap table{table-layout:fixed}
+.rankwrap th,.rankwrap td{padding:7px 4px;overflow:hidden;text-overflow:ellipsis}
+.rankwrap th:nth-child(1),.rankwrap td:nth-child(1){width:34px;text-align:center}
+.rankwrap th:nth-child(2),.rankwrap td:nth-child(2){text-align:left}
+.rankwrap th:nth-child(3),.rankwrap td:nth-child(3){width:76px}
+.rankwrap th:nth-child(4),.rankwrap td:nth-child(4){width:52px}
+.rankwrap th:nth-child(5),.rankwrap td:nth-child(5){width:76px}
 </style></head><body>
 <h1>公會規模</h1>
 <div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
@@ -95,7 +101,7 @@ const $=id=>document.getElementById(id);
 const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
 const fmt=v=>v==null?'—':Math.round(v/100).toLocaleString('zh-TW'); // 百萬->億，整數
 
-fetch('sitca-scale-data.json').then(r=>r.json()).then(d=>{D=d;init();});
+fetch('sitca-scale-data.json?v=20261230b').then(r=>r.json()).then(d=>{D=d;init();});
 
 function init(){
  $('upd').textContent=fmtYM(D.updated);
