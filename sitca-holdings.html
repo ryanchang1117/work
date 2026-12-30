@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基金持股</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+canvas{width:100%;height:280px;display:block;touch-action:pan-y}
+.legend{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.9}
+.legend .sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin:0 4px 2px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+#tip{position:absolute;background:#0d1220;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none;display:none;z-index:5;white-space:nowrap}
+.chartbox{position:relative}
+.picklist{max-height:260px;overflow-y:auto;margin-top:6px}
+.pick{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--border);font-size:14px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.pick input{width:auto;flex:none}
+.pick .nm{overflow:hidden;text-overflow:ellipsis}
+.pick .co{color:var(--muted);font-size:12px;flex:none}
+.selbar{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.selchip{flex:none;display:flex;align-items:center;gap:6px;background:#0d1220;border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:12px;white-space:nowrap;cursor:pointer}
+.selchip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chk{display:flex;align-items:center;gap:5px;background:#0d1220;border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chk input{width:auto;margin:0}
+.chk.on{color:#fff;border-color:var(--accent)}
+.mini{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+</style></head><body>
+<h1>基金持股</h1>
+<div class="sub">投信投顧公會「基金持有股票種類及產業類股」投資比率（%），每月最後一週，資料至 <span id="upd">—</span>。勾選最多 5 檔對比。</div>
+
+<div class="card">
+ <div class="row">
+  <div><label>投信</label><select id="com"></select></div>
+  <div><label>基金關鍵字</label><input id="q" type="search" placeholder="輸入基金名稱關鍵字…"></div>
+ </div>
+ <div class="selbar" id="selbar"></div>
+ <div class="picklist" id="picklist"></div>
+ <div class="mini" id="pickinfo"></div>
+</div>
+
+<div class="card">
+ <label>股票種類（可複選）</label>
+ <div class="checks" id="kinds"></div>
+ <label>產業類股（可複選）</label>
+ <div class="checks" id="inds"></div>
+ <div class="row">
+  <div><label>起（年月）</label><select id="from"></select></div>
+  <div><label>訖（年月）</label><select id="to"></select></div>
+ </div>
+ <div class="chips" id="quick">
+  <button class="chip" data-m="6">近6月</button>
+  <button class="chip" data-m="12">近1年</button>
+  <button class="chip" data-m="36">近3年</button>
+  <button class="chip on" data-m="0">全部</button>
+ </div>
+</div>
+
+<div class="card chartbox">
+ <canvas id="chart"></canvas>
+ <div id="tip"></div>
+ <div class="legend" id="legend"></div>
+</div>
+
+<div class="card">
+ <div class="tblwrap"><table>
+  <thead id="thead"></thead>
+  <tbody id="tbody"></tbody>
+ </table></div>
+</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「基金持有股票種類及產業類股」。數值為勾選股票種類×產業類股之投資比率合計（%），取整數顯示；基金未存續月份留空。</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#4da3ff','#ff6b6b','#3ddc97','#ffb84d','#c792ea'];
+let D=null;
+const selected=[]; // fund indices, max 5
+const fmtYM=ym=>ym.slice(0,4)+'/'+ym.slice(4,6);
+const short=n=>n.replace(/\(.*$/,'');
+
+fetch('sitca-holdings-data.json?v=20261230a').then(r=>r.json()).then(d=>{
+ D=d;
+ $('upd').textContent=fmtYM(d.updated);
+ $('com').innerHTML='<option value="-1">全部投信</option>'+d.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+ const mo=d.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
+ $('from').innerHTML=mo;$('to').innerHTML=mo;
+ $('from').value=0;$('to').value=d.months.length-1;
+ $('kinds').innerHTML=d.kinds.map((k,i)=>`<label class="chk${k==='上市'||k==='上櫃'?' on':''}"><input type="checkbox" value="${i}"${k==='上市'||k==='上櫃'?' checked':''}>${k}</label>`).join('');
+ $('inds').innerHTML=d.industries.map((k,i)=>`<label class="chk${k.includes('半導體')?' on':''}"><input type="checkbox" value="${i}"${k.includes('半導體')?' checked':''}>${k}</label>`).join('');
+ // 預設選一檔：名稱含 0050 或第一檔含「台灣50/臺灣50」，找不到就選清單第一檔
+ let di=d.funds.findIndex(f=>f.n.startsWith('群益台灣精選高息'));
+ if(di<0)di=0;
+ selected.push(di);
+ renderPick();render();
+}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<div class="card">資料載入失敗，請重新整理。</div>');});
+
+function renderPick(){
+ if(!D)return;
+ const ci=+$('com').value,q=$('q').value.trim();
+ const hits=[];
+ for(let i=0;i<D.funds.length&&hits.length<200;i++){
+   const f=D.funds[i];
+   if(ci>=0&&f.c!==ci)continue;
+   if(q&&!f.n.includes(q))continue;
+   hits.push(i);
+ }
+ $('picklist').innerHTML=hits.map(i=>{
+   const f=D.funds[i],on=selected.includes(i);
+   return `<label class="pick"><input type="checkbox" data-f="${i}"${on?' checked':''}><span class="nm">${f.n}</span><span class="co">${D.companies[f.c]}</span></label>`;
+ }).join('')||'<div class="mini">查無基金</div>';
+ $('pickinfo').textContent=`符合 ${hits.length}${hits.length>=200?'+':''} 檔（最多顯示 200），已勾選 ${selected.length}/5 檔`;
+ $('selbar').innerHTML=selected.map((fi,k)=>`<span class="selchip" data-f="${fi}"><span class="dot" style="background:${COLORS[k]}"></span>${short(D.funds[fi].n)} ✕</span>`).join('');
+ document.querySelectorAll('#picklist input').forEach(cb=>cb.onchange=()=>{
+   const fi=+cb.dataset.f;
+   if(cb.checked){
+     if(selected.length>=5){cb.checked=false;alert('最多勾選 5 檔');return;}
+     selected.push(fi);
+   }else{
+     const p=selected.indexOf(fi);if(p>=0)selected.splice(p,1);
+   }
+   renderPick();render();
+ });
+ document.querySelectorAll('#selbar .selchip').forEach(el=>el.onclick=()=>{
+   const p=selected.indexOf(+el.dataset.f);if(p>=0)selected.splice(p,1);
+   renderPick();render();
+ });
+}
+$('com').onchange=renderPick;
+$('q').oninput=renderPick;
+document.addEventListener('change',e=>{
+ if(e.target.closest('#kinds,#inds')){
+   e.target.closest('.chk').classList.toggle('on',e.target.checked);
+   render();
+ }
+});
+$('from').onchange=()=>{clearQuick();render();};
+$('to').onchange=()=>{clearQuick();render();};
+function clearQuick(){document.querySelectorAll('#quick .chip').forEach(c=>c.classList.remove('on'));}
+document.querySelectorAll('#quick .chip').forEach(c=>c.onclick=()=>{
+ clearQuick();c.classList.add('on');
+ const m=+c.dataset.m,n=D.months.length;
+ $('to').value=n-1;$('from').value=m?Math.max(0,n-m):0;
+ render();
+});
+
+function checkedVals(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>+x.value);}
+
+// 每檔基金：勾選種類×產業的月比重序列（bp），基金不存在月份為 null
+function seriesOf(fi,kinds,inds){
+ const f=D.funds[fi],n=D.months.length,out=new Array(n).fill(null);
+ for(let i=f.a;i<=f.b;i++)out[i]=0;
+ for(const k of kinds)for(const j of inds){
+   const s=f.s[k+','+j];if(!s)continue;
+   const [start,vals]=s;
+   for(let t=0;t<vals.length;t++){
+     if(vals[t]!=null&&out[start+t]!=null)out[start+t]+=vals[t];
+   }
+ }
+ return out;
+}
+
+function render(){
+ if(!D)return;
+ const kinds=checkedVals('kinds'),inds=checkedVals('inds');
+ let f=+$('from').value,t=+$('to').value;
+ if(f>t)[f,t]=[t,f];
+ const series=selected.map(fi=>seriesOf(fi,kinds,inds));
+ draw(series,f,t);
+ $('legend').innerHTML=selected.map((fi,k)=>`<span class="sw" style="background:${COLORS[k]}"></span>${short(D.funds[fi].n)}`).join('<br>')
+   +(selected.length?'<br>單位：投資比率 %（勾選部位合計）':'請先勾選基金（最多 5 檔）');
+ // 表格 年月 × 產品
+ $('thead').innerHTML='<tr><th>年月</th>'+selected.map(fi=>`<th>${short(D.funds[fi].n)}</th>`).join('')+'</tr>';
+ let rows='';
+ for(let i=t;i>=f;i--){
+   rows+=`<tr><td>${fmtYM(D.months[i])}</td>`+series.map(s=>`<td>${s[i]==null?'—':Math.round(s[i]/100)}</td>`).join('')+'</tr>';
+ }
+ $('tbody').innerHTML=rows;
+}
+
+function draw(series,f,t){
+ const cv=$('chart'),dpr=devicePixelRatio||1;
+ const W=cv.clientWidth,H=280;
+ cv.width=W*dpr;cv.height=H*dpr;
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ const pad={l:44,r:10,t:12,b:26};
+ const all=[];
+ series.forEach(s=>{for(let i=f;i<=t;i++)if(s[i]!=null)all.push(s[i]/100);});
+ if(!all.length){ctx.fillStyle='#93a0b8';ctx.font='13px sans-serif';ctx.fillText('此區間無資料（請勾選基金/種類/產業）',pad.l,40);return;}
+ let mx=Math.max(...all);if(mx<=0)mx=1;
+ mx=Math.ceil(mx*1.1);
+ const X=i=>pad.l+(W-pad.l-pad.r)*(t===f?0.5:(i-f)/(t-f));
+ const Y=v=>pad.t+(H-pad.t-pad.b)*(1-v/mx);
+ ctx.strokeStyle='#26314a';ctx.fillStyle='#93a0b8';ctx.font='11px sans-serif';ctx.lineWidth=1;
+ for(let g=0;g<=4;g++){
+   const v=mx*g/4,y=Y(v);
+   ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+   ctx.textAlign='right';ctx.fillText(Math.round(v)+'%',pad.l-5,y+4);
+ }
+ ctx.textAlign='center';
+ const step=Math.max(1,Math.ceil((t-f+1)/6));
+ for(let i=f;i<=t;i+=step)ctx.fillText(fmtYM(D.months[i]),X(i),H-8);
+ series.forEach((s,k)=>{
+   ctx.strokeStyle=COLORS[k];ctx.lineWidth=2;ctx.beginPath();let started=false;
+   for(let i=f;i<=t;i++){
+     if(s[i]==null){started=false;continue;}
+     const x=X(i),y=Y(s[i]/100);
+     if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+   }
+   ctx.stroke();
+ });
+ cv.onpointermove=cv.ontouchmove=e=>{
+   const r=cv.getBoundingClientRect();
+   const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+   let i=Math.round(f+(x-pad.l)/(W-pad.l-pad.r)*(t-f));
+   i=Math.max(f,Math.min(t,i));
+   const tip=$('tip');
+   tip.style.display='block';
+   tip.style.left=Math.min(x+12,W-170)+'px';tip.style.top='14px';
+   tip.innerHTML='<b>'+fmtYM(D.months[i])+'</b>'+selected.map((fi,k)=>
+     `<br><span style="color:${COLORS[k]}">●</span> ${short(D.funds[fi].n)} ${series[k][i]==null?'—':Math.round(series[k][i]/100)+'%'}`).join('');
+ };
+ cv.onpointerleave=()=>$('tip').style.display='none';
+}
+window.onresize=()=>render();
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/sitcaholdings").catch(()=>{});</script>
+</body></html>

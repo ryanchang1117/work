@@ -166,6 +166,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
  {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html",cls:"ic-teal",badge:"firadar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>'},
+ {cat:"invest",name:"基金持股",title:"基金持股",url:"sitca-holdings.html?v=20261230a",cls:"ic-purple",badge:"sitcaholdings",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l6.5 3.5"/><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 6.5 12.5"/></svg>'},
  {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html",cls:"ic-black",badge:"blackwater",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
  {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html",cls:"ic-teal",badge:"semianalysis",
@@ -266,7 +268,7 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
-setUnread("etfscale",["2026-12-30"]);setUnread("fundrisk",["2026-12-30"]);setUnread("sitcascale",["2026-12-30"]);setUnread("sitcaorders",["2026-12-30"]);setUnread("dinner",["2027-01-15-dinner"]);
+setUnread("etfscale",["2026-12-30"]);setUnread("fundrisk",["2026-12-30"]);setUnread("sitcascale",["2026-12-30"]);setUnread("sitcaorders",["2026-12-30"]);fetch("sitca-holdings-data.json").then(r=>r.json()).then(d=>{setUnread("sitcaholdings",[d.updated]);}).catch(()=>{});setUnread("dinner",["2027-01-15-dinner"]);
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
 fetch("semianalysis-data.json").then(r=>r.json()).then(d=>{setUnread("semianalysis",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.url));}).catch(()=>{});
