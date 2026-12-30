@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>公會規模｜投信投顧月規模</title>
+<title>公會規模</title>
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--up:#ff6b6b;--down:#3ddc97;--border:#26314a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
@@ -28,6 +28,9 @@ th:first-child,td:first-child{text-align:left}
 .chartbox{position:relative}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .check input{width:auto}
+.ranktitle{font-size:15px;font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankwrap{max-height:420px}
+.rankwrap td:nth-child(2){text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <h1>公會規模</h1>
 <div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
@@ -68,6 +71,20 @@ th:first-child,td:first-child{text-align:left}
    <th data-k="ym">年月</th><th data-k="v">規模（億）</th><th data-k="d">月增減（億）</th><th data-k="p">增減%</th>
   </tr></thead>
   <tbody id="tbody"></tbody>
+ </table></div>
+</div>
+<div class="card" id="rankComCard">
+ <div class="ranktitle" id="rankComTitle">投信最新規模排行榜</div>
+ <div class="tblwrap rankwrap"><table>
+  <thead><tr><th>排名</th><th style="text-align:left">投信</th><th>規模（億）</th><th>市占%</th><th>月增減（億）</th></tr></thead>
+  <tbody id="rankCom"></tbody>
+ </table></div>
+</div>
+<div class="card" id="rankTypCard">
+ <div class="ranktitle" id="rankTypTitle">產品類型最新規模排行榜</div>
+ <div class="tblwrap rankwrap"><table>
+  <thead><tr><th>排名</th><th style="text-align:left">產品類型</th><th>規模（億）</th><th>市占%</th><th>月增減（億）</th></tr></thead>
+  <tbody id="rankTyp"></tbody>
  </table></div>
 </div>
 <div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw（標準欄位）。規模為基金規模（台幣）換算億元，所有數字四捨五入至整數。產品類型依產品最新類型代號歸類，無代號歸「未分類」。</div>
@@ -166,7 +183,8 @@ function render(){
   <div class="stat"><div class="k">區間高點（${peak.ym?fmtYM(peak.ym):'—'}）</div><div class="v">${peak.v!=null?fmt(peak.v):'—'} 億</div></div>
   <div class="stat"><div class="k">資料月數</div><div class="v">${vals.length}</div></div>`;
  draw(rows,series,overlay,f,t);
- $('legend').textContent=name+(overlay?'　—　'+overlayName+'（灰）':'')+'　單位：億元';
+ renderRanks();
+ $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元';
  const sorted=[...rows].sort((a,b)=>{
    let x=a[sortK],y=b[sortK];
    if(x==null)return 1;if(y==null)return -1;
@@ -175,6 +193,27 @@ function render(){
  $('tbody').innerHTML=sorted.map(r=>`<tr><td>${fmtYM(r.ym)}</td><td>${fmt(r.v)}</td>
   <td class="${r.d>0?'up':r.d<0?'down':''}">${r.d==null?'—':(r.d>0?'+':'')+fmt(r.d)}</td>
   <td class="${r.p>0?'up':r.p<0?'down':''}">${r.p==null?'—':(r.p>0?'+':'')+Math.round(r.p)+'%'}</td></tr>`).join('');
+}
+
+function rankRows(items,total){
+ return items.filter(x=>x.v!=null&&x.v>0).sort((a,b)=>b.v-a.v).map((x,i)=>{
+  const d=(x.pv!=null)?x.v-x.pv:null;
+  return `<tr><td>${i+1}</td><td>${x.name}</td><td>${fmt(x.v)}</td><td>${total?Math.round(x.v/total*100):'—'}%</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+fmt(d)}</td></tr>`;
+ }).join('');
+}
+function renderRanks(){
+ const ci=+$('com').value,ti=+$('typ').value,last=D.months.length-1;
+ const total=expand(D.allSeries)[last];
+ $('rankComCard').style.display=ci<0?'':'none';
+ $('rankTypCard').style.display=ti<0?'':'none';
+ if(ci<0){
+   $('rankComTitle').textContent='投信最新規模排行榜（'+fmtYM(D.months[last])+'）';
+   $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>{const s=expand(D.companySeries[i]);return{name:c,v:s[last],pv:s[last-1]};}),total);
+ }
+ if(ti<0){
+   $('rankTypTitle').textContent='產品類型最新規模排行榜（'+fmtYM(D.months[last])+'）';
+   $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>{const s=sumSeries(-1,i);return{name:(x.code?x.code+' ':'')+x.name,v:s[last],pv:s[last-1]};}),total);
+ }
 }
 
 function draw(rows,series,overlay,f,t){
@@ -186,8 +225,8 @@ function draw(rows,series,overlay,f,t){
  const all=[];
  for(let i=f;i<=t;i++){if(series[i]!=null)all.push(series[i]);if(overlay&&overlay[i]!=null)all.push(overlay[i]);}
  if(!all.length){ctx.fillStyle='#93a0b8';ctx.fillText('此區間無資料',pad.l,40);return;}
- let mn=Math.min(...all),mx=Math.max(...all);
- if(mn===mx){mn*=0.9;mx*=1.1;}
+ let mn=0,mx=Math.max(...all);
+ if(mx<=0)mx=1;
  const X=i=>pad.l+(W-pad.l-pad.r)*(t===f?0.5:(i-f)/(t-f));
  const Y=v=>pad.t+(H-pad.t-pad.b)*(1-(v-mn)/(mx-mn));
  ctx.strokeStyle='#26314a';ctx.fillStyle='#93a0b8';ctx.font='11px sans-serif';ctx.lineWidth=1;
@@ -207,8 +246,15 @@ function draw(rows,series,overlay,f,t){
    }
    ctx.stroke();
  };
- if(overlay)line(overlay,'#5b6b8c',1.5);
- line(series,'#4da3ff',2.2);
+ // 直方圖：每月規模長條（基準0）
+ const bw=Math.max(1,(W-pad.l-pad.r)/Math.max(1,(t-f+1))*0.75);
+ ctx.fillStyle='#4da3ff';
+ for(let i=f;i<=t;i++){
+   if(series[i]==null)continue;
+   const y=Y(series[i]);
+   ctx.fillRect(X(i)-bw/2,y,bw,Math.max(1,Y(0)-y));
+ }
+ if(overlay)line(overlay,'#c9d4ea',1.8);
  cv.onpointermove=cv.ontouchmove=e=>{
    const r=cv.getBoundingClientRect();
    const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
