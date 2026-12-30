@@ -38,6 +38,7 @@ th:first-child,td:first-child{text-align:left}
 .mini{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 </style></head><body>
 <h1>基金持股</h1>
+<div class="card" id="loading">資料載入中…（約 4MB，請稍候）</div>
 <div class="sub">投信投顧公會「基金持有股票種類及產業類股」投資比率（%），週頻率，資料至 <span id="upd">—</span>。勾選最多 5 檔對比。</div>
 
 <div class="card">
@@ -91,7 +92,9 @@ const selected=[]; // fund indices, max 5
 const fmtYM=d=>d.replace(/-/g,'/');
 const short=n=>n.replace(/\(.*$/,'');
 
-fetch('sitca-holdings-data.json?v=20261230b').then(r=>r.json()).then(d=>{
+function loadData(n){return fetch('sitca-holdings-data.json?v=20261230c'+(n?'&r='+n:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{if(n<2)return loadData(n+1);throw e;});}
+loadData(0).then(d=>{
+ const ld=$('loading');if(ld)ld.remove();
  D=d;
  $('upd').textContent=fmtYM(d.updated);
  $('com').innerHTML='<option value="-1">全部投信</option>'+d.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
@@ -110,7 +113,7 @@ fetch('sitca-holdings-data.json?v=20261230b').then(r=>r.json()).then(d=>{
  if(di<0)di=0;
  selected.push(di);
  renderPick();render();
-}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<div class="card">資料載入失敗，請重新整理。</div>');});
+}).catch(e=>{const ld=$('loading');if(ld)ld.innerHTML='資料載入失敗（'+e.message+'），<a href="javascript:location.reload()" style="color:#4da3ff">點此重新整理</a>';});
 
 function renderPick(){
  if(!D)return;
