@@ -82,7 +82,7 @@ th:first-child,td:first-child{text-align:left}
   <tbody id="tbody"></tbody>
  </table></div>
 </div>
-<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「基金持有股票種類及產業類股」。數值為勾選市場×產業類股之投資比率合計（%），取整數顯示；基金未存續週留空。基金類型依投信投顧月規模類型代號對照，對不到歸未分類。</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「基金持有股票種類及產業類股」。數值為勾選市場×產業類股之投資比率合計（%），取整數顯示；基金未存續週留空。基金類型依投信投顧月規模最新類型代號對照（主統編去級別後綴），月規模尚無之新基金以名稱推定。</div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -92,7 +92,7 @@ const selected=[]; // fund indices, max 5
 const fmtYM=d=>d.replace(/-/g,'/');
 const short=n=>n.replace(/\(.*$/,'');
 
-function loadData(n){return fetch('sitca-holdings-data.json?v=20261230c'+(n?'&r='+n:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{if(n<2)return loadData(n+1);throw e;});}
+function loadData(n){return fetch('sitca-holdings-data.json?v=20261230d'+(n?'&r='+n:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{if(n<2)return loadData(n+1);throw e;});}
 loadData(0).then(d=>{
  const ld=$('loading');if(ld)ld.remove();
  D=d;
