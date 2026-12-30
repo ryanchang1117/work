@@ -16,7 +16,7 @@ select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid va
 .stats{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
 .stat{flex:1 0 auto;min-width:104px;background:#0d1220;border:1px solid var(--border);border-radius:10px;padding:8px 10px;white-space:nowrap}
 .stat .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.stat .v{font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
-canvas{width:100%;height:300px;display:block}
+canvas{width:100%;height:430px;display:block}
 .legend{font-size:12px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -24,19 +24,19 @@ th{color:var(--muted);font-weight:600}
 th:first-child,td:first-child{text-align:left}
 .tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto}
 .ranktitle{font-size:15px;font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rankwrap{max-height:460px;overflow-x:hidden}
-.rankwrap table{table-layout:fixed}
-.rankwrap th,.rankwrap td{padding:7px 4px;overflow:hidden;text-overflow:ellipsis}
+.rankwrap{max-height:460px;overflow-x:auto}
+.rankwrap table{min-width:620px}
+.rankwrap th,.rankwrap td{padding:7px 4px}
 .rankwrap th:nth-child(1),.rankwrap td:nth-child(1){width:34px;text-align:center}
 .rankwrap th:nth-child(2),.rankwrap td:nth-child(2){text-align:left}
 .rankwrap th:nth-child(3),.rankwrap td:nth-child(3){width:82px}
 .rankwrap th:nth-child(4),.rankwrap td:nth-child(4){width:52px}
 .rankwrap th:nth-child(5),.rankwrap td:nth-child(5){width:82px}
 .rankwrap th:nth-child(6),.rankwrap td:nth-child(6){width:64px}
-.detwrap table{table-layout:fixed}
-.detwrap th,.detwrap td{padding:7px 4px;overflow:hidden;text-overflow:ellipsis}
-.detwrap th:nth-child(1),.detwrap td:nth-child(1){text-align:left}
-.detwrap th:nth-child(2),.detwrap td:nth-child(2){width:104px;text-align:left}
+.detwrap table{min-width:760px}
+.detwrap th,.detwrap td{padding:7px 4px}
+.detwrap th:nth-child(1),.detwrap td:nth-child(1){text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.detwrap th:nth-child(2),.detwrap td:nth-child(2){text-align:left}
 .detwrap th:nth-child(3),.detwrap td:nth-child(3){width:76px}
 .detwrap th:nth-child(4),.detwrap td:nth-child(4){width:76px}
 </style></head><body>
@@ -45,9 +45,14 @@ th:first-child,td:first-child{text-align:left}
 
 <div class="card">
  <div class="row">
-  <div><label>期間</label><select id="per"></select></div>
+  <div><label>起始年月</label><select id="from"></select></div>
+  <div><label>結束年月</label><select id="to"></select></div>
   <div><label>投信</label><select id="com"></select></div>
  </div>
+ <div class="chips" id="ranges">
+  <button class="chip" data-n="1">最新月</button><button class="chip" data-n="3">近3月</button><button class="chip" data-n="6">近6月</button><button class="chip" data-n="12">近1年</button><button class="chip" data-n="0">全部</button>
+ </div>
+ <div class="legend">起訖以月資料彙總（不含季/年，避免重複計算）</div>
  <label>資產類別</label>
  <div class="chips" id="cats"></div>
 </div>
@@ -86,31 +91,41 @@ const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-fetch('sitca-orders-data.json?v=20261230').then(r=>r.json()).then(d=>{D=d;init();});
+fetch('sitca-orders-data.json?v=20261230b').then(r=>r.json()).then(d=>{D=d;init();});
 
 function init(){
  $('upd').textContent=D.updated;
  $('cov').textContent=Math.round(D.coverage.matched/D.coverage.funds*100)+'%';
- $('per').innerHTML=D.periods.map((p,i)=>`<option value="${i}">${p.label}</option>`).join('');
- // 預設最新月
- let def=D.periods.length-1;
- D.periods.forEach((p,i)=>{if(p.c.length<=2&&/^\d+$/.test(p.c))def=i;});
- $('per').value=def;
+ const months=D.months||D.periods.map((p,i)=>i).filter(i=>D.periods[i].c.length<=2&&/^\d+$/.test(D.periods[i].c));
+ const opts=months.map(i=>`<option value="${i}">${D.periods[i].label}</option>`).join('');
+ $('from').innerHTML=opts;$('to').innerHTML=opts;
+ $('from').value=months[months.length-1];$('to').value=months[months.length-1];
+ document.querySelectorAll('#ranges .chip').forEach(b=>b.onclick=()=>{
+   const n=+b.dataset.n,last=months[months.length-1];
+   $('to').value=last;$('from').value=n?months[Math.max(0,months.length-n)]:months[0];render();
+ });
  $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
  $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    cat=+b.dataset.c;render();
  });
- ['per','com','q'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to','com','q'].forEach(id=>$(id).addEventListener('input',render));
  addEventListener('resize',render);
  render();
 }
 
+function rangeSet(){
+ let a=+$('from').value,b=+$('to').value;
+ const months=D.months||D.periods.map((p,i)=>i).filter(i=>D.periods[i].c.length<=2&&/^\d+$/.test(D.periods[i].c));
+ let ia=months.indexOf(a),ib=months.indexOf(b);
+ if(ia>ib)[ia,ib]=[ib,ia];
+ return new Set(months.slice(ia,ib+1));
+}
 function filtered(){
- const pi=+$('per').value,ci=+$('com').value;
+ const ps=rangeSet(),ci=+$('com').value;
  return D.rows.filter(r=>{
-   if(r[0]!==pi)return false;
+   if(!ps.has(r[0]))return false;
    const f=D.funds[r[1]];
    if(ci>=0&&f[1]!==ci)return false;
    if(cat>=0&&f[2]!==cat)return false;
@@ -121,8 +136,8 @@ function filtered(){
 function render(){
  if(!D)return;
  const rows=filtered();
- const pi=+$('per').value,ci=+$('com').value;
- const scope=D.periods[pi].label+'・'+(ci<0?'全部投信':D.companies[ci])+(cat<0?'':'・'+D.cats[cat]);
+ const ci=+$('com').value;
+ const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(cat<0?'':'・'+D.cats[cat]);
  // 券商彙總 fee千元 trade百萬元
  const agg=new Map();
  let totFee=0,totTrade=0;const fundSet=new Set();
@@ -145,7 +160,9 @@ function render(){
  draw(rank.slice(0,10),totFee);
  // 明細
  const q=$('q').value.trim();
- const det=rows.filter(r=>!q||D.funds[r[1]][0].includes(q)).sort((a,b)=>b[3]-a[3]);
+ const detMap=new Map();
+ rows.forEach(r=>{if(q&&!D.funds[r[1]][0].includes(q))return;const k=r[1]+'|'+r[2];const a=detMap.get(k)||[0,r[1],r[2],0,0];a[3]+=r[3];a[4]+=r[4];detMap.set(k,a);});
+ const det=[...detMap.values()].sort((a,b)=>b[3]-a[3]);
  const show=det.slice(0,300);
  $('det').innerHTML=show.map(r=>`<tr><td title="${esc(D.funds[r[1]][0])}">${esc(D.funds[r[1]][0])}</td><td title="${esc(D.brokers[r[2]])}">${esc(D.brokers[r[2]])}</td><td>${fmt(r[3]/10)}</td><td>${fmt(r[4]/100)}</td></tr>`).join('')
    ||'<tr><td colspan="4" style="text-align:left">無符合明細</td></tr>';
@@ -154,23 +171,22 @@ function render(){
 
 function draw(top,totFee){
  const cv=$('chart'),dpr=devicePixelRatio||1;
- const W=cv.clientWidth,H=300;
+ const W=cv.clientWidth,H=430;
  cv.width=W*dpr;cv.height=H*dpr;
  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
  if(!top.length){ctx.fillStyle='#93a0b8';ctx.font='13px sans-serif';ctx.fillText('此篩選無資料',14,30);return;}
- const padL=118,padR=64,rowH=H/top.length;
+ const padR=92,rowH=H/top.length;
  const mx=Math.max(...top.map(x=>x.fee));
- ctx.font='12px sans-serif';
  top.forEach((x,i)=>{
-   const y=i*rowH+6,bh=Math.min(20,rowH-10);
-   const bw=(W-padL-padR)*(x.fee/mx);
-   ctx.fillStyle='#93a0b8';ctx.textAlign='right';
-   let name=x.name;while(ctx.measureText(name).width>padL-8&&name.length>2)name=name.slice(0,-1);
-   if(name!==x.name)name+='…';
-   ctx.fillText(name,padL-8,y+bh-5);
-   ctx.fillStyle='#4da3ff';ctx.fillRect(padL,y,Math.max(1,bw),bh);
-   ctx.fillStyle='#e8ecf4';ctx.textAlign='left';
-   ctx.fillText(fmt(x.fee/10)+'萬 '+(totFee?fmt(x.fee/totFee*100):0)+'%',padL+bw+6,y+bh-5);
+   const y=i*rowH+4,bh=14;
+   const bw=Math.max(1,(W-padR-8)*(x.fee/mx));
+   ctx.fillStyle='#c7d2e8';ctx.textAlign='left';
+   let fs=12;ctx.font=fs+'px sans-serif';
+   while(ctx.measureText(x.name).width>W-16&&fs>8){fs--;ctx.font=fs+'px sans-serif';}
+   ctx.fillText(x.name,4,y+12);
+   ctx.fillStyle='#4da3ff';ctx.fillRect(4,y+17,bw,bh);
+   ctx.fillStyle='#e8ecf4';ctx.font='12px sans-serif';
+   ctx.fillText(fmt(x.fee/10)+'萬 '+(totFee?fmt(x.fee/totFee*100):0)+'%',8+bw,y+29);
  });
 }
 </script>
