@@ -1,7 +1,23 @@
 {
  "year": 2026,
- "updated": "2026-12-24T12:03:32.462007",
+ "updated": "2026-12-30T09:34:16.175215",
  "rows": [
+  {
+   "market": "上櫃 TPEx",
+   "received": "2026-12-30",
+   "received_roc": "115/12/30",
+   "status": "審查中",
+   "company": "凱基投信",
+   "name": "凱基全球10年期以上美元A級公司債券ETF證券投資信託基金",
+   "type": "追加募集(第4次)",
+   "amount": "新台幣 195億",
+   "price": "15.00",
+   "invest": "國內外",
+   "custodian": "彰化商業銀行股份有限公司",
+   "effective": "2027-01-11",
+   "nature": "7日制",
+   "code": "00950B"
+  },
   {
    "market": "上櫃 TPEx",
    "received": "2026-12-23",
