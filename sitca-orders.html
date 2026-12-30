@@ -49,6 +49,9 @@ th:first-child,td:first-child{text-align:left}
   <div><label>結束年月</label><select id="to"></select></div>
   <div><label>投信</label><select id="com"></select></div>
  </div>
+ <div class="row">
+  <div><label>券商</label><select id="brk"></select></div>
+ </div>
  <div class="chips" id="ranges">
   <button class="chip" data-n="1">最新月</button><button class="chip" data-n="3">近3月</button><button class="chip" data-n="6">近6月</button><button class="chip" data-n="12">近1年</button><button class="chip" data-n="0">全部</button>
  </div>
@@ -62,7 +65,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="card">
  <div class="ranktitle" id="chartTitle">主要券商（手續費）</div>
  <canvas id="chart"></canvas>
- <div class="legend">前 10 大券商手續費金額（萬元）與佔比</div>
+ <div class="legend" id="chartNote">前 10 大券商手續費金額（萬元）與佔比</div>
 </div>
 
 <div class="card">
@@ -71,6 +74,15 @@ th:first-child,td:first-child{text-align:left}
   <thead><tr><th>排名</th><th style="text-align:left">券商</th><th>手續費（萬）</th><th>佔比%</th><th>交易（億）</th><th>平均費率</th></tr></thead>
   <tbody id="rank"></tbody>
  </table></div>
+</div>
+
+<div class="card" id="topFundCard" hidden>
+ <div class="ranktitle" id="topFundTitle">前20大基金</div>
+ <div class="tblwrap rankwrap"><table>
+  <thead><tr><th>排名</th><th style="text-align:left">基金</th><th>手續費（萬）</th><th>佔比%</th><th>交易（億）</th><th>平均費率</th></tr></thead>
+  <tbody id="topFund"></tbody>
+ </table></div>
+ <div class="legend" id="topFundNote"></div>
 </div>
 
 <div class="card">
@@ -91,7 +103,7 @@ const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-fetch('sitca-orders-data.json?v=20261230b').then(r=>r.json()).then(d=>{D=d;init();});
+fetch('sitca-orders-data.json?v=20261231a').then(r=>r.json()).then(d=>{D=d;init();});
 
 function init(){
  $('upd').textContent=D.updated;
@@ -105,12 +117,16 @@ function init(){
    $('to').value=last;$('from').value=n?months[Math.max(0,months.length-n)]:months[0];render();
  });
  $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+ const btot=new Array(D.brokers.length).fill(0);
+ D.rows.forEach(r=>btot[r[2]]+=r[3]);
+ const border=D.brokers.map((b,i)=>i).filter(i=>btot[i]>0).sort((a,b)=>btot[b]-btot[a]);
+ $('brk').innerHTML='<option value="-1">全部券商</option>'+border.map(i=>`<option value="${i}">${esc(D.brokers[i])}</option>`).join('');
  $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    cat=+b.dataset.c;render();
  });
- ['from','to','com','q'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to','com','brk','q'].forEach(id=>$(id).addEventListener('input',render));
  addEventListener('resize',render);
  render();
 }
@@ -123,9 +139,10 @@ function rangeSet(){
  return new Set(months.slice(ia,ib+1));
 }
 function filtered(){
- const ps=rangeSet(),ci=+$('com').value;
+ const ps=rangeSet(),ci=+$('com').value,bi=+$('brk').value;
  return D.rows.filter(r=>{
    if(!ps.has(r[0]))return false;
+   if(bi>=0&&r[2]!==bi)return false;
    const f=D.funds[r[1]];
    if(ci>=0&&f[1]!==ci)return false;
    if(cat>=0&&f[2]!==cat)return false;
@@ -136,8 +153,8 @@ function filtered(){
 function render(){
  if(!D)return;
  const rows=filtered();
- const ci=+$('com').value;
- const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(cat<0?'':'・'+D.cats[cat]);
+ const ci=+$('com').value,bi=+$('brk').value;
+ const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(bi<0?'':'・'+D.brokers[bi])+(cat<0?'':'・'+D.cats[cat]);
  // 券商彙總 fee千元 trade百萬元
  const agg=new Map();
  let totFee=0,totTrade=0;const fundSet=new Set();
@@ -153,11 +170,36 @@ function render(){
   <div class="stat"><div class="k">股票交易合計</div><div class="v">${fmt(totTrade/100)} 億</div></div>
   <div class="stat"><div class="k">往來券商</div><div class="v">${fmt(rank.length)} 家</div></div>
   <div class="stat"><div class="k">平均費率</div><div class="v">${totTrade?fmt(totFee*1000/(totTrade*1e6)*10000):'—'} bp</div></div>`;
- $('chartTitle').textContent='主要券商（手續費）｜'+scope;
- $('rankTitle').textContent='主要券商排行榜｜'+scope;
- $('rank').innerHTML=rank.length?rank.map((x,i)=>`<tr><td>${i+1}</td><td title="${esc(x.name)}">${esc(x.name)}</td><td>${fmt(x.fee/10)}</td><td>${totFee?fmt(x.fee/totFee*100):'—'}%</td><td>${fmt(x.trade/100)}</td><td>${x.trade?fmt(x.fee*1000/(x.trade*1e6)*10000):'—'}bp</td></tr>`).join('')
+ const rowHtml=(list,sub)=>list.length?list.map((x,i)=>`<tr><td>${i+1}</td><td title="${esc(x.name)}">${esc(x.name)}${sub?sub(x):''}</td><td>${fmt(x.fee/10)}</td><td>${totFee?fmt(x.fee/totFee*100):'—'}%</td><td>${fmt(x.trade/100)}</td><td>${x.trade?fmt(x.fee*1000/(x.trade*1e6)*10000):'—'}bp</td></tr>`).join('')
    :'<tr><td colspan="6" style="text-align:left">此篩選無資料</td></tr>';
- draw(rank.slice(0,10),totFee);
+ if(bi>=0){
+   // 選券商：投信加總排名 + 前20大基金
+   const cagg=new Map(),fagg=new Map();
+   rows.forEach(r=>{
+     const f=D.funds[r[1]];
+     const a=cagg.get(f[1])||{fee:0,trade:0};a.fee+=r[3];a.trade+=r[4];cagg.set(f[1],a);
+     const b=fagg.get(r[1])||{fee:0,trade:0};b.fee+=r[3];b.trade+=r[4];fagg.set(r[1],b);
+   });
+   const crank=[...cagg.entries()].map(([c,a])=>({name:D.companies[c],fee:a.fee,trade:a.trade})).sort((x,y)=>y.fee-x.fee);
+   const frank=[...fagg.entries()].map(([f,a])=>({name:D.funds[f][0],com:D.companies[D.funds[f][1]],fee:a.fee,trade:a.trade})).sort((x,y)=>y.fee-x.fee);
+   $('chartTitle').textContent='主要投信（手續費）｜'+scope;
+   $('rankTitle').textContent='投信加總排名｜'+scope;
+   document.querySelector('#rank').closest('table').querySelector('th:nth-child(2)').textContent='投信';
+   $('rank').innerHTML=rowHtml(crank);
+   $('topFundCard').hidden=false;
+   $('topFundTitle').textContent='前20大基金｜'+scope;
+   $('topFund').innerHTML=rowHtml(frank.slice(0,20),x=>` <span style="color:var(--muted)">（${esc(x.com)}）</span>`);
+   $('topFundNote').textContent='共 '+fmt(frank.length)+' 檔基金經由此券商下單，依手續費加總排序，佔比為該券商所選條件手續費合計之占比';
+   $('chartNote').textContent='前 10 大投信手續費金額（萬元）與佔比';draw(crank.slice(0,10),totFee);
+ }else{
+   $('chartTitle').textContent='主要券商（手續費）｜'+scope;
+   $('rankTitle').textContent='主要券商排行榜｜'+scope;
+   document.querySelector('#rank').closest('table').querySelector('th:nth-child(2)').textContent='券商';
+   $('rank').innerHTML=rowHtml(rank);
+   $('topFundCard').hidden=true;
+   $('chartNote').textContent='前 10 大券商手續費金額（萬元）與佔比';
+   draw(rank.slice(0,10),totFee);
+ }
  // 明細
  const q=$('q').value.trim();
  const detMap=new Map();
