@@ -10,6 +10,7 @@ h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);fo
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -44,6 +45,8 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">投信投顧公會「與券商交易情形」：每檔基金該期別委託買賣前五大券商。資料至 <span id="upd">—</span>（月/季/年）。手續費單位萬元、交易金額億元，數字皆整數。</div>
 
 <div class="card">
+ <label>關鍵字搜尋（基金／投信／券商）</label>
+ <div class="qrow"><input id="q" type="search" placeholder="直接打關鍵字，如：中信、00955、元大證券…" autocomplete="off"><button class="qclear" id="qclear" type="button">清除</button></div>
  <div class="row">
   <div><label>起始年月</label><select id="from"></select></div>
   <div><label>結束年月</label><select id="to"></select></div>
@@ -87,7 +90,6 @@ th:first-child,td:first-child{text-align:left}
 
 <div class="card">
  <div class="ranktitle">明細（基金 × 券商）</div>
- <input id="q" type="search" placeholder="搜尋基金名稱…">
  <div class="tblwrap detwrap" style="margin-top:8px"><table>
   <thead><tr><th style="text-align:left">基金</th><th style="text-align:left">券商</th><th>手續費（萬）</th><th>交易（億）</th></tr></thead>
   <tbody id="det"></tbody>
@@ -126,7 +128,9 @@ function init(){
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    cat=+b.dataset.c;render();
  });
- ['from','to','com','brk','q'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to','com','brk'].forEach(id=>$(id).addEventListener('input',render));
+ let qt=null;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,200);});
+ $('qclear').onclick=()=>{$('q').value='';render();$('q').focus();};
  addEventListener('resize',render);
  render();
 }
@@ -140,12 +144,14 @@ function rangeSet(){
 }
 function filtered(){
  const ps=rangeSet(),ci=+$('com').value,bi=+$('brk').value;
+ const q=$('q').value.trim().toLowerCase();
  return D.rows.filter(r=>{
    if(!ps.has(r[0]))return false;
    if(bi>=0&&r[2]!==bi)return false;
    const f=D.funds[r[1]];
    if(ci>=0&&f[1]!==ci)return false;
    if(cat>=0&&f[2]!==cat)return false;
+   if(q&&!(f[0].toLowerCase().includes(q)||D.companies[f[1]].toLowerCase().includes(q)||D.brokers[r[2]].toLowerCase().includes(q)))return false;
    return true;
  });
 }
@@ -154,7 +160,8 @@ function render(){
  if(!D)return;
  const rows=filtered();
  const ci=+$('com').value,bi=+$('brk').value;
- const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(bi<0?'':'・'+D.brokers[bi])+(cat<0?'':'・'+D.cats[cat]);
+ const kw=$('q').value.trim();
+ const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(bi<0?'':'・'+D.brokers[bi])+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
  // 券商彙總 fee千元 trade百萬元
  const agg=new Map();
  let totFee=0,totTrade=0;const fundSet=new Set();
@@ -171,7 +178,7 @@ function render(){
   <div class="stat"><div class="k">往來券商</div><div class="v">${fmt(rank.length)} 家</div></div>
   <div class="stat"><div class="k">平均費率</div><div class="v">${totTrade?fmt(totFee*1000/(totTrade*1e6)*10000):'—'} bp</div></div>`;
  const rowHtml=(list,sub)=>list.length?list.map((x,i)=>`<tr><td>${i+1}</td><td title="${esc(x.name)}">${esc(x.name)}${sub?sub(x):''}</td><td>${fmt(x.fee/10)}</td><td>${totFee?fmt(x.fee/totFee*100):'—'}%</td><td>${fmt(x.trade/100)}</td><td>${x.trade?fmt(x.fee*1000/(x.trade*1e6)*10000):'—'}bp</td></tr>`).join('')
-   :'<tr><td colspan="6" style="text-align:left">此篩選無資料</td></tr>';
+   :'<tr><td colspan="6" style="text-align:left">無符合結果，請調整關鍵字或篩選條件</td></tr>';
  if(bi>=0){
    // 選券商：投信加總排名 + 前20大基金
    const cagg=new Map(),fagg=new Map();
@@ -201,14 +208,13 @@ function render(){
    draw(rank.slice(0,10),totFee);
  }
  // 明細
- const q=$('q').value.trim();
  const detMap=new Map();
- rows.forEach(r=>{if(q&&!D.funds[r[1]][0].includes(q))return;const k=r[1]+'|'+r[2];const a=detMap.get(k)||[0,r[1],r[2],0,0];a[3]+=r[3];a[4]+=r[4];detMap.set(k,a);});
+ rows.forEach(r=>{const k=r[1]+'|'+r[2];const a=detMap.get(k)||[0,r[1],r[2],0,0];a[3]+=r[3];a[4]+=r[4];detMap.set(k,a);});
  const det=[...detMap.values()].sort((a,b)=>b[3]-a[3]);
  const show=det.slice(0,300);
  $('det').innerHTML=show.map(r=>`<tr><td title="${esc(D.funds[r[1]][0])}">${esc(D.funds[r[1]][0])}</td><td title="${esc(D.brokers[r[2]])}">${esc(D.brokers[r[2]])}</td><td>${fmt(r[3]/10)}</td><td>${fmt(r[4]/100)}</td></tr>`).join('')
-   ||'<tr><td colspan="4" style="text-align:left">無符合明細</td></tr>';
- $('detNote').textContent='明細 '+fmt(det.length)+' 列'+(det.length>300?'，顯示手續費前 300 列，可搜尋基金縮小範圍':'')+'，依手續費排序';
+   ||'<tr><td colspan="4" style="text-align:left">無符合結果，請調整關鍵字或篩選條件</td></tr>';
+ $('detNote').textContent='明細 '+fmt(det.length)+' 列'+(det.length>300?'，顯示手續費前 300 列，可打關鍵字縮小範圍':'')+'，依手續費排序';
 }
 
 function draw(top,totFee){
