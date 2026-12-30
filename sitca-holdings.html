@@ -38,32 +38,34 @@ th:first-child,td:first-child{text-align:left}
 .mini{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 </style></head><body>
 <h1>基金持股</h1>
-<div class="sub">投信投顧公會「基金持有股票種類及產業類股」投資比率（%），每月最後一週，資料至 <span id="upd">—</span>。勾選最多 5 檔對比。</div>
+<div class="sub">投信投顧公會「基金持有股票種類及產業類股」投資比率（%），週頻率，資料至 <span id="upd">—</span>。勾選最多 5 檔對比。</div>
 
 <div class="card">
  <div class="row">
   <div><label>投信</label><select id="com"></select></div>
-  <div><label>基金關鍵字</label><input id="q" type="search" placeholder="輸入基金名稱關鍵字…"></div>
+  <div><label>基金類型</label><select id="typ"></select></div>
  </div>
+ <div><label>基金關鍵字</label><input id="q" type="search" placeholder="輸入基金名稱關鍵字…"></div>
  <div class="selbar" id="selbar"></div>
  <div class="picklist" id="picklist"></div>
  <div class="mini" id="pickinfo"></div>
 </div>
 
 <div class="card">
- <label>股票種類（可複選）</label>
+ <label>市場／股票種類（可複選）<button class="chip" id="kindsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
  <div class="checks" id="kinds"></div>
- <label>產業類股（可複選）</label>
+ <label>產業類股（可複選）<button class="chip" id="indsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
  <div class="checks" id="inds"></div>
  <div class="row">
-  <div><label>起（年月）</label><select id="from"></select></div>
-  <div><label>訖（年月）</label><select id="to"></select></div>
+  <div><label>起（週）</label><select id="from"></select></div>
+  <div><label>訖（週）</label><select id="to"></select></div>
  </div>
  <div class="chips" id="quick">
-  <button class="chip" data-m="6">近6月</button>
-  <button class="chip" data-m="12">近1年</button>
-  <button class="chip" data-m="36">近3年</button>
-  <button class="chip on" data-m="0">全部</button>
+  <button class="chip" data-m="13">近3月</button>
+  <button class="chip" data-m="26">近6月</button>
+  <button class="chip" data-m="52">近1年</button>
+  <button class="chip" data-m="156">近3年</button>
+  <button class="chip" data-m="0">全部</button>
  </div>
 </div>
 
@@ -79,23 +81,28 @@ th:first-child,td:first-child{text-align:left}
   <tbody id="tbody"></tbody>
  </table></div>
 </div>
-<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「基金持有股票種類及產業類股」。數值為勾選股票種類×產業類股之投資比率合計（%），取整數顯示；基金未存續月份留空。</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「基金持有股票種類及產業類股」。數值為勾選市場×產業類股之投資比率合計（%），取整數顯示；基金未存續週留空。基金類型依投信投顧月規模類型代號對照，對不到歸未分類。</div>
 
 <script>
 const $=id=>document.getElementById(id);
 const COLORS=['#4da3ff','#ff6b6b','#3ddc97','#ffb84d','#c792ea'];
 let D=null;
 const selected=[]; // fund indices, max 5
-const fmtYM=ym=>ym.slice(0,4)+'/'+ym.slice(4,6);
+const fmtYM=d=>d.replace(/-/g,'/');
 const short=n=>n.replace(/\(.*$/,'');
 
-fetch('sitca-holdings-data.json?v=20261230a').then(r=>r.json()).then(d=>{
+fetch('sitca-holdings-data.json?v=20261230b').then(r=>r.json()).then(d=>{
  D=d;
  $('upd').textContent=fmtYM(d.updated);
  $('com').innerHTML='<option value="-1">全部投信</option>'+d.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
- const mo=d.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
+ $('typ').innerHTML='<option value="-1">全部類型</option>'+d.types.map((t,i)=>`<option value="${i}">${t.code?t.code+' ':''}${t.name}（${t.n}）</option>`).join('');
+ const mo=d.weeks.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
  $('from').innerHTML=mo;$('to').innerHTML=mo;
- $('from').value=0;$('to').value=d.months.length-1;
+ // 預設：前一年度最後一個週到最新資料
+ const lastYear=+d.weeks[d.weeks.length-1].slice(0,4)-1;
+ let defFrom=d.weeks.findIndex(w=>+w.slice(0,4)>lastYear);
+ defFrom=defFrom>0?defFrom-1:0;
+ $('from').value=defFrom;$('to').value=d.weeks.length-1;
  $('kinds').innerHTML=d.kinds.map((k,i)=>`<label class="chk${k==='上市'||k==='上櫃'?' on':''}"><input type="checkbox" value="${i}"${k==='上市'||k==='上櫃'?' checked':''}>${k}</label>`).join('');
  $('inds').innerHTML=d.industries.map((k,i)=>`<label class="chk${k.includes('半導體')?' on':''}"><input type="checkbox" value="${i}"${k.includes('半導體')?' checked':''}>${k}</label>`).join('');
  // 預設選一檔：名稱含 0050 或第一檔含「台灣50/臺灣50」，找不到就選清單第一檔
@@ -107,11 +114,12 @@ fetch('sitca-holdings-data.json?v=20261230a').then(r=>r.json()).then(d=>{
 
 function renderPick(){
  if(!D)return;
- const ci=+$('com').value,q=$('q').value.trim();
+ const ci=+$('com').value,ti=+$('typ').value,q=$('q').value.trim();
  const hits=[];
  for(let i=0;i<D.funds.length&&hits.length<200;i++){
    const f=D.funds[i];
    if(ci>=0&&f.c!==ci)continue;
+   if(ti>=0&&f.t!==ti)continue;
    if(q&&!f.n.includes(q))continue;
    hits.push(i);
  }
@@ -137,34 +145,51 @@ function renderPick(){
  });
 }
 $('com').onchange=renderPick;
+$('typ').onchange=renderPick;
 $('q').oninput=renderPick;
 document.addEventListener('change',e=>{
  if(e.target.closest('#kinds,#inds')){
    e.target.closest('.chk').classList.toggle('on',e.target.checked);
+   syncAllBtn('kinds',$('kindsAll'));syncAllBtn('inds',$('indsAll'));
    render();
  }
 });
+function toggleAll(id,btn){
+ const boxes=[...document.querySelectorAll('#'+id+' input')];
+ const allOn=boxes.every(b=>b.checked);
+ boxes.forEach(b=>{b.checked=!allOn;b.closest('.chk').classList.toggle('on',b.checked);});
+ btn.textContent=allOn?'全選':'全不選';
+ render();
+}
+function syncAllBtn(id,btn){
+ const boxes=[...document.querySelectorAll('#'+id+' input')];
+ btn.textContent=boxes.every(b=>b.checked)?'全不選':'全選';
+}
+$('kindsAll').onclick=()=>toggleAll('kinds',$('kindsAll'));
+$('indsAll').onclick=()=>toggleAll('inds',$('indsAll'));
 $('from').onchange=()=>{clearQuick();render();};
 $('to').onchange=()=>{clearQuick();render();};
 function clearQuick(){document.querySelectorAll('#quick .chip').forEach(c=>c.classList.remove('on'));}
 document.querySelectorAll('#quick .chip').forEach(c=>c.onclick=()=>{
  clearQuick();c.classList.add('on');
- const m=+c.dataset.m,n=D.months.length;
+ const m=+c.dataset.m,n=D.weeks.length;
  $('to').value=n-1;$('from').value=m?Math.max(0,n-m):0;
  render();
 });
 
 function checkedVals(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>+x.value);}
 
-// 每檔基金：勾選種類×產業的月比重序列（bp），基金不存在月份為 null
+// 每檔基金：勾選市場×產業的週比重序列（0.1% 單位），基金不存在週為 null
 function seriesOf(fi,kinds,inds){
- const f=D.funds[fi],n=D.months.length,out=new Array(n).fill(null);
+ const f=D.funds[fi],n=D.weeks.length,out=new Array(n).fill(null);
  for(let i=f.a;i<=f.b;i++)out[i]=0;
  for(const k of kinds)for(const j of inds){
    const s=f.s[k+','+j];if(!s)continue;
-   const [start,vals]=s;
+   const [start,vals]=s;let cur=null;
    for(let t=0;t<vals.length;t++){
-     if(vals[t]!=null&&out[start+t]!=null)out[start+t]+=vals[t];
+     if(vals[t]==null){cur=null;continue;}
+     cur=cur==null?vals[t]:cur+vals[t];
+     if(out[start+t]!=null)out[start+t]+=cur;
    }
  }
  return out;
@@ -180,10 +205,10 @@ function render(){
  $('legend').innerHTML=selected.map((fi,k)=>`<span class="sw" style="background:${COLORS[k]}"></span>${short(D.funds[fi].n)}`).join('<br>')
    +(selected.length?'<br>單位：投資比率 %（勾選部位合計）':'請先勾選基金（最多 5 檔）');
  // 表格 年月 × 產品
- $('thead').innerHTML='<tr><th>年月</th>'+selected.map(fi=>`<th>${short(D.funds[fi].n)}</th>`).join('')+'</tr>';
+ $('thead').innerHTML='<tr><th>週日期</th>'+selected.map(fi=>`<th>${short(D.funds[fi].n)}</th>`).join('')+'</tr>';
  let rows='';
  for(let i=t;i>=f;i--){
-   rows+=`<tr><td>${fmtYM(D.months[i])}</td>`+series.map(s=>`<td>${s[i]==null?'—':Math.round(s[i]/100)}</td>`).join('')+'</tr>';
+   rows+=`<tr><td>${fmtYM(D.weeks[i])}</td>`+series.map(s=>`<td>${s[i]==null?'—':Math.round(s[i]/10)}</td>`).join('')+'</tr>';
  }
  $('tbody').innerHTML=rows;
 }
@@ -195,7 +220,7 @@ function draw(series,f,t){
  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
  const pad={l:44,r:10,t:12,b:26};
  const all=[];
- series.forEach(s=>{for(let i=f;i<=t;i++)if(s[i]!=null)all.push(s[i]/100);});
+ series.forEach(s=>{for(let i=f;i<=t;i++)if(s[i]!=null)all.push(s[i]/10);});
  if(!all.length){ctx.fillStyle='#93a0b8';ctx.font='13px sans-serif';ctx.fillText('此區間無資料（請勾選基金/種類/產業）',pad.l,40);return;}
  let mx=Math.max(...all);if(mx<=0)mx=1;
  mx=Math.ceil(mx*1.1);
@@ -209,12 +234,12 @@ function draw(series,f,t){
  }
  ctx.textAlign='center';
  const step=Math.max(1,Math.ceil((t-f+1)/6));
- for(let i=f;i<=t;i+=step)ctx.fillText(fmtYM(D.months[i]),X(i),H-8);
+ for(let i=f;i<=t;i+=step)ctx.fillText(fmtYM(D.weeks[i]),X(i),H-8);
  series.forEach((s,k)=>{
    ctx.strokeStyle=COLORS[k];ctx.lineWidth=2;ctx.beginPath();let started=false;
    for(let i=f;i<=t;i++){
      if(s[i]==null){started=false;continue;}
-     const x=X(i),y=Y(s[i]/100);
+     const x=X(i),y=Y(s[i]/10);
      if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
    }
    ctx.stroke();
@@ -227,8 +252,8 @@ function draw(series,f,t){
    const tip=$('tip');
    tip.style.display='block';
    tip.style.left=Math.min(x+12,W-170)+'px';tip.style.top='14px';
-   tip.innerHTML='<b>'+fmtYM(D.months[i])+'</b>'+selected.map((fi,k)=>
-     `<br><span style="color:${COLORS[k]}">●</span> ${short(D.funds[fi].n)} ${series[k][i]==null?'—':Math.round(series[k][i]/100)+'%'}`).join('');
+   tip.innerHTML='<b>'+fmtYM(D.weeks[i])+'</b>'+selected.map((fi,k)=>
+     `<br><span style="color:${COLORS[k]}">●</span> ${short(D.funds[fi].n)} ${series[k][i]==null?'—':Math.round(series[k][i]/10)+'%'}`).join('');
  };
  cv.onpointerleave=()=>$('tip').style.display='none';
 }
