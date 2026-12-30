@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公會規模｜投信投顧月規模</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--up:#ff6b6b;--down:#3ddc97;--border:#26314a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{flex:1;min-width:100px;background:#0d1220;border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:17px;font-weight:700;margin-top:2px}
+.up{color:var(--up)}.down{color:var(--down)}
+canvas{width:100%;height:280px;display:block;touch-action:pan-y}
+.legend{font-size:12px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+#tip{position:absolute;background:#0d1220;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none;display:none;z-index:5}
+.chartbox{position:relative}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+.check input{width:auto}
+</style></head><body>
+<h1>公會規模</h1>
+<div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
+
+<div class="card">
+ <label>投信</label>
+ <select id="com"></select>
+ <label>產品（可搜尋）</label>
+ <input id="q" type="search" placeholder="輸入產品關鍵字篩選…">
+ <select id="prod" style="margin-top:6px"></select>
+ <div class="row">
+  <div><label>起（年月）</label><select id="from"></select></div>
+  <div><label>訖（年月）</label><select id="to"></select></div>
+ </div>
+ <div class="chips" id="quick">
+  <button class="chip" data-m="12">近1年</button>
+  <button class="chip" data-m="36">近3年</button>
+  <button class="chip" data-m="60">近5年</button>
+  <button class="chip" data-m="120">近10年</button>
+  <button class="chip on" data-m="0">全部</button>
+ </div>
+ <label class="check"><input type="checkbox" id="overlay"> 疊加所屬投信合計（選單一產品時）</label>
+</div>
+
+<div class="card"><div class="stats" id="stats"></div></div>
+
+<div class="card chartbox">
+ <canvas id="chart"></canvas>
+ <div id="tip"></div>
+ <div class="legend" id="legend"></div>
+</div>
+
+<div class="card">
+ <div class="tblwrap"><table>
+  <thead><tr>
+   <th data-k="ym">年月</th><th data-k="v">規模（億）</th><th data-k="d">月增減（億）</th><th data-k="p">增減%</th>
+  </tr></thead>
+  <tbody id="tbody"></tbody>
+ </table></div>
+</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw（標準欄位）。規模為基金規模（台幣）換算億元，四捨五入至百萬元。</div>
+
+<script>
+let D=null, sortK='ym', sortAsc=false;
+const $=id=>document.getElementById(id);
+const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
+const fmt=v=>v==null?'—':(v/100).toLocaleString('zh-TW',{minimumFractionDigits:1,maximumFractionDigits:1}); // 百萬->億
+
+fetch('sitca-scale-data.json').then(r=>r.json()).then(d=>{D=d;init();});
+
+function init(){
+ $('upd').textContent=fmtYM(D.updated);
+ $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+ const mo=D.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
+ $('from').innerHTML=mo;$('to').innerHTML=mo;
+ $('from').value=0;$('to').value=D.months.length-1;
+ fillProd();
+ ['com','q'].forEach(id=>$(id).addEventListener('input',()=>{fillProd();render();}));
+ ['prod','from','to','overlay'].forEach(id=>$(id).addEventListener('input',render));
+ document.querySelectorAll('#quick .chip').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('#quick .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+   const m=+b.dataset.m,last=D.months.length-1;
+   $('to').value=last;$('from').value=m?Math.max(0,last-m+1):0;render();
+ });
+ document.querySelectorAll('th').forEach(th=>th.onclick=()=>{
+   if(sortK===th.dataset.k)sortAsc=!sortAsc;else{sortK=th.dataset.k;sortAsc=th.dataset.k==='ym';}
+   render();
+ });
+ addEventListener('resize',render);
+ render();
+}
+
+function fillProd(){
+ const ci=+$('com').value,q=$('q').value.trim();
+ let opts=`<option value="-1">${ci<0?'全部投信合計':'全部產品合計'}</option>`;
+ D.products.forEach((p,i)=>{
+   if(ci>=0&&p.c!==ci)return;
+   if(q&&!p.n.includes(q))return;
+   opts+=`<option value="${i}">${p.n}${ci<0?'（'+(D.companies[p.c]||'')+'）':''}</option>`;
+ });
+ $('prod').innerHTML=opts;
+}
+
+function expand(s){ // [start,[...]] -> 全長陣列
+ const a=new Array(D.months.length).fill(null);
+ s[1].forEach((v,i)=>a[s[0]+i]=v);
+ return a;
+}
+function current(){
+ const ci=+$('com').value,pi=+$('prod').value;
+ let name,series,overlay=null,overlayName='';
+ if(pi>=0){
+   const p=D.products[pi];name=p.n;series=expand(p.d);
+   if($('overlay').checked&&p.c>=0){overlay=expand(D.companySeries[p.c]);overlayName=D.companies[p.c]+'合計';}
+ }else if(ci>=0){name=D.companies[ci]+'合計';series=expand(D.companySeries[ci]);}
+ else{name='全部投信合計';series=expand(D.allSeries);}
+ return{name,series,overlay,overlayName};
+}
+
+function render(){
+ if(!D)return;
+ let f=+$('from').value,t=+$('to').value;
+ if(f>t)[f,t]=[t,f];
+ const{name,series,overlay,overlayName}=current();
+ const rows=[];
+ for(let i=f;i<=t;i++){
+   const v=series[i],pv=i>0?series[i-1]:null;
+   rows.push({i,ym:D.months[i],v,d:(v!=null&&pv!=null)?v-pv:null,p:(v!=null&&pv)?(v-pv)/pv*100:null});
+ }
+ const vals=rows.filter(r=>r.v!=null);
+ const last=vals[vals.length-1],first=vals[0];
+ const peak=vals.reduce((a,b)=>b.v>a.v?b:a,vals[0]||{});
+ const chg=(last&&first&&first.v)?(last.v-first.v)/first.v*100:null;
+ $('stats').innerHTML=`
+  <div class="stat"><div class="k">${name} 最新（${last?fmtYM(last.ym):'—'}）</div><div class="v">${last?fmt(last.v):'—'} 億</div></div>
+  <div class="stat"><div class="k">區間變化</div><div class="v ${chg>0?'up':chg<0?'down':''}">${chg==null?'—':(chg>0?'+':'')+chg.toFixed(1)+'%'}</div></div>
+  <div class="stat"><div class="k">區間高點（${peak.ym?fmtYM(peak.ym):'—'}）</div><div class="v">${peak.v!=null?fmt(peak.v):'—'} 億</div></div>
+  <div class="stat"><div class="k">資料月數</div><div class="v">${vals.length}</div></div>`;
+ draw(rows,series,overlay,f,t);
+ $('legend').textContent=name+(overlay?'　—　'+overlayName+'（灰）':'')+'　單位：億元';
+ const sorted=[...rows].sort((a,b)=>{
+   let x=a[sortK],y=b[sortK];
+   if(x==null)return 1;if(y==null)return -1;
+   return sortAsc?x-y:y-x;
+ });
+ $('tbody').innerHTML=sorted.map(r=>`<tr><td>${fmtYM(r.ym)}</td><td>${fmt(r.v)}</td>
+  <td class="${r.d>0?'up':r.d<0?'down':''}">${r.d==null?'—':(r.d>0?'+':'')+fmt(r.d)}</td>
+  <td class="${r.p>0?'up':r.p<0?'down':''}">${r.p==null?'—':(r.p>0?'+':'')+r.p.toFixed(2)+'%'}</td></tr>`).join('');
+}
+
+function draw(rows,series,overlay,f,t){
+ const cv=$('chart'),dpr=devicePixelRatio||1;
+ const W=cv.clientWidth,H=280;
+ cv.width=W*dpr;cv.height=H*dpr;
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ const pad={l:52,r:10,t:12,b:26};
+ const all=[];
+ for(let i=f;i<=t;i++){if(series[i]!=null)all.push(series[i]);if(overlay&&overlay[i]!=null)all.push(overlay[i]);}
+ if(!all.length){ctx.fillStyle='#93a0b8';ctx.fillText('此區間無資料',pad.l,40);return;}
+ let mn=Math.min(...all),mx=Math.max(...all);
+ if(mn===mx){mn*=0.9;mx*=1.1;}
+ const X=i=>pad.l+(W-pad.l-pad.r)*(t===f?0.5:(i-f)/(t-f));
+ const Y=v=>pad.t+(H-pad.t-pad.b)*(1-(v-mn)/(mx-mn));
+ ctx.strokeStyle='#26314a';ctx.fillStyle='#93a0b8';ctx.font='11px sans-serif';ctx.lineWidth=1;
+ for(let g=0;g<=4;g++){
+   const v=mn+(mx-mn)*g/4,y=Y(v);
+   ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+   ctx.textAlign='right';ctx.fillText(fmt(v),pad.l-5,y+4);
+ }
+ ctx.textAlign='center';
+ const step=Math.max(1,Math.ceil((t-f+1)/6));
+ for(let i=f;i<=t;i+=step)ctx.fillText(fmtYM(D.months[i]),X(i),H-8);
+ const line=(s,color,width)=>{
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();let started=false;
+   for(let i=f;i<=t;i++){
+     if(s[i]==null){started=false;continue;}
+     if(!started){ctx.moveTo(X(i),Y(s[i]));started=true;}else ctx.lineTo(X(i),Y(s[i]));
+   }
+   ctx.stroke();
+ };
+ if(overlay)line(overlay,'#5b6b8c',1.5);
+ line(series,'#4da3ff',2.2);
+ cv.onpointermove=cv.ontouchmove=e=>{
+   const r=cv.getBoundingClientRect();
+   const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+   let i=Math.round(f+(x-pad.l)/(W-pad.l-pad.r)*(t-f));
+   i=Math.max(f,Math.min(t,i));
+   const tip=$('tip');
+   if(series[i]==null){tip.style.display='none';return;}
+   tip.style.display='block';
+   tip.style.left=Math.min(x+12,W-130)+'px';tip.style.top='14px';
+   tip.innerHTML=fmtYM(D.months[i])+'<br><b>'+fmt(series[i])+' 億</b>'+(overlay&&overlay[i]!=null?'<br>投信合計 '+fmt(overlay[i])+' 億':'');
+ };
+ cv.onpointerleave=()=>$('tip').style.display='none';
+}
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/sitcascale").catch(()=>{});</script>
+</body></html>
