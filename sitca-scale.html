@@ -202,18 +202,28 @@ function rankRows(items,total){
  }).join('');
 }
 function renderRanks(){
- const ci=+$('com').value,ti=+$('typ').value,last=D.months.length-1;
+ const ci=+$('com').value,ti=+$('typ').value,last=D.months.length-1,ym=fmtYM(D.months[last]);
  const total=expand(D.allSeries)[last];
+ // 投信榜：投信為全部時顯示（類型有篩選→該類型內投信排名，市占以該類型全體為分母）
  $('rankComCard').style.display=ci<0?'':'none';
- $('rankTypCard').style.display=ti<0?'':'none';
- if(ci<0){
-   $('rankComTitle').textContent='投信最新規模排行榜（'+fmtYM(D.months[last])+'）';
+ if(ci<0&&ti<0){
+   $('rankComTitle').textContent='全部投信最新規模排行榜（'+ym+'）';
    $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>{const s=expand(D.companySeries[i]);return{name:c,v:s[last],pv:s[last-1]};}),total);
+ }else if(ci<0&&ti>=0){
+   const tname=(D.types[ti].code?D.types[ti].code+' ':'')+D.types[ti].name;
+   $('rankComTitle').textContent='投信在「'+tname+'」最新規模排行榜（'+ym+'）';
+   $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>{const s=sumSeries(i,ti);return{name:c,v:s[last],pv:s[last-1]};}),sumSeries(-1,ti)[last]);
  }
- if(ti<0){
-   $('rankTypTitle').textContent='產品類型最新規模排行榜（'+fmtYM(D.months[last])+'）';
+ // 類型榜：類型為全部時顯示（投信有篩選→該投信內類型排名，市占以該投信全體為分母）
+ $('rankTypCard').style.display=ti<0?'':'none';
+ if(ti<0&&ci<0){
+   $('rankTypTitle').textContent='全部產品類型最新規模排行榜（'+ym+'）';
    $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>{const s=sumSeries(-1,i);return{name:(x.code?x.code+' ':'')+x.name,v:s[last],pv:s[last-1]};}),total);
+ }else if(ti<0&&ci>=0){
+   $('rankTypTitle').textContent=D.companies[ci]+'產品類型最新規模排行榜（'+ym+'）';
+   $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>{const s=sumSeries(ci,i);return{name:(x.code?x.code+' ':'')+x.name,v:s[last],pv:s[last-1]};}),expand(D.companySeries[ci])[last]);
  }
+ // 兩者皆有篩選：兩個排行榜都不顯示
 }
 
 function draw(rows,series,overlay,f,t){
