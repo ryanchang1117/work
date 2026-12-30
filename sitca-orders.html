@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基金下單</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--up:#ff6b6b;--down:#3ddc97;--border:#26314a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.stat{flex:1 0 auto;min-width:104px;background:#0d1220;border:1px solid var(--border);border-radius:10px;padding:8px 10px;white-space:nowrap}
+.stat .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.stat .v{font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
+canvas{width:100%;height:300px;display:block}
+.legend{font-size:12px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+.ranktitle{font-size:15px;font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankwrap{max-height:460px;overflow-x:hidden}
+.rankwrap table{table-layout:fixed}
+.rankwrap th,.rankwrap td{padding:7px 4px;overflow:hidden;text-overflow:ellipsis}
+.rankwrap th:nth-child(1),.rankwrap td:nth-child(1){width:34px;text-align:center}
+.rankwrap th:nth-child(2),.rankwrap td:nth-child(2){text-align:left}
+.rankwrap th:nth-child(3),.rankwrap td:nth-child(3){width:82px}
+.rankwrap th:nth-child(4),.rankwrap td:nth-child(4){width:52px}
+.rankwrap th:nth-child(5),.rankwrap td:nth-child(5){width:82px}
+.rankwrap th:nth-child(6),.rankwrap td:nth-child(6){width:64px}
+.detwrap table{table-layout:fixed}
+.detwrap th,.detwrap td{padding:7px 4px;overflow:hidden;text-overflow:ellipsis}
+.detwrap th:nth-child(1),.detwrap td:nth-child(1){text-align:left}
+.detwrap th:nth-child(2),.detwrap td:nth-child(2){width:104px;text-align:left}
+.detwrap th:nth-child(3),.detwrap td:nth-child(3){width:76px}
+.detwrap th:nth-child(4),.detwrap td:nth-child(4){width:76px}
+</style></head><body>
+<h1>基金下單</h1>
+<div class="sub">投信投顧公會「與券商交易情形」：每檔基金該期別委託買賣前五大券商。資料至 <span id="upd">—</span>（月/季/年）。手續費單位萬元、交易金額億元，數字皆整數。</div>
+
+<div class="card">
+ <div class="row">
+  <div><label>期間</label><select id="per"></select></div>
+  <div><label>投信</label><select id="com"></select></div>
+ </div>
+ <label>資產類別</label>
+ <div class="chips" id="cats"></div>
+</div>
+
+<div class="card"><div class="stats" id="stats"></div></div>
+
+<div class="card">
+ <div class="ranktitle" id="chartTitle">主要券商（手續費）</div>
+ <canvas id="chart"></canvas>
+ <div class="legend">前 10 大券商手續費金額（萬元）與佔比</div>
+</div>
+
+<div class="card">
+ <div class="ranktitle" id="rankTitle">主要券商排行榜</div>
+ <div class="tblwrap rankwrap"><table>
+  <thead><tr><th>排名</th><th style="text-align:left">券商</th><th>手續費（萬）</th><th>佔比%</th><th>交易（億）</th><th>平均費率</th></tr></thead>
+  <tbody id="rank"></tbody>
+ </table></div>
+</div>
+
+<div class="card">
+ <div class="ranktitle">明細（基金 × 券商）</div>
+ <input id="q" type="search" placeholder="搜尋基金名稱…">
+ <div class="tblwrap detwrap" style="margin-top:8px"><table>
+  <thead><tr><th style="text-align:left">基金</th><th style="text-align:left">券商</th><th>手續費（萬）</th><th>交易（億）</th></tr></thead>
+  <tbody id="det"></tbody>
+ </table></div>
+ <div class="legend" id="detNote"></div>
+</div>
+
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw。投信與資產類別以基金名稱對照「投信投顧月規模」資料庫補上（對照率 <span id="cov">—</span>）；歸類：國內股票（AA1/AH11/AL11/AI1 等）、海外股票（AA2/AH21/AL21/AI2 等）、債券（AH22/AL22/AC 類等）、貨幣基金（AD1/AD2，本資料無股票委託紀錄故多為空）、其餘平衡/多重資產/組合等歸「其他」。券商名稱去除關係人註記後合併；手續費與交易金額皆為 0 的列不列入。平均費率＝手續費÷交易金額，以 bp 整數呈現。</div>
+
+<script>
+let D=null,cat=-1;
+const $=id=>document.getElementById(id);
+const fmt=v=>Math.round(v).toLocaleString('zh-TW');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+fetch('sitca-orders-data.json?v=20261230').then(r=>r.json()).then(d=>{D=d;init();});
+
+function init(){
+ $('upd').textContent=D.updated;
+ $('cov').textContent=Math.round(D.coverage.matched/D.coverage.funds*100)+'%';
+ $('per').innerHTML=D.periods.map((p,i)=>`<option value="${i}">${p.label}</option>`).join('');
+ // 預設最新月
+ let def=D.periods.length-1;
+ D.periods.forEach((p,i)=>{if(p.c.length<=2&&/^\d+$/.test(p.c))def=i;});
+ $('per').value=def;
+ $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+ $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
+ document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+   cat=+b.dataset.c;render();
+ });
+ ['per','com','q'].forEach(id=>$(id).addEventListener('input',render));
+ addEventListener('resize',render);
+ render();
+}
+
+function filtered(){
+ const pi=+$('per').value,ci=+$('com').value;
+ return D.rows.filter(r=>{
+   if(r[0]!==pi)return false;
+   const f=D.funds[r[1]];
+   if(ci>=0&&f[1]!==ci)return false;
+   if(cat>=0&&f[2]!==cat)return false;
+   return true;
+ });
+}
+
+function render(){
+ if(!D)return;
+ const rows=filtered();
+ const pi=+$('per').value,ci=+$('com').value;
+ const scope=D.periods[pi].label+'・'+(ci<0?'全部投信':D.companies[ci])+(cat<0?'':'・'+D.cats[cat]);
+ // 券商彙總 fee千元 trade百萬元
+ const agg=new Map();
+ let totFee=0,totTrade=0;const fundSet=new Set();
+ rows.forEach(r=>{
+   fundSet.add(r[1]);totFee+=r[3];totTrade+=r[4];
+   const a=agg.get(r[2])||{fee:0,trade:0};a.fee+=r[3];a.trade+=r[4];agg.set(r[2],a);
+ });
+ const rank=[...agg.entries()].map(([b,a])=>({name:D.brokers[b],fee:a.fee,trade:a.trade}))
+   .sort((x,y)=>y.fee-x.fee);
+ $('stats').innerHTML=`
+  <div class="stat"><div class="k">${esc(scope)}</div><div class="v">${fmt(fundSet.size)} 檔基金</div></div>
+  <div class="stat"><div class="k">手續費合計</div><div class="v">${fmt(totFee/10)} 萬</div></div>
+  <div class="stat"><div class="k">股票交易合計</div><div class="v">${fmt(totTrade/100)} 億</div></div>
+  <div class="stat"><div class="k">往來券商</div><div class="v">${fmt(rank.length)} 家</div></div>
+  <div class="stat"><div class="k">平均費率</div><div class="v">${totTrade?fmt(totFee*1000/(totTrade*1e6)*10000):'—'} bp</div></div>`;
+ $('chartTitle').textContent='主要券商（手續費）｜'+scope;
+ $('rankTitle').textContent='主要券商排行榜｜'+scope;
+ $('rank').innerHTML=rank.length?rank.map((x,i)=>`<tr><td>${i+1}</td><td title="${esc(x.name)}">${esc(x.name)}</td><td>${fmt(x.fee/10)}</td><td>${totFee?fmt(x.fee/totFee*100):'—'}%</td><td>${fmt(x.trade/100)}</td><td>${x.trade?fmt(x.fee*1000/(x.trade*1e6)*10000):'—'}bp</td></tr>`).join('')
+   :'<tr><td colspan="6" style="text-align:left">此篩選無資料</td></tr>';
+ draw(rank.slice(0,10),totFee);
+ // 明細
+ const q=$('q').value.trim();
+ const det=rows.filter(r=>!q||D.funds[r[1]][0].includes(q)).sort((a,b)=>b[3]-a[3]);
+ const show=det.slice(0,300);
+ $('det').innerHTML=show.map(r=>`<tr><td title="${esc(D.funds[r[1]][0])}">${esc(D.funds[r[1]][0])}</td><td title="${esc(D.brokers[r[2]])}">${esc(D.brokers[r[2]])}</td><td>${fmt(r[3]/10)}</td><td>${fmt(r[4]/100)}</td></tr>`).join('')
+   ||'<tr><td colspan="4" style="text-align:left">無符合明細</td></tr>';
+ $('detNote').textContent='明細 '+fmt(det.length)+' 列'+(det.length>300?'，顯示手續費前 300 列，可搜尋基金縮小範圍':'')+'，依手續費排序';
+}
+
+function draw(top,totFee){
+ const cv=$('chart'),dpr=devicePixelRatio||1;
+ const W=cv.clientWidth,H=300;
+ cv.width=W*dpr;cv.height=H*dpr;
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ if(!top.length){ctx.fillStyle='#93a0b8';ctx.font='13px sans-serif';ctx.fillText('此篩選無資料',14,30);return;}
+ const padL=118,padR=64,rowH=H/top.length;
+ const mx=Math.max(...top.map(x=>x.fee));
+ ctx.font='12px sans-serif';
+ top.forEach((x,i)=>{
+   const y=i*rowH+6,bh=Math.min(20,rowH-10);
+   const bw=(W-padL-padR)*(x.fee/mx);
+   ctx.fillStyle='#93a0b8';ctx.textAlign='right';
+   let name=x.name;while(ctx.measureText(name).width>padL-8&&name.length>2)name=name.slice(0,-1);
+   if(name!==x.name)name+='…';
+   ctx.fillText(name,padL-8,y+bh-5);
+   ctx.fillStyle='#4da3ff';ctx.fillRect(padL,y,Math.max(1,bw),bh);
+   ctx.fillStyle='#e8ecf4';ctx.textAlign='left';
+   ctx.fillText(fmt(x.fee/10)+'萬 '+(totFee?fmt(x.fee/totFee*100):0)+'%',padL+bw+6,y+bh-5);
+ });
+}
+</script>
+<script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/sitcaorders").catch(()=>{});</script>
+</body></html>
