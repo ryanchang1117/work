@@ -1,7 +1,16 @@
 {
  "year": 2026,
- "updated": "2026-12-24T13:27:11.932434",
+ "updated": "2026-12-30T09:30:59.300391",
  "rows": [
+  {
+   "market": "上市 TWSE",
+   "date": "2026-12-29",
+   "issuer": "統一",
+   "fund": "00757",
+   "subject": "統一NYSEFANG+ETF證券投資信託基金修正信託契約業經金融監督管理委員會核准",
+   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00009&date=20261229&seq=1&fund=00757&type=prospectus",
+   "key": "TWSE|A00009|20261229|1|00757"
+  },
   {
    "market": "上櫃 TPEx",
    "date": "2026-12-18",
@@ -10,24 +19,6 @@
    "subject": "本公司經理之「富邦全方位入息ETF傘型證券投資信託基金之富邦彭博10年期(以上)BBB美元息收公司債券ETF證券投資信託基金」第五次追加募集修訂證券投資信託契約，特此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00010&date=20261218&seq=1&fund=00740B&type=value",
    "key": "TPEx|company=A00010&date=20261218&seq=1&fund=00740B&type=value"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-12-18",
-   "issuer": "富邦",
-   "fund": "00641R",
-   "subject": "本公司經理之「富邦日本ETF傘型證券投資信託基金之富邦日本東証單日反向一倍證券投資信託基金(本基金採匯率避險)」（以下簡稱本基金）修訂公開說明書相關內容公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20261218&seq=1&fund=00641R&type=prospectus",
-   "key": "TWSE|A00010|20261218|1|00641R"
-  },
-  {
-   "market": "上市 TWSE",
-   "date": "2026-12-18",
-   "issuer": "富邦",
-   "fund": "00645",
-   "subject": "本公司經理之「富邦日本東証證券投資信託基金(本基金採匯率避險)」（以下簡稱本基金）修訂公開說明書相關內容公告。",
-   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20261218&seq=1&fund=00645&type=prospectus",
-   "key": "TWSE|A00010|20261218|1|00645"
   },
   {
    "market": "上市 TWSE",
@@ -46,6 +37,24 @@
    "subject": "永豐台灣優選入息存股ETF基金(本基金之配息來源可能為收益平準金且並無保證收益及配息)修正公開說明書有關指數編製規則內容，業經金管會同意備查，特此公告。",
    "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00025&date=20261218&seq=1&fund=00907&type=prospectus",
    "key": "TWSE|A00025|20261218|1|00907"
+  },
+  {
+   "market": "上市 TWSE",
+   "date": "2026-12-18",
+   "issuer": "富邦",
+   "fund": "00641R",
+   "subject": "本公司經理之「富邦日本ETF傘型證券投資信託基金之富邦日本東証單日反向一倍證券投資信託基金(本基金採匯率避險)」（以下簡稱本基金）修訂公開說明書相關內容公告。",
+   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20261218&seq=1&fund=00641R&type=prospectus",
+   "key": "TWSE|A00010|20261218|1|00641R"
+  },
+  {
+   "market": "上市 TWSE",
+   "date": "2026-12-18",
+   "issuer": "富邦",
+   "fund": "00645",
+   "subject": "本公司經理之「富邦日本東証證券投資信託基金(本基金採匯率避險)」（以下簡稱本基金）修訂公開說明書相關內容公告。",
+   "url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20261218&seq=1&fund=00645&type=prospectus",
+   "key": "TWSE|A00010|20261218|1|00645"
   },
   {
    "market": "上市 TWSE",
@@ -194,6 +203,15 @@
   {
    "market": "上櫃 TPEx",
    "date": "2026-09-08",
+   "fund": "00727B",
+   "issuer": "國泰",
+   "subject": "國泰息收ETF傘型基金之優選1-5年美元非投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00727B&type=value",
+   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00727B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-09-08",
    "fund": "00780B",
    "issuer": "國泰",
    "subject": "國泰旗艦產業ETF傘型基金之7-10年A等級金融產業債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
@@ -239,24 +257,6 @@
   {
    "market": "上櫃 TPEx",
    "date": "2026-09-08",
-   "fund": "00781B",
-   "issuer": "國泰",
-   "subject": "國泰旗艦產業ETF傘型基金之15年期以上A等級科技產業債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00781B&type=value",
-   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00781B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-09-08",
-   "fund": "00727B",
-   "issuer": "國泰",
-   "subject": "國泰息收ETF傘型基金之優選1-5年美元非投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00727B&type=value",
-   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00727B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-09-08",
    "fund": "00687B",
    "issuer": "國泰",
    "subject": "國泰美國債券ETF傘型之20年期(以上)美國公債指數基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
@@ -289,6 +289,15 @@
    "subject": "國泰息收ETF傘型基金之新興市場5年期(以上)美元息收投資等級債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00726B&type=value",
    "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00726B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-09-08",
+   "fund": "00781B",
+   "issuer": "國泰",
+   "subject": "國泰旗艦產業ETF傘型基金之15年期以上A等級科技產業債券基金修訂公開說明書條文乙案，業經金融監督管理委員會同意備查，特此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00037&date=20260908&seq=1&fund=00781B&type=value",
+   "key": "TPEx|company=A00037&date=20260908&seq=1&fund=00781B&type=value"
   },
   {
    "market": "上市 TWSE",
@@ -932,6 +941,15 @@
   {
    "market": "上櫃 TPEx",
    "date": "2026-03-26",
+   "fund": "00722B",
+   "issuer": "群益",
+   "subject": "群益15年期以上電信業公司債ETF基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
+   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00722B&type=value",
+   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00722B&type=value"
+  },
+  {
+   "market": "上櫃 TPEx",
+   "date": "2026-03-26",
    "fund": "00723B",
    "issuer": "群益",
    "subject": "群益15年期以上科技業公司債ETF證券投資信託基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
@@ -1000,15 +1018,6 @@
    "subject": "群益0-1年期美國政府債券ETF證券投資信託基金修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
    "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00859B&type=value",
    "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00859B&type=value"
-  },
-  {
-   "market": "上櫃 TPEx",
-   "date": "2026-03-26",
-   "fund": "00722B",
-   "issuer": "群益",
-   "subject": "群益15年期以上電信業公司債ETF基金（本基金之配息來源可能為收益平準金）修正信託契約條文暨公開說明書，業經金融監督管理委員會核准在案，謹此公告。",
-   "url": "https://info.tpex.org.tw/ETF/zh/announcement-detail.html?company=A00016&date=20260326&seq=1&fund=00722B&type=value",
-   "key": "TPEx|company=A00016&date=20260326&seq=1&fund=00722B&type=value"
   },
   {
    "market": "上市 TWSE",
