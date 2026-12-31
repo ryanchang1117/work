@@ -62,6 +62,9 @@ td.l,th.l{text-align:left}
 <label>公司（可打字勾選多家）</label>
 <div class="combo"><input id="com" type="text" placeholder="全部公司（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div>
 <div class="selchips" id="comChips"></div>
+<label>契約（可打字勾選：全部／台幣／外幣／其他）</label>
+<div class="combo"><input id="con" type="text" placeholder="全部契約（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="conList" hidden></ul></div>
+<div class="selchips" id="conChips"></div>
 <div class="row">
 <div><label>起（年月）</label><select id="from"></select></div>
 <div><label>訖（年月）</label><select id="to"></select></div>
@@ -81,16 +84,16 @@ td.l,th.l{text-align:left}
 <h2 id="chartTitle">規模趨勢（億）</h2>
 <div class="legend" id="legend"></div>
 <canvas id="chart"></canvas>
-<div class="note">選定公司加總之全體淨資產價值（億元，整數）；2005/10 前為「全體有效契約金額」口徑，跨期比較須留意。</div>
+<div class="note">選定公司×選定契約加總（億元，整數，多選契約時堆疊呈現）；台幣＝投資型保單台幣委託、外幣＝投資型保單外幣委託、其他＝全體－台幣－外幣（非投資型保單部分，推算）。保單拆分 2015/12 起揭露，此前台幣／外幣／其他無資料、曲線自 2015/12 起；2005/10 前全體為「全體有效契約金額」口徑。</div>
 </div>
 
 <div class="card">
 <h2 id="rankTitle">最新月排行榜</h2>
 <div class="tblwrap"><table>
-<thead><tr><th>排名</th><th class="l">公司</th><th>契約數</th><th>淨資產（億）</th><th>市占%</th><th>保單台幣件數</th><th>保單台幣（億）</th><th>保單外幣件數</th><th>保單外幣（億）</th></tr></thead>
+<thead><tr><th>排名</th><th class="l">公司</th><th>契約數</th><th id="amtHead">淨資產（億）</th><th>市占%</th><th>保單台幣件數</th><th>保單台幣（億）</th><th>保單外幣件數</th><th>保單外幣（億）</th><th>其他（億）</th></tr></thead>
 <tbody id="rankBody"></tbody>
 </table></div>
-<div class="note">投資型保單台幣／外幣委託為全體淨資產之子項（2015/12 起拆分揭露）。排行榜跟隨上方公司篩選與關鍵字，市占以全市場總額為分母。</div>
+<div class="note">投資型保單台幣／外幣委託為全體淨資產之子項（2015/12 起拆分揭露），其他＝全體－台幣－外幣（推算）。排行榜跟隨上方公司、契約篩選與關鍵字，依選定契約金額排序，市占以全市場選定契約總額為分母。</div>
 </div>
 
 </div>
@@ -99,6 +102,8 @@ td.l,th.l{text-align:left}
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/sitcadisc").catch(function(){});
 var D=null;
 var comSel=new Set();
+var conSel=new Set();
+var CONTRACTS=[{v:"all",name:"全部",color:"#4da3ff"},{v:"tw",name:"台幣",color:"#2fbf71"},{v:"fx",name:"外幣",color:"#f5a623"},{v:"other",name:"其他",color:"#b07fe8"}];
 var $=function(id){return document.getElementById(id);};
 var fmtYM=function(m){return m.slice(0,4)+"/"+m.slice(4);};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
@@ -110,10 +115,10 @@ function kwMatch(name){
 }
 function selected(){
  return D.companies.filter(function(c,i){
-  return (!comSel.size||comSel.has(i))&&kwMatch(c.name);
+  return (!comSel.size||comSel.has(String(i)))&&kwMatch(c.name);
  });
 }
-function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
+function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange,unit){unit=unit||"家";
  var inp=$(inputId),list=$(listId),chips=$(chipsId);
  function nameOf(v){return items.find(function(x){return x.v===v;}).name;}
  function drawChips(){
@@ -124,7 +129,7 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
  function show(filter){
   var q=(filter||"").trim().toLowerCase();
   var hits=q?items.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0;}):items;
-  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" 家・點此全部清除（＝"+allLabel+"）"):("不勾選＝"+allLabel))+"</li>";
+  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" "+unit+"・點此全部清除（＝"+allLabel+"）"):("不勾選＝"+allLabel))+"</li>";
   html+=hits.map(function(x){
    return '<li data-v="'+x.v+'" class="'+(sel.has(x.v)?"on":"")+'" title="'+esc(x.name)+'"><span class="cb">'+(sel.has(x.v)?"✓":"")+"</span>"+esc(x.name)+"</li>";
   }).join("");
@@ -153,12 +158,12 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
   e.stopPropagation();
   if(e.target.closest("li[data-act]")){if(sel.size){sel.clear();drawChips();show(inp.value);onChange();}return;}
   var li=e.target.closest("li[data-v]");if(!li)return;
-  toggle(+li.dataset.v);
+  toggle(li.dataset.v);
  });
  chips.addEventListener("click",function(e){
   e.stopPropagation();
   var rm=e.target.closest("button[data-rm]");
-  if(rm){sel.delete(+rm.dataset.rm);drawChips();if(!list.hidden)show(inp.value);onChange();return;}
+  if(rm){sel.delete(rm.dataset.rm);drawChips();if(!list.hidden)show(inp.value);onChange();return;}
   if(e.target.closest("button[data-clear]")){sel.clear();drawChips();if(!list.hidden)show(inp.value);onChange();}
  });
  document.addEventListener("click",function(e){
@@ -167,43 +172,88 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
  drawChips();
  return {drawChips:drawChips};
 }
-var comCombo=null;
+var comCombo=null,conCombo=null;
+function conTypes(){
+ if(!conSel.size||conSel.has("all"))return ["all"];
+ return CONTRACTS.map(function(x){return x.v;}).filter(function(v){return v!=="all"&&conSel.has(v);});
+}
+function conName(v){return CONTRACTS.find(function(x){return x.v===v;}).name;}
+function conColor(v){return CONTRACTS.find(function(x){return x.v===v;}).color;}
+function amtOf(c,v,i){
+ if(v==="all")return c.series[i];
+ if(v==="tw")return c.tw[i];
+ if(v==="fx")return c.fx[i];
+ return (c.tw[i]==null||c.fx[i]==null)?null:c.series[i]-c.tw[i]-c.fx[i];
+}
+function cntOf(c,v,i){
+ if(v==="all")return c.contracts[i];
+ if(v==="tw")return c.twN[i];
+ if(v==="fx")return c.fxN[i];
+ return c.contracts[i]-c.twN[i]-c.fxN[i];
+}
+function marketTotal(v,i){
+ if(v==="all")return D.totals[i];
+ if(v==="tw")return D.totalsTw[i];
+ if(v==="fx")return D.totalsFx[i];
+ return (D.totalsTw[i]==null||D.totalsFx[i]==null)?null:D.totals[i]-D.totalsTw[i]-D.totalsFx[i];
+}
 function presetOff(){$("presetCtbc").classList.remove("on");}
 function render(){
  var from=+$("from").value,to=+$("to").value;
  if(from>to){var t=from;from=to;to=t;$("from").value=from;$("to").value=to;}
- var sel=selected();
- var sum=[];
+ var sel=selected(),types=conTypes();
+ var seriesList=types.map(function(v){
+  var data=[];
+  for(var i=from;i<=to;i++){
+   var s=0,any=false;
+   sel.forEach(function(c){var a=amtOf(c,v,i);if(a!=null){s+=a;any=true;}});
+   data.push(any?s:null);
+  }
+  return {v:v,name:conName(v),color:conColor(v),data:data};
+ });
+ var totals=[];
  for(var i=from;i<=to;i++){
-  var s=0;sel.forEach(function(c){s+=c.series[i];});
-  sum.push(s);
+  var s=0,any=false;
+  seriesList.forEach(function(x){var a=x.data[i-from];if(a!=null){s+=a;any=true;}});
+  totals.push(any?s:null);
  }
- var latest=sum[sum.length-1]||0,first=sum[0]||0;
- var contracts=0;sel.forEach(function(c){contracts+=c.contracts[to];});
+ var latest=totals[totals.length-1],first=null;
+ for(var i=0;i<totals.length;i++){if(totals[i]!=null){first=totals[i];break;}}
+ var contracts=0;sel.forEach(function(c){types.forEach(function(v){contracts+=cntOf(c,v,to);});});
  var scope=!comSel.size&&!kw()?"全部公司":sel.map(function(c){return c.name;}).join("＋")||"無符合公司";
+ var conScope=types.map(conName).join("＋")+(types[0]==="all"?"契約":"");
  $("stats").innerHTML=
-  '<div class="stat"><div class="k">最新規模（'+fmtYM(D.months[to])+'）</div><div class="v">'+latest.toLocaleString()+' 億</div></div>'+
+  '<div class="stat"><div class="k">最新規模（'+fmtYM(D.months[to])+'・'+conScope+'）</div><div class="v">'+(latest==null?"—":latest.toLocaleString()+' 億')+'</div></div>'+
   '<div class="stat"><div class="k">契約數量</div><div class="v">'+contracts.toLocaleString()+' 件</div></div>'+
   '<div class="stat"><div class="k">符合公司數</div><div class="v">'+sel.length+' 家</div></div>'+
-  '<div class="stat"><div class="k">區間變化</div><div class="v">'+(latest-first>=0?"+":"")+(latest-first).toLocaleString()+' 億</div></div>';
- $("chartTitle").textContent="規模趨勢（億）｜"+scope;
- $("legend").innerHTML='<span><span class="dot" style="background:#4da3ff"></span>'+esc(scope)+' 合計 '+latest.toLocaleString()+' 億</span>';
- drawChart(D.months.slice(from,to+1),sum);
- var rankRows=D.rank.filter(function(r){
-  var idx=D.companies.findIndex(function(c){return c.code===r.code;});
-  return (!comSel.size||comSel.has(idx))&&kwMatch(r.name);
- });
- $("rankTitle").textContent="最新月排行榜（"+fmtYM(D.updated)+"）";
- $("rankBody").innerHTML=rankRows.map(function(r){
-  return "<tr><td>"+r.rank+'</td><td class="l">'+esc(r.name)+"</td><td>"+r.contracts+"</td><td>"+r.nav.toLocaleString()+"</td><td>"+r.share.toFixed(2)+"</td><td>"+r.twN+"</td><td>"+r.twAmt.toLocaleString()+"</td><td>"+r.fxN+"</td><td>"+r.fxAmt.toLocaleString()+"</td></tr>";
- }).join("")||'<tr><td class="l" colspan="9">無符合公司</td></tr>';
+  '<div class="stat"><div class="k">區間變化</div><div class="v">'+((latest==null||first==null)?"—":(latest-first>=0?"+":"")+(latest-first).toLocaleString()+' 億')+'</div></div>';
+ $("chartTitle").textContent="規模趨勢（億）｜"+scope+"｜"+conScope;
+ $("legend").innerHTML=seriesList.map(function(x){
+  var lv=x.data[x.data.length-1];
+  return '<span><span class="dot" style="background:'+x.color+'"></span>'+esc(x.name)+' '+(lv==null?"—":lv.toLocaleString()+' 億')+'</span>';
+ }).join("");
+ drawChart(D.months.slice(from,to+1),seriesList);
+ var lastI=D.months.length-1;
+ var denom=0;types.forEach(function(v){denom+=marketTotal(v,lastI)||0;});
+ var rankRows=sel.map(function(c){
+  var amt=0;types.forEach(function(v){amt+=amtOf(c,v,lastI)||0;});
+  var cnt=0;types.forEach(function(v){cnt+=cntOf(c,v,lastI);});
+  return {name:c.name,amt:amt,cnt:cnt,twN:c.twN[lastI],twAmt:c.tw[lastI]||0,fxN:c.fxN[lastI],fxAmt:c.fx[lastI]||0,other:c.series[lastI]-(c.tw[lastI]||0)-(c.fx[lastI]||0)};
+ }).sort(function(a,b){return b.amt-a.amt;});
+ $("rankTitle").textContent="最新月排行榜（"+fmtYM(D.updated)+"・"+conScope+"）";
+ $("amtHead").textContent=(types[0]==="all"?"淨資產":"選定契約")+"（億）";
+ $("rankBody").innerHTML=rankRows.map(function(r,i){
+  return "<tr><td>"+(i+1)+'</td><td class="l">'+esc(r.name)+"</td><td>"+r.cnt+"</td><td>"+r.amt.toLocaleString()+"</td><td>"+(denom?(r.amt/denom*100).toFixed(2):"—")+"</td><td>"+r.twN+"</td><td>"+r.twAmt.toLocaleString()+"</td><td>"+r.fxN+"</td><td>"+r.fxAmt.toLocaleString()+"</td><td>"+r.other.toLocaleString()+"</td></tr>";
+ }).join("")||'<tr><td class="l" colspan="10">無符合公司</td></tr>';
 }
-function drawChart(labels,data){
+function drawChart(labels,seriesList){
  var cv=$("chart"),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
  cv.width=r.width*dpr;cv.height=260*dpr;
  var ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
- var padL=52,padR=8,padT=10,padB=22,W=r.width-padL-padR,H=260-padT-padB,n=data.length;
- var mx=Math.max.apply(null,data.concat([0]))*1.08;
+ var padL=52,padR=8,padT=10,padB=22,W=r.width-padL-padR,H=260-padT-padB,n=labels.length;
+ var stackMax=0;
+ for(var i=0;i<n;i++){var s=0;seriesList.forEach(function(x){s+=x.data[i]||0;});if(s>stackMax)stackMax=s;}
+ var mx=stackMax*1.08;
  ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="11px sans-serif";ctx.lineWidth=1;
  for(var g=0;g<=4;g++){
   var y=padT+H*g/4;
@@ -214,16 +264,28 @@ function drawChart(labels,data){
  [0,Math.floor(n/2),n-1].forEach(function(i){
   if(labels[i])ctx.fillText(fmtYM(labels[i]),padL+W*(n<2?0:i/(n-1)),260-6);
  });
- if(mx>0&&n){
+ if(mx<=0||!n)return;
+ var base=new Array(n).fill(0);
+ seriesList.forEach(function(x){
   ctx.beginPath();
-  data.forEach(function(v,i){
-   var x=padL+W*(n<2?0:i/(n-1)),y=padT+H*(1-v/mx);
-   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  });
-  ctx.strokeStyle="#4da3ff";ctx.lineWidth=2;ctx.stroke();
-  ctx.lineTo(padL+W,padT+H);ctx.lineTo(padL,padT+H);ctx.closePath();
-  ctx.fillStyle="rgba(77,163,255,.18)";ctx.fill();
- }
+  var started=false,lastX=0;
+  for(var i=0;i<n;i++){
+   if(x.data[i]==null)continue;
+   var px=padL+W*(n<2?0:i/(n-1)),py=padT+H*(1-(base[i]+x.data[i])/mx);
+   if(!started){ctx.moveTo(px,padT+H*(1-base[i]/mx));started=true;}
+   ctx.lineTo(px,py);lastX=px;
+  }
+  if(!started)return;
+  for(var i=n-1;i>=0;i--){
+   if(x.data[i]==null)continue;
+   var px=padL+W*(n<2?0:i/(n-1)),py=padT+H*(1-base[i]/mx);
+   ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fillStyle=x.color+"55";ctx.fill();
+  ctx.strokeStyle=x.color;ctx.lineWidth=2;ctx.stroke();
+  for(var i=0;i<n;i++)base[i]+=x.data[i]||0;
+ });
 }
 function init(){
  $("sub").textContent="投信投顧公會「投信（委任關係）-依公司別」全權委託統計（2002 年起）｜資料至 "+fmtYM(D.updated);
@@ -231,15 +293,18 @@ function init(){
  $("from").innerHTML=mo;$("to").innerHTML=mo;
  $("from").value=0;$("to").value=D.months.length-1;
  comCombo=makeMultiCombo("com","comList","comChips",
-  D.companies.map(function(c,i){return {v:i,name:c.name};}),"全部公司",comSel,
+  D.companies.map(function(c,i){return {v:String(i),name:c.name};}),"全部公司",comSel,
   function(){presetOff();render();});
+ conCombo=makeMultiCombo("con","conList","conChips",
+  CONTRACTS.map(function(x){return {v:x.v,name:x.name};}),"全部契約",conSel,
+  function(){render();},"項");
  $("presetCtbc").addEventListener("click",function(){
   if(this.classList.contains("on")){
    presetOff();comSel.clear();$("q").value="";
   }else{
    this.classList.add("on");comSel.clear();$("q").value="";
    var ci=D.companies.findIndex(function(c){return c.name==="中國信託投信";});
-   if(ci>=0)comSel.add(ci);
+   if(ci>=0)comSel.add(String(ci));
   }
   comCombo.drawChips();render();
  });
@@ -263,7 +328,7 @@ function init(){
  render();
 }
 function loadData(attempt){
- fetch("sitca-discretionary-data.json?v=20261231u").then(function(r){
+ fetch("sitca-discretionary-data.json?v=20261231v").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
