@@ -63,7 +63,7 @@ th:first-child,td:first-child{text-align:left}
 
 <div class="card">
  <label>快速選項</label>
- <div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">中信債券＋貨幣＋多重＋商社</button></div>
+ <div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">投資一部基金</button></div>
  <div class="presetnote" id="presetNote">一鍵選中國信託投信：所有債券產品＋國內貨幣基金＋海外多重資產（不含亞太實質收息）＋日本商社ETF。再點一次清除恢復全部。</div>
  <label>關鍵字搜尋（基金／投信名稱）</label>
  <div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
@@ -123,7 +123,7 @@ th:first-child,td:first-child{text-align:left}
 let D=null, sortK='ym', sortAsc=false;
 const comSel=new Set(), typSel=new Set();
 let presetOn=false;
-const PRESET_NAME='中信債券＋貨幣＋多重＋商社';
+const PRESET_NAME='投資一部基金';
 const PRESET_TYPE_CODES=['AC21','AH22','AC23','AL22','AE22','AD1','AJ2'];
 const $=id=>document.getElementById(id);
 const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
