@@ -80,7 +80,7 @@ canvas{width:100%;height:260px;display:block}
 <h2 id="chartTitle">外資持股比率趨勢（%）</h2>
 <div class="legend" id="legend"></div>
 <canvas id="chart" width="860" height="520"></canvas>
-<div class="note">週頻取樣：每週最後一個交易日。比率＝外資持有單位數 ÷ 發行單位數；規模＝外資持有單位數 × 最新淨值（見清單註記口徑）。</div>
+<div class="note">週頻取樣：每週最後一個交易日。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。</div>
 </div>
 <div class="card">
 <h2 id="tblTitle">所選 ETF 比率表（%）</h2>
@@ -124,7 +124,7 @@ function valAt(e,i){
  return u*1000*e.nav/1e8;
 }
 function loadData(tries){
- fetch("etf-foreign-data.json?v=20261231j").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
+ fetch("etf-foreign-data.json?v=20261231k").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
  .catch(function(){
   if(tries>0){setTimeout(function(){loadData(tries-1)},800)}
   else{$("loading").innerHTML='資料載入失敗，<a href="" style="color:var(--accent)">點此重新整理</a>'}
@@ -192,15 +192,16 @@ function aggAt(i){
  }
  var num=0,den=0;
  SEL.forEach(function(e){
-  var r=decodeSeries(e,"d",100)[i],u=decodeSeries(e,"u",1)[i];
-  if(r!=null&&u!=null&&r>0){num+=u;den+=u/(r/100)}
+  if(!e.nav)return;
+  var u=decodeSeries(e,"u",1)[i],t=decodeSeries(e,"t",1)[i];
+  if(u!=null&&t!=null&&t>0){num+=u*1000*e.nav;den+=t*1000*e.nav}
  });
  return den>0?num/den*100:null;
 }
 function renderAll(){renderChart();renderTable()}
 function renderChart(){
- $("chartTitle").textContent=metric==="ratio"?"外資持股比率趨勢（選定產品加權，%）":"外資持有規模趨勢（選定產品加總，億）";
- $("legend").innerHTML=SEL.length?'<span><span class="dot" style="background:'+COLORS[0]+'"></span>選定 '+SEL.length+' 檔'+(metric==="ratio"?"加權比率":"規模加總")+'</span>':'<span>尚未勾選 ETF</span>';
+ $("chartTitle").textContent=metric==="ratio"?"外資持股比率趨勢（加總外資規模÷加總ETF規模，%）":"外資持有規模趨勢（選定產品加總，億）";
+ $("legend").innerHTML=SEL.length?'<span><span class="dot" style="background:'+COLORS[0]+'"></span>選定 '+SEL.length+' 檔'+(metric==="ratio"?"加總比率":"規模加總")+'</span>':'<span>尚未勾選 ETF</span>';
  var cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  ctx.clearRect(0,0,W,H);
  var padL=80,padR=16,padT=16,padB=44,pw=W-padL-padR,ph=H-padT-padB;
@@ -233,7 +234,7 @@ function renderTable(){
  var unit=metric==="ratio"?"%":"億";
  $("tblTitle").textContent="所選 ETF "+(metric==="ratio"?"比率":"規模")+"表（"+unit+"）｜"+WEEKS[rangeStart]+" ～ "+WEEKS[rangeEnd];
  var cols=SEL.slice(0,30);
- $("tblNote").textContent=(SEL.length>30?"已選 "+SEL.length+" 檔，表格僅顯示前 30 檔，加總欄為全部選定產品合計。":"加總欄為全部選定產品合計。")+(metric==="ratio"?"加權比率＝選定產品外資持有單位合計÷發行單位合計。":"");
+ $("tblNote").textContent=(SEL.length>30?"已選 "+SEL.length+" 檔，表格僅顯示前 30 檔，加總欄為全部選定產品合計。":"加總欄為全部選定產品合計。")+(metric==="ratio"?"加總比率＝Σ選定ETF外資持有規模÷Σ選定ETF總規模（發行單位數×最新淨值），無淨值檔不計入分子分母。":"");
  $("tblHead").innerHTML="<tr><th class='l'>週（最後交易日）</th><th>加總（"+SEL.length+"檔）</th>"+cols.map(function(e){return "<th>"+e.c+"<br>"+e.n+"</th>"}).join("")+"</tr>";
  var rows=[];
  for(var i=rangeEnd;i>=rangeStart;i--){
