@@ -19,6 +19,16 @@ select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid va
 .combo-list li.all{color:var(--accent);font-weight:600}
 .combo-list li.more{color:var(--muted);font-size:12px;cursor:default}
 .combo-list li.none{color:var(--muted);cursor:default}
+.combo-list li .cb{display:inline-block;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;margin-right:9px;vertical-align:-3px;text-align:center;line-height:14px;font-size:12px;color:#fff}
+.combo-list li.on .cb{background:var(--accent);border-color:var(--accent)}
+.combo-list li.on{color:#fff}
+.combo-list li.act{color:var(--accent);font-size:13px;font-weight:600;border-bottom:1px solid var(--border);border-radius:0}
+.selchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.selchips:empty{margin-top:0}
+.selchip{display:inline-flex;align-items:center;gap:5px;background:#1d2a44;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;white-space:nowrap;max-width:100%}
+.selchip span{overflow:hidden;text-overflow:ellipsis}
+.selchip button{background:none;border:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:2px 5px}
+.selclear{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
 .qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
@@ -59,10 +69,10 @@ th:first-child,td:first-child{text-align:left}
  <div class="row">
   <div><label>起始年月</label><select id="from"></select></div>
   <div><label>結束年月</label><select id="to"></select></div>
-  <div><label>投信（可打字）</label><div class="combo"><input id="com" type="text" placeholder="全部投信" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div></div>
+  <div><label>投信（可打字勾選多家）</label><div class="combo"><input id="com" type="text" placeholder="全部投信（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
  </div>
  <div class="row">
-  <div><label>券商（可打字）</label><div class="combo"><input id="brk" type="text" placeholder="全部券商" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="brkList" hidden></ul></div></div>
+  <div><label>券商（可打字勾選多家）</label><div class="combo"><input id="brk" type="text" placeholder="全部券商（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="brkList" hidden></ul></div><div class="selchips" id="brkChips"></div></div>
  </div>
  <div class="chips" id="ranges">
   <button class="chip" data-n="1">最新月</button><button class="chip" data-n="3">近3月</button><button class="chip" data-n="6">近6月</button><button class="chip" data-n="12">近1年</button><button class="chip" data-n="0">全部</button>
@@ -109,68 +119,70 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw。投信與資產類別以基金名稱對照「投信投顧月規模」資料庫補上（對照率 <span id="cov">—</span>）；歸類：國內股票（AA1/AH11/AL11/AI1 等）、海外股票（AA2/AH21/AL21/AI2 等）、債券（AH22/AL22/AC 類等）、貨幣基金（AD1/AD2，本資料無股票委託紀錄故多為空）、其餘平衡/多重資產/組合等歸「其他」。券商名稱去除關係人註記後合併；債券 ETF 等買賣債券不經股票下單，手續費與交易金額為 0 仍列出券商、金額掛 0（無股票下單金額）。平均費率＝手續費÷交易金額，以 bp 整數呈現。</div>
 
 <script>
-let D=null,cat=-1,comVal=-1,brkVal=-1;
+let D=null,cat=-1;const comSel=new Set(),brkSel=new Set();
 const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 fetch('sitca-orders-data.json?v=20261231b').then(r=>r.json()).then(d=>{D=d;init();});
 
-function makeCombo(inputId,listId,items,allLabel,onPick){
- const inp=$(inputId),list=$(listId);
- let cur=-1,curName='';
+function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
+ const inp=$(inputId),list=$(listId),chips=$(chipsId);
  const CAP=150;
+ const nameOf=v=>items.find(x=>x.v===v).name;
+ function drawChips(){
+   chips.innerHTML=[...sel].map(v=>`<span class="selchip"><span title="${esc(nameOf(v))}">${esc(nameOf(v))}</span><button type="button" data-rm="${v}" aria-label="移除">×</button></span>`).join('')
+     +(sel.size?'<button type="button" class="selclear" data-clear="1">全部清除</button>':'');
+ }
  function show(filter){
    const q=(filter||'').trim().toLowerCase();
    const hits=q?items.filter(x=>x.name.toLowerCase().includes(q)):items;
-   let html='';
-   if(!q||allLabel.includes(q))html+=`<li class="all" data-v="-1">${allLabel}</li>`;
-   html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" title="${esc(x.name)}">${esc(x.name)}</li>`).join('');
+   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${fmt(sel.size)} 家・點此全部清除（＝${allLabel}）`:`不勾選＝${allLabel}`}</li>`;
+   html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" class="${sel.has(x.v)?'on':''}" title="${esc(x.name)}"><span class="cb">${sel.has(x.v)?'✓':''}</span>${esc(x.name)}</li>`).join('');
    if(hits.length>CAP)html+=`<li class="more">還有 ${fmt(hits.length-CAP)} 個，繼續打字縮小範圍</li>`;
    if(!hits.length&&q)html+='<li class="none">無符合選項</li>';
-   list.innerHTML=html;list.hidden=false;
+   const st=list.scrollTop;
+   list.innerHTML=html;list.hidden=false;list.scrollTop=st;
  }
- function hide(){list.hidden=true;}
- function pick(v,name){
-   cur=v;curName=v<0?'':name;
-   inp.value=curName;hide();onPick(v);
+ function hide(){list.hidden=true;inp.value='';}
+ function toggle(v){
+   if(sel.has(v))sel.delete(v);else sel.add(v);
+   drawChips();show(inp.value);onChange();
  }
+ function clearAll(){sel.clear();drawChips();show(inp.value);onChange();}
  inp.addEventListener('focus',()=>{
-   inp.select();show('');
+   show(inp.value);
    setTimeout(()=>inp.scrollIntoView({block:'start',behavior:'smooth'}),250);
  });
  inp.addEventListener('input',()=>show(inp.value));
+ inp.addEventListener('click',()=>{if(list.hidden)show(inp.value);});
  inp.addEventListener('keydown',e=>{
    if(e.key==='Enter'){
      e.preventDefault();
      const q=inp.value.trim().toLowerCase();
-     if(!q){pick(-1,'');return;}
+     if(!q)return;
      const hit=items.find(x=>x.name.toLowerCase()===q)||items.find(x=>x.name.toLowerCase().includes(q));
-     if(hit)pick(hit.v,hit.name);
-   }else if(e.key==='Escape'){inp.value=curName;hide();inp.blur();}
+     if(hit)toggle(hit.v);
+   }else if(e.key==='Escape'){hide();inp.blur();}
  });
  list.addEventListener('mousedown',e=>e.preventDefault());
  list.addEventListener('click',e=>{
+   e.stopPropagation();
+   const act=e.target.closest('li[data-act]');
+   if(act){if(sel.size)clearAll();return;}
    const li=e.target.closest('li[data-v]');if(!li)return;
-   const v=+li.dataset.v;
-   pick(v,v<0?'':items.find(x=>x.v===v).name);
+   toggle(+li.dataset.v);
  });
- inp.addEventListener('blur',()=>{
-   setTimeout(()=>{
-     if(!list.hidden&&document.activeElement!==inp)hide();
-     const t=inp.value.trim();
-     if(t!==curName){
-       if(!t){if(cur!==-1)pick(-1,'');else inp.value='';}
-       else{
-         const hit=items.find(x=>x.name===t);
-         if(hit)pick(hit.v,hit.name);else inp.value=curName;
-       }
-     }
-   },120);
+ chips.addEventListener('click',e=>{
+   e.stopPropagation();
+   const rm=e.target.closest('button[data-rm]');
+   if(rm){sel.delete(+rm.dataset.rm);drawChips();if(!list.hidden)show(inp.value);onChange();return;}
+   if(e.target.closest('button[data-clear]')){sel.clear();drawChips();if(!list.hidden)show(inp.value);onChange();}
  });
  document.addEventListener('click',e=>{
-   if(!list.hidden&&e.target!==inp&&!list.contains(e.target))hide();
+   if(!list.hidden&&e.target!==inp&&!list.contains(e.target)&&!chips.contains(e.target))hide();
  });
+ drawChips();
 }
 
 function init(){
@@ -187,8 +199,8 @@ function init(){
  const btot=new Array(D.brokers.length).fill(0);
  D.rows.forEach(r=>btot[r[2]]+=r[3]);
  const border=D.brokers.map((b,i)=>i).sort((a,b)=>btot[b]-btot[a]);
- makeCombo('com','comList',D.companies.map((c,i)=>({v:i,name:c})),'全部投信',v=>{comVal=v;render();});
- makeCombo('brk','brkList',border.map(i=>({v:i,name:D.brokers[i]})),'全部券商',v=>{brkVal=v;render();});
+ makeMultiCombo('com','comList','comChips',D.companies.map((c,i)=>({v:i,name:c})),'全部投信',comSel,render);
+ makeMultiCombo('brk','brkList','brkChips',border.map(i=>({v:i,name:D.brokers[i]})),'全部券商',brkSel,render);
  $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -209,13 +221,13 @@ function rangeSet(){
  return new Set(months.slice(ia,ib+1));
 }
 function filtered(){
- const ps=rangeSet(),ci=comVal,bi=brkVal;
+ const ps=rangeSet();
  const q=$('q').value.trim().toLowerCase();
  return D.rows.filter(r=>{
    if(!ps.has(r[0]))return false;
-   if(bi>=0&&r[2]!==bi)return false;
+   if(brkSel.size&&!brkSel.has(r[2]))return false;
    const f=D.funds[r[1]];
-   if(ci>=0&&f[1]!==ci)return false;
+   if(comSel.size&&!comSel.has(f[1]))return false;
    if(cat>=0&&f[2]!==cat)return false;
    if(q&&!(f[0].toLowerCase().includes(q)||D.companies[f[1]].toLowerCase().includes(q)||D.brokers[r[2]].toLowerCase().includes(q)))return false;
    return true;
@@ -225,9 +237,9 @@ function filtered(){
 function render(){
  if(!D)return;
  const rows=filtered();
- const ci=comVal,bi=brkVal;
  const kw=$('q').value.trim();
- const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(bi<0?'':'・'+D.brokers[bi])+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
+ const selLabel=(sel,names,all)=>!sel.size?all:(sel.size===1?names[[...sel][0]]:[...sel].slice(0,2).map(v=>names[v]).join('、')+'等'+sel.size+'家');
+ const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+selLabel(comSel,D.companies,'全部投信')+(brkSel.size?'・'+selLabel(brkSel,D.brokers,''):'')+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
  // 券商彙總 fee千元 trade百萬元
  const agg=new Map();
  let totFee=0,totTrade=0;const fundSet=new Set();
@@ -245,7 +257,7 @@ function render(){
   <div class="stat"><div class="k">平均費率</div><div class="v">${totTrade?fmt(totFee*1000/(totTrade*1e6)*10000):'—'} bp</div></div>`;
  const rowHtml=(list,sub)=>list.length?list.map((x,i)=>`<tr><td>${i+1}</td><td title="${esc(x.name)}">${esc(x.name)}${sub?sub(x):''}</td><td>${fmt(x.fee/10)}</td><td>${totFee?fmt(x.fee/totFee*100):'—'}%</td><td>${fmt(x.trade/100)}</td><td>${x.trade?fmt(x.fee*1000/(x.trade*1e6)*10000):'—'}bp</td></tr>`).join('')
    :'<tr><td colspan="6" style="text-align:left">無符合結果，請調整關鍵字或篩選條件</td></tr>';
- if(bi>=0){
+ if(brkSel.size){
    // 選券商：投信加總排名 + 前20大基金
    const cagg=new Map(),fagg=new Map();
    rows.forEach(r=>{
@@ -262,7 +274,7 @@ function render(){
    $('topFundCard').hidden=false;
    $('topFundTitle').textContent='前20大基金｜'+scope;
    $('topFund').innerHTML=rowHtml(frank.slice(0,20),x=>` <span style="color:var(--muted)">（${esc(x.com)}）</span>`);
-   $('topFundNote').textContent='共 '+fmt(frank.length)+' 檔基金經由此券商下單，依手續費加總排序，佔比為該券商所選條件手續費合計之占比';
+   $('topFundNote').textContent='共 '+fmt(frank.length)+' 檔基金經由所選券商下單，依手續費加總排序，佔比為所選券商條件下手續費合計之占比';
    $('chartNote').textContent='前 10 大投信手續費金額（萬元）與佔比';draw(crank.slice(0,10),totFee);
  }else{
    $('chartTitle').textContent='主要券商（手續費）｜'+scope;
