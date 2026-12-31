@@ -422,8 +422,10 @@ function drawLiquidity(){
    "<td class='l'>"+(tags.join("・")||"—")+"</td></tr>";
  }).join("")||"<tr><td class='l' colspan='10'>無資料</td></tr>";
  document.getElementById("liqNote").textContent=
-  "評分＝40×min(成交天數,10)/10＋30×金額log正規化＋20×exp(-距今天數/30)＋10×報價天數/20；"+
-  "成交天數與金額為近20交易日等殖＋處所（台幣）買賣斷合計（兩市場部分重疊，金額為上限估計），報價天數為電腦議價公開報價出現天數。"+
+  "評分＝40×min(成交天數,10)/10＋30×log金額項＋20×exp(-距今天數/30)＋10×min(報價天數,5)/5；"+
+  "金額項的金額＝等殖金額＋0.25×處所金額，非公債首現30天內金額計0（新發公司/金融債首月多為發行換手，再成交率低）；"+
+  "成交天數與表列金額為近20交易日等殖＋處所（台幣）買賣斷合計（兩市場部分重疊，金額為上限估計），報價天數為電腦議價公開報價出現天數。"+
+  "新公式實證（2020–2026，84次快照）預測未來成交天數 Spearman 0.419→0.525，最高五分位再成交率74%→78%。"+
   "實證（2020–2026）：成交天數預測力最強，近20日成交≥5天的券未來20日再成交機率約90%，只成交1天者約30%，單筆大額不代表流動性。"+
   "「核心」＝成交天數≥3的核心名單；「新公債」＝首次成交3個月內的公債。資料至 "+L.date+"，研究非投資建議。";
 }
@@ -572,7 +574,7 @@ window.addEventListener("resize",function(){
  resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawFlow();drawBondChart();}},200);
 });
 function loadData(attempt){
- fetch("bond-market-data.json?v=20261231s").then(function(r){
+ fetch("bond-market-data.json?v=20261231t").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
