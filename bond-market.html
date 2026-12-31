@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-bondmarket").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>債券行情</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
+*{-webkit-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap}
+input[type=text]{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{font-size:13px;padding:7px 6px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
+th{color:var(--muted);font-weight:600}
+td.l,th.l{text-align:left}
+.tblwrap{overflow-x:auto}
+.list{max-height:320px;overflow-y:auto}
+.list table td{cursor:pointer}
+h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0;max-height:72px;overflow-y:auto}
+.legend span{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#loading{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
+canvas{width:100%;height:260px;display:block}
+.mkt{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:14px}
+.mkt label{display:flex;align-items:center;gap:5px;margin:0;font-size:14px;color:var(--text)}
+.mkt input{width:18px;height:18px}
+</style></head><body>
+<h1>債券行情</h1>
+<div class="sub" id="sub">櫃買中心等殖成交／處所成交（2020 年起）</div>
+<div id="loading">資料載入中…</div>
+<div id="app" hidden>
+
+<div class="card">
+<h2>指標公債殖利率趨勢（%）</h2>
+<div class="mkt" id="tenorBox"></div>
+<div class="chips" id="rangeChips">
+<button class="chip" data-m="3">近3月</button><button class="chip" data-m="6">近6月</button>
+<button class="chip on" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
+<button class="chip" data-m="0">全部</button>
+</div>
+<div class="legend" id="benchLegend"></div>
+<canvas id="benchChart"></canvas>
+<div class="note">指標公債平均殖利率（最近成交日加權平均，成交量為 0 時沿用舊值）。</div>
+</div>
+
+<div class="card">
+<h2>殖利率曲線（指標年期，%）</h2>
+<div class="legend" id="curveLegend"></div>
+<canvas id="curveChart"></canvas>
+<div class="tblwrap"><table><thead id="curveHead"></thead><tbody id="curveBody"></tbody></table></div>
+</div>
+
+<div class="card">
+<h2>成交金額趨勢（億）</h2>
+<div class="chips">
+<button class="chip on" id="volW">週彙總</button><button class="chip" id="volM">月彙總</button>
+</div>
+<div class="chips" id="volRange">
+<button class="chip on" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
+<button class="chip" data-m="0">全部</button>
+</div>
+<div class="legend" id="volLegend"></div>
+<canvas id="volChart"></canvas>
+<div class="note">等殖買賣斷＋處所買賣斷（台幣）＋處所附條件（台幣）堆疊；處所最新一兩日可能為初步值，次日換實際值。</div>
+</div>
+
+<div class="card">
+<h2 id="latestTitle">最新日行情</h2>
+<div class="tblwrap"><table><thead><tr><th class="l">指標年期</th><th class="l">指標公債</th><th>平均殖利率%</th><th>百元價</th><th>12點參考%</th><th class="l">最近成交日</th></tr></thead><tbody id="benchBody"></tbody></table></div>
+<h2 style="margin-top:14px" id="detailTitle">等殖買賣斷成交明細</h2>
+<div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th>殖利率%</th><th>百元價</th><th>成交值（億）</th><th>面額（億）</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+<div class="note" id="otcNote"></div>
+</div>
+
+<div class="card">
+<h2>個別公債殖利率查詢（週頻）</h2>
+<label>關鍵字搜尋（代號 / 名稱，篩選後自動全選）</label>
+<input id="kw" type="text" placeholder="直接打關鍵字，如：A15109、115央債…">
+<div class="chips" style="margin:8px 0">
+<button class="chip" id="selAll">全選</button>
+<button class="chip" id="selNone">清除勾選</button>
+</div>
+<div class="list tblwrap"><table><thead><tr><th class="l">勾選</th><th class="l">代號</th><th class="l">名稱</th><th>票面%</th><th>存續期間</th><th>最新殖利率%</th><th class="l">最近成交日</th></tr></thead><tbody id="bondBody"></tbody></table></div>
+<div class="legend" id="bondLegend"></div>
+<canvas id="bondChart"></canvas>
+<div class="note" id="bondNote">各期次公債加權平均殖利率，週頻取樣（每週最後一筆）；最近成交日久遠者殖利率為舊值，解讀需小心。</div>
+</div>
+
+</div>
+<script>
+fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/bondmarket").catch(function(){});
+var COLORS=["#4da3ff","#37d67a","#ffb84d","#ff6b9d","#b48cff","#4dd0d8","#ff8a5c","#a3d94d","#f2e14c","#8ca3c7","#d94d7a","#5c7aff"];
+var D=null, rangeM=12, volMode="weekly", volM=12, selBonds={};
+function fmt(v,d){return v==null||isNaN(v)?"—":Number(v).toFixed(d==null?0:d);}
+function setupCanvas(cv){
+ var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ cv.width=r.width*dpr;cv.height=260*dpr;
+ var ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ return {ctx:ctx,w:r.width,h:260};
+}
+function lineChart(id,labels,series){
+ var cv=document.getElementById(id),s=setupCanvas(cv),ctx=s.ctx;
+ var padL=44,padR=8,padT=10,padB=22,W=s.w-padL-padR,H=s.h-padT-padB;
+ var mn=Infinity,mx=-Infinity;
+ series.forEach(function(sr){sr.data.forEach(function(v){if(v!=null){mn=Math.min(mn,v);mx=Math.max(mx,v);}});});
+ if(!isFinite(mn)){ctx.fillStyle="#93a0b8";ctx.font="13px sans-serif";ctx.fillText("無資料",padL,40);return;}
+ if(mx-mn<0.1){mx+=0.05;mn-=0.05;}
+ var pad=(mx-mn)*0.08;mx+=pad;mn-=pad;
+ ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="11px sans-serif";ctx.lineWidth=1;
+ for(var i=0;i<=4;i++){
+  var y=padT+H*i/4,val=mx-(mx-mn)*i/4;
+  ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+W,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(val.toFixed(2),padL-5,y+4);
+ }
+ ctx.textAlign="center";
+ var n=labels.length;
+ [0,Math.floor(n/2),n-1].forEach(function(i){
+  if(labels[i])ctx.fillText(labels[i].slice(0,7),padL+W*(n<2?0:i/(n-1)),s.h-6);
+ });
+ series.forEach(function(sr,si){
+  ctx.strokeStyle=sr.color;ctx.lineWidth=sr.width||1.8;ctx.beginPath();
+  var started=false;
+  sr.data.forEach(function(v,i){
+   if(v==null){started=false;return;}
+   var x=padL+W*(n<2?0:i/(n-1)),y=padT+H*(mx-v)/(mx-mn);
+   if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  if(sr.dots)sr.data.forEach(function(v,i){
+   if(v==null)return;
+   var x=padL+W*(n<2?0:i/(n-1)),y=padT+H*(mx-v)/(mx-mn);
+   ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
+  });
+ });
+}
+function barChart(id,labels,series){
+ var cv=document.getElementById(id),s=setupCanvas(cv),ctx=s.ctx;
+ var padL=48,padR=8,padT=10,padB=22,W=s.w-padL-padR,H=s.h-padT-padB;
+ var mx=0,n=labels.length;
+ for(var i=0;i<n;i++){var t=0;series.forEach(function(sr){t+=sr.data[i]||0;});mx=Math.max(mx,t);}
+ if(!mx){ctx.fillStyle="#93a0b8";ctx.font="13px sans-serif";ctx.fillText("無資料",padL,40);return;}
+ mx*=1.08;
+ ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="11px sans-serif";
+ for(var g=0;g<=4;g++){
+  var y=padT+H*g/4;
+  ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+W,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(Math.round(mx*(1-g/4)).toLocaleString(),padL-5,y+4);
+ }
+ ctx.textAlign="center";
+ [0,Math.floor(n/2),n-1].forEach(function(i){
+  if(labels[i])ctx.fillText(labels[i].slice(0,7),padL+W*(i+0.5)/n,s.h-6);
+ });
+ var bw=Math.max(1,W/n*0.8);
+ for(var j=0;j<n;j++){
+  var x=padL+W*j/n+(W/n-bw)/2,base=padT+H;
+  series.forEach(function(sr){
+   var v=sr.data[j]||0,h=H*v/mx;
+   ctx.fillStyle=sr.color;ctx.fillRect(x,base-h,bw,h);base-=h;
+  });
+ }
+}
+function sliceByMonths(labels,months){
+ if(!months)return 0;
+ var last=labels[labels.length-1];
+ var d=new Date(last.length===7?last+"-01":last);
+ d.setMonth(d.getMonth()-months);
+ var cut=d.toISOString().slice(0,10);
+ for(var i=0;i<labels.length;i++)if(labels[i]>=cut.slice(0,labels[i].length))return i;
+ return 0;
+}
+function drawBench(){
+ var tenors=[2,5,10,20,30],series=[],legend="";
+ var start=sliceByMonths(D.dates,rangeM);
+ tenors.forEach(function(t,i){
+  var cb=document.getElementById("tenor"+t);
+  if(cb&&!cb.checked)return;
+  series.push({data:D.bench[String(t)].slice(start),color:COLORS[i]});
+  var last=D.bench[String(t)][D.bench[String(t)].length-1];
+  legend+='<span><span class="dot" style="background:'+COLORS[i]+'"></span>'+t+'年 '+fmt(last,4)+'%</span>';
+ });
+ document.getElementById("benchLegend").innerHTML=legend;
+ lineChart("benchChart",D.dates.slice(start),series);
+}
+function drawCurve(){
+ var c=D.curve,defs=[["latest","最新","#4da3ff",2.4],["w1","1週前","#37d67a",1.6],["m1","1月前","#ffb84d",1.6],["y1","1年前","#ff6b9d",1.6]];
+ var series=[],legend="";
+ defs.forEach(function(df){
+  series.push({data:c[df[0]].y,color:df[2],width:df[3],dots:true});
+  legend+='<span><span class="dot" style="background:'+df[2]+'"></span>'+df[1]+' '+c[df[0]].date+'</span>';
+ });
+ document.getElementById("curveLegend").innerHTML=legend;
+ lineChart("curveChart",c.tenors.map(function(t){return t+"年";}),series);
+ var head="<tr><th class='l'>年期</th>"+defs.map(function(df){return "<th>"+df[1]+"%</th>";}).join("")+"</tr>";
+ document.getElementById("curveHead").innerHTML=head;
+ document.getElementById("curveBody").innerHTML=c.tenors.map(function(t,i){
+  return "<tr><td class='l'>"+t+"年</td>"+defs.map(function(df){return "<td>"+fmt(c[df[0]].y[i],4)+"</td>";}).join("")+"</tr>";
+ }).join("");
+}
+function drawVol(){
+ var v=D.volume[volMode],start=sliceByMonths(v.labels,volM);
+ var defs=[["ebts","等殖買賣斷","#4da3ff"],["otc","處所買賣斷","#37d67a"],["repo","處所附條件","#ffb84d"]];
+ document.getElementById("volLegend").innerHTML=defs.map(function(df){
+  var sum=0;for(var i=start;i<v.labels.length;i++)sum+=v[df[0]][i];
+  return '<span><span class="dot" style="background:'+df[2]+'"></span>'+df[1]+' 合計 '+sum.toLocaleString()+' 億</span>';
+ }).join("");
+ barChart("volChart",v.labels.slice(start),defs.map(function(df){
+  return {data:v[df[0]].slice(start),color:df[2]};
+ }));
+}
+function decodeBond(b){
+ if(b._dec)return b._dec;
+ var out=[],prev=null;
+ b.s.forEach(function(v){
+  if(v==null){out.push(null);return;}
+  prev=(prev==null?v:prev+v);
+  out.push(prev/10000);
+ });
+ b._dec=out;return out;
+}
+function filteredBonds(){
+ var kw=document.getElementById("kw").value.trim().toLowerCase();
+ return D.bonds.filter(function(b){
+  return !kw||b.code.toLowerCase().indexOf(kw)>=0||b.name.toLowerCase().indexOf(kw)>=0;
+ });
+}
+function drawBondList(){
+ var list=filteredBonds();
+ document.getElementById("bondBody").innerHTML=list.map(function(b){
+  return "<tr data-code='"+b.code+"'><td class='l'><input type='checkbox' "+(selBonds[b.code]?"checked":"")+" style='width:18px;height:18px'></td>"+
+   "<td class='l'>"+b.code+"</td><td class='l'>"+b.name+"</td><td>"+fmt(b.coupon,3)+"</td><td>"+fmt(b.duration,2)+"</td>"+
+   "<td>"+fmt(b.lastYield,4)+"</td><td class='l'>"+(b.lastTrade||"—")+"</td></tr>";
+ }).join("")||"<tr><td class='l' colspan='7'>無符合公債</td></tr>";
+ Array.prototype.forEach.call(document.querySelectorAll("#bondBody tr[data-code]"),function(tr){
+  tr.onclick=function(){
+   var code=tr.dataset.code;
+   if(selBonds[code])delete selBonds[code];else selBonds[code]=1;
+   drawBondList();drawBondChart();
+  };
+ });
+}
+function drawBondChart(){
+ var sel=D.bonds.filter(function(b){return selBonds[b.code];});
+ var shown=sel.slice(0,12);
+ document.getElementById("bondLegend").innerHTML=shown.map(function(b,i){
+  return '<span><span class="dot" style="background:'+COLORS[i%12]+'"></span>'+b.code+' '+b.name+' '+fmt(b.lastYield,4)+'%</span>';
+ }).join("");
+ document.getElementById("bondNote").textContent=
+  "已選 "+sel.length+" 檔"+(sel.length>12?"，圖表僅顯示前 12 檔":"")+
+  "；各期次公債加權平均殖利率，週頻取樣（每週最後一筆），最近成交日久遠者殖利率為舊值，解讀需小心。";
+ lineChart("bondChart",D.weeks,shown.map(function(b,i){
+  return {data:decodeBond(b),color:COLORS[i%12],width:shown.length>5?1.2:1.8};
+ }));
+}
+function render(){
+ document.getElementById("sub").textContent="櫃買中心等殖成交／處所成交（2020 年起）｜資料至 "+D.updated;
+ document.getElementById("tenorBox").innerHTML=[2,5,10,20,30].map(function(t){
+  return "<label><input type='checkbox' id='tenor"+t+"' checked>"+t+"年（"+(D.benchCode[String(t)]||"")+"）</label>";
+ }).join("");
+ [2,5,10,20,30].forEach(function(t){
+  document.getElementById("tenor"+t).onchange=drawBench;
+ });
+ document.getElementById("latestTitle").textContent="最新日行情（"+D.updated+"）";
+ document.getElementById("benchBody").innerHTML=D.latestBench.map(function(b){
+  return "<tr><td class='l'>"+b.tenor+"年</td><td class='l'>"+b.code+"</td><td>"+fmt(b.y,4)+"</td><td>"+fmt(b.price,4)+"</td><td>"+fmt(b.ref,4)+"</td><td class='l'>"+b.last+"</td></tr>";
+ }).join("");
+ document.getElementById("detailTitle").textContent="等殖買賣斷成交明細（"+D.detailDate+"）";
+ document.getElementById("detailBody").innerHTML=D.ebtsDetail.map(function(r){
+  return "<tr><td class='l'>"+r.code+"</td><td class='l'>"+r.name+"</td><td>"+fmt(r.y,4)+"</td><td>"+fmt(r.price,4)+"</td><td>"+fmt(r.amt,2)+"</td><td>"+fmt(r.face,1)+"</td></tr>";
+ }).join("")||"<tr><td class='l' colspan='6'>無成交</td></tr>";
+ var tot=D.ebtsDetail.reduce(function(a,r){return a+r.amt;},0);
+ document.getElementById("otcNote").textContent=
+  D.detailDate+" 等殖買賣斷合計 "+fmt(tot,2)+" 億；處所買賣斷（台幣）"+(D.otcTotal?D.otcTotal.amt.toLocaleString()+" 億／"+D.otcTotal.n+" 筆":"—")+
+  "；處所附條件（台幣）"+(D.repoTotal!=null?D.repoTotal.toLocaleString()+" 億":"—")+
+  "；附買回隔夜加權平均 "+fmt(D.overnight,4)+"%。處所最新一兩日可能為初步值。";
+ // default select benchmark bonds
+ selBonds={};
+ Object.keys(D.benchCode).forEach(function(t){selBonds[D.benchCode[t]]=1;});
+ drawBench();drawCurve();drawVol();drawBondList();drawBondChart();
+}
+document.getElementById("rangeChips").addEventListener("click",function(e){
+ if(e.target.dataset.m==null)return;
+ rangeM=+e.target.dataset.m;
+ Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===e.target);});
+ drawBench();
+});
+document.getElementById("volRange").addEventListener("click",function(e){
+ if(e.target.dataset.m==null)return;
+ volM=+e.target.dataset.m;
+ Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===e.target);});
+ drawVol();
+});
+document.getElementById("volW").onclick=function(){volMode="weekly";this.classList.add("on");document.getElementById("volM").classList.remove("on");drawVol();};
+document.getElementById("volM").onclick=function(){volMode="monthly";this.classList.add("on");document.getElementById("volW").classList.remove("on");drawVol();};
+document.getElementById("kw").addEventListener("input",function(){
+ // 篩選後自動全選符合產品
+ selBonds={};
+ filteredBonds().forEach(function(b){selBonds[b.code]=1;});
+ drawBondList();drawBondChart();
+});
+document.getElementById("selAll").onclick=function(){
+ selBonds={};
+ filteredBonds().forEach(function(b){selBonds[b.code]=1;});
+ drawBondList();drawBondChart();
+};
+document.getElementById("selNone").onclick=function(){selBonds={};drawBondList();drawBondChart();};
+var resizeT=null;
+window.addEventListener("resize",function(){
+ clearTimeout(resizeT);
+ resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawBondChart();}},200);
+});
+function loadData(attempt){
+ fetch("bond-market-data.json?v=20261231o").then(function(r){
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+ }).then(function(d){
+  D=d;
+  document.getElementById("loading").hidden=true;
+  document.getElementById("app").hidden=false;
+  render();
+ }).catch(function(){
+  if(attempt<2)setTimeout(function(){loadData(attempt+1);},1200);
+  else document.getElementById("loading").textContent="資料載入失敗，請重新整理頁面再試。";
+ });
+}
+loadData(0);
+</script></body></html>
