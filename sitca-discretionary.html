@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-sitcadisc").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全權委託</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
+*{-webkit-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.combo{position:relative}
+.combo input{padding-right:30px}
+.combo::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#101828;border:1px solid var(--border);border-radius:10px;max-height:42vh;overflow-y:auto;z-index:60;margin:0;padding:4px;list-style:none;box-shadow:0 10px 28px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+.combo-list li{padding:11px 10px;font-size:15px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.combo-list li:active,.combo-list li.hl{background:#1d2a44}
+.combo-list li .cb{display:inline-block;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;margin-right:9px;vertical-align:-3px;text-align:center;line-height:14px;font-size:12px;color:#fff}
+.combo-list li.on .cb{background:var(--accent);border-color:var(--accent)}
+.combo-list li.on{color:#fff}
+.combo-list li.act{color:var(--accent);font-size:13px;font-weight:600;border-bottom:1px solid var(--border);border-radius:0}
+.combo-list li.none{color:var(--muted);cursor:default}
+.selchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.selchips:empty{margin-top:0}
+.selchip{display:inline-flex;align-items:center;gap:5px;background:#1d2a44;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;white-space:nowrap;max-width:100%}
+.selchip span{overflow:hidden;text-overflow:ellipsis}
+.selchip button{background:none;border:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:2px 5px}
+.selclear{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.stat{flex:1 0 auto;min-width:104px;background:#0d1220;border:1px solid var(--border);border-radius:10px;padding:8px 10px;white-space:nowrap}
+.stat .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.stat .v{font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
+h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+canvas{width:100%;height:260px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{font-size:13px;padding:7px 6px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
+th{color:var(--muted);font-weight:600}
+td.l,th.l{text-align:left}
+.tblwrap{overflow-x:auto}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0}
+.legend span{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#loading{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
+</style></head><body>
+<h1>全權委託</h1>
+<div class="sub" id="sub">投信投顧公會「投信（委任關係）-依公司別」全權委託統計（2002 年起）</div>
+<div id="loading">資料載入中…</div>
+<div id="app" hidden>
+
+<div class="card">
+<label>快速選項</label>
+<div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">中國信託</button></div>
+<label>關鍵字搜尋（公司名稱）</label>
+<div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
+<label>公司（可打字勾選多家）</label>
+<div class="combo"><input id="com" type="text" placeholder="全部公司（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div>
+<div class="selchips" id="comChips"></div>
+<div class="row">
+<div><label>起（年月）</label><select id="from"></select></div>
+<div><label>訖（年月）</label><select id="to"></select></div>
+</div>
+<div class="chips" id="quick">
+<button class="chip" data-m="12">近1年</button>
+<button class="chip" data-m="36">近3年</button>
+<button class="chip" data-m="60">近5年</button>
+<button class="chip" data-m="120">近10年</button>
+<button class="chip on" data-m="0">全部</button>
+</div>
+</div>
+
+<div class="card"><div class="stats" id="stats"></div></div>
+
+<div class="card">
+<h2 id="chartTitle">規模趨勢（億）</h2>
+<div class="legend" id="legend"></div>
+<canvas id="chart"></canvas>
+<div class="note">選定公司加總之全體淨資產價值（億元，整數）；2005/10 前為「全體有效契約金額」口徑，跨期比較須留意。</div>
+</div>
+
+<div class="card">
+<h2 id="rankTitle">最新月排行榜</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>排名</th><th class="l">公司</th><th>契約數</th><th>淨資產（億）</th><th>市占%</th><th>保單台幣件數</th><th>保單台幣（億）</th><th>保單外幣件數</th><th>保單外幣（億）</th></tr></thead>
+<tbody id="rankBody"></tbody>
+</table></div>
+<div class="note">投資型保單台幣／外幣委託為全體淨資產之子項（2015/12 起拆分揭露）。排行榜跟隨上方公司篩選與關鍵字，市占以全市場總額為分母。</div>
+</div>
+
+</div>
+<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw「投信（委任關係）-依公司別」。金額換算億元、四捨五入至整數；含已退會之歷史公司。</div>
+<script>
+fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/sitcadisc").catch(function(){});
+var D=null;
+var comSel=new Set();
+var $=function(id){return document.getElementById(id);};
+var fmtYM=function(m){return m.slice(0,4)+"/"+m.slice(4);};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+function kw(){return $("q").value.trim().toLowerCase();}
+function kwMatch(name){
+ var q=kw();if(!q)return true;
+ var hay=name.toLowerCase();
+ return hay.indexOf(q)>=0||(q.indexOf("中信")>=0&&hay.indexOf("中國信託")>=0);
+}
+function selected(){
+ return D.companies.filter(function(c,i){
+  return (!comSel.size||comSel.has(i))&&kwMatch(c.name);
+ });
+}
+function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
+ var inp=$(inputId),list=$(listId),chips=$(chipsId);
+ function nameOf(v){return items.find(function(x){return x.v===v;}).name;}
+ function drawChips(){
+  chips.innerHTML=Array.from(sel).map(function(v){
+   return '<span class="selchip"><span title="'+esc(nameOf(v))+'">'+esc(nameOf(v))+'</span><button type="button" data-rm="'+v+'" aria-label="移除">×</button></span>';
+  }).join("")+(sel.size?'<button type="button" class="selclear" data-clear="1">全部清除</button>':"");
+ }
+ function show(filter){
+  var q=(filter||"").trim().toLowerCase();
+  var hits=q?items.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0;}):items;
+  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" 家・點此全部清除（＝"+allLabel+"）"):("不勾選＝"+allLabel))+"</li>";
+  html+=hits.map(function(x){
+   return '<li data-v="'+x.v+'" class="'+(sel.has(x.v)?"on":"")+'" title="'+esc(x.name)+'"><span class="cb">'+(sel.has(x.v)?"✓":"")+"</span>"+esc(x.name)+"</li>";
+  }).join("");
+  if(!hits.length&&q)html+='<li class="none">無符合選項</li>';
+  var st=list.scrollTop;
+  list.innerHTML=html;list.hidden=false;list.scrollTop=st;
+ }
+ function hide(){list.hidden=true;inp.value="";}
+ function toggle(v){
+  if(sel.has(v))sel.delete(v);else sel.add(v);
+  drawChips();show(inp.value);onChange();
+ }
+ inp.addEventListener("focus",function(){show(inp.value);});
+ inp.addEventListener("input",function(){show(inp.value);});
+ inp.addEventListener("click",function(){if(list.hidden)show(inp.value);});
+ inp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+   e.preventDefault();
+   var q=inp.value.trim().toLowerCase();if(!q)return;
+   var hit=items.find(function(x){return x.name.toLowerCase()===q;})||items.find(function(x){return x.name.toLowerCase().indexOf(q)>=0;});
+   if(hit)toggle(hit.v);
+  }else if(e.key==="Escape"){hide();inp.blur();}
+ });
+ list.addEventListener("mousedown",function(e){e.preventDefault();});
+ list.addEventListener("click",function(e){
+  e.stopPropagation();
+  if(e.target.closest("li[data-act]")){if(sel.size){sel.clear();drawChips();show(inp.value);onChange();}return;}
+  var li=e.target.closest("li[data-v]");if(!li)return;
+  toggle(+li.dataset.v);
+ });
+ chips.addEventListener("click",function(e){
+  e.stopPropagation();
+  var rm=e.target.closest("button[data-rm]");
+  if(rm){sel.delete(+rm.dataset.rm);drawChips();if(!list.hidden)show(inp.value);onChange();return;}
+  if(e.target.closest("button[data-clear]")){sel.clear();drawChips();if(!list.hidden)show(inp.value);onChange();}
+ });
+ document.addEventListener("click",function(e){
+  if(!list.hidden&&e.target!==inp&&!list.contains(e.target)&&!chips.contains(e.target))hide();
+ });
+ drawChips();
+ return {drawChips:drawChips};
+}
+var comCombo=null;
+function presetOff(){$("presetCtbc").classList.remove("on");}
+function render(){
+ var from=+$("from").value,to=+$("to").value;
+ if(from>to){var t=from;from=to;to=t;$("from").value=from;$("to").value=to;}
+ var sel=selected();
+ var sum=[];
+ for(var i=from;i<=to;i++){
+  var s=0;sel.forEach(function(c){s+=c.series[i];});
+  sum.push(s);
+ }
+ var latest=sum[sum.length-1]||0,first=sum[0]||0;
+ var contracts=0;sel.forEach(function(c){contracts+=c.contracts[to];});
+ var scope=!comSel.size&&!kw()?"全部公司":sel.map(function(c){return c.name;}).join("＋")||"無符合公司";
+ $("stats").innerHTML=
+  '<div class="stat"><div class="k">最新規模（'+fmtYM(D.months[to])+'）</div><div class="v">'+latest.toLocaleString()+' 億</div></div>'+
+  '<div class="stat"><div class="k">契約數量</div><div class="v">'+contracts.toLocaleString()+' 件</div></div>'+
+  '<div class="stat"><div class="k">符合公司數</div><div class="v">'+sel.length+' 家</div></div>'+
+  '<div class="stat"><div class="k">區間變化</div><div class="v">'+(latest-first>=0?"+":"")+(latest-first).toLocaleString()+' 億</div></div>';
+ $("chartTitle").textContent="規模趨勢（億）｜"+scope;
+ $("legend").innerHTML='<span><span class="dot" style="background:#4da3ff"></span>'+esc(scope)+' 合計 '+latest.toLocaleString()+' 億</span>';
+ drawChart(D.months.slice(from,to+1),sum);
+ var rankRows=D.rank.filter(function(r){
+  var idx=D.companies.findIndex(function(c){return c.code===r.code;});
+  return (!comSel.size||comSel.has(idx))&&kwMatch(r.name);
+ });
+ $("rankTitle").textContent="最新月排行榜（"+fmtYM(D.updated)+"）";
+ $("rankBody").innerHTML=rankRows.map(function(r){
+  return "<tr><td>"+r.rank+'</td><td class="l">'+esc(r.name)+"</td><td>"+r.contracts+"</td><td>"+r.nav.toLocaleString()+"</td><td>"+r.share.toFixed(2)+"</td><td>"+r.twN+"</td><td>"+r.twAmt.toLocaleString()+"</td><td>"+r.fxN+"</td><td>"+r.fxAmt.toLocaleString()+"</td></tr>";
+ }).join("")||'<tr><td class="l" colspan="9">無符合公司</td></tr>';
+}
+function drawChart(labels,data){
+ var cv=$("chart"),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ cv.width=r.width*dpr;cv.height=260*dpr;
+ var ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ var padL=52,padR=8,padT=10,padB=22,W=r.width-padL-padR,H=260-padT-padB,n=data.length;
+ var mx=Math.max.apply(null,data.concat([0]))*1.08;
+ ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="11px sans-serif";ctx.lineWidth=1;
+ for(var g=0;g<=4;g++){
+  var y=padT+H*g/4;
+  ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+W,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(Math.round(mx*(1-g/4)).toLocaleString(),padL-5,y+4);
+ }
+ ctx.textAlign="center";
+ [0,Math.floor(n/2),n-1].forEach(function(i){
+  if(labels[i])ctx.fillText(fmtYM(labels[i]),padL+W*(n<2?0:i/(n-1)),260-6);
+ });
+ if(mx>0&&n){
+  ctx.beginPath();
+  data.forEach(function(v,i){
+   var x=padL+W*(n<2?0:i/(n-1)),y=padT+H*(1-v/mx);
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle="#4da3ff";ctx.lineWidth=2;ctx.stroke();
+  ctx.lineTo(padL+W,padT+H);ctx.lineTo(padL,padT+H);ctx.closePath();
+  ctx.fillStyle="rgba(77,163,255,.18)";ctx.fill();
+ }
+}
+function init(){
+ $("sub").textContent="投信投顧公會「投信（委任關係）-依公司別」全權委託統計（2002 年起）｜資料至 "+fmtYM(D.updated);
+ var mo=D.months.map(function(m,i){return '<option value="'+i+'">'+fmtYM(m)+"</option>";}).join("");
+ $("from").innerHTML=mo;$("to").innerHTML=mo;
+ $("from").value=0;$("to").value=D.months.length-1;
+ comCombo=makeMultiCombo("com","comList","comChips",
+  D.companies.map(function(c,i){return {v:i,name:c.name};}),"全部公司",comSel,
+  function(){presetOff();render();});
+ $("presetCtbc").addEventListener("click",function(){
+  if(this.classList.contains("on")){
+   presetOff();comSel.clear();$("q").value="";
+  }else{
+   this.classList.add("on");comSel.clear();$("q").value="";
+   var ci=D.companies.findIndex(function(c){return c.name==="中國信託投信";});
+   if(ci>=0)comSel.add(ci);
+  }
+  comCombo.drawChips();render();
+ });
+ $("q").addEventListener("input",function(){presetOff();render();});
+ $("qclear").addEventListener("click",function(){
+  if($("q").value){$("q").value="";presetOff();render();}
+ });
+ ["from","to"].forEach(function(id){$(id).addEventListener("input",render);});
+ document.querySelectorAll("#quick .chip").forEach(function(b){
+  b.onclick=function(){
+   document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});
+   b.classList.add("on");
+   var m=+b.dataset.m,last=D.months.length-1;
+   $("to").value=last;$("from").value=m?Math.max(0,last-m+1):0;render();
+  };
+ });
+ var resizeT=null;
+ window.addEventListener("resize",function(){
+  clearTimeout(resizeT);resizeT=setTimeout(function(){if(D)render();},200);
+ });
+ render();
+}
+function loadData(attempt){
+ fetch("sitca-discretionary-data.json?v=20261231u").then(function(r){
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+ }).then(function(d){
+  D=d;
+  $("loading").hidden=true;
+  $("app").hidden=false;
+  init();
+ }).catch(function(){
+  if(attempt<2)setTimeout(function(){loadData(attempt+1);},1200);
+  else $("loading").textContent="資料載入失敗，請重新整理頁面再試。";
+ });
+}
+loadData(0);
+</script></body></html>
