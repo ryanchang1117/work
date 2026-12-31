@@ -91,6 +91,21 @@ canvas{width:100%;height:260px;display:block}
 </div>
 
 <div class="card">
+<h2>銀行 vs 證券籌碼流向（等殖買賣斷，億）</h2>
+<div class="chips">
+<button class="chip on" id="flowCum">20日累計淨買超</button><button class="chip" id="flowMon">月淨額</button>
+</div>
+<div class="chips" id="flowRange">
+<button class="chip" data-m="6">近6月</button><button class="chip on" data-m="12">近1年</button>
+<button class="chip" data-m="36">近3年</button><button class="chip" data-m="0">全部</button>
+</div>
+<div class="dates"><span>起</span><input type="date" id="flowFrom"><span>迄</span><input type="date" id="flowTo"></div>
+<div class="legend" id="flowLegend"></div>
+<canvas id="flowChart"></canvas>
+<div class="note" id="flowNote"></div>
+</div>
+
+<div class="card">
 <h2 id="liqTitle">流動性評分排行（近20交易日）</h2>
 <div class="chips" id="liqType">
 <button class="chip on" data-t="">全部</button><button class="chip" data-t="公債">公債</button>
@@ -314,6 +329,84 @@ function drawBondChart(){
   return {data:decodeBond(b),color:COLORS[i%12],width:shown.length>5?1.2:1.8};
  }));
 }
+var flowMode="cum",flowFrom="",flowTo="";
+function signed(v){return (v>0?"+":"")+v.toLocaleString();}
+function setFlowRange(months){
+ var b=D.buysell,to=b.dates[b.dates.length-1],from;
+ if(!months)from=b.dates[0];
+ else{var d=new Date(to+"T00:00:00Z");d.setUTCMonth(d.getUTCMonth()-months);from=d.toISOString().slice(0,10);}
+ flowFrom=from;flowTo=to;
+ document.getElementById("flowFrom").value=from;
+ document.getElementById("flowTo").value=to;
+}
+function drawFlow(){
+ var b=D.buysell;if(!b)return;
+ var L=b.latest;
+ document.getElementById("flowLegend").innerHTML=
+  "<span><span class='dot' style='background:#4da3ff'></span>銀行 近20日 "+signed(L.bank20)+" 億</span>"+
+  "<span><span class='dot' style='background:#ff6b9d'></span>證券 近20日 "+signed(L.sec20)+" 億</span>"+
+  "<span>"+L.month+"月 銀行 "+signed(L.bankMonth)+" 億／證券 "+signed(L.secMonth)+" 億</span>";
+ document.getElementById("flowNote").textContent=
+  "近20交易日（"+L.window[0]+"～"+L.window[1]+"）累計淨買超，面額計。判讀：銀行20日淨買逾150億＋殖利率上行＝強承接，銀行持續轉淨賣罕見、值得注意；"+
+  "證券長期淨賣是標售得標後分銷給銀行的通路角色，不是看空出貨。口徑：報表「買超／賣超」欄為買進／賣出總額，淨額自算；"+
+  "僅等殖買賣斷，不含處所與附條件，行業別只有銀行／證券／票券（無保險、投信、外資），不能推論全市場持有人；"+
+  "新券發行後30天分銷流量占全期約四成，看籌碼先扣除新發行；銀行承接是殖利率上行的結果，不具預測力。資料至 "+L.date+"，研究非投資建議。";
+ var labels,bank,sec;
+ if(flowMode==="cum"){
+  var idx=[];
+  b.dates.forEach(function(d,i){if(d>=flowFrom&&d<=flowTo)idx.push(i);});
+  labels=idx.map(function(i){return b.dates[i];});
+  bank=idx.map(function(i){return b.bank20[i];});
+  sec=idx.map(function(i){return b.sec20[i];});
+ }else{
+  var m=b.monthly,idx2=[];
+  m.labels.forEach(function(k,i){
+   var r=bucketRange(k);
+   if(r[1]>=flowFrom&&r[0]<=flowTo)idx2.push(i);
+  });
+  labels=idx2.map(function(i){return m.labels[i];});
+  bank=idx2.map(function(i){return m.bank[i];});
+  sec=idx2.map(function(i){return m.sec[i];});
+ }
+ // diverging chart with zero axis
+ var cv=document.getElementById("flowChart"),s=setupCanvas(cv),ctx=s.ctx;
+ var padL=48,padR=8,padT=10,padB=22,W=s.w-padL-padR,H=s.h-padT-padB,n=labels.length;
+ var mn=0,mx=0;
+ bank.concat(sec).forEach(function(v){mn=Math.min(mn,v);mx=Math.max(mx,v);});
+ if(!n||mx===mn){ctx.fillStyle="#93a0b8";ctx.font="13px sans-serif";ctx.fillText("無資料",padL,40);return;}
+ var pad=(mx-mn)*0.08;mx+=pad;mn-=pad;
+ function Y(v){return padT+H*(mx-v)/(mx-mn);}
+ ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="11px sans-serif";ctx.lineWidth=1;
+ for(var g=0;g<=4;g++){
+  var val=mx-(mx-mn)*g/4,y=Y(val);
+  ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+W,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(Math.round(val).toLocaleString(),padL-5,y+4);
+ }
+ ctx.strokeStyle="#5c6f92";ctx.beginPath();ctx.moveTo(padL,Y(0));ctx.lineTo(padL+W,Y(0));ctx.stroke();
+ ctx.textAlign="center";ctx.fillStyle="#93a0b8";
+ [0,Math.floor(n/2),n-1].forEach(function(i){
+  if(labels[i])ctx.fillText(labels[i].slice(0,7),padL+W*(n<2?0.5:i/(n-1)),s.h-6);
+ });
+ if(flowMode==="cum"){
+  [[bank,"#4da3ff"],[sec,"#ff6b9d"]].forEach(function(sr){
+   ctx.strokeStyle=sr[1];ctx.lineWidth=1.8;ctx.beginPath();
+   sr[0].forEach(function(v,i){
+    var x=padL+W*(n<2?0:i/(n-1));
+    if(i===0)ctx.moveTo(x,Y(v));else ctx.lineTo(x,Y(v));
+   });
+   ctx.stroke();
+  });
+ }else{
+  var bw=Math.max(1,W/n*0.36);
+  for(var j=0;j<n;j++){
+   var cx=padL+W*(j+0.5)/n;
+   [[bank[j],"#4da3ff",-bw],[sec[j],"#ff6b9d",0]].forEach(function(sr){
+    ctx.fillStyle=sr[1];
+    ctx.fillRect(cx+sr[2],Math.min(Y(0),Y(sr[0])),bw,Math.abs(Y(sr[0])-Y(0)));
+   });
+  }
+ }
+}
 var liqType="";
 function drawLiquidity(){
  var L=D.liquidity;
@@ -388,7 +481,8 @@ function render(){
  selBonds={};
  Object.keys(D.benchCode).forEach(function(t){selBonds[D.benchCode[t]]=1;});
  setVolRange(12);
- drawBench();drawCurve();drawVol();drawLiquidity();drawBondList();drawBondChart();
+ setFlowRange(12);
+ drawBench();drawCurve();drawVol();drawFlow();drawLiquidity();drawBondList();drawBondChart();
 }
 document.getElementById("rangeChips").addEventListener("click",function(e){
  if(e.target.dataset.m==null)return;
@@ -432,6 +526,28 @@ function stepDaily(dir){
 }
 document.getElementById("dailyPrev").onclick=function(){stepDaily(-1);};
 document.getElementById("dailyNext").onclick=function(){stepDaily(1);};
+document.getElementById("flowCum").onclick=function(){flowMode="cum";this.classList.add("on");document.getElementById("flowMon").classList.remove("on");if(D)drawFlow();};
+document.getElementById("flowMon").onclick=function(){flowMode="mon";this.classList.add("on");document.getElementById("flowCum").classList.remove("on");if(D)drawFlow();};
+document.getElementById("flowRange").addEventListener("click",function(e){
+ if(e.target.dataset.m==null||!D)return;
+ Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===e.target);});
+ setFlowRange(+e.target.dataset.m);
+ drawFlow();
+});
+["flowFrom","flowTo"].forEach(function(id){
+ document.getElementById(id).addEventListener("change",function(){
+  if(!D)return;
+  flowFrom=document.getElementById("flowFrom").value;
+  flowTo=document.getElementById("flowTo").value;
+  if(flowFrom&&flowTo&&flowFrom>flowTo){
+   var t=flowFrom;flowFrom=flowTo;flowTo=t;
+   document.getElementById("flowFrom").value=flowFrom;
+   document.getElementById("flowTo").value=flowTo;
+  }
+  Array.prototype.forEach.call(document.getElementById("flowRange").children,function(c){c.classList.remove("on");});
+  drawFlow();
+ });
+});
 document.getElementById("liqType").addEventListener("click",function(e){
  if(e.target.dataset.t==null||!D)return;
  liqType=e.target.dataset.t;
@@ -453,10 +569,10 @@ document.getElementById("selNone").onclick=function(){selBonds={};drawBondList()
 var resizeT=null;
 window.addEventListener("resize",function(){
  clearTimeout(resizeT);
- resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawBondChart();}},200);
+ resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawFlow();drawBondChart();}},200);
 });
 function loadData(attempt){
- fetch("bond-market-data.json?v=20261231r").then(function(r){
+ fetch("bond-market-data.json?v=20261231s").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
