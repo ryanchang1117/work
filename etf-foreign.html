@@ -28,6 +28,8 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 #loading{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
 .sel{color:var(--accent);font-weight:700}
+.ht{background:#5a2d12;color:#ffb84d;border:1px solid #8a4d1f;border-radius:6px;padding:1px 5px;font-size:11px;margin-left:5px;white-space:nowrap}
+.pos{color:#37d67a}.neg{color:#ff6b9d}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
 canvas{width:100%;height:260px;display:block}
 .mkt{display:flex;gap:14px;margin-top:6px;font-size:14px}
@@ -71,7 +73,7 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip" id="selAll">全選</button>
 <button class="chip" id="selNone">清除勾選</button>
 </div>
-<div class="list tblwrap"><table><thead><tr><th class="l">勾選</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th class="l">類型</th><th>最新比率%</th><th>持有規模（億）</th><th>持有單位（萬）</th></tr></thead><tbody id="listBody"></tbody></table></div>
+<div class="list tblwrap"><table><thead><tr><th class="l">勾選</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th class="l">類型</th><th>最新比率%</th><th>持有規模（億）</th><th>持有單位（萬）</th><th>最新日異動（張）</th></tr></thead><tbody id="listBody"></tbody></table></div>
 <div class="note" id="scaleNote"></div>
 </div>
 <div class="card">
@@ -91,9 +93,11 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip on" id="rankRatio">持股比率前20</button>
 <button class="chip" id="rankScale">持有規模前20</button>
 <button class="chip" id="rankUnits">持有單位數前20</button>
+<button class="chip" id="rankInc">異動增加前20</button>
+<button class="chip" id="rankDec">異動減少前20</button>
 </div>
-<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>名次</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th class="l">類型</th><th>比率%</th><th>持有規模（億）</th><th>持有單位（萬）</th></tr></thead><tbody id="rankBody"></tbody></table></div>
-<div class="note">新上市外資投信 ETF 的高比率多為種子／關係人持有，與老 ETF 的外資部位性質不同，解讀時請分開看。</div>
+<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>名次</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th class="l">類型</th><th>比率%</th><th>持有規模（億）</th><th>持有單位（萬）</th><th>最新日異動（張）</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+<div class="note">新上市外資投信 ETF 的高比率多為種子／關係人持有，與老 ETF 的外資部位性質不同，解讀時請分開看。「高週轉」標記口徑：近20交易日平均外資持有≥1,000張，且每日異動絕對值合計÷平均持有≥4倍；這類 ETF 單日異動多像庫存／造市部位進出，解讀單日變化需小心。</div>
 </div>
 </div>
 <script>
@@ -105,6 +109,8 @@ function $(id){return document.getElementById(id)}
 function fmtInt(n){return Math.round(n).toLocaleString("en-US")}
 function scaleYi(e,units){return e.nav?units*e.nav/1e8:null}
 function lastScale(e){return scaleYi(e,e.lu)}
+function dcCell(e){var v=e.dc||0;return '<td class="'+(v>0?"pos":v<0?"neg":"")+'">'+(v>0?"+":"")+fmtInt(v)+'</td>'}
+function htBadge(e){return e.ht?'<span class="ht">高週轉</span>':''}
 function decodeSeries(e,key,div){
  var ck="_"+key;if(e[ck])return e[ck];
  var m={},i=e.s,v=0;
@@ -118,7 +124,7 @@ function valAt(e,i){
  return u*1000*e.nav/1e8;
 }
 function loadData(tries){
- fetch("etf-foreign-data.json?v=20261231i").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
+ fetch("etf-foreign-data.json?v=20261231j").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
  .catch(function(){
   if(tries>0){setTimeout(function(){loadData(tries-1)},800)}
   else{$("loading").innerHTML='資料載入失敗，<a href="" style="color:var(--accent)">點此重新整理</a>'}
@@ -137,7 +143,7 @@ function init(d){
  cur.forEach(function(e){iss[e.iss]=(iss[e.iss]||0)+1;typ[e.typ]=(typ[e.typ]||0)+1});
  fillSelect("iss",iss);fillSelect("typ",typ);
  var ym=d.nav_ym||"";
- $("scaleNote").textContent="持有規模（億）＝外資持有單位數 × 最新淨值；淨值取投信投顧月規模 "+ym.slice(0,4)+"/"+ym.slice(4)+" 月底單位淨值（上市以基金統編對照、其餘以單位數對照），共 "+cur.filter(function(e){return e.nav}).length+"/"+cur.length+" 檔有淨值，新上市未入月規模者顯示 —。趨勢規模以同一最新淨值換算各週單位數。ETF 類型依月規模類型代號，分類不到者以代號/名稱推定並標示。";
+ $("scaleNote").textContent="持有規模（億）＝外資持有單位數 × 最新淨值；淨值取投信投顧月規模 "+ym.slice(0,4)+"/"+ym.slice(4)+" 月底單位淨值（上市以基金統編對照、其餘以單位數對照），共 "+cur.filter(function(e){return e.nav}).length+"/"+cur.length+" 檔有淨值，新上市未入月規模者顯示 —。趨勢規模以同一最新淨值換算各週單位數。ETF 類型依投信投顧月規模基金分類（類型代號）認定，不以名稱推定；對不到者列未分類（多為期貨信託不在月規模、12月新上市未入月規模）。「高週轉」：近20交易日平均持有≥1,000張且每日異動絕對值合計÷平均持有≥4倍。";
  var lastYear=+d.updated.slice(0,4)-1,di=0;
  WEEKS.forEach(function(w,i){if(w.slice(0,4)==String(lastYear))di=i});
  rangeStart=di;rangeEnd=WEEKS.length-1;
@@ -145,8 +151,7 @@ function init(d){
   WEEKS.forEach(function(w,i){var o=document.createElement("option");o.value=i;o.textContent=w;sel.appendChild(o)});
  });
  $("d0").value=rangeStart;$("d1").value=rangeEnd;
- var def=ETFS.filter(function(e){return e.c==="00406A"})[0];
- if(def)SEL=[def];
+ SEL=cur.slice();
  $("loading").hidden=true;$("app").hidden=false;
  renderList();renderAll();renderRank();
 }
@@ -168,8 +173,8 @@ function renderList(){
  $("listTitle").textContent="ETF 清單（符合 "+list.length+" 檔，已選 "+SEL.length+" 檔）";
  $("listBody").innerHTML=list.map(function(e){
   var on=SEL.indexOf(e)>=0,sc=lastScale(e);
-  return '<tr data-c="'+e.c+'" data-m="'+e.m+'"><td class="l '+(on?"sel":"")+'">'+(on?"☑":"☐")+'</td><td class="l">'+e.c+'</td><td class="l">'+e.n+'</td><td class="l">'+e.m+'</td><td class="l">'+e.typ+'</td><td>'+(e.lr/100).toFixed(2)+'</td><td>'+(sc==null?"—":fmtInt(sc))+'</td><td>'+fmtInt(e.lu/10000)+'</td></tr>';
- }).join("")||'<tr><td class="l" colspan="8">無符合結果，請調整關鍵字或篩選條件</td></tr>';
+  return '<tr data-c="'+e.c+'" data-m="'+e.m+'"><td class="l '+(on?"sel":"")+'">'+(on?"☑":"☐")+'</td><td class="l">'+e.c+'</td><td class="l">'+e.n+htBadge(e)+'</td><td class="l">'+e.m+'</td><td class="l">'+e.typ+'</td><td>'+(e.lr/100).toFixed(2)+'</td><td>'+(sc==null?"—":fmtInt(sc))+'</td><td>'+fmtInt(e.lu/10000)+'</td>'+dcCell(e)+'</tr>';
+ }).join("")||'<tr><td class="l" colspan="9">無符合結果，請調整關鍵字或篩選條件</td></tr>';
  Array.prototype.forEach.call($("listBody").querySelectorAll("tr[data-c]"),function(tr){
   tr.onclick=function(){
    var e=ETFS.filter(function(x){return x.c===tr.dataset.c&&x.m===tr.dataset.m})[0];
@@ -179,17 +184,28 @@ function renderList(){
   };
  });
 }
+function aggAt(i){
+ if(metric==="scale"){
+  var sum=0,any=false;
+  SEL.forEach(function(e){var v=valAt(e,i);if(v!=null){sum+=v;any=true}});
+  return any?sum:null;
+ }
+ var num=0,den=0;
+ SEL.forEach(function(e){
+  var r=decodeSeries(e,"d",100)[i],u=decodeSeries(e,"u",1)[i];
+  if(r!=null&&u!=null&&r>0){num+=u;den+=u/(r/100)}
+ });
+ return den>0?num/den*100:null;
+}
 function renderAll(){renderChart();renderTable()}
 function renderChart(){
- $("chartTitle").textContent=metric==="ratio"?"外資持股比率趨勢（%）":"外資持有規模趨勢（億）";
- $("legend").innerHTML=SEL.map(function(e,i){
-  return '<span><span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span>'+e.c+' '+e.n+'</span>';
- }).join("")||'<span>尚未勾選 ETF</span>';
+ $("chartTitle").textContent=metric==="ratio"?"外資持股比率趨勢（選定產品加權，%）":"外資持有規模趨勢（選定產品加總，億）";
+ $("legend").innerHTML=SEL.length?'<span><span class="dot" style="background:'+COLORS[0]+'"></span>選定 '+SEL.length+' 檔'+(metric==="ratio"?"加權比率":"規模加總")+'</span>':'<span>尚未勾選 ETF</span>';
  var cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  ctx.clearRect(0,0,W,H);
  var padL=80,padR=16,padT=16,padB=44,pw=W-padL-padR,ph=H-padT-padB;
- var maxV=metric==="ratio"?1:1;
- SEL.forEach(function(e){for(var i=rangeStart;i<=rangeEnd;i++){var v=valAt(e,i);if(v!=null&&v>maxV)maxV=v}});
+ var maxV=1;
+ for(var i=rangeStart;i<=rangeEnd;i++){var v=aggAt(i);if(v!=null&&v>maxV)maxV=v}
  maxV=maxV*1.1;
  ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="20px sans-serif";ctx.lineWidth=1;
  for(var g=0;g<=4;g++){
@@ -202,28 +218,27 @@ function renderChart(){
   var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
   ctx.fillText(WEEKS[i],Math.min(Math.max(x,80),W-80),H-12);
  });
- SEL.forEach(function(e,si){
-  ctx.strokeStyle=COLORS[si%COLORS.length];ctx.lineWidth=SEL.length>30?1.2:2.5;ctx.beginPath();
-  var started=false;
-  for(var i=rangeStart;i<=rangeEnd;i++){
-   var v=valAt(e,i);
-   if(v==null){started=false;continue}
-   var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
-   var y=padT+ph-ph*v/maxV;
-   if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y);
-  }
-  ctx.stroke();
- });
+ ctx.strokeStyle=COLORS[0];ctx.lineWidth=2.5;ctx.beginPath();
+ var started=false;
+ for(var i=rangeStart;i<=rangeEnd;i++){
+  var v=aggAt(i);
+  if(v==null){started=false;continue}
+  var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
+  var y=padT+ph-ph*v/maxV;
+  if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y);
+ }
+ ctx.stroke();
 }
 function renderTable(){
  var unit=metric==="ratio"?"%":"億";
  $("tblTitle").textContent="所選 ETF "+(metric==="ratio"?"比率":"規模")+"表（"+unit+"）｜"+WEEKS[rangeStart]+" ～ "+WEEKS[rangeEnd];
  var cols=SEL.slice(0,30);
- $("tblNote").textContent=SEL.length>30?"已選 "+SEL.length+" 檔，表格僅顯示前 30 檔（趨勢圖顯示全部）。":"";
- $("tblHead").innerHTML="<tr><th class='l'>週（最後交易日）</th>"+cols.map(function(e){return "<th>"+e.c+"<br>"+e.n+"</th>"}).join("")+"</tr>";
+ $("tblNote").textContent=(SEL.length>30?"已選 "+SEL.length+" 檔，表格僅顯示前 30 檔，加總欄為全部選定產品合計。":"加總欄為全部選定產品合計。")+(metric==="ratio"?"加權比率＝選定產品外資持有單位合計÷發行單位合計。":"");
+ $("tblHead").innerHTML="<tr><th class='l'>週（最後交易日）</th><th>加總（"+SEL.length+"檔）</th>"+cols.map(function(e){return "<th>"+e.c+"<br>"+e.n+"</th>"}).join("")+"</tr>";
  var rows=[];
  for(var i=rangeEnd;i>=rangeStart;i--){
-  rows.push("<tr><td class='l'>"+WEEKS[i]+"</td>"+cols.map(function(e){
+  var av=aggAt(i);
+  rows.push("<tr><td class='l'>"+WEEKS[i]+"</td><td class='sel'>"+(av==null?"—":(metric==="ratio"?av.toFixed(2):fmtInt(av)))+"</td>"+cols.map(function(e){
    var v=valAt(e,i);
    return "<td>"+(v==null?"—":(metric==="ratio"?v.toFixed(2):fmtInt(v)))+"</td>";
   }).join("")+"</tr>");
@@ -236,15 +251,19 @@ function renderRank(){
  cur.sort(function(a,b){
   if(rankMode==="ratio")return b.lr-a.lr;
   if(rankMode==="units")return b.lu-a.lu;
+  if(rankMode==="inc")return (b.dc||0)-(a.dc||0);
+  if(rankMode==="dec")return (a.dc||0)-(b.dc||0);
   return (lastScale(b)||-1)-(lastScale(a)||-1);
  });
  $("rankBody").innerHTML=cur.slice(0,20).map(function(e,i){
   var sc=lastScale(e);
-  return "<tr><td>"+(i+1)+"</td><td class='l'>"+e.c+"</td><td class='l'>"+e.n+"</td><td class='l'>"+e.m+"</td><td class='l'>"+e.typ+"</td><td>"+(e.lr/100).toFixed(2)+"</td><td>"+(sc==null?"—":fmtInt(sc))+"</td><td>"+fmtInt(e.lu/10000)+"</td></tr>";
+  return "<tr><td>"+(i+1)+"</td><td class='l'>"+e.c+"</td><td class='l'>"+e.n+htBadge(e)+"</td><td class='l'>"+e.m+"</td><td class='l'>"+e.typ+"</td><td>"+(e.lr/100).toFixed(2)+"</td><td>"+(sc==null?"—":fmtInt(sc))+"</td><td>"+fmtInt(e.lu/10000)+"</td>"+dcCell(e)+"</tr>";
  }).join("");
  $("rankRatio").className="chip"+(rankMode==="ratio"?" on":"");
  $("rankScale").className="chip"+(rankMode==="scale"?" on":"");
  $("rankUnits").className="chip"+(rankMode==="units"?" on":"");
+ $("rankInc").className="chip"+(rankMode==="inc"?" on":"");
+ $("rankDec").className="chip"+(rankMode==="dec"?" on":"");
 }
 var deb=null;
 $("kw").addEventListener("input",function(){clearTimeout(deb);deb=setTimeout(renderList,200)});
@@ -269,6 +288,8 @@ Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(
 $("rankRatio").onclick=function(){rankMode="ratio";renderRank()};
 $("rankScale").onclick=function(){rankMode="scale";renderRank()};
 $("rankUnits").onclick=function(){rankMode="units";renderRank()};
+$("rankInc").onclick=function(){rankMode="inc";renderRank()};
+$("rankDec").onclick=function(){rankMode="dec";renderRank()};
 loadData(2);
 </script>
 </body></html>
