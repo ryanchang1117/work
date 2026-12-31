@@ -16,7 +16,7 @@ for ed in eds:
 <p class="src">來源：{esc(it.get("source",""))}　{links}</p></article>'''
     secs_html+='</section>'
 opts=''.join(f'<option value="{e["date"]}">{e["date"]}{"（"+esc(e["label"])+"）" if e.get("label") else ""}</option>' for e in eds)
-page=f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+page=f'''<!DOCTYPE html><html lang="zh-Hant"><head><!--goshare-login--><script>(function(){{try{{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}}catch(e){{}}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));}})();</script><script>/*goshare-view*/(function(){{try{{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-news").catch(function(){{}});}}catch(e){{}}}})();</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETF 每日新聞｜GoShare</title>
 <meta property="og:title" content="ETF 每日新聞｜GoShare">
