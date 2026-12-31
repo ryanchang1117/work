@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-etfforeign").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外資持股</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
+*{-webkit-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
+.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap}
+select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{font-size:13px;padding:7px 6px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
+th{color:var(--muted);font-weight:600}
+td.l,th.l{text-align:left}
+.tblwrap{overflow-x:auto}
+.list{max-height:320px;overflow-y:auto}
+.list table td{cursor:pointer}
+h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0}
+.legend span{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#loading{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
+.sel{color:var(--accent);font-weight:700}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
+canvas{width:100%;height:260px;display:block}
+</style></head><body>
+<h1>外資持股</h1>
+<div class="sub" id="sub">ETF 外資及陸資持股比率（上市證交所＋上櫃櫃買，週頻取樣）</div>
+<div id="loading">資料載入中…</div>
+<div id="app" hidden>
+<div class="card">
+<label>關鍵字搜尋（代號 / 名稱）</label>
+<input id="kw" type="text" placeholder="直接打關鍵字，如：00406A、中信…">
+<div class="row">
+<div><label>市場</label><select id="mkt"><option value="">全部市場</option><option>上市</option><option>上櫃</option></select></div>
+<div><label>投信</label><select id="iss"><option value="">全部投信</option></select></div>
+</div>
+<div class="chips" id="rangeChips">
+<button class="chip" data-m="3">近3月</button><button class="chip" data-m="6">近6月</button>
+<button class="chip" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
+<button class="chip" data-m="0">全部</button>
+</div>
+<div class="row">
+<div><label>起始週</label><select id="d0"></select></div>
+<div><label>結束週</label><select id="d1"></select></div>
+</div>
+</div>
+<div class="card">
+<h2 id="listTitle">ETF 清單（勾選最多 5 檔對比）</h2>
+<div class="list tblwrap"><table><thead><tr><th class="l">勾選</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>最新比率%</th><th>持有單位（萬）</th></tr></thead><tbody id="listBody"></tbody></table></div>
+</div>
+<div class="card">
+<h2>外資持股比率趨勢（%）</h2>
+<div class="legend" id="legend"></div>
+<canvas id="chart" width="860" height="520"></canvas>
+<div class="note">週頻取樣：每週最後一個交易日。比率為全體外資及陸資持有單位數 ÷ 發行單位數。</div>
+</div>
+<div class="card">
+<h2 id="tblTitle">所選 ETF 比率表（%）</h2>
+<div class="tblwrap"><table><thead id="tblHead"></thead><tbody id="tblBody"></tbody></table></div>
+</div>
+<div class="card">
+<h2 id="rankTitle">最新日排行榜</h2>
+<div class="chips">
+<button class="chip on" id="rankRatio">持股比率前20</button>
+<button class="chip" id="rankUnits">持有單位數前20</button>
+</div>
+<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>名次</th><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>比率%</th><th>持有單位（萬）</th><th>發行單位（萬）</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+<div class="note">新上市外資投信 ETF 的高比率多為種子／關係人持有，與老 ETF 的外資部位性質不同，解讀時請分開看。</div>
+</div>
+</div>
+<script>
+fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/etfforeign").catch(function(){});
+var DATA=null,WEEKS=[],ETFS=[],SEL=[],COLORS=["#4da3ff","#37d67a","#ffb84d","#ff6b9d","#b48cff"];
+var rangeStart=0,rangeEnd=0,rankMode="ratio";
+function $(id){return document.getElementById(id)}
+function fmtInt(n){return Math.round(n).toLocaleString("en-US")}
+function decode(e){
+ if(e._v)return e._v;
+ var m={},i=e.s,v=0;
+ e.d.forEach(function(p,k){if(k===0){v=p[1]}else{i+=p[0];v+=p[1]}m[i]=v/100});
+ e._v=m;return m;
+}
+function loadData(tries){
+ fetch("etf-foreign-data.json?v=20261231g").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
+ .catch(function(){
+  if(tries>0){setTimeout(function(){loadData(tries-1)},800)}
+  else{$("loading").innerHTML='資料載入失敗，<a href="" style="color:var(--accent)">點此重新整理</a>'}
+ });
+}
+function init(d){
+ DATA=d;WEEKS=d.weeks;ETFS=d.etfs;
+ $("sub").textContent="ETF 外資及陸資持股比率（上市證交所＋上櫃櫃買，週頻取樣）・資料至 "+d.updated+"・共 "+ETFS.filter(function(e){return e.cur}).length+" 檔";
+ var iss={};ETFS.forEach(function(e){if(e.cur)iss[e.iss]=(iss[e.iss]||0)+1});
+ Object.keys(iss).sort(function(a,b){return iss[b]-iss[a]}).forEach(function(k){
+  var o=document.createElement("option");o.value=k;o.textContent=k+"（"+iss[k]+"）";$("iss").appendChild(o);
+ });
+ // default range: last week of previous year to latest
+ var lastYear=+d.updated.slice(0,4)-1,di=0;
+ WEEKS.forEach(function(w,i){if(w.slice(0,4)==String(lastYear))di=i});
+ rangeStart=di;rangeEnd=WEEKS.length-1;
+ [ $("d0"),$("d1") ].forEach(function(sel){
+  WEEKS.forEach(function(w,i){var o=document.createElement("option");o.value=i;o.textContent=w;sel.appendChild(o)});
+ });
+ $("d0").value=rangeStart;$("d1").value=rangeEnd;
+ // default selection: 00406A if present
+ var def=ETFS.filter(function(e){return e.c==="00406A"})[0];
+ if(def)SEL=[def];
+ $("loading").hidden=true;$("app").hidden=false;
+ renderList();renderAll();renderRank();
+}
+function filtered(){
+ var kw=$("kw").value.trim().toLowerCase(),m=$("mkt").value,iss=$("iss").value;
+ return ETFS.filter(function(e){
+  if(!e.cur)return false;
+  if(m&&e.m!==m)return false;
+  if(iss&&e.iss!==iss)return false;
+  if(kw&&(e.c.toLowerCase().indexOf(kw)<0&&e.n.toLowerCase().indexOf(kw)<0))return false;
+  return true;
+ });
+}
+function renderList(){
+ var list=filtered();
+ $("listTitle").textContent="ETF 清單（勾選最多 5 檔對比，已選 "+SEL.length+" 檔，符合 "+list.length+" 檔）";
+ $("listBody").innerHTML=list.slice(0,200).map(function(e){
+  var on=SEL.indexOf(e)>=0;
+  return '<tr data-c="'+e.c+'" data-m="'+e.m+'"><td class="l '+(on?"sel":"")+'">'+(on?"☑":"☐")+'</td><td class="l">'+e.c+'</td><td class="l">'+e.n+'</td><td class="l">'+e.m+'</td><td>'+(e.lr/100).toFixed(2)+'</td><td>'+fmtInt(e.lu/10000)+'</td></tr>';
+ }).join("")||'<tr><td class="l" colspan="6">無符合結果，請調整關鍵字或篩選條件</td></tr>';
+ Array.prototype.forEach.call($("listBody").querySelectorAll("tr[data-c]"),function(tr){
+  tr.onclick=function(){
+   var e=ETFS.filter(function(x){return x.c===tr.dataset.c&&x.m===tr.dataset.m})[0];
+   var i=SEL.indexOf(e);
+   if(i>=0)SEL.splice(i,1);
+   else{if(SEL.length>=5){alert("最多勾選 5 檔");return}SEL.push(e)}
+   renderList();renderAll();
+  };
+ });
+}
+function renderAll(){renderChart();renderTable()}
+function renderChart(){
+ $("legend").innerHTML=SEL.map(function(e,i){
+  return '<span><span class="dot" style="background:'+COLORS[i]+'"></span>'+e.c+' '+e.n+'</span>';
+ }).join("")||'<span>尚未勾選 ETF</span>';
+ var cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);
+ var padL=70,padR=16,padT=16,padB=44,pw=W-padL-padR,ph=H-padT-padB;
+ var maxV=1;
+ SEL.forEach(function(e){var v=decode(e);for(var i=rangeStart;i<=rangeEnd;i++)if(v[i]!=null&&v[i]>maxV)maxV=v[i]});
+ maxV=Math.ceil(maxV*1.1);
+ ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="20px sans-serif";ctx.lineWidth=1;
+ for(var g=0;g<=4;g++){
+  var y=padT+ph-ph*g/4,val=maxV*g/4;
+  ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(val.toFixed(val<10?1:0),padL-8,y+6);
+ }
+ ctx.textAlign="center";
+ [rangeStart,Math.floor((rangeStart+rangeEnd)/2),rangeEnd].forEach(function(i){
+  var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
+  ctx.fillText(WEEKS[i],Math.min(Math.max(x,70),W-70),H-12);
+ });
+ SEL.forEach(function(e,si){
+  var v=decode(e);ctx.strokeStyle=COLORS[si];ctx.lineWidth=2.5;ctx.beginPath();
+  var started=false;
+  for(var i=rangeStart;i<=rangeEnd;i++){
+   if(v[i]==null){started=false;continue}
+   var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
+   var y=padT+ph-ph*v[i]/maxV;
+   if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+ });
+}
+function renderTable(){
+ $("tblTitle").textContent="所選 ETF 比率表（%）｜"+WEEKS[rangeStart]+" ～ "+WEEKS[rangeEnd];
+ $("tblHead").innerHTML="<tr><th class='l'>週（最後交易日）</th>"+SEL.map(function(e){return "<th>"+e.c+"<br>"+e.n+"</th>"}).join("")+"</tr>";
+ var rows=[];
+ for(var i=rangeEnd;i>=rangeStart;i--){
+  rows.push("<tr><td class='l'>"+WEEKS[i]+"</td>"+SEL.map(function(e){
+   var v=decode(e)[i];return "<td>"+(v==null?"—":v.toFixed(2))+"</td>";
+  }).join("")+"</tr>");
+ }
+ $("tblBody").innerHTML=rows.join("")||"<tr><td class='l'>尚未勾選 ETF</td></tr>";
+}
+function renderRank(){
+ $("rankTitle").textContent="最新日排行榜｜"+DATA.updated;
+ var cur=ETFS.filter(function(e){return e.cur}).slice();
+ cur.sort(function(a,b){return rankMode==="ratio"?b.lr-a.lr:b.lu-a.lu});
+ $("rankBody").innerHTML=cur.slice(0,20).map(function(e,i){
+  return "<tr><td>"+(i+1)+"</td><td class='l'>"+e.c+"</td><td class='l'>"+e.n+"</td><td class='l'>"+e.m+"</td><td>"+(e.lr/100).toFixed(2)+"</td><td>"+fmtInt(e.lu/10000)+"</td><td>"+fmtInt(e.iu/10000)+"</td></tr>";
+ }).join("");
+ $("rankRatio").className="chip"+(rankMode==="ratio"?" on":"");
+ $("rankUnits").className="chip"+(rankMode==="units"?" on":"");
+}
+var deb=null;
+$("kw").addEventListener("input",function(){clearTimeout(deb);deb=setTimeout(renderList,200)});
+$("mkt").onchange=renderList;$("iss").onchange=renderList;
+$("d0").onchange=function(){rangeStart=+$("d0").value;if(rangeStart>rangeEnd){rangeEnd=rangeStart;$("d1").value=rangeEnd}renderAll()};
+$("d1").onchange=function(){rangeEnd=+$("d1").value;if(rangeEnd<rangeStart){rangeStart=rangeEnd;$("d0").value=rangeStart}renderAll()};
+Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(ch){
+ ch.onclick=function(){
+  var m=+ch.dataset.m;
+  Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(c){c.className="chip"});
+  ch.className="chip on";
+  rangeEnd=WEEKS.length-1;
+  rangeStart=m===0?0:Math.max(0,rangeEnd-Math.round(m*52/12));
+  $("d0").value=rangeStart;$("d1").value=rangeEnd;renderAll();
+ };
+});
+$("rankRatio").onclick=function(){rankMode="ratio";renderRank()};
+$("rankUnits").onclick=function(){rankMode="units";renderRank()};
+loadData(2);
+</script>
+</body></html>
