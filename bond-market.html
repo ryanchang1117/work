@@ -88,6 +88,16 @@ canvas{width:100%;height:260px;display:block}
 </div>
 
 <div class="card">
+<h2 id="liqTitle">流動性評分排行（近20交易日）</h2>
+<div class="chips" id="liqType">
+<button class="chip on" data-t="">全部</button><button class="chip" data-t="公債">公債</button>
+<button class="chip" data-t="公司債">公司債</button><button class="chip" data-t="金融債">金融債</button>
+</div>
+<div class="tblwrap"><table><thead><tr><th>排名</th><th class="l">代號</th><th class="l">名稱</th><th class="l">券別</th><th>評分</th><th>成交天數</th><th>金額（億）</th><th>距今（天）</th><th>報價天數</th><th class="l">標記</th></tr></thead><tbody id="liqBody"></tbody></table></div>
+<div class="note" id="liqNote"></div>
+</div>
+
+<div class="card">
 <h2>個別公債殖利率查詢（週頻）</h2>
 <label>關鍵字搜尋（代號 / 名稱，篩選後自動全選）</label>
 <input id="kw" type="text" placeholder="直接打關鍵字，如：A15109、115央債…">
@@ -301,6 +311,26 @@ function drawBondChart(){
   return {data:decodeBond(b),color:COLORS[i%12],width:shown.length>5?1.2:1.8};
  }));
 }
+var liqType="";
+function drawLiquidity(){
+ var L=D.liquidity;
+ if(!L)return;
+ document.getElementById("liqTitle").textContent="流動性評分排行（近20交易日 "+L.window[0]+"～"+L.window[1]+"）";
+ var rows=L.rows.filter(function(r){return !liqType||r.type===liqType;}).slice(0,30);
+ document.getElementById("liqBody").innerHTML=rows.map(function(r,i){
+  var tags=[];
+  if(r.core)tags.push("核心");
+  if(r.newGov)tags.push("新公債");
+  return "<tr><td>"+(i+1)+"</td><td class='l'>"+r.code+"</td><td class='l'>"+r.name+"</td><td class='l'>"+r.type+"</td>"+
+   "<td>"+r.score+"</td><td>"+r.d20+"</td><td>"+r.amt.toLocaleString()+"</td><td>"+r.gap+"</td><td>"+r.quote+"</td>"+
+   "<td class='l'>"+(tags.join("・")||"—")+"</td></tr>";
+ }).join("")||"<tr><td class='l' colspan='10'>無資料</td></tr>";
+ document.getElementById("liqNote").textContent=
+  "評分＝40×min(成交天數,10)/10＋30×金額log正規化＋20×exp(-距今天數/30)＋10×報價天數/20；"+
+  "成交天數與金額為近20交易日等殖＋處所（台幣）買賣斷合計（兩市場部分重疊，金額為上限估計），報價天數為電腦議價公開報價出現天數。"+
+  "實證（2020–2026）：成交天數預測力最強，近20日成交≥5天的券未來20日再成交機率約90%，只成交1天者約30%，單筆大額不代表流動性。"+
+  "「核心」＝成交天數≥3的核心名單；「新公債」＝首次成交3個月內的公債。資料至 "+L.date+"，研究非投資建議。";
+}
 function render(){
  document.getElementById("sub").textContent="櫃買中心等殖成交／處所成交（2020 年起）｜資料至 "+D.updated;
  document.getElementById("tenorBox").innerHTML=[2,5,10,20,30].map(function(t){
@@ -326,7 +356,7 @@ function render(){
  selBonds={};
  Object.keys(D.benchCode).forEach(function(t){selBonds[D.benchCode[t]]=1;});
  setVolRange(12);
- drawBench();drawCurve();drawVol();drawBondList();drawBondChart();
+ drawBench();drawCurve();drawVol();drawLiquidity();drawBondList();drawBondChart();
 }
 document.getElementById("rangeChips").addEventListener("click",function(e){
  if(e.target.dataset.m==null)return;
@@ -359,6 +389,12 @@ document.getElementById("volRange").addEventListener("click",function(e){
 });
 document.getElementById("volW").onclick=function(){volMode="weekly";this.classList.add("on");document.getElementById("volM").classList.remove("on");drawVol();};
 document.getElementById("volM").onclick=function(){volMode="monthly";this.classList.add("on");document.getElementById("volW").classList.remove("on");drawVol();};
+document.getElementById("liqType").addEventListener("click",function(e){
+ if(e.target.dataset.t==null||!D)return;
+ liqType=e.target.dataset.t;
+ Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===e.target);});
+ drawLiquidity();
+});
 document.getElementById("kw").addEventListener("input",function(){
  // 篩選後自動全選符合產品
  selBonds={};
@@ -377,7 +413,7 @@ window.addEventListener("resize",function(){
  resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawBondChart();}},200);
 });
 function loadData(attempt){
- fetch("bond-market-data.json?v=20261231p").then(function(r){
+ fetch("bond-market-data.json?v=20261231q").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
