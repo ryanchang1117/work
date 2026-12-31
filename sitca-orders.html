@@ -10,6 +10,15 @@ h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);fo
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.combo{position:relative}
+.combo input{padding-right:30px}
+.combo::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#101828;border:1px solid var(--border);border-radius:10px;max-height:42vh;overflow-y:auto;z-index:60;margin:0;padding:4px;list-style:none;box-shadow:0 10px 28px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+.combo-list li{padding:11px 10px;font-size:15px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.combo-list li:active,.combo-list li.hl{background:#1d2a44}
+.combo-list li.all{color:var(--accent);font-weight:600}
+.combo-list li.more{color:var(--muted);font-size:12px;cursor:default}
+.combo-list li.none{color:var(--muted);cursor:default}
 .qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
@@ -50,10 +59,10 @@ th:first-child,td:first-child{text-align:left}
  <div class="row">
   <div><label>起始年月</label><select id="from"></select></div>
   <div><label>結束年月</label><select id="to"></select></div>
-  <div><label>投信</label><select id="com"></select></div>
+  <div><label>投信（可打字）</label><div class="combo"><input id="com" type="text" placeholder="全部投信" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div></div>
  </div>
  <div class="row">
-  <div><label>券商</label><select id="brk"></select></div>
+  <div><label>券商（可打字）</label><div class="combo"><input id="brk" type="text" placeholder="全部券商" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="brkList" hidden></ul></div></div>
  </div>
  <div class="chips" id="ranges">
   <button class="chip" data-n="1">最新月</button><button class="chip" data-n="3">近3月</button><button class="chip" data-n="6">近6月</button><button class="chip" data-n="12">近1年</button><button class="chip" data-n="0">全部</button>
@@ -100,12 +109,69 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw。投信與資產類別以基金名稱對照「投信投顧月規模」資料庫補上（對照率 <span id="cov">—</span>）；歸類：國內股票（AA1/AH11/AL11/AI1 等）、海外股票（AA2/AH21/AL21/AI2 等）、債券（AH22/AL22/AC 類等）、貨幣基金（AD1/AD2，本資料無股票委託紀錄故多為空）、其餘平衡/多重資產/組合等歸「其他」。券商名稱去除關係人註記後合併；債券 ETF 等買賣債券不經股票下單，手續費與交易金額為 0 仍列出券商、金額掛 0（無股票下單金額）。平均費率＝手續費÷交易金額，以 bp 整數呈現。</div>
 
 <script>
-let D=null,cat=-1;
+let D=null,cat=-1,comVal=-1,brkVal=-1;
 const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 fetch('sitca-orders-data.json?v=20261231b').then(r=>r.json()).then(d=>{D=d;init();});
+
+function makeCombo(inputId,listId,items,allLabel,onPick){
+ const inp=$(inputId),list=$(listId);
+ let cur=-1,curName='';
+ const CAP=150;
+ function show(filter){
+   const q=(filter||'').trim().toLowerCase();
+   const hits=q?items.filter(x=>x.name.toLowerCase().includes(q)):items;
+   let html='';
+   if(!q||allLabel.includes(q))html+=`<li class="all" data-v="-1">${allLabel}</li>`;
+   html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" title="${esc(x.name)}">${esc(x.name)}</li>`).join('');
+   if(hits.length>CAP)html+=`<li class="more">還有 ${fmt(hits.length-CAP)} 個，繼續打字縮小範圍</li>`;
+   if(!hits.length&&q)html+='<li class="none">無符合選項</li>';
+   list.innerHTML=html;list.hidden=false;
+ }
+ function hide(){list.hidden=true;}
+ function pick(v,name){
+   cur=v;curName=v<0?'':name;
+   inp.value=curName;hide();onPick(v);
+ }
+ inp.addEventListener('focus',()=>{
+   inp.select();show('');
+   setTimeout(()=>inp.scrollIntoView({block:'start',behavior:'smooth'}),250);
+ });
+ inp.addEventListener('input',()=>show(inp.value));
+ inp.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){
+     e.preventDefault();
+     const q=inp.value.trim().toLowerCase();
+     if(!q){pick(-1,'');return;}
+     const hit=items.find(x=>x.name.toLowerCase()===q)||items.find(x=>x.name.toLowerCase().includes(q));
+     if(hit)pick(hit.v,hit.name);
+   }else if(e.key==='Escape'){inp.value=curName;hide();inp.blur();}
+ });
+ list.addEventListener('mousedown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{
+   const li=e.target.closest('li[data-v]');if(!li)return;
+   const v=+li.dataset.v;
+   pick(v,v<0?'':items.find(x=>x.v===v).name);
+ });
+ inp.addEventListener('blur',()=>{
+   setTimeout(()=>{
+     if(!list.hidden&&document.activeElement!==inp)hide();
+     const t=inp.value.trim();
+     if(t!==curName){
+       if(!t){if(cur!==-1)pick(-1,'');else inp.value='';}
+       else{
+         const hit=items.find(x=>x.name===t);
+         if(hit)pick(hit.v,hit.name);else inp.value=curName;
+       }
+     }
+   },120);
+ });
+ document.addEventListener('click',e=>{
+   if(!list.hidden&&e.target!==inp&&!list.contains(e.target))hide();
+ });
+}
 
 function init(){
  $('upd').textContent=D.updated;
@@ -118,17 +184,17 @@ function init(){
    const n=+b.dataset.n,last=months[months.length-1];
    $('to').value=last;$('from').value=n?months[Math.max(0,months.length-n)]:months[0];render();
  });
- $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
  const btot=new Array(D.brokers.length).fill(0);
  D.rows.forEach(r=>btot[r[2]]+=r[3]);
  const border=D.brokers.map((b,i)=>i).sort((a,b)=>btot[b]-btot[a]);
- $('brk').innerHTML='<option value="-1">全部券商</option>'+border.map(i=>`<option value="${i}">${esc(D.brokers[i])}</option>`).join('');
+ makeCombo('com','comList',D.companies.map((c,i)=>({v:i,name:c})),'全部投信',v=>{comVal=v;render();});
+ makeCombo('brk','brkList',border.map(i=>({v:i,name:D.brokers[i]})),'全部券商',v=>{brkVal=v;render();});
  $('cats').innerHTML='<button class="chip on" data-c="-1">全部</button>'+D.cats.map((c,i)=>`<button class="chip" data-c="${i}">${c}</button>`).join('');
  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    cat=+b.dataset.c;render();
  });
- ['from','to','com','brk'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to'].forEach(id=>$(id).addEventListener('input',render));
  let qt=null;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,200);});
  $('qclear').onclick=()=>{$('q').value='';render();$('q').focus();};
  addEventListener('resize',render);
@@ -143,7 +209,7 @@ function rangeSet(){
  return new Set(months.slice(ia,ib+1));
 }
 function filtered(){
- const ps=rangeSet(),ci=+$('com').value,bi=+$('brk').value;
+ const ps=rangeSet(),ci=comVal,bi=brkVal;
  const q=$('q').value.trim().toLowerCase();
  return D.rows.filter(r=>{
    if(!ps.has(r[0]))return false;
@@ -159,7 +225,7 @@ function filtered(){
 function render(){
  if(!D)return;
  const rows=filtered();
- const ci=+$('com').value,bi=+$('brk').value;
+ const ci=comVal,bi=brkVal;
  const kw=$('q').value.trim();
  const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+(ci<0?'全部投信':D.companies[ci])+(bi<0?'':'・'+D.brokers[bi])+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
  // 券商彙總 fee千元 trade百萬元
