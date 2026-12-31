@@ -80,11 +80,14 @@ canvas{width:100%;height:260px;display:block}
 </div>
 
 <div class="card">
-<h2 id="latestTitle">最新日行情</h2>
-<div class="tblwrap"><table><thead><tr><th class="l">指標年期</th><th class="l">指標公債</th><th>平均殖利率%</th><th>百元價</th><th>12點參考%</th><th class="l">最近成交日</th></tr></thead><tbody id="benchBody"></tbody></table></div>
-<h2 style="margin-top:14px" id="detailTitle">等殖買賣斷成交明細</h2>
-<div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th>殖利率%</th><th>百元價</th><th>成交值（億）</th><th>面額（億）</th></tr></thead><tbody id="detailBody"></tbody></table></div>
-<div class="note" id="otcNote"></div>
+<h2 id="dailyTitle">當日成交債券狀況</h2>
+<div class="dates"><span>交易日</span><input type="date" id="dailyDate"><button class="chip" id="dailyPrev">前一交易日</button><button class="chip" id="dailyNext">後一交易日</button></div>
+<div class="legend" id="dailySummary" style="margin-top:10px"></div>
+<h2 style="margin-top:14px" id="ebtsTitle">等殖買賣斷成交</h2>
+<div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th>殖利率%</th><th>百元價</th><th>成交值（億）</th><th>面額（億）</th></tr></thead><tbody id="ebtsBody"></tbody></table></div>
+<h2 style="margin-top:14px" id="otcTitle">處所買賣斷成交（台幣）</h2>
+<div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">券別</th><th>殖利率%</th><th>百元價</th><th>成交金額（億）</th><th>筆數</th></tr></thead><tbody id="otcBody"></tbody></table></div>
+<div class="note" id="dailyNote"></div>
 </div>
 
 <div class="card">
@@ -331,6 +334,44 @@ function drawLiquidity(){
   "實證（2020–2026）：成交天數預測力最強，近20日成交≥5天的券未來20日再成交機率約90%，只成交1天者約30%，單筆大額不代表流動性。"+
   "「核心」＝成交天數≥3的核心名單；「新公債」＝首次成交3個月內的公債。資料至 "+L.date+"，研究非投資建議。";
 }
+function snapDaily(d){
+ // 非交易日往前找最近交易日
+ var ds=D.dailyDates,best=ds[0];
+ for(var i=0;i<ds.length;i++){if(ds[i]<=d)best=ds[i];else break;}
+ return best;
+}
+function drawDaily(d){
+ d=snapDaily(d);
+ document.getElementById("dailyDate").value=d;
+ var e=D.daily[d]||{ebts:[],otc:[],fx:{},repo:null};
+ var ebtsAmt=e.ebts.reduce(function(a,r){return a+r[4];},0);
+ var otcAmt=e.otc.reduce(function(a,r){return a+r[5];},0);
+ var otcN=e.otc.reduce(function(a,r){return a+r[6];},0);
+ document.getElementById("dailyTitle").textContent="當日成交債券狀況（"+d+"）";
+ document.getElementById("dailySummary").innerHTML=
+  "<span><span class='dot' style='background:#4da3ff'></span>等殖 "+e.ebts.length+" 檔／"+fmt(ebtsAmt,2)+" 億</span>"+
+  "<span><span class='dot' style='background:#37d67a'></span>處所 "+e.otc.length+" 檔／"+fmt(otcAmt,2)+" 億／"+otcN+" 筆</span>"+
+  "<span><span class='dot' style='background:#ffb84d'></span>附條件 "+(e.repo&&e.repo.total!=null?e.repo.total.toLocaleString()+" 億":"—")+"</span>";
+ document.getElementById("ebtsTitle").textContent="等殖買賣斷成交（"+e.ebts.length+" 檔，合計 "+fmt(ebtsAmt,2)+" 億）";
+ document.getElementById("ebtsBody").innerHTML=e.ebts.map(function(r){
+  return "<tr><td class='l'>"+r[0]+"</td><td class='l'>"+r[1]+"</td><td>"+fmt(r[2],4)+"</td><td>"+fmt(r[3],4)+"</td><td>"+fmt(r[4],2)+"</td><td>"+fmt(r[5],1)+"</td></tr>";
+ }).join("")||"<tr><td class='l' colspan='6'>當日無等殖成交</td></tr>";
+ document.getElementById("otcTitle").textContent="處所買賣斷成交（台幣，"+e.otc.length+" 檔，合計 "+fmt(otcAmt,2)+" 億／"+otcN+" 筆）";
+ document.getElementById("otcBody").innerHTML=e.otc.map(function(r){
+  return "<tr><td class='l'>"+r[0]+"</td><td class='l'>"+r[1]+"</td><td class='l'>"+r[2]+"</td><td>"+fmt(r[3],4)+"</td><td>"+fmt(r[4],4)+"</td><td>"+fmt(r[5],2)+"</td><td>"+r[6]+"</td></tr>";
+ }).join("")||"<tr><td class='l' colspan='7'>當日無處所台幣成交</td></tr>";
+ var fxKeys=Object.keys(e.fx||{});
+ var fxTxt=fxKeys.length?"外幣處所成交："+fxKeys.map(function(k){
+  return k+" "+fmt(e.fx[k][0],1)+" 萬／"+e.fx[k][1]+" 筆";
+ }).join("、")+"。":"";
+ var repoTxt=e.repo?
+  "處所附條件（台幣）：附買回 "+(e.repo.buy!=null?e.repo.buy.toLocaleString():"—")+" 億、附賣回 "+
+  (e.repo.sell!=null?e.repo.sell.toLocaleString():"—")+" 億、合計 "+
+  (e.repo.total!=null?e.repo.total.toLocaleString():"—")+" 億，附買回隔夜加權平均 "+fmt(e.repo.overnight,4)+"%。":"";
+ document.getElementById("dailyNote").textContent=
+  repoTxt+fxTxt+"等殖來源無筆數欄位，以面額呈現；處所最新一兩日可能為初步值，次日換實際值。"+
+  "每日明細提供近 1 年（"+D.dailyDates[0]+"～"+D.dailyDates[D.dailyDates.length-1]+"），更早期間請看成交金額趨勢。";
+}
 function render(){
  document.getElementById("sub").textContent="櫃買中心等殖成交／處所成交（2020 年起）｜資料至 "+D.updated;
  document.getElementById("tenorBox").innerHTML=[2,5,10,20,30].map(function(t){
@@ -339,19 +380,10 @@ function render(){
  [2,5,10,20,30].forEach(function(t){
   document.getElementById("tenor"+t).onchange=drawBench;
  });
- document.getElementById("latestTitle").textContent="最新日行情（"+D.updated+"）";
- document.getElementById("benchBody").innerHTML=D.latestBench.map(function(b){
-  return "<tr><td class='l'>"+b.tenor+"年</td><td class='l'>"+b.code+"</td><td>"+fmt(b.y,4)+"</td><td>"+fmt(b.price,4)+"</td><td>"+fmt(b.ref,4)+"</td><td class='l'>"+b.last+"</td></tr>";
- }).join("");
- document.getElementById("detailTitle").textContent="等殖買賣斷成交明細（"+D.detailDate+"）";
- document.getElementById("detailBody").innerHTML=D.ebtsDetail.map(function(r){
-  return "<tr><td class='l'>"+r.code+"</td><td class='l'>"+r.name+"</td><td>"+fmt(r.y,4)+"</td><td>"+fmt(r.price,4)+"</td><td>"+fmt(r.amt,2)+"</td><td>"+fmt(r.face,1)+"</td></tr>";
- }).join("")||"<tr><td class='l' colspan='6'>無成交</td></tr>";
- var tot=D.ebtsDetail.reduce(function(a,r){return a+r.amt;},0);
- document.getElementById("otcNote").textContent=
-  D.detailDate+" 等殖買賣斷合計 "+fmt(tot,2)+" 億；處所買賣斷（台幣）"+(D.otcTotal?D.otcTotal.amt.toLocaleString()+" 億／"+D.otcTotal.n+" 筆":"—")+
-  "；處所附條件（台幣）"+(D.repoTotal!=null?D.repoTotal.toLocaleString()+" 億":"—")+
-  "；附買回隔夜加權平均 "+fmt(D.overnight,4)+"%。處所最新一兩日可能為初步值。";
+ var dd=document.getElementById("dailyDate");
+ dd.min=D.dailyDates[0];dd.max=D.dailyDates[D.dailyDates.length-1];
+ dd.value=D.dailyDates[D.dailyDates.length-1];
+ drawDaily(dd.value);
  // default select benchmark bonds
  selBonds={};
  Object.keys(D.benchCode).forEach(function(t){selBonds[D.benchCode[t]]=1;});
@@ -389,6 +421,17 @@ document.getElementById("volRange").addEventListener("click",function(e){
 });
 document.getElementById("volW").onclick=function(){volMode="weekly";this.classList.add("on");document.getElementById("volM").classList.remove("on");drawVol();};
 document.getElementById("volM").onclick=function(){volMode="monthly";this.classList.add("on");document.getElementById("volW").classList.remove("on");drawVol();};
+document.getElementById("dailyDate").addEventListener("change",function(){
+ if(D&&this.value)drawDaily(this.value);
+});
+function stepDaily(dir){
+ if(!D)return;
+ var cur=document.getElementById("dailyDate").value,ds=D.dailyDates,i=ds.indexOf(snapDaily(cur));
+ i=Math.min(ds.length-1,Math.max(0,i+dir));
+ drawDaily(ds[i]);
+}
+document.getElementById("dailyPrev").onclick=function(){stepDaily(-1);};
+document.getElementById("dailyNext").onclick=function(){stepDaily(1);};
 document.getElementById("liqType").addEventListener("click",function(e){
  if(e.target.dataset.t==null||!D)return;
  liqType=e.target.dataset.t;
@@ -413,7 +456,7 @@ window.addEventListener("resize",function(){
  resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawBondChart();}},200);
 });
 function loadData(attempt){
- fetch("bond-market-data.json?v=20261231q").then(function(r){
+ fetch("bond-market-data.json?v=20261231r").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
