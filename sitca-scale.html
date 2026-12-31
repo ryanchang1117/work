@@ -4,12 +4,31 @@
 <title>公會規模</title>
 <style>
 :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--up:#ff6b6b;--down:#3ddc97;--border:#26314a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
 h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
+.combo{position:relative}
+.combo input{padding-right:30px}
+.combo::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#101828;border:1px solid var(--border);border-radius:10px;max-height:42vh;overflow-y:auto;z-index:60;margin:0;padding:4px;list-style:none;box-shadow:0 10px 28px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+.combo-list li{padding:11px 10px;font-size:15px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.combo-list li:active,.combo-list li.hl{background:#1d2a44}
+.combo-list li .cb{display:inline-block;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;margin-right:9px;vertical-align:-3px;text-align:center;line-height:14px;font-size:12px;color:#fff}
+.combo-list li.on .cb{background:var(--accent);border-color:var(--accent)}
+.combo-list li.on{color:#fff}
+.combo-list li.act{color:var(--accent);font-size:13px;font-weight:600;border-bottom:1px solid var(--border);border-radius:0}
+.combo-list li.more{color:var(--muted);font-size:12px;cursor:default}
+.combo-list li.none{color:var(--muted);cursor:default}
+.selchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.selchips:empty{margin-top:0}
+.selchip{display:inline-flex;align-items:center;gap:5px;background:#1d2a44;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;white-space:nowrap;max-width:100%}
+.selchip span{overflow:hidden;text-overflow:ellipsis}
+.selchip button{background:none;border:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:2px 5px}
+.selclear{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -20,7 +39,7 @@ select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid va
 canvas{width:100%;height:280px;display:block;touch-action:pan-y}
 .legend{font-size:12px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th,td{font-size:13px;padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
 th{color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
 th:first-child,td:first-child{text-align:left}
 .tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto}
@@ -42,13 +61,14 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
 
 <div class="card">
+ <label>關鍵字搜尋（基金／投信名稱）</label>
+ <div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
  <div class="row">
-  <div><label>投信</label><select id="com"></select></div>
-  <div><label>產品類型</label><select id="typ"></select></div>
+  <div><label>投信（可打字勾選多家）</label><div class="combo"><input id="com" type="text" placeholder="全部投信（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
+  <div><label>產品類型（可打字勾選多類）</label><div class="combo"><input id="typ" type="text" placeholder="全部類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div><div class="selchips" id="typChips"></div></div>
  </div>
- <label>產品（可搜尋）</label>
- <input id="q" type="search" placeholder="輸入產品關鍵字篩選…">
- <select id="prod" style="margin-top:6px"></select>
+ <label>產品</label>
+ <select id="prod"></select>
  <div class="row">
   <div><label>起（年月）</label><select id="from"></select></div>
   <div><label>訖（年月）</label><select id="to"></select></div>
@@ -63,7 +83,7 @@ th:first-child,td:first-child{text-align:left}
  <label class="check"><input type="checkbox" id="overlay"> 疊加所屬投信合計（選單一產品時）</label>
 </div>
 
-<div class="card"><div class="stats" id="stats"></div></div>
+<div class="card"><div class="stats" id="stats"><div class="stat"><div class="k">資料載入中…</div><div class="v">—</div></div></div></div>
 
 <div class="card chartbox">
  <canvas id="chart"></canvas>
@@ -97,21 +117,105 @@ th:first-child,td:first-child{text-align:left}
 
 <script>
 let D=null, sortK='ym', sortAsc=false;
+const comSel=new Set(), typSel=new Set();
 const $=id=>document.getElementById(id);
 const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
 const fmt=v=>v==null?'—':Math.round(v/100).toLocaleString('zh-TW'); // 百萬->億，整數
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kw=()=>$('q').value.trim().toLowerCase();
+const comMatch=p=>!comSel.size||comSel.has(p.c);
+const typMatch=p=>!typSel.size||typSel.has(p.t);
+const kwMatch=p=>{const q=kw();if(!q)return true;
+ const hay=(p.n+' '+(D.companies[p.c]||'')).toLowerCase();
+ return hay.includes(q)||(q.includes('中信')&&hay.includes('中國信託'));};
+const matchAll=p=>comMatch(p)&&typMatch(p)&&kwMatch(p);
 
-fetch('sitca-scale-data.json?v=20261230b').then(r=>r.json()).then(d=>{D=d;init();});
+function loadData(tries){
+ fetch('sitca-scale-data.json?v=20261231n').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(d=>{D=d;init();})
+ .catch(()=>{ if(tries>0)setTimeout(()=>loadData(tries-1),1500);
+   else $('stats').innerHTML='<div class="stat"><div class="k">資料載入失敗，請重新整理</div><div class="v">—</div></div>'; });
+}
+loadData(2);
+
+function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
+ const inp=$(inputId),list=$(listId),chips=$(chipsId);
+ const CAP=150;
+ const nameOf=v=>items.find(x=>x.v===v).name;
+ function drawChips(){
+   chips.innerHTML=[...sel].map(v=>`<span class="selchip"><span title="${esc(nameOf(v))}">${esc(nameOf(v))}</span><button type="button" data-rm="${v}" aria-label="移除">×</button></span>`).join('')
+     +(sel.size?'<button type="button" class="selclear" data-clear="1">全部清除</button>':'');
+ }
+ function show(filter){
+   const q=(filter||'').trim().toLowerCase();
+   const hits=q?items.filter(x=>x.name.toLowerCase().includes(q)):items;
+   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${sel.size} 家・點此全部清除（＝${allLabel}）`:`不勾選＝${allLabel}`}</li>`;
+   html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" class="${sel.has(x.v)?'on':''}" title="${esc(x.name)}"><span class="cb">${sel.has(x.v)?'✓':''}</span>${esc(x.name)}</li>`).join('');
+   if(hits.length>CAP)html+=`<li class="more">還有 ${(hits.length-CAP)} 個，繼續打字縮小範圍</li>`;
+   if(!hits.length&&q)html+='<li class="none">無符合選項</li>';
+   const st=list.scrollTop;
+   list.innerHTML=html;list.hidden=false;list.scrollTop=st;
+ }
+ function hide(){list.hidden=true;inp.value='';}
+ function toggle(v){
+   if(sel.has(v))sel.delete(v);else sel.add(v);
+   drawChips();show(inp.value);onChange();
+ }
+ function clearAll(){sel.clear();drawChips();show(inp.value);onChange();}
+ inp.addEventListener('focus',()=>{
+   show(inp.value);
+   setTimeout(()=>inp.scrollIntoView({block:'start',behavior:'smooth'}),250);
+ });
+ inp.addEventListener('input',()=>show(inp.value));
+ inp.addEventListener('click',()=>{if(list.hidden)show(inp.value);});
+ inp.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){
+     e.preventDefault();
+     const q=inp.value.trim().toLowerCase();
+     if(!q)return;
+     const hit=items.find(x=>x.name.toLowerCase()===q)||items.find(x=>x.name.toLowerCase().includes(q));
+     if(hit)toggle(hit.v);
+   }else if(e.key==='Escape'){hide();inp.blur();}
+ });
+ list.addEventListener('mousedown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{
+   e.stopPropagation();
+   const act=e.target.closest('li[data-act]');
+   if(act){if(sel.size)clearAll();return;}
+   const li=e.target.closest('li[data-v]');if(!li)return;
+   toggle(+li.dataset.v);
+ });
+ chips.addEventListener('click',e=>{
+   e.stopPropagation();
+   const rm=e.target.closest('button[data-rm]');
+   if(rm){sel.delete(+rm.dataset.rm);drawChips();if(!list.hidden)show(inp.value);onChange();return;}
+   if(e.target.closest('button[data-clear]')){sel.clear();drawChips();if(!list.hidden)show(inp.value);onChange();}
+ });
+ document.addEventListener('click',e=>{
+   if(!list.hidden&&e.target!==inp&&!list.contains(e.target)&&!chips.contains(e.target))hide();
+ });
+ drawChips();
+}
+
+function scopeName(){
+ const c=!comSel.size?'全部投信':[...comSel].map(i=>D.companies[i]).join('＋');
+ const t=!typSel.size?'':('・'+[...typSel].map(i=>D.types[i].name).join('＋'));
+ const q=kw()?('・關鍵字「'+$('q').value.trim()+'」'):'';
+ return c+t+q;
+}
 
 function init(){
  $('upd').textContent=fmtYM(D.updated);
- $('com').innerHTML='<option value="-1">全部投信</option>'+D.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
- $('typ').innerHTML='<option value="-1">全部類型</option>'+D.types.map((x,i)=>`<option value="${i}">${x.code?x.code+' ':''}${x.name}</option>`).join('');
  const mo=D.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
  $('from').innerHTML=mo;$('to').innerHTML=mo;
  $('from').value=0;$('to').value=D.months.length-1;
+ makeMultiCombo('com','comList','comChips',
+   D.companies.map((c,i)=>({v:i,name:c})),'全部投信',comSel,()=>{fillProd();render();});
+ makeMultiCombo('typ','typList','typChips',
+   D.types.map((x,i)=>({v:i,name:(x.code?x.code+' ':'')+x.name})),'全部類型',typSel,()=>{fillProd();render();});
  fillProd();
- ['com','typ','q'].forEach(id=>$(id).addEventListener('input',()=>{fillProd();render();}));
+ $('q').addEventListener('input',()=>{fillProd();render();});
+ $('qclear').addEventListener('click',()=>{if($('q').value){$('q').value='';fillProd();render();}});
  ['prod','from','to','overlay'].forEach(id=>$(id).addEventListener('input',render));
  document.querySelectorAll('#quick .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#quick .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -127,16 +231,15 @@ function init(){
 }
 
 function fillProd(){
- const ci=+$('com').value,ti=+$('typ').value,q=$('q').value.trim();
- const scope=(ci<0?'全部投信':D.companies[ci])+(ti<0?'':'・'+D.types[ti].name);
- let opts=`<option value="-1">${scope}合計</option>`;
+ let opts=`<option value="-1">${esc(scopeName())}合計</option>`;
+ let n=0;
  D.products.forEach((p,i)=>{
-   if(ci>=0&&p.c!==ci)return;
-   if(ti>=0&&p.t!==ti)return;
-   if(q&&!p.n.includes(q))return;
-   opts+=`<option value="${i}">${p.n}${ci<0?'（'+(D.companies[p.c]||'')+'）':''}</option>`;
+   if(!matchAll(p))return;
+   n++;
+   opts+=`<option value="${i}">${esc(p.n)}${comSel.size!==1?'（'+esc(D.companies[p.c]||'')+'）':''}</option>`;
  });
  $('prod').innerHTML=opts;
+ $('prod').dataset.count=n;
 }
 
 function expand(s){ // [start,[...]] -> 全長陣列
@@ -145,26 +248,26 @@ function expand(s){ // [start,[...]] -> 全長陣列
  return a;
 }
 const sumCache={};
-function sumSeries(ci,ti){
- const k=ci+'|'+ti;
+function sumSeries(){ // 依目前篩選（投信OR、類型OR、之間AND、關鍵字）加總
+ const k=[...comSel].sort((a,b)=>a-b).join(',')+'|'+[...typSel].sort((a,b)=>a-b).join(',')+'|'+kw();
  if(sumCache[k])return sumCache[k];
+ if(!comSel.size&&!typSel.size&&!kw())return sumCache[k]=expand(D.allSeries);
  const a=new Array(D.months.length).fill(null);
  D.products.forEach(p=>{
-   if(ci>=0&&p.c!==ci)return;
-   if(ti>=0&&p.t!==ti)return;
+   if(!matchAll(p))return;
    p.d[1].forEach((v,i)=>{if(v!=null)a[p.d[0]+i]=(a[p.d[0]+i]||0)+v;});
  });
  return sumCache[k]=a;
 }
 function current(){
- const ci=+$('com').value,ti=+$('typ').value,pi=+$('prod').value;
+ const pi=+$('prod').value;
  let name,series,overlay=null,overlayName='';
  if(pi>=0){
    const p=D.products[pi];name=p.n;series=expand(p.d);
    if($('overlay').checked&&p.c>=0){overlay=expand(D.companySeries[p.c]);overlayName=D.companies[p.c]+'合計';}
  }else{
-   name=(ci<0?'全部投信':D.companies[ci])+(ti<0?'':'・'+D.types[ti].name)+'合計';
-   series=(ci<0&&ti<0)?expand(D.allSeries):sumSeries(ci,ti);
+   name=scopeName()+'合計';
+   series=sumSeries();
  }
  return{name,series,overlay,overlayName};
 }
@@ -184,10 +287,10 @@ function render(){
  const peak=vals.reduce((a,b)=>b.v>a.v?b:a,vals[0]||{});
  const chg=(last&&first&&first.v)?(last.v-first.v)/first.v*100:null;
  $('stats').innerHTML=`
-  <div class="stat"><div class="k">${name} 最新（${last?fmtYM(last.ym):'—'}）</div><div class="v">${last?fmt(last.v):'—'} 億</div></div>
+  <div class="stat"><div class="k">${esc(name)} 最新（${last?fmtYM(last.ym):'—'}）</div><div class="v">${last?fmt(last.v):'—'} 億</div></div>
   <div class="stat"><div class="k">區間變化</div><div class="v ${chg>0?'up':chg<0?'down':''}">${chg==null?'—':(chg>0?'+':'')+Math.round(chg)+'%'}</div></div>
   <div class="stat"><div class="k">區間高點（${peak.ym?fmtYM(peak.ym):'—'}）</div><div class="v">${peak.v!=null?fmt(peak.v):'—'} 億</div></div>
-  <div class="stat"><div class="k">資料月數</div><div class="v">${vals.length}</div></div>`;
+  <div class="stat"><div class="k">符合產品數</div><div class="v">${(+$('prod').dataset.count||0).toLocaleString('zh-TW')}</div></div>`;
  draw(rows,series,overlay,f,t);
  renderRanks();
  $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元';
@@ -204,32 +307,45 @@ function render(){
 function rankRows(items,total){
  return items.filter(x=>x.v!=null&&x.v>0).sort((a,b)=>b.v-a.v).map((x,i)=>{
   const d=(x.pv!=null)?x.v-x.pv:null;
-  return `<tr><td>${i+1}</td><td>${x.name}</td><td>${fmt(x.v)}</td><td>${total?Math.round(x.v/total*100):'—'}%</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+fmt(d)}</td></tr>`;
+  return `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${fmt(x.v)}</td><td>${total?Math.round(x.v/total*100):'—'}%</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+fmt(d)}</td></tr>`;
  }).join('');
 }
+// 最新月依 keyOf 分組加總（只看最新與前一月）；pred 決定納入產品
+function aggLatest(keyOf,pred,size){
+ const last=D.months.length-1;
+ const v=new Array(size).fill(null),pv=new Array(size).fill(null);
+ D.products.forEach(p=>{
+   if(!pred(p))return;
+   const k=keyOf(p);if(k<0)return;
+   const a=p.d[1][last-p.d[0]],b=p.d[1][last-1-p.d[0]];
+   if(a!=null)v[k]=(v[k]||0)+a;
+   if(b!=null)pv[k]=(pv[k]||0)+b;
+ });
+ return{v,pv};
+}
 function renderRanks(){
- const ci=+$('com').value,ti=+$('typ').value,last=D.months.length-1,ym=fmtYM(D.months[last]);
- const total=expand(D.allSeries)[last];
- // 投信榜：投信為全部時顯示（類型有篩選→該類型內投信排名，市占以該類型全體為分母）
- $('rankComCard').style.display=ci<0?'':'none';
- if(ci<0&&ti<0){
-   $('rankComTitle').textContent='全部投信最新規模排行榜（'+ym+'）';
-   $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>{const s=expand(D.companySeries[i]);return{name:c,v:s[last],pv:s[last-1]};}),total);
- }else if(ci<0&&ti>=0){
-   const tname=(D.types[ti].code?D.types[ti].code+' ':'')+D.types[ti].name;
-   $('rankComTitle').textContent='投信在「'+tname+'」最新規模排行榜（'+ym+'）';
-   $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>{const s=sumSeries(i,ti);return{name:c,v:s[last],pv:s[last-1]};}),sumSeries(-1,ti)[last]);
+ const last=D.months.length-1,ym=fmtYM(D.months[last]);
+ const comF=comSel.size>0,typF=typSel.size>0,q=kw();
+ const qNote=q?('・關鍵字「'+$('q').value.trim()+'」'):'';
+ // 投信榜：投信未勾選時顯示（類型/關鍵字有篩選→該範圍內投信排名，市占以該範圍全體為分母）
+ $('rankComCard').style.display=!comF?'':'none';
+ if(!comF){
+   const{v,pv}=aggLatest(p=>p.c,p=>typMatch(p)&&kwMatch(p),D.companies.length);
+   const total=v.reduce((a,x)=>a+(x||0),0);
+   const scope=(!typF?'全部投信':'投信在「'+[...typSel].map(i=>D.types[i].name).join('＋')+'」')+qNote;
+   $('rankComTitle').textContent=scope+'最新規模排行榜（'+ym+'）';
+   $('rankCom').innerHTML=rankRows(D.companies.map((c,i)=>({name:c,v:v[i],pv:pv[i]})),total);
  }
- // 類型榜：類型為全部時顯示（投信有篩選→該投信內類型排名，市占以該投信全體為分母）
- $('rankTypCard').style.display=ti<0?'':'none';
- if(ti<0&&ci<0){
-   $('rankTypTitle').textContent='全部產品類型最新規模排行榜（'+ym+'）';
-   $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>{const s=sumSeries(-1,i);return{name:(x.code?x.code+' ':'')+x.name,v:s[last],pv:s[last-1]};}),total);
- }else if(ti<0&&ci>=0){
-   $('rankTypTitle').textContent=D.companies[ci]+'產品類型最新規模排行榜（'+ym+'）';
-   $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>{const s=sumSeries(ci,i);return{name:(x.code?x.code+' ':'')+x.name,v:s[last],pv:s[last-1]};}),expand(D.companySeries[ci])[last]);
+ // 類型榜：類型未勾選時顯示（投信/關鍵字有篩選→該範圍內類型排名，市占以該範圍全體為分母）
+ $('rankTypCard').style.display=!typF?'':'none';
+ if(!typF){
+   const{v,pv}=aggLatest(p=>p.t,p=>comMatch(p)&&kwMatch(p),D.types.length);
+   const total=v.reduce((a,x)=>a+(x||0),0);
+   const scope=(!comF?'全部產品類型':[...comSel].map(i=>D.companies[i]).join('＋')+'產品類型')+qNote;
+   $('rankTypTitle').textContent=scope+'最新規模排行榜（'+ym+'）';
+   $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>({name:(x.code?x.code+' ':'')+x.name,v:v[i],pv:pv[i]})),total);
  }
- // 兩者皆有篩選：兩個排行榜都不顯示
+ // 投信與類型皆有勾選：兩個排行榜都不顯示（原組合規則，多選視為已篩選）
 }
 
 function draw(rows,series,overlay,f,t){
