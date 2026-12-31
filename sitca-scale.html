@@ -28,6 +28,7 @@ select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid va
 .selchip span{overflow:hidden;text-overflow:ellipsis}
 .selchip button{background:none;border:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:2px 5px}
 .selclear{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.presetnote{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
 .qrow{display:flex;gap:8px;flex-wrap:nowrap}.qrow input{flex:1;min-width:0}.qclear{flex:none;background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:0 16px;font-size:14px;cursor:pointer;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
@@ -61,6 +62,9 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
 
 <div class="card">
+ <label>快速選項</label>
+ <div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">中信債券＋貨幣＋多重＋商社</button></div>
+ <div class="presetnote" id="presetNote">一鍵選中國信託投信：所有債券產品＋國內貨幣基金＋海外多重資產（不含亞太實質收息）＋日本商社ETF。再點一次清除恢復全部。</div>
  <label>關鍵字搜尋（基金／投信名稱）</label>
  <div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
  <div class="row">
@@ -118,6 +122,9 @@ th:first-child,td:first-child{text-align:left}
 <script>
 let D=null, sortK='ym', sortAsc=false;
 const comSel=new Set(), typSel=new Set();
+let presetOn=false;
+const PRESET_NAME='中信債券＋貨幣＋多重＋商社';
+const PRESET_TYPE_CODES=['AC21','AH22','AC23','AL22','AE22','AD1','AJ2'];
 const $=id=>document.getElementById(id);
 const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
 const fmt=v=>v==null?'—':Math.round(v/100).toLocaleString('zh-TW'); // 百萬->億，整數
@@ -128,10 +135,16 @@ const typMatch=p=>!typSel.size||typSel.has(p.t);
 const kwMatch=p=>{const q=kw();if(!q)return true;
  const hay=(p.n+' '+(D.companies[p.c]||'')).toLowerCase();
  return hay.includes(q)||(q.includes('中信')&&hay.includes('中國信託'));};
-const matchAll=p=>comMatch(p)&&typMatch(p)&&kwMatch(p);
+const presetMatch=p=>{
+ if(!D||D.companies[p.c]!=='中國信託投信')return false;
+ if(p.n.includes('日本商社及批發ETF'))return true;
+ return PRESET_TYPE_CODES.includes(D.types[p.t].code)&&!p.n.includes('亞太實質');
+};
+const matchAll=p=>presetOn?(presetMatch(p)&&kwMatch(p)):(comMatch(p)&&typMatch(p)&&kwMatch(p));
+function presetOff(){if(presetOn){presetOn=false;const b=$('presetCtbc');if(b)b.classList.remove('on');}}
 
 function loadData(tries){
- fetch('sitca-scale-data.json?v=20261231n').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ fetch('sitca-scale-data.json?v=20261231s').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
  .then(d=>{D=d;init();})
  .catch(()=>{ if(tries>0)setTimeout(()=>loadData(tries-1),1500);
    else $('stats').innerHTML='<div class="stat"><div class="k">資料載入失敗，請重新整理</div><div class="v">—</div></div>'; });
@@ -195,9 +208,11 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
    if(!list.hidden&&e.target!==inp&&!list.contains(e.target)&&!chips.contains(e.target))hide();
  });
  drawChips();
+ return{drawChips};
 }
 
 function scopeName(){
+ if(presetOn)return PRESET_NAME;
  const c=!comSel.size?'全部投信':[...comSel].map(i=>D.companies[i]).join('＋');
  const t=!typSel.size?'':('・'+[...typSel].map(i=>D.types[i].name).join('＋'));
  const q=kw()?('・關鍵字「'+$('q').value.trim()+'」'):'';
@@ -209,13 +224,25 @@ function init(){
  const mo=D.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
  $('from').innerHTML=mo;$('to').innerHTML=mo;
  $('from').value=0;$('to').value=D.months.length-1;
- makeMultiCombo('com','comList','comChips',
-   D.companies.map((c,i)=>({v:i,name:c})),'全部投信',comSel,()=>{fillProd();render();});
- makeMultiCombo('typ','typList','typChips',
-   D.types.map((x,i)=>({v:i,name:(x.code?x.code+' ':'')+x.name})),'全部類型',typSel,()=>{fillProd();render();});
+ const comCombo=makeMultiCombo('com','comList','comChips',
+   D.companies.map((c,i)=>({v:i,name:c})),'全部投信',comSel,()=>{presetOff();fillProd();render();});
+ const typCombo=makeMultiCombo('typ','typList','typChips',
+   D.types.map((x,i)=>({v:i,name:(x.code?x.code+' ':'')+x.name})),'全部類型',typSel,()=>{presetOff();fillProd();render();});
+ $('presetCtbc').addEventListener('click',()=>{
+   if(presetOn){ // 再點一次清除恢復全部
+     presetOn=false;$('presetCtbc').classList.remove('on');
+     comSel.clear();typSel.clear();$('q').value='';
+   }else{
+     presetOn=true;$('presetCtbc').classList.add('on');
+     comSel.clear();typSel.clear();$('q').value='';
+     const ci=D.companies.indexOf('中國信託投信');if(ci>=0)comSel.add(ci);
+     D.types.forEach((x,i)=>{if(PRESET_TYPE_CODES.includes(x.code))typSel.add(i);});
+   }
+   comCombo.drawChips();typCombo.drawChips();fillProd();render();
+ });
  fillProd();
- $('q').addEventListener('input',()=>{fillProd();render();});
- $('qclear').addEventListener('click',()=>{if($('q').value){$('q').value='';fillProd();render();}});
+ $('q').addEventListener('input',()=>{presetOff();fillProd();render();});
+ $('qclear').addEventListener('click',()=>{if($('q').value){$('q').value='';presetOff();fillProd();render();}});
  ['prod','from','to','overlay'].forEach(id=>$(id).addEventListener('input',render));
  document.querySelectorAll('#quick .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#quick .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -249,9 +276,9 @@ function expand(s){ // [start,[...]] -> 全長陣列
 }
 const sumCache={};
 function sumSeries(){ // 依目前篩選（投信OR、類型OR、之間AND、關鍵字）加總
- const k=[...comSel].sort((a,b)=>a-b).join(',')+'|'+[...typSel].sort((a,b)=>a-b).join(',')+'|'+kw();
+ const k=(presetOn?'preset|':'')+[...comSel].sort((a,b)=>a-b).join(',')+'|'+[...typSel].sort((a,b)=>a-b).join(',')+'|'+kw();
  if(sumCache[k])return sumCache[k];
- if(!comSel.size&&!typSel.size&&!kw())return sumCache[k]=expand(D.allSeries);
+ if(!presetOn&&!comSel.size&&!typSel.size&&!kw())return sumCache[k]=expand(D.allSeries);
  const a=new Array(D.months.length).fill(null);
  D.products.forEach(p=>{
    if(!matchAll(p))return;
@@ -325,7 +352,7 @@ function aggLatest(keyOf,pred,size){
 }
 function renderRanks(){
  const last=D.months.length-1,ym=fmtYM(D.months[last]);
- const comF=comSel.size>0,typF=typSel.size>0,q=kw();
+ const comF=comSel.size>0,typF=typSel.size>0&&!presetOn,q=kw();
  const qNote=q?('・關鍵字「'+$('q').value.trim()+'」'):'';
  // 投信榜：投信未勾選時顯示（類型/關鍵字有篩選→該範圍內投信排名，市占以該範圍全體為分母）
  $('rankComCard').style.display=!comF?'':'none';
@@ -339,9 +366,9 @@ function renderRanks(){
  // 類型榜：類型未勾選時顯示（投信/關鍵字有篩選→該範圍內類型排名，市占以該範圍全體為分母）
  $('rankTypCard').style.display=!typF?'':'none';
  if(!typF){
-   const{v,pv}=aggLatest(p=>p.t,p=>comMatch(p)&&kwMatch(p),D.types.length);
+   const{v,pv}=aggLatest(p=>p.t,p=>presetOn?presetMatch(p):(comMatch(p)&&kwMatch(p)),D.types.length);
    const total=v.reduce((a,x)=>a+(x||0),0);
-   const scope=(!comF?'全部產品類型':[...comSel].map(i=>D.companies[i]).join('＋')+'產品類型')+qNote;
+   const scope=(presetOn?PRESET_NAME+'產品類型':(!comF?'全部產品類型':[...comSel].map(i=>D.companies[i]).join('＋')+'產品類型'))+qNote;
    $('rankTypTitle').textContent=scope+'最新規模排行榜（'+ym+'）';
    $('rankTyp').innerHTML=rankRows(D.types.map((x,i)=>({name:(x.code?x.code+' ':'')+x.name,v:v[i],pv:pv[i]})),total);
  }
