@@ -31,6 +31,8 @@ canvas{width:100%;height:260px;display:block}
 .mkt{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:14px}
 .mkt label{display:flex;align-items:center;gap:5px;margin:0;font-size:14px;color:var(--text)}
 .mkt input{width:18px;height:18px}
+.dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.dates input[type=date]{background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px;font-size:14px;color-scheme:dark}
 </style></head><body>
 <h1>債券行情</h1>
 <div class="sub" id="sub">櫃買中心等殖成交／處所成交（2020 年起）</div>
@@ -59,6 +61,11 @@ canvas{width:100%;height:260px;display:block}
 
 <div class="card">
 <h2>成交金額趨勢（億）</h2>
+<div class="mkt" id="volSeries">
+<label><input type="checkbox" id="volEbts" checked><span class="dot" style="background:#4da3ff"></span>等殖買賣斷</label>
+<label><input type="checkbox" id="volOtc" checked><span class="dot" style="background:#37d67a"></span>處所買賣斷</label>
+<label><input type="checkbox" id="volRepo" checked><span class="dot" style="background:#ffb84d"></span>處所附條件</label>
+</div>
 <div class="chips">
 <button class="chip on" id="volW">週彙總</button><button class="chip" id="volM">月彙總</button>
 </div>
@@ -66,9 +73,10 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip on" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
 <button class="chip" data-m="0">全部</button>
 </div>
+<div class="dates"><span>起</span><input type="date" id="volFrom"><span>迄</span><input type="date" id="volTo"></div>
 <div class="legend" id="volLegend"></div>
 <canvas id="volChart"></canvas>
-<div class="note">等殖買賣斷＋處所買賣斷（台幣）＋處所附條件（台幣）堆疊；處所最新一兩日可能為初步值，次日換實際值。</div>
+<div class="note">等殖買賣斷／處所買賣斷（台幣）／處所附條件（台幣）可分開勾選堆疊呈現，取消附條件後 Y 軸自動縮放；處所最新一兩日可能為初步值，次日換實際值。</div>
 </div>
 
 <div class="card">
@@ -97,7 +105,7 @@ canvas{width:100%;height:260px;display:block}
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/bondmarket").catch(function(){});
 var COLORS=["#4da3ff","#37d67a","#ffb84d","#ff6b9d","#b48cff","#4dd0d8","#ff8a5c","#a3d94d","#f2e14c","#8ca3c7","#d94d7a","#5c7aff"];
-var D=null, rangeM=12, volMode="weekly", volM=12, selBonds={};
+var D=null, rangeM=12, volMode="weekly", volFrom="", volTo="", selBonds={};
 function fmt(v,d){return v==null||isNaN(v)?"—":Number(v).toFixed(d==null?0:d);}
 function setupCanvas(cv){
  var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
@@ -203,15 +211,50 @@ function drawCurve(){
   return "<tr><td class='l'>"+t+"年</td>"+defs.map(function(df){return "<td>"+fmt(c[df[0]].y[i],4)+"</td>";}).join("")+"</tr>";
  }).join("");
 }
+function bucketRange(label){
+ // 回傳彙總桶的起訖日（週：週一起6天；月：該月1日至月底）
+ if(label.length===7){
+  var y=+label.slice(0,4),m=+label.slice(5,7);
+  var end=new Date(Date.UTC(y,m,0)).toISOString().slice(0,10);
+  return [label+"-01",end];
+ }
+ var d=new Date(label+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+6);
+ return [label,d.toISOString().slice(0,10)];
+}
+function volIndices(){
+ var v=D.volume[volMode],idx=[];
+ v.labels.forEach(function(label,i){
+  var r=bucketRange(label);
+  if((!volFrom||r[1]>=volFrom)&&(!volTo||r[0]<=volTo))idx.push(i);
+ });
+ return idx;
+}
+function setVolRange(months){
+ var to=D.updated;
+ var from;
+ if(!months){
+  from=bucketRange(D.volume.weekly.labels[0])[0];
+ }else{
+  var d=new Date(to+"T00:00:00Z");d.setUTCMonth(d.getUTCMonth()-months);
+  from=d.toISOString().slice(0,10);
+ }
+ volFrom=from;volTo=to;
+ document.getElementById("volFrom").value=from;
+ document.getElementById("volTo").value=to;
+}
 function drawVol(){
- var v=D.volume[volMode],start=sliceByMonths(v.labels,volM);
- var defs=[["ebts","等殖買賣斷","#4da3ff"],["otc","處所買賣斷","#37d67a"],["repo","處所附條件","#ffb84d"]];
- document.getElementById("volLegend").innerHTML=defs.map(function(df){
-  var sum=0;for(var i=start;i<v.labels.length;i++)sum+=v[df[0]][i];
+ var v=D.volume[volMode],idx=volIndices();
+ var defs=[["ebts","等殖買賣斷","#4da3ff","volEbts"],["otc","處所買賣斷","#37d67a","volOtc"],["repo","處所附條件","#ffb84d","volRepo"]];
+ var shown=defs.filter(function(df){
+  var cb=document.getElementById(df[3]);
+  return cb&&cb.checked;
+ });
+ document.getElementById("volLegend").innerHTML=shown.length?shown.map(function(df){
+  var sum=0;idx.forEach(function(i){sum+=v[df[0]][i];});
   return '<span><span class="dot" style="background:'+df[2]+'"></span>'+df[1]+' 合計 '+sum.toLocaleString()+' 億</span>';
- }).join("");
- barChart("volChart",v.labels.slice(start),defs.map(function(df){
-  return {data:v[df[0]].slice(start),color:df[2]};
+ }).join(""):'<span>未勾選任何系列</span>';
+ barChart("volChart",idx.map(function(i){return v.labels[i];}),shown.map(function(df){
+  return {data:idx.map(function(i){return v[df[0]][i];}),color:df[2]};
  }));
 }
 function decodeBond(b){
@@ -282,6 +325,7 @@ function render(){
  // default select benchmark bonds
  selBonds={};
  Object.keys(D.benchCode).forEach(function(t){selBonds[D.benchCode[t]]=1;});
+ setVolRange(12);
  drawBench();drawCurve();drawVol();drawBondList();drawBondChart();
 }
 document.getElementById("rangeChips").addEventListener("click",function(e){
@@ -291,10 +335,27 @@ document.getElementById("rangeChips").addEventListener("click",function(e){
  drawBench();
 });
 document.getElementById("volRange").addEventListener("click",function(e){
- if(e.target.dataset.m==null)return;
- volM=+e.target.dataset.m;
+ if(e.target.dataset.m==null||!D)return;
  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===e.target);});
+ setVolRange(+e.target.dataset.m);
  drawVol();
+});
+["volEbts","volOtc","volRepo"].forEach(function(id){
+ document.getElementById(id).addEventListener("change",function(){if(D)drawVol();});
+});
+["volFrom","volTo"].forEach(function(id){
+ document.getElementById(id).addEventListener("change",function(){
+  if(!D)return;
+  volFrom=document.getElementById("volFrom").value;
+  volTo=document.getElementById("volTo").value;
+  if(volFrom&&volTo&&volFrom>volTo){
+   var t=volFrom;volFrom=volTo;volTo=t;
+   document.getElementById("volFrom").value=volFrom;
+   document.getElementById("volTo").value=volTo;
+  }
+  Array.prototype.forEach.call(document.getElementById("volRange").children,function(c){c.classList.remove("on");});
+  drawVol();
+ });
 });
 document.getElementById("volW").onclick=function(){volMode="weekly";this.classList.add("on");document.getElementById("volM").classList.remove("on");drawVol();};
 document.getElementById("volM").onclick=function(){volMode="monthly";this.classList.add("on");document.getElementById("volW").classList.remove("on");drawVol();};
@@ -316,7 +377,7 @@ window.addEventListener("resize",function(){
  resizeT=setTimeout(function(){if(D){drawBench();drawCurve();drawVol();drawBondChart();}},200);
 });
 function loadData(attempt){
- fetch("bond-market-data.json?v=20261231o").then(function(r){
+ fetch("bond-market-data.json?v=20261231p").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
