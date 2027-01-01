@@ -21,15 +21,14 @@ select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid va
 .stat{flex:1 0 auto;min-width:104px;background:#0d1220;border:1px solid var(--border);border-radius:10px;padding:8px 10px;white-space:nowrap}
 .stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:17px;font-weight:700;margin-top:2px}
 h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-canvas{width:100%;height:240px;display:block}
+#chart{width:100%;height:260px}
+#chart canvas{display:block}
 .art{padding:9px 2px;border-bottom:1px solid var(--border)}
 .art a{color:var(--text);text-decoration:none;font-size:14px;line-height:1.45}
 .art a:active{color:var(--accent)}
 .meta{color:var(--muted);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #loading{padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
-.legend{display:flex;gap:12px;font-size:12px;margin:4px 0;color:var(--muted)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style></head><body>
 <h1>GDELT全球新聞</h1>
 <div class="sub" id="sub">GDELT DOC API 全球新聞監測（15 分鐘更新）</div>
@@ -58,9 +57,8 @@ canvas{width:100%;height:240px;display:block}
 
 <div class="card">
 <h2 id="chartTitle">聲量與語調趨勢</h2>
-<div class="legend"><span><span class="dot" style="background:#4da3ff"></span>聲量（篇/時段）</span><span><span class="dot" style="background:#f5a623"></span>平均語調（右軸）</span></div>
-<canvas id="chart"></canvas>
-<div class="note">聲量＝GDELT TimelineVolRaw 原始篇數；語調＝TimelineTone 平均語調分數（正值偏正面、負值偏負面，一般新聞多為負值，看相對變化）。</div>
+<div id="chart"></div>
+<div class="note">聲量＝GDELT TimelineVolRaw 原始篇數（左軸）；語調＝TimelineTone 平均語調分數（右軸，正值偏正面、負值偏負面，一般新聞多為負值，看相對變化）。操作：雙指縮放、拖曳平移、點按看數值，圖例可點選開關系列。</div>
 </div>
 
 <div class="card">
@@ -71,6 +69,7 @@ canvas{width:100%;height:240px;display:block}
 
 </div>
 <div class="sub">口徑：GDELT DOC 2.0 API（gdeltproject.org），全球新聞 15 分鐘更新、免費免 key；主題組每日預抓近 7 天、自訂搜尋即時查詢。中文媒體覆蓋有限、標題品質參差、同一事件多來源轉載，文章以 URL 去重但仍可能重複報導；語調為機器判讀，僅供相對比較。聲量高低受 GDELT 收錄範圍影響，不等於市場重要性。</div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/gdelt").catch(function(){});
 var D=null,curTopic=0,rangeH=168,customArts=null,customLabel="";
@@ -117,9 +116,57 @@ function render(){
  }).join(""):'<div class="note">此範圍內無文章。GDELT 中文覆蓋有限，可放寬時間範圍或換關鍵字。</div>';
  $("listNote").textContent=shown.length>100?"僅顯示最新 100 篇。":"";
 }
+var chartInst=null;
 function drawChart(vol,tone){
- var c=$("chart"),dpr=window.devicePixelRatio||1;
- var W=c.clientWidth,H=240;c.width=W*dpr;c.height=H*dpr;
+ if(!window.echarts){drawCanvasFallback(vol,tone);return;}
+ var el=$("chart");
+ if(!chartInst)chartInst=echarts.getInstanceByDom(el)||echarts.init(el);
+ if(!vol.length&&!tone.length){
+  chartInst.setOption({graphic:{type:"text",left:"center",top:"middle",
+   style:{text:"無趨勢資料",fill:"#93a0b8",fontSize:13}}},true);return;}
+ var muted="#93a0b8",border="#26314a";
+ chartInst.setOption({
+  animation:false,
+  textStyle:{fontFamily:'-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif'},
+  aria:{enabled:true},
+  legend:{top:0,left:0,itemWidth:14,itemHeight:8,textStyle:{color:muted,fontSize:12}},
+  grid:{left:6,right:6,top:30,bottom:44,containLabel:true},
+  tooltip:{trigger:"axis",confine:true,axisPointer:{type:"cross",label:{backgroundColor:"#26314a"}},
+   backgroundColor:"rgba(13,18,32,.94)",borderColor:border,textStyle:{color:"#e8ecf4",fontSize:12},
+   formatter:function(ps){
+    var d=new Date(ps[0].axisValue);
+    var head=(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    return head+ps.map(function(x){
+     var v=x.value[1];
+     var txt=x.seriesIndex===0?Math.round(v).toLocaleString()+" 篇":(v>=0?"+":"")+Number(v).toFixed(2);
+     return "<br>"+x.marker+x.seriesName+"："+txt;}).join("");}},
+  xAxis:{type:"time",axisLabel:{color:muted,fontSize:11,hideOverlap:true,
+    formatter:function(v){var d=new Date(v);return (d.getMonth()+1)+"/"+d.getDate();}},
+   axisLine:{lineStyle:{color:border}},splitLine:{show:false}},
+  yAxis:[
+   {type:"value",name:"聲量（篇）",nameTextStyle:{color:muted,fontSize:11},
+    axisLabel:{color:muted,fontSize:11},splitLine:{lineStyle:{color:border}}},
+   {type:"value",name:"語調",nameTextStyle:{color:muted,fontSize:11},
+    axisLabel:{color:muted,fontSize:11},splitLine:{show:false}}],
+  dataZoom:[
+   {type:"inside",zoomOnMouseWheel:false,moveOnMouseMove:true,moveOnMouseWheel:false},
+   {type:"slider",height:16,bottom:2,borderColor:border,
+    backgroundColor:"#0d1220",fillerColor:"rgba(77,163,255,.18)",
+    handleStyle:{color:"#4da3ff"},textStyle:{color:muted,fontSize:10}}],
+  series:[
+   {name:"聲量（篇/時段）",type:"bar",yAxisIndex:0,barMaxWidth:14,
+    itemStyle:{color:"rgba(77,163,255,.75)"},
+    data:vol.map(function(p){return [p.t,p.v];})},
+   {name:"平均語調（右軸）",type:"line",yAxisIndex:1,smooth:true,showSymbol:false,
+    lineStyle:{color:"#f5a623",width:2},itemStyle:{color:"#f5a623"},
+    markLine:{silent:true,symbol:"none",label:{show:false},
+     lineStyle:{color:muted,type:"dashed",width:1},data:[{yAxis:0}]},
+    data:tone.map(function(p){return [p.t,p.v];})}]
+ },true);
+}
+function drawCanvasFallback(vol,tone){
+ var box=$("chart");box.innerHTML='<canvas></canvas>';var c=box.firstChild,dpr=window.devicePixelRatio||1;
+ var W=box.clientWidth,H=240;c.style.width=W+"px";c.style.height=H+"px";c.width=W*dpr;c.height=H*dpr;
  var x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
  var padL=44,padR=40,padT=10,padB=22,pw=W-padL-padR,ph=H-padT-padB;
  x.strokeStyle="#26314a";x.fillStyle="#93a0b8";x.font="11px sans-serif";
@@ -205,7 +252,7 @@ fetch("gdelt-data.json").then(function(r){if(!r.ok)throw new Error(r.status);ret
  $("lang").onchange=render;$("country").onchange=render;
  $("qbtn").onclick=searchCustom;
  $("q").addEventListener("keydown",function(e){if(e.key==="Enter")searchCustom();});
- window.addEventListener("resize",render);
+ window.addEventListener("resize",function(){if(chartInst)chartInst.resize();else if(D)render();});
  $("loading").hidden=true;$("app").hidden=false;
  render();
  if((topic().articles||[]).length<5)liveFetchTopic(topic());
