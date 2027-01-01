@@ -3,14 +3,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>外資持股</title>
 <style>
-:root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
+:root{color-scheme:dark;--bg:#0f1420;--card:#171e2e;--text:#e8ecf4;--muted:#93a0b8;--accent:#4da3ff;--border:#26314a}
 *{-webkit-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:14px;max-width:900px;margin:0 auto}
 h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
 .sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap}
-select,input[type=text]{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,input[type=text],input[type=date]{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
@@ -37,8 +37,8 @@ canvas{width:100%;height:260px;display:block}
 .mkt input{width:18px;height:18px}
 </style></head><body>
 <h1>外資持股</h1>
-<div class="sub" id="sub">ETF 外資及陸資持股（上市證交所＋上櫃櫃買，週頻取樣）</div>
-<div id="loading">資料載入中…</div>
+<div class="sub" id="sub">ETF 外資及陸資持股（上市證交所＋上櫃櫃買，日頻率）</div>
+<div id="loading">日頻率全歷史資料載入中…</div>
 <div id="app" hidden>
 <div class="card">
 <label>關鍵字搜尋（代號 / 名稱）</label>
@@ -58,9 +58,10 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip" data-m="0">全部</button>
 </div>
 <div class="row">
-<div><label>起始週</label><select id="d0"></select></div>
-<div><label>結束週</label><select id="d1"></select></div>
+<div><label>起始日期</label><input type="date" id="d0"></div>
+<div><label>結束日期</label><input type="date" id="d1"></div>
 </div>
+<div class="note">日期可點日曆選擇，也可直接輸入（YYYY-MM-DD）；非交易日自動調整至最近交易日。</div>
 <label>呈現指標</label>
 <div class="chips">
 <button class="chip on" id="metricRatio">持股比率%</button>
@@ -80,7 +81,7 @@ canvas{width:100%;height:260px;display:block}
 <h2 id="chartTitle">外資持股比率趨勢（%）</h2>
 <div class="legend" id="legend"></div>
 <canvas id="chart" width="860" height="520"></canvas>
-<div class="note">週頻取樣：每週最後一個交易日。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。</div>
+<div class="note">日頻率：每個交易日一筆（上市＋上櫃交易日聯集）；個別 ETF 當日無資料時沿用其前一交易日數值，上市前／下市後不計入。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。</div>
 </div>
 <div class="card">
 <h2 id="rankTitle">最新日排行榜</h2>
@@ -99,7 +100,7 @@ canvas{width:100%;height:260px;display:block}
 </div>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/etfforeign").catch(function(){});
-var DATA=null,WEEKS=[],ETFS=[],SEL=[];
+var DATA=null,DATES=[],ETFS=[],SEL=[];
 var COLORS=["#4da3ff","#37d67a","#ffb84d","#ff6b9d","#b48cff","#2fd4b6","#ffd24d","#ff8a5c","#7cc7ff","#a3e635"];
 var rangeStart=0,rangeEnd=0,rankMode="ratio",metric="ratio";
 function $(id){return document.getElementById(id)}
@@ -110,20 +111,41 @@ function dcCell(e){var v=e.dc||0;return '<td class="'+(v>0?"pos":v<0?"neg":"")+'
 function dcAmt(e){return e.nav?(e.dc||0)*1000*e.nav/1e8:null}
 function dcAmtCell(e){var v=dcAmt(e);if(v==null)return '<td>—</td>';return '<td class="'+(v>0?"pos":v<0?"neg":"")+'">'+(v>0?"+":"")+v.toFixed(2)+'</td>'}
 function htBadge(e){return e.ht?'<span class="ht">高週轉</span>':''}
-function decodeSeries(e,key,div){
- var ck="_"+key;if(e[ck])return e[ck];
- var m={},i=e.s,v=0;
- e[key].forEach(function(p,k){if(k===0){v=p[1]}else{i+=p[0];v+=p[1]}m[i]=v/div});
- e[ck]=m;return m;
+/* e.p: varint string (alphabet below, 5 bits/char, bit32=continuation):
+   initial foreign units (千單位), initial issued units (千單位), then change
+   events only: (gap-1, delta-foreign zigzag, delta-issued zigzag).
+   Unchanged days forward-filled between e.s and e.e. No-NAV ETFs have p="". */
+var ALPH="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function decodePts(e){
+ if(e._u)return;
+ var u={},t={};e._u=u;e._t=t;
+ if(!e.p)return;
+ var s=e.p,pos=0;
+ function rd(){var v=0,sh=0,c;do{c=ALPH.indexOf(s.charAt(pos++));v+=(c&31)*Math.pow(2,sh);sh+=5}while(c&32);return v}
+ function rds(){var v=rd();return v%2?-(v+1)/2:v/2}
+ var i=e.s,uu=rd(),tt=rd(),ev=[[i,uu,tt]];
+ while(pos<s.length){i+=rd()+1;uu+=rds();tt+=rds();ev.push([i,uu,tt])}
+ for(var k=0;k<ev.length;k++){
+  var end=k+1<ev.length?ev[k+1][0]:e.e+1;
+  for(var j=ev[k][0];j<Math.min(end,e.e+1);j++){u[j]=ev[k][1];t[j]=ev[k][2]}
+ }
 }
-function valAt(e,i){
- if(metric==="ratio"){var v=decodeSeries(e,"d",100)[i];return v==null?null:v}
- var u=decodeSeries(e,"u",1)[i]; // 千單位
- if(u==null||!e.nav)return null;
- return u*1000*e.nav/1e8;
+function snapIdx(ds){
+ /* nearest trading-day index to date string ds (YYYY-MM-DD); ties go earlier */
+ var lo=0,hi=DATES.length-1;
+ if(ds<=DATES[0])return 0;
+ if(ds>=DATES[hi])return hi;
+ while(lo<hi){var mid=(lo+hi)>>1;if(DATES[mid]<ds)lo=mid+1;else hi=mid}
+ var after=lo,before=lo-1;
+ var da=Date.parse(DATES[after])-Date.parse(ds),db=Date.parse(ds)-Date.parse(DATES[before]);
+ return db<=da?before:after;
+}
+function syncDateInputs(){$("d0").value=DATES[rangeStart];$("d1").value=DATES[rangeEnd]}
+function clearRangeChips(){
+ Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(c){c.className="chip"});
 }
 function loadData(tries){
- fetch("etf-foreign-data.json?v=20270101a").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
+ fetch("etf-foreign-data.json?v=20270101b").then(function(r){if(!r.ok)throw 0;return r.json()}).then(init)
  .catch(function(){
   if(tries>0){setTimeout(function(){loadData(tries-1)},800)}
   else{$("loading").innerHTML='資料載入失敗，<a href="" style="color:var(--accent)">點此重新整理</a>'}
@@ -135,21 +157,19 @@ function fillSelect(id,counts){
  });
 }
 function init(d){
- DATA=d;WEEKS=d.weeks;ETFS=d.etfs;
+ DATA=d;DATES=d.dates;ETFS=d.etfs;
  var cur=ETFS.filter(function(e){return e.cur});
- $("sub").textContent="ETF 外資及陸資持股（上市證交所＋上櫃櫃買，週頻取樣）・資料至 "+d.updated+"・共 "+cur.length+" 檔";
+ $("sub").textContent="ETF 外資及陸資持股（上市證交所＋上櫃櫃買，日頻率）・資料至 "+d.updated+"・共 "+cur.length+" 檔";
  var iss={},typ={};
  cur.forEach(function(e){iss[e.iss]=(iss[e.iss]||0)+1;typ[e.typ]=(typ[e.typ]||0)+1});
  fillSelect("iss",iss);fillSelect("typ",typ);
  var ym=d.nav_ym||"";
- $("scaleNote").textContent="持有規模（億）＝外資持有單位數 × 最新淨值；淨值取投信投顧月規模 "+ym.slice(0,4)+"/"+ym.slice(4)+" 月底單位淨值（上市以基金統編對照、其餘以單位數對照），共 "+cur.filter(function(e){return e.nav}).length+"/"+cur.length+" 檔有淨值，新上市未入月規模者顯示 —。趨勢規模以同一最新淨值換算各週單位數。ETF 類型依投信投顧月規模基金分類（類型代號）認定，不以名稱推定；對不到者列未分類（多為期貨信託不在月規模、12月新上市未入月規模）。「高週轉」：近20交易日平均持有≥1,000張且每日異動絕對值合計÷平均持有≥4倍。";
+ $("scaleNote").textContent="持有規模（億）＝外資持有單位數 × 最新淨值；淨值取投信投顧月規模 "+ym.slice(0,4)+"/"+ym.slice(4)+" 月底單位淨值（上市以基金統編對照、其餘以單位數對照），共 "+cur.filter(function(e){return e.nav}).length+"/"+cur.length+" 檔有淨值，新上市未入月規模者顯示 —。趨勢規模以同一最新淨值換算各日單位數。ETF 類型依投信投顧月規模基金分類（類型代號）認定，不以名稱推定；對不到者列未分類（多為期貨信託不在月規模、12月新上市未入月規模）。「高週轉」：近20交易日平均持有≥1,000張且每日異動絕對值合計÷平均持有≥4倍。";
  var lastYear=+d.updated.slice(0,4)-1,di=0;
- WEEKS.forEach(function(w,i){if(w.slice(0,4)==String(lastYear))di=i});
- rangeStart=di;rangeEnd=WEEKS.length-1;
- [$("d0"),$("d1")].forEach(function(sel){
-  WEEKS.forEach(function(w,i){var o=document.createElement("option");o.value=i;o.textContent=w;sel.appendChild(o)});
- });
- $("d0").value=rangeStart;$("d1").value=rangeEnd;
+ DATES.forEach(function(w,i){if(w.slice(0,4)==String(lastYear))di=i});
+ rangeStart=di;rangeEnd=DATES.length-1;
+ [$("d0"),$("d1")].forEach(function(inp){inp.min=DATES[0];inp.max=DATES[DATES.length-1]});
+ syncDateInputs();
  SEL=cur.slice();
  $("loading").hidden=true;$("app").hidden=false;
  renderList();renderAll();renderRank();
@@ -183,19 +203,22 @@ function renderList(){
   };
  });
 }
-function aggAt(i){
- if(metric==="scale"){
-  var sum=0,any=false;
-  SEL.forEach(function(e){var v=valAt(e,i);if(v!=null){sum+=v;any=true}});
-  return any?sum:null;
- }
- var num=0,den=0;
+function aggSeries(){
+ /* one value per trading day in [rangeStart,rangeEnd]; null where no data */
+ var n=rangeEnd-rangeStart+1,num=[],den=[],vals=[];
+ for(var i=0;i<n;i++){num.push(0);den.push(0);vals.push(null)}
  SEL.forEach(function(e){
   if(!e.nav)return;
-  var u=decodeSeries(e,"u",1)[i],t=decodeSeries(e,"t",1)[i];
-  if(u!=null&&t!=null&&t>0){num+=u*1000*e.nav;den+=t*1000*e.nav}
+  decodePts(e);
+  var a=Math.max(rangeStart,e.s),b=Math.min(rangeEnd,e.e);
+  for(var j=a;j<=b;j++){
+   var u=e._u[j];if(u==null)continue;
+   if(metric==="scale"){num[j-rangeStart]+=u*1000*e.nav/1e8;den[j-rangeStart]=1}
+   else{var t=e._t[j];if(t>0){num[j-rangeStart]+=u*e.nav;den[j-rangeStart]+=t*e.nav}}
+  }
  });
- return den>0?num/den*100:null;
+ for(var k=0;k<n;k++)if(den[k]>0)vals[k]=metric==="scale"?num[k]:num[k]/den[k]*100;
+ return vals;
 }
 function renderAll(){renderChart()}
 function renderChart(){
@@ -204,8 +227,8 @@ function renderChart(){
  var cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  ctx.clearRect(0,0,W,H);
  var padL=80,padR=16,padT=16,padB=44,pw=W-padL-padR,ph=H-padT-padB;
- var maxV=1;
- for(var i=rangeStart;i<=rangeEnd;i++){var v=aggAt(i);if(v!=null&&v>maxV)maxV=v}
+ var vals=aggSeries(),maxV=1;
+ vals.forEach(function(v){if(v!=null&&v>maxV)maxV=v});
  maxV=maxV*1.1;
  ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="20px sans-serif";ctx.lineWidth=1;
  for(var g=0;g<=4;g++){
@@ -216,12 +239,12 @@ function renderChart(){
  ctx.textAlign="center";
  [rangeStart,Math.floor((rangeStart+rangeEnd)/2),rangeEnd].forEach(function(i){
   var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
-  ctx.fillText(WEEKS[i],Math.min(Math.max(x,80),W-80),H-12);
+  ctx.fillText(DATES[i],Math.min(Math.max(x,80),W-80),H-12);
  });
  ctx.strokeStyle=COLORS[0];ctx.lineWidth=2.5;ctx.beginPath();
  var started=false;
  for(var i=rangeStart;i<=rangeEnd;i++){
-  var v=aggAt(i);
+  var v=vals[i-rangeStart];
   if(v==null){started=false;continue}
   var x=padL+pw*(rangeEnd===rangeStart?0:(i-rangeStart)/(rangeEnd-rangeStart));
   var y=padT+ph-ph*v/maxV;
@@ -262,16 +285,30 @@ $("selAll").onclick=function(){SEL=filtered().slice();renderList();renderAll()};
 $("selNone").onclick=function(){SEL=[];renderList();renderAll()};
 $("metricRatio").onclick=function(){metric="ratio";$("metricRatio").className="chip on";$("metricScale").className="chip";renderAll()};
 $("metricScale").onclick=function(){metric="scale";$("metricScale").className="chip on";$("metricRatio").className="chip";renderAll()};
-$("d0").onchange=function(){rangeStart=+$("d0").value;if(rangeStart>rangeEnd){rangeEnd=rangeStart;$("d1").value=rangeEnd}renderAll()};
-$("d1").onchange=function(){rangeEnd=+$("d1").value;if(rangeEnd<rangeStart){rangeStart=rangeEnd;$("d0").value=rangeStart}renderAll()};
+function onDateInput(which){
+ var inp=$(which),v=inp.value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){syncDateInputs();return}
+ var idx=snapIdx(v);
+ if(which==="d0"){rangeStart=idx;if(rangeStart>rangeEnd)rangeEnd=rangeStart}
+ else{rangeEnd=idx;if(rangeEnd<rangeStart)rangeStart=rangeEnd}
+ clearRangeChips();syncDateInputs();renderAll();
+}
+$("d0").onchange=function(){onDateInput("d0")};
+$("d1").onchange=function(){onDateInput("d1")};
+function monthsAgoIdx(m){
+ var end=DATES[DATES.length-1],y=+end.slice(0,4),mo=+end.slice(5,7)-m,d=+end.slice(8,10);
+ while(mo<=0){mo+=12;y--}
+ var dim=new Date(y,mo,0).getDate();if(d>dim)d=dim;
+ return snapIdx(y+"-"+(mo<10?"0":"")+mo+"-"+(d<10?"0":"")+d);
+}
 Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(ch){
  ch.onclick=function(){
   var m=+ch.dataset.m;
-  Array.prototype.forEach.call($("rangeChips").querySelectorAll(".chip"),function(c){c.className="chip"});
+  clearRangeChips();
   ch.className="chip on";
-  rangeEnd=WEEKS.length-1;
-  rangeStart=m===0?0:Math.max(0,rangeEnd-Math.round(m*52/12));
-  $("d0").value=rangeStart;$("d1").value=rangeEnd;renderAll();
+  rangeEnd=DATES.length-1;
+  rangeStart=m===0?0:monthsAgoIdx(m);
+  syncDateInputs();renderAll();
  };
 });
 $("rankRatio").onclick=function(){rankMode="ratio";renderRank()};
