@@ -38,7 +38,7 @@ th:first-child,td:first-child{text-align:left}
 .mini{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 </style></head><body>
 <h1>基金持股</h1>
-<div class="card" id="loading">資料載入中…（約 4MB，請稍候）</div>
+<div class="card" id="loading">資料載入中…</div>
 <div class="sub">投信投顧公會「基金持有股票種類及產業類股」投資比率（%），週頻率，資料至 <span id="upd">—</span>。勾選最多 5 檔對比。</div>
 
 <div class="card">
@@ -46,20 +46,20 @@ th:first-child,td:first-child{text-align:left}
   <div><label>投信</label><select id="com"></select></div>
   <div><label>基金類型</label><select id="typ"></select></div>
  </div>
- <div><label>基金關鍵字</label><input id="q" type="search" placeholder="輸入基金名稱關鍵字…"></div>
+ <div><label>基金關鍵字</label><input id="q" type="search" placeholder="關鍵字"></div>
  <div class="selbar" id="selbar"></div>
  <div class="picklist" id="picklist"></div>
  <div class="mini" id="pickinfo"></div>
 </div>
 
 <div class="card">
- <label>市場／股票種類（可複選）<button class="chip" id="kindsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
+ <label>市場／股票種類<button class="chip" id="kindsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
  <div class="checks" id="kinds"></div>
- <label>產業類股（可複選）<button class="chip" id="indsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
+ <label>產業類股<button class="chip" id="indsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
  <div class="checks" id="inds"></div>
  <div class="row">
-  <div><label>起（週）</label><input type="date" id="from" title="可點日曆選取，或直接輸入 YYYY-MM-DD，自動對齊最近一週" aria-label="起（週，可點日曆或直接輸入 YYYY-MM-DD，自動對齊最近一週）"></div>
-  <div><label>訖（週）</label><input type="date" id="to" title="可點日曆選取，或直接輸入 YYYY-MM-DD，自動對齊最近一週" aria-label="訖（週，可點日曆或直接輸入 YYYY-MM-DD，自動對齊最近一週）"></div>
+  <div><label>起（週）</label><input type="date" id="from" aria-label="起（週"></div>
+  <div><label>訖（週）</label><input type="date" id="to" aria-label="訖（週"></div>
  </div>
  <div class="chips" id="quick">
   <button class="chip" data-m="13">近3月</button>

@@ -109,7 +109,7 @@ textarea{min-height:60px;resize:vertical}
   <button class="btn" id="createRoom">▶ 建立比賽（產生 Game PIN）</button>
  </div>
  <div id="playerPanel" class="card hidden">
-  <label>Game PIN（主持人畫面上的 6 位數字）</label>
+  <label>Game PIN</label>
   <input id="joinCode" inputmode="numeric" maxlength="6" placeholder="123456" style="font-size:30px;text-align:center;letter-spacing:8px;font-weight:900">
   <label>你的暱稱</label>
   <input id="joinName" maxlength="12" placeholder="輸入暱稱">
@@ -222,7 +222,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function qEditor(q={}){const d=document.createElement("div");d.className="qedit";
  d.innerHTML=`<h3>題目 <button style="float:right;background:none;border:none;color:#ffb3b3;font-size:15px;cursor:pointer" class="del">✕ 刪除</button></h3>
  <textarea class="qt" placeholder="輸入題目…">${esc(q.q)}</textarea>
- <label>圖片網址（可留空）</label><input type="text" class="qimgurl" placeholder="https://…" value="${esc(q.img)}">
+ <label>圖片網址</label><input type="text" class="qimgurl" placeholder="https://…" value="${esc(q.img)}">
  ${[0,1,2,3].map(i=>`<div class="optrow"><span class="shape a${i}">${SHAPES[i]}</span>
  <input type="text" class="qo" placeholder="選項 ${i+1}" value="${esc((q.opts||[])[i])}">
  <input type="radio" class="qc" ${q.correct===i?"checked":""} title="正確答案"></div>`).join("")}

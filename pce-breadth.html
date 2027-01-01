@@ -204,7 +204,7 @@ fetch("pce-breadth-data.csv", { cache: "no-store" })
     applyRange();
     const last = allData[allData.length - 1];
     document.getElementById("status").textContent =
-      "資料期間 " + allData[0].label + " 至 " + last.label + "，共 " + allData.length + " 個月；每週自動檢查 BEA 新公布並重算。";
+      "資料期間 " + allData[0].label + " 至 " + last.label + "，共 " + allData.length + " 個月。";
   })
   .catch(err => {
     document.getElementById("status").textContent = "資料載入失敗（" + err.message + "），請稍後重新整理。";

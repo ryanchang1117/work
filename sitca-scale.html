@@ -66,18 +66,18 @@ th:first-child,td:first-child{text-align:left}
 <div class="card">
  <label>快速選項</label>
  <div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">投資一部基金</button></div>
- <div class="presetnote" id="presetNote">一鍵選中國信託投信：所有債券產品＋國內貨幣基金＋海外多重資產（不含亞太實質收息）＋日本商社ETF。再點一次清除恢復全部。</div>
- <label>關鍵字搜尋（基金／投信名稱）</label>
- <div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
+ <div class="presetnote" id="presetNote">中國信託投信：所有債券產品＋國內貨幣基金＋海外多重資產（不含亞太實質收息）＋日本商社ETF。</div>
+ <label>關鍵字搜尋</label>
+ <div class="qrow"><input id="q" type="search" placeholder="關鍵字" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
  <div class="row">
-  <div><label>投信（可打字勾選多家）</label><div class="combo"><input id="com" type="text" placeholder="全部投信（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
-  <div><label>產品類型（可打字勾選多類）</label><div class="combo"><input id="typ" type="text" placeholder="全部類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div><div class="selchips" id="typChips"></div></div>
+  <div><label>投信</label><div class="combo"><input id="com" type="text" placeholder="全部投信" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
+  <div><label>產品類型</label><div class="combo"><input id="typ" type="text" placeholder="全部類型" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div><div class="selchips" id="typChips"></div></div>
  </div>
  <label>產品</label>
  <select id="prod"></select>
  <div class="row">
-  <div><label>起（年月）</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起（年月，可點選或直接輸入 YYYY-MM）"></div>
-  <div><label>訖（年月）</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="訖（年月，可點選或直接輸入 YYYY-MM）"></div>
+  <div><label>起（年月）</label><input type="month" id="from" aria-label="起（年月"></div>
+  <div><label>訖（年月）</label><input type="month" id="to" aria-label="訖（年月"></div>
  </div>
  <div class="chips" id="quick">
   <button class="chip" data-m="12">近1年</button>
@@ -86,7 +86,7 @@ th:first-child,td:first-child{text-align:left}
   <button class="chip" data-m="120">近10年</button>
   <button class="chip on" data-m="0">全部</button>
  </div>
- <label class="check"><input type="checkbox" id="overlay"> 疊加所屬投信合計（選單一產品時）</label>
+ <label class="check"><input type="checkbox" id="overlay"> 疊加所屬投信合計</label>
 </div>
 
 <div class="card"><div class="stats" id="stats"><div class="stat"><div class="k">資料載入中…</div><div class="v">—</div></div></div></div>
@@ -171,7 +171,7 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
  function show(filter){
    const q=(filter||'').trim().toLowerCase();
    const hits=q?items.filter(x=>x.name.toLowerCase().includes(q)):items;
-   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${sel.size} 家・點此全部清除（＝${allLabel}）`:`不勾選＝${allLabel}`}</li>`;
+   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${sel.size} 家・全部清除（${allLabel}）`:`${allLabel}`}</li>`;
    html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" class="${sel.has(x.v)?'on':''}" title="${esc(x.name)}"><span class="cb">${sel.has(x.v)?'✓':''}</span>${esc(x.name)}</li>`).join('');
    if(hits.length>CAP)html+=`<li class="more">還有 ${(hits.length-CAP)} 個，繼續打字縮小範圍</li>`;
    if(!hits.length&&q)html+='<li class="none">無符合選項</li>';
@@ -328,7 +328,7 @@ function render(){
   <div class="stat"><div class="k">符合產品數</div><div class="v">${(+$('prod').dataset.count||0).toLocaleString('zh-TW')}</div></div>`;
  draw(rows,series,overlay,f,t,name,overlayName);
  renderRanks();
- $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元・雙指縮放/拖曳/滑桿選範圍';
+ $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元';
  const sorted=[...rows].sort((a,b)=>{
    let x=a[sortK],y=b[sortK];
    if(x==null)return 1;if(y==null)return -1;

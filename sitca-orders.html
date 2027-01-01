@@ -64,15 +64,15 @@ th:first-child,td:first-child{text-align:left}
 <div class="sub">投信投顧公會「與券商交易情形」：每檔基金該期別委託買賣前五大券商。資料至 <span id="upd">—</span>（月/季/年）。手續費單位萬元、交易金額億元，數字皆整數。</div>
 
 <div class="card">
- <label>關鍵字搜尋（基金／投信／券商）</label>
- <div class="qrow"><input id="q" type="search" placeholder="直接打關鍵字，如：中信、00955、元大證券…" autocomplete="off"><button class="qclear" id="qclear" type="button">清除</button></div>
+ <label>關鍵字搜尋</label>
+ <div class="qrow"><input id="q" type="search" placeholder="關鍵字" autocomplete="off"><button class="qclear" id="qclear" type="button">清除</button></div>
  <div class="row">
-  <div><label>起始年月</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起始年月（可點選或直接輸入 YYYY-MM）"></div>
-  <div><label>結束年月</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="結束年月（可點選或直接輸入 YYYY-MM）"></div>
-  <div><label>投信（可打字勾選多家）</label><div class="combo"><input id="com" type="text" placeholder="全部投信（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
+  <div><label>起始年月</label><input type="month" id="from" aria-label="起始年月"></div>
+  <div><label>結束年月</label><input type="month" id="to" aria-label="結束年月"></div>
+  <div><label>投信</label><div class="combo"><input id="com" type="text" placeholder="全部投信" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
  </div>
  <div class="row">
-  <div><label>券商（可打字勾選多家）</label><div class="combo"><input id="brk" type="text" placeholder="全部券商（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="brkList" hidden></ul></div><div class="selchips" id="brkChips"></div></div>
+  <div><label>券商</label><div class="combo"><input id="brk" type="text" placeholder="全部券商" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="brkList" hidden></ul></div><div class="selchips" id="brkChips"></div></div>
  </div>
  <div class="chips" id="ranges">
   <button class="chip" data-n="1">最新月</button><button class="chip" data-n="3">近3月</button><button class="chip" data-n="6">近6月</button><button class="chip" data-n="12">近1年</button><button class="chip" data-n="0">全部</button>
@@ -144,7 +144,7 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
  function show(filter){
    const q=(filter||'').trim().toLowerCase();
    const hits=q?items.filter(x=>x.name.toLowerCase().includes(q)):items;
-   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${fmt(sel.size)} 家・點此全部清除（＝${allLabel}）`:`不勾選＝${allLabel}`}</li>`;
+   let html=`<li class="act" data-act="clear">${sel.size?`已選 ${fmt(sel.size)} 家・全部清除（${allLabel}）`:`${allLabel}`}</li>`;
    html+=hits.slice(0,CAP).map(x=>`<li data-v="${x.v}" class="${sel.has(x.v)?'on':''}" title="${esc(x.name)}"><span class="cb">${sel.has(x.v)?'✓':''}</span>${esc(x.name)}</li>`).join('');
    if(hits.length>CAP)html+=`<li class="more">還有 ${fmt(hits.length-CAP)} 個，繼續打字縮小範圍</li>`;
    if(!hits.length&&q)html+='<li class="none">無符合選項</li>';

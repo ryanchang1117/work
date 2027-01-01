@@ -48,8 +48,8 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 <div><label>語言</label><select id="lang"><option value="">全部語言</option></select></div>
 <div><label>來源國家</label><select id="country"><option value="">全部國家</option></select></div>
 </div>
-<label>關鍵字自訂搜尋（即時打 GDELT API）</label>
-<div class="qrow"><input id="q" type="search" placeholder="例如：TSMC earnings、台積電、oil price" autocomplete="off"><button type="button" class="qbtn" id="qbtn">搜尋</button></div>
+<label>關鍵字搜尋</label>
+<div class="qrow"><input id="q" type="search" placeholder="關鍵字" autocomplete="off"><button type="button" class="qbtn" id="qbtn">搜尋</button></div>
 <div class="note" id="qnote"></div>
 </div>
 
@@ -58,7 +58,7 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 <div class="card">
 <h2 id="chartTitle">聲量與語調趨勢</h2>
 <div id="chart"></div>
-<div class="note">聲量＝GDELT TimelineVolRaw 原始篇數（左軸）；語調＝TimelineTone 平均語調分數（右軸，正值偏正面、負值偏負面，一般新聞多為負值，看相對變化）。操作：雙指縮放、拖曳平移、點按看數值，圖例可點選開關系列。</div>
+<div class="note">聲量＝GDELT TimelineVolRaw 原始篇數（左軸）；語調＝TimelineTone 平均語調分數（右軸，正值偏正面、負值偏負面，一般新聞多為負值，看相對變化）。</div>
 </div>
 
 <div class="card">
@@ -68,7 +68,7 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 </div>
 
 </div>
-<div class="sub">口徑：GDELT DOC 2.0 API（gdeltproject.org），全球新聞 15 分鐘更新、免費免 key；主題組每日預抓近 7 天、自訂搜尋即時查詢。中文媒體覆蓋有限、標題品質參差、同一事件多來源轉載，文章以 URL 去重但仍可能重複報導；語調為機器判讀，僅供相對比較。聲量高低受 GDELT 收錄範圍影響，不等於市場重要性。</div>
+<div class="sub">口徑：GDELT DOC 2.0 API（gdeltproject.org），全球新聞 15 分鐘更新；主題組每日預抓近 7 天。中文媒體覆蓋有限、標題品質參差、同一事件多來源轉載，文章以 URL 去重但仍可能重複報導；語調為機器判讀，僅供相對比較。聲量高低受 GDELT 收錄範圍影響，不等於市場重要性。</div>
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/gdelt").catch(function(){});
@@ -113,7 +113,7 @@ function render(){
  $("list").innerHTML=shown.length?shown.slice(0,100).map(function(a){
   return '<div class="art"><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.title)+'</a>'+
    '<div class="meta">'+esc(a.domain)+"｜"+esc(a.lang||"—")+"｜"+esc(a.country||"—")+"｜"+fmtTime(a.time)+'</div></div>';
- }).join(""):'<div class="note">此範圍內無文章。GDELT 中文覆蓋有限，可放寬時間範圍或換關鍵字。</div>';
+ }).join(""):'<div class="note">此範圍內無文章。</div>';
  $("listNote").textContent=shown.length>100?"僅顯示最新 100 篇。":"";
 }
 var chartInst=null;
@@ -196,7 +196,7 @@ function drawCanvasFallback(vol,tone){
  x.textAlign="right";x.fillText((d1.getMonth()+1)+"/"+d1.getDate()+" "+String(d1.getHours()).padStart(2,"0")+":00",padL+pw,H-6);
 }
 function liveFetchTopic(t){
- $("qnote").textContent="預抓資料不足，即時向 GDELT 查詢「"+t.name+"」中…";
+ $("qnote").textContent="查詢「"+t.name+"」中…";
  var url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(t.query)+
   "&mode=ArtList&maxrecords=100&format=json&timespan=7d&sort=DateDesc";
  fetch(url).then(function(r){if(r.status===429)throw new Error("429");return r.json();}).then(function(d){
@@ -209,10 +209,10 @@ function liveFetchTopic(t){
     time:m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+"Z":a.seendate});});
   if(arts.length){t.articles=arts;
    [].forEach.call($("topics").children,function(b,j){b.textContent=D.topics[j].name+"（"+(D.topics[j].articles||[]).length+"）";});
-   $("qnote").textContent="即時查詢取得 "+arts.length+" 篇。";render();}
-  else $("qnote").textContent="即時查詢無結果，可放寬時間或換關鍵字。";
+   $("qnote").textContent="查詢取得 "+arts.length+" 篇。";render();}
+  else $("qnote").textContent="無結果。";
  }).catch(function(e){
-  $("qnote").textContent=e.message==="429"?"GDELT 限流中（每 5 秒 1 次），請稍候幾秒再點一次主題。":"即時查詢失敗，請稍候再試。";});
+  $("qnote").textContent=e.message==="429"?"GDELT 限流中，稍候再試。":"查詢失敗，稍候再試。";});
 }
 function setTopic(i){curTopic=i;customArts=null;customLabel="";$("qnote").textContent="";
  [].forEach.call($("topics").children,function(b,j){b.classList.toggle("on",j===i);});
@@ -220,7 +220,7 @@ function setTopic(i){curTopic=i;customArts=null;customLabel="";$("qnote").textCo
  if(!(topic().articles||[]).length)liveFetchTopic(topic());}
 function searchCustom(){
  var q=$("q").value.trim();if(!q)return;
- $("qnote").textContent="即時查詢 GDELT 中…";
+ $("qnote").textContent="查詢中…";
  var ts=rangeH===24?"1d":rangeH===72?"3d":"7d";
  var url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(q)+
   "&mode=ArtList&maxrecords=100&format=json&timespan="+ts+"&sort=DateDesc";
@@ -232,10 +232,10 @@ function searchCustom(){
     time:m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+"Z":a.seendate});});
   customArts=arts;customLabel="搜尋："+q;
   [].forEach.call($("topics").children,function(b){b.classList.remove("on");});
-  $("qnote").textContent="即時查詢結果 "+arts.length+" 篇（趨勢圖仍為主題組資料；點主題可返回）。";
+  $("qnote").textContent="查詢結果 "+arts.length+" 篇。";
   $("lang").value="";$("country").value="";render();
  }).catch(function(e){
-  $("qnote").textContent=e.message==="429"?"GDELT 限流中（每 5 秒 1 次），請稍候再搜。":"即時查詢失敗，請稍候再試或改用主題組。";
+  $("qnote").textContent=e.message==="429"?"GDELT 限流中，稍候再試。":"查詢失敗，稍候再試。";
  });
 }
 fetch("gdelt-data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){

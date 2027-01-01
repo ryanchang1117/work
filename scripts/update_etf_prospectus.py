@@ -137,7 +137,7 @@ a{{color:#0a5cff;text-decoration:none}} td a{{color:#1c1c1e}} td a:hover{{color:
 <h1>{YEAR} 年 ETF 修訂公開說明書／信託契約公告（上市＋上櫃）</h1>
 <div class="sub">資料來源：<a href="https://www.twse.com.tw/zh/ETFortune/announcementList?type=prospectus">TWSE ETF e添富 重大消息（修訂公開說明書/信託契約）</a>、
 <a href="https://info.tpex.org.tw/ETF/zh/announcement-list.html?type=value">TPEx ETF訊息中心 重大訊息（修訂公開說明書/信託契約）</a>；
-更新時間 {now:%Y-%m-%d %H:%M}（台北），每日 17:30 更新。僅列修訂公開說明書／信託契約公告，已排除官方同類別內的追蹤差距、終止信託契約等公告。點主旨可開啟官方公告全文。</div>
+更新時間 {now:%Y-%m-%d %H:%M}（台北），每日 17:30 更新。僅列修訂公開說明書／信託契約公告，已排除官方同類別內的追蹤差距、終止信託契約等公告。</div>
 <div class="cards">
 <div class="card"><b>{total}</b><span>今年公告總數</span></div>
 <div class="card"><b>{tw}</b><span>上市 TWSE</span></div>
@@ -155,7 +155,7 @@ a{{color:#0a5cff;text-decoration:none}} td a{{color:#1c1c1e}} td a:hover{{color:
 <select id="f-market"><option value="">全部市場</option><option>上市 TWSE</option><option>上櫃 TPEx</option></select>
 <select id="f-issuer"><option value="">全部投信</option>{issuer_opts}</select>
 <select id="f-fund"><option value="">全部產品</option>{product_opts}</select>
-<input id="f-q" placeholder="搜尋主旨關鍵字" size="24">
+<input id="f-q" placeholder="搜尋主旨" size="24">
 <span id="count" style="align-self:center;color:#666;font-size:13px"></span>
 </div>
 <div class="wrap"><table><thead><tr><th>發言日期</th><th>市場</th><th>投信</th><th>ETF 代號</th><th>公告主旨</th></tr></thead>

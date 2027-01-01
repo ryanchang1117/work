@@ -48,15 +48,15 @@ canvas{width:100%;height:260px;display:block}
     <div class="presets" id="presets">
       <button data-p="all" class="active">全部</button><button data-p="1m">近1月</button><button data-p="3m">近3月</button><button data-p="6m">近6月</button><button data-p="ytd">今年以來</button><button data-p="1y">近1年</button><button data-p="3y">近3年</button>
     </div>
-    <div class="dates"><input type="date" id="dFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>至</span><input type="date" id="dTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="訖（可點日曆或直接輸入 YYYY-MM-DD）"></div>
+    <div class="dates"><input type="date" id="dFrom" aria-label="起"><span>至</span><input type="date" id="dTo" aria-label="訖"></div>
   </div>
-  <div class="f"><label>壽險業者（可複選）</label><input type="search" id="qIns" placeholder="搜尋壽險…">
+  <div class="f"><label>壽險業者</label><input type="search" id="qIns" placeholder="搜尋壽險…">
     <div class="list" id="listIns"></div>
     <div class="mini"><button data-all="ins">全選</button><button data-none="ins">清除</button></div></div>
-  <div class="f"><label>投信（可複選）</label><input type="search" id="qIss" placeholder="搜尋投信…">
+  <div class="f"><label>投信</label><input type="search" id="qIss" placeholder="搜尋投信…">
     <div class="list" id="listIss"></div>
     <div class="mini"><button data-all="iss">全選</button><button data-none="iss">清除</button></div></div>
-  <div class="f"><label>ETF 產品（可複選）</label><input type="search" id="qProd" placeholder="搜尋產品…">
+  <div class="f"><label>ETF 產品</label><input type="search" id="qProd" placeholder="搜尋產品…">
     <div class="list" id="listProd"></div>
     <div class="mini"><button data-all="prod">全選</button><button data-none="prod">清除</button></div></div>
 </div></div>
@@ -72,7 +72,7 @@ canvas{width:100%;height:260px;display:block}
 </div>
 
 <div class="card"><div class="rowhead"><h2>每月淨申購（億台幣）</h2><span class="sub" id="rangeNote"></span></div>
-<div class="echart" id="chart"></div><p class="sub" style="margin:8px 0 0">紅＝淨申購、綠＝淨贖回。圖表操作：雙指縮放、拖曳平移、下方滑桿選範圍、點按看數值。</p></div>
+<div class="echart" id="chart"></div><p class="sub" style="margin:8px 0 0">紅＝淨申購、綠＝淨贖回。</p></div>
 
 <div class="card"><div class="rowhead"><h2>分組明細</h2>
 <div class="presets" id="groupBy" style="margin:0">

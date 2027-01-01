@@ -43,8 +43,8 @@ canvas{width:100%;height:260px;display:block}
 <div id="loading">日頻率全歷史資料載入中…</div>
 <div id="app" hidden>
 <div class="card">
-<label>關鍵字搜尋（代號 / 名稱）</label>
-<input id="kw" type="text" placeholder="直接打關鍵字，如：00406A、中信…">
+<label>關鍵字搜尋</label>
+<input id="kw" type="text" placeholder="關鍵字">
 <div class="row">
 <div><label>投信</label><select id="iss"><option value="">全部投信</option></select></div>
 <div><label>ETF 類型</label><select id="typ"><option value="">全部類型</option></select></div>
@@ -63,7 +63,7 @@ canvas{width:100%;height:260px;display:block}
 <div><label>起始日期</label><input type="date" id="d0"></div>
 <div><label>結束日期</label><input type="date" id="d1"></div>
 </div>
-<div class="note">日期可點日曆選擇，也可直接輸入（YYYY-MM-DD）；非交易日自動調整至最近交易日。</div>
+<div class="note"></div>
 <label>呈現指標</label>
 <div class="chips">
 <button class="chip on" id="metricRatio">持股比率%</button>
@@ -83,7 +83,7 @@ canvas{width:100%;height:260px;display:block}
 <h2 id="chartTitle">外資持股比率趨勢（%）</h2>
 <div class="legend" id="legend"></div>
 <div class="echart" id="chart"></div>
-<div class="note">日頻率：每個交易日一筆（上市＋上櫃交易日聯集）；個別 ETF 當日無資料時沿用其前一交易日數值，上市前／下市後不計入。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。圖表操作：雙指縮放、拖曳平移、下方滑桿選範圍、點按看數值。</div>
+<div class="note">日頻率：每個交易日一筆（上市＋上櫃交易日聯集）；個別 ETF 當日無資料時沿用其前一交易日數值，上市前／下市後不計入。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。</div>
 </div>
 <div class="card">
 <h2 id="rankTitle">最新日排行榜</h2>

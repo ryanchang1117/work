@@ -57,17 +57,17 @@ td.l,th.l{text-align:left}
 <div class="card">
 <label>快速選項</label>
 <div class="chips" style="margin-top:0"><button type="button" class="chip" id="presetCtbc">中國信託</button></div>
-<label>關鍵字搜尋（公司名稱）</label>
-<div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
-<label>公司（可打字勾選多家）</label>
-<div class="combo"><input id="com" type="text" placeholder="全部公司（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div>
+<label>關鍵字搜尋</label>
+<div class="qrow"><input id="q" type="search" placeholder="關鍵字" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
+<label>公司</label>
+<div class="combo"><input id="com" type="text" placeholder="全部公司" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div>
 <div class="selchips" id="comChips"></div>
-<label>契約（可打字勾選：全部／台幣／外幣／其他）</label>
-<div class="combo"><input id="con" type="text" placeholder="全部契約（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="conList" hidden></ul></div>
+<label>契約</label>
+<div class="combo"><input id="con" type="text" placeholder="全部契約" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="conList" hidden></ul></div>
 <div class="selchips" id="conChips"></div>
 <div class="row">
-<div><label>起（年月）</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起（年月，可點選或直接輸入 YYYY-MM）"></div>
-<div><label>訖（年月）</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="訖（年月，可點選或直接輸入 YYYY-MM）"></div>
+<div><label>起（年月）</label><input type="month" id="from" aria-label="起（年月"></div>
+<div><label>訖（年月）</label><input type="month" id="to" aria-label="訖（年月"></div>
 </div>
 <div class="chips" id="quick">
 <button class="chip" data-m="12">近1年</button>
@@ -135,7 +135,7 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange,unit)
  function show(filter){
   var q=(filter||"").trim().toLowerCase();
   var hits=q?items.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0;}):items;
-  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" "+unit+"・點此全部清除（＝"+allLabel+"）"):("不勾選＝"+allLabel))+"</li>";
+  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" "+unit+"・全部清除（"+allLabel+"）"):(allLabel))+"</li>";
   html+=hits.map(function(x){
    return '<li data-v="'+x.v+'" class="'+(sel.has(x.v)?"on":"")+'" title="'+esc(x.name)+'"><span class="cb">'+(sel.has(x.v)?"✓":"")+"</span>"+esc(x.name)+"</li>";
   }).join("");

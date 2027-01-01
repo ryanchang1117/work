@@ -55,20 +55,20 @@ td.l,th.l{text-align:left}
 <div id="app" hidden>
 
 <div class="card">
-<label>關鍵字搜尋（代號／產品名稱）</label>
-<div class="qrow"><input id="q" type="search" placeholder="輸入關鍵字即時查詢…" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
-<label>產品（可打字勾選多檔）</label>
-<div class="combo"><input id="pro" type="text" placeholder="全部產品（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="proList" hidden></ul></div>
+<label>關鍵字搜尋</label>
+<div class="qrow"><input id="q" type="search" placeholder="關鍵字" autocomplete="off"><button type="button" class="qclear" id="qclear">清除</button></div>
+<label>產品</label>
+<div class="combo"><input id="pro" type="text" placeholder="全部產品" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="proList" hidden></ul></div>
 <div class="selchips" id="proChips"></div>
-<label>基金類型（可打字勾選，月規模分類）</label>
-<div class="combo"><input id="ftyp" type="text" placeholder="全部基金類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="ftypList" hidden></ul></div>
+<label>基金類型</label>
+<div class="combo"><input id="ftyp" type="text" placeholder="全部基金類型" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="ftypList" hidden></ul></div>
 <div class="selchips" id="ftypChips"></div>
-<label>借貸類型（可打字勾選）</label>
-<div class="combo"><input id="typ" type="text" placeholder="全部類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div>
+<label>借貸類型</label>
+<div class="combo"><input id="typ" type="text" placeholder="全部類型" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div>
 <div class="selchips" id="typChips"></div>
 <div class="row">
-<div><label>起日</label><input id="from" type="date" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起日（可點日曆或直接輸入 YYYY-MM-DD）"></div>
-<div><label>訖日</label><input id="to" type="date" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="訖日（可點日曆或直接輸入 YYYY-MM-DD）"></div>
+<div><label>起日</label><input id="from" type="date" aria-label="起日"></div>
+<div><label>訖日</label><input id="to" type="date" aria-label="訖日"></div>
 </div>
 <div class="chips" id="quick">
 <button class="chip on" data-r="ytd">今年以來</button>
@@ -137,7 +137,7 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange,unit)
  function show(filter){
   var q=(filter||"").trim().toLowerCase();
   var hits=q?items.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0;}):items;
-  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" "+unit+"・點此全部清除（＝"+allLabel+"）"):("不勾選＝"+allLabel))+"</li>";
+  var html='<li class="act" data-act="clear">'+(sel.size?("已選 "+sel.size+" "+unit+"・全部清除（"+allLabel+"）"):(allLabel))+"</li>";
   html+=hits.map(function(x){
    return '<li data-v="'+x.v+'" class="'+(sel.has(x.v)?"on":"")+'" title="'+esc(x.name)+'"><span class="cb">'+(sel.has(x.v)?"✓":"")+"</span>"+esc(x.name)+"</li>";
   }).join("");

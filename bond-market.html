@@ -51,7 +51,7 @@ canvas{width:100%;height:260px;display:block}
 </div>
 <div class="legend" id="benchLegend"></div>
 <div class="echart" id="benchChart"></div>
-<div class="note">指標公債平均殖利率（最近成交日加權平均，成交量為 0 時沿用舊值）。圖表操作：雙指縮放、拖曳平移、下方滑桿選範圍、點按看數值，圖例可點選開關系列。</div>
+<div class="note">指標公債平均殖利率（最近成交日加權平均，成交量為 0 時沿用舊值）。</div>
 </div>
 
 <div class="card">
@@ -75,15 +75,15 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip on" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
 <button class="chip" data-m="0">全部</button>
 </div>
-<div class="dates"><span>起</span><input type="date" id="volFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>迄</span><input type="date" id="volTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="迄（可點日曆或直接輸入 YYYY-MM-DD）"></div>
+<div class="dates"><span>起</span><input type="date" id="volFrom" aria-label="起"><span>迄</span><input type="date" id="volTo" aria-label="迄"></div>
 <div class="legend" id="volLegend"></div>
 <div class="echart" id="volChart"></div>
-<div class="note">等殖買賣斷／處所買賣斷（台幣）／處所附條件（台幣）可分開勾選堆疊呈現，取消附條件後 Y 軸自動縮放；處所最新一兩日可能為初步值，次日換實際值。</div>
+<div class="note">處所最新一兩日可能為初步值，次日換實際值。</div>
 </div>
 
 <div class="card">
 <h2 id="dailyTitle">當日成交債券狀況</h2>
-<div class="dates"><span>交易日</span><input type="date" id="dailyDate" title="可點日曆選取，或直接輸入 YYYY-MM-DD，非交易日自動對齊前一交易日" aria-label="交易日（可點日曆或直接輸入 YYYY-MM-DD）"><button class="chip" id="dailyPrev">前一交易日</button><button class="chip" id="dailyNext">後一交易日</button></div>
+<div class="dates"><span>交易日</span><input type="date" id="dailyDate" aria-label="交易日"><button class="chip" id="dailyPrev">前一交易日</button><button class="chip" id="dailyNext">後一交易日</button></div>
 <div class="legend" id="dailySummary" style="margin-top:10px"></div>
 <h2 style="margin-top:14px" id="ebtsTitle">等殖買賣斷成交</h2>
 <div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th>殖利率%</th><th>百元價</th><th>成交值（億）</th><th>面額（億）</th></tr></thead><tbody id="ebtsBody"></tbody></table></div>
@@ -101,7 +101,7 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip" data-m="6">近6月</button><button class="chip on" data-m="12">近1年</button>
 <button class="chip" data-m="36">近3年</button><button class="chip" data-m="0">全部</button>
 </div>
-<div class="dates"><span>起</span><input type="date" id="flowFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>迄</span><input type="date" id="flowTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="迄（可點日曆或直接輸入 YYYY-MM-DD）"></div>
+<div class="dates"><span>起</span><input type="date" id="flowFrom" aria-label="起"><span>迄</span><input type="date" id="flowTo" aria-label="迄"></div>
 <div class="legend" id="flowLegend"></div>
 <div class="echart" id="flowChart"></div>
 <div class="note" id="flowNote"></div>
@@ -119,8 +119,8 @@ canvas{width:100%;height:260px;display:block}
 
 <div class="card">
 <h2>個別公債殖利率查詢（週頻）</h2>
-<label>關鍵字搜尋（代號 / 名稱，篩選後自動全選）</label>
-<input id="kw" type="text" placeholder="直接打關鍵字，如：A15109、115央債…">
+<label>關鍵字搜尋</label>
+<input id="kw" type="text" placeholder="關鍵字">
 <div class="chips" style="margin:8px 0">
 <button class="chip" id="selAll">全選</button>
 <button class="chip" id="selNone">清除勾選</button>

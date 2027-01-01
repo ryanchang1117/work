@@ -124,7 +124,7 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <a href="https://www.tradingview.com/markets/stocks-usa/earnings-calendar/" target="_blank" rel="noopener">TradingView</a>、
 <a href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">Trading Economics</a>、
 <a href="https://www.cfr.org" target="_blank" rel="noopener">CFR</a>。
-每週一早上 5:00 更新；★★★／★★／★ 為重要程度（★★★ 對應 Bloomberg 經濟日曆三牛等級，讀不到時以 Forex Factory High impact 等價替代並非 Bloomberg 原始評級；★★ 中等、★ 一般），總經事件僅列高／中重要性，時間為台北時間。休市日橫幅依瀏覽裝置日期顯示。</p>
+每週一早上 5:00 更新；★★★／★★／★ 為重要程度（★★★ 對應 Bloomberg 經濟日曆三牛等級，讀不到時以 Forex Factory High impact 等價替代並非 Bloomberg 原始評級；★★ 中等、★ 一般），總經事件僅列高／中重要性，時間為台北時間。</p>
 </div>
 <script>
 const DATA=__DATA__;
