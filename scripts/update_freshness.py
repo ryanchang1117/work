@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate ../freshness.json — the lightweight data-date manifest the
-GoShare homepage reads to label every app icon with its data date and
-colour it when stale. The homepage fetches ONLY this file for freshness;
-it never downloads the heavy per-page data files (sitca-holdings ~4MB…).
+"""Regenerate ../freshness.json — the lightweight data-date manifest each
+GoShare subpage reads (via ../freshness-badge.js) to show its data date
+in small text at the top of the page, coloured when stale. The homepage
+shows NO freshness labels (2027-01-02: keep the homepage visually clean;
+labels live inside each subpage).
 
 Run after updating any page, and push freshness.json together with that
 page's own files:
@@ -13,8 +14,10 @@ Adding a new page: add one entry to PAGES below (page file -> frequency
 the page. See README-freshness.md for the full checklist.
 
 Frequencies and stale thresholds (age in days, > yellow / > red) live in
-THRESHOLDS and are copied into freshness.json so the homepage and this
-script never drift apart.
+THRESHOLDS and are copied into freshness.json so the badge script and
+this script never drift apart. This script also re-injects the
+freshness-badge.js <script> tag into any page whose rebuild dropped it,
+so cron-regenerated pages keep their in-page label.
 """
 import calendar
 import json
@@ -143,6 +146,29 @@ def normalize(raw):
     raise ValueError(f"unrecognised date format: {raw!r}")
 
 
+BADGE_TAG = '<script src="freshness-badge.js?v=20270102f"></script>'
+
+
+def ensure_badge_tags():
+    """Idempotently ensure every non-static page loads freshness-badge.js."""
+    injected = []
+    for page, (freq, _source) in PAGES.items():
+        if freq == "static":
+            continue
+        path = os.path.join(ROOT, page)
+        if not os.path.exists(path):
+            continue
+        html = read_all(page)
+        if "freshness-badge.js" in html:
+            continue
+        html = html.replace("</body>", BADGE_TAG + "</body>", 1) \
+            if "</body>" in html else html + BADGE_TAG
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+        injected.append(page)
+    return injected
+
+
 def main():
     pages, missing = {}, []
     for page, (freq, source) in PAGES.items():
@@ -163,6 +189,9 @@ def main():
     with open(os.path.join(ROOT, "freshness.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    injected = ensure_badge_tags()
+    if injected:
+        print("badge tag re-injected:", ", ".join(injected))
     for page in sorted(pages):
         p = pages[page]
         print(f"{page:32s} {p['freq']:8s} {p.get('date','-')}  {p.get('label','')}")

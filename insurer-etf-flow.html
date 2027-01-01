@@ -235,4 +235,4 @@ $('modeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mod
   document.querySelectorAll('#modeToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;apply();});
 $('subNote').textContent=`資料：壽險業者 ETF 同業動態（${DATA[0].d} 至 ${DATA[DATA.length-1].d}，共 ${DATA.length.toLocaleString()} 筆；2021/10–2025/12 由 LINE 同業動態紀錄回補，2026 年為明細檔）。淨值精算金額＝當日淨值×張數×1,000（億台幣），淨值來源 MoneyDJ；無張數者以原金額÷淨值推估張數（四捨五入至 500 張）後精算，下載 CSV 以「推估張數」標註；無淨值者沿用原金額；張數與原金額差距逾倍疑誤植者亦沿用原金額並標註。原申贖金額為同業動態原始四捨五入億數。金額正值為申購、負值為贖回。`;
 buildAll();setPreset('all');
-</script></body></html>
+</script><script src="freshness-badge.js?v=20270102f"></script></body></html>
