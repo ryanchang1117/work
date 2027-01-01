@@ -41,43 +41,6 @@ th{background:#182040}.tblwrap{overflow-x:auto}
 <td>23.72/76.37</td><td>CCC 1,450bp</td><td>+0.4–0.8% 相對（1M）</td><td>Low-Medium</td>
 <td>CCC&lt;1,100bp</td><td>+0.11%（12/24→12/31，相對）</td><td>+0.11%（基準 HYG）</td><td>追蹤中</td></tr></table></div><p class="meta">Alpha＝標的報酬－同期 S&P 500 報酬（Short 反向計）。觸及目標／停損／失效即結案記錄原因。</p></article></div>
 
-<!--fi-tools-start-->
-<article id="tools"><h2>🧰 固收工具區</h2>
-<p class="meta">標準市場慣例公式自行實作（概念參考 awesome-quant / moshejs，未複製程式碼）；標售與 SOFR 即時抓官方 API，開啟頁面時更新。</p>
-<h3>美債即將標售（TreasuryDirect 官方 API）</h3><div class="tblwrap" id="fit-auc">載入中…</div>
-<h3>NY Fed SOFR（官方 API）</h3><div class="tblwrap" id="fit-sofr">載入中…</div>
-<h3>美債 32nds 報價換算</h3>
-<p><input id="fit-q" value="105-16+" size="10" style="font-size:16px;padding:6px"> <button id="fit-qb" style="font-size:15px;padding:6px 14px">換算</button> <b id="fit-o32"></b><br><span class="meta">105-16 = 105 + 16/32；105-16+ 多 1/64。</span></p>
-<h3>日算慣例</h3>
-<p><input type="date" id="fit-d1" value="2027-01-15" style="font-size:16px;padding:6px"> <input type="date" id="fit-d2" value="2027-07-15" style="font-size:16px;padding:6px">
-<select id="fit-dc" style="font-size:16px;padding:6px"><option>30/360</option><option>ACT/360</option><option>ACT/365F</option><option>ACT/ACT</option></select>
-<button id="fit-dcb" style="font-size:15px;padding:6px 14px">計算</button> <b id="fit-odc"></b></p>
-</article>
-<script>
-(function(){const $=id=>document.getElementById(id);const fmt=d=>d.toISOString().slice(0,10);
-function c32(){const s=$('fit-q').value.trim();const m=s.match(/^(\d+)-(\d{1,2})(\+|\.\d+)?$/);if(!m){$('fit-o32').textContent='格式錯誤';return}
-let v=+m[1]+(+m[2])/32;if(m[3]==='+')v+=1/64;else if(m[3])v+=parseFloat(m[3])/32;
-$('fit-o32').textContent=s+' = '+v.toFixed(6);}
-const days=(a,b)=>Math.round((b-a)/864e5);
-function cdc(){const a=new Date($('fit-d1').value),b=new Date($('fit-d2').value),t=$('fit-dc').value;let yf;
-if(t==='30/360'){let dA=Math.min(a.getUTCDate(),30),dB=b.getUTCDate();dB=(dB===31&&dA<30)?30:Math.min(dB,30);
-yf=((b.getUTCFullYear()-a.getUTCFullYear())*360+(b.getUTCMonth()-a.getUTCMonth())*30+(dB-dA))/360;}
-else if(t==='ACT/360')yf=days(a,b)/360;else if(t==='ACT/365F')yf=days(a,b)/365;
-else{const leap=y=>(y%4===0&&y%100!==0)||y%400===0;yf=days(a,b)/(leap(a.getUTCFullYear())?366:365);}
-$('fit-odc').textContent=t+' 年分數 = '+yf.toFixed(6)+'（實際天數 '+days(a,b)+'）';}
-$('fit-qb').onclick=c32;$('fit-dcb').onclick=cdc;c32();cdc();
-fetch('https://www.treasurydirect.gov/TA_WS/securities/announced?format=json').then(r=>r.json()).then(a=>{
-$('fit-auc').innerHTML='<table><tr><th>標售日</th><th>種類</th><th>期限</th><th>金額(億美元)</th><th>到期日</th></tr>'+
-a.slice(0,12).map(x=>'<tr><td>'+x.auctionDate.slice(0,10)+'</td><td>'+x.securityType+'</td><td>'+x.securityTerm+'</td><td>'+(+x.offeringAmount/1e8).toLocaleString()+'</td><td>'+x.maturityDate.slice(0,10)+'</td></tr>').join('')+'</table>';
-}).catch(e=>$('fit-auc').textContent='抓取失敗，稍後重整再試');
-const end=fmt(new Date()),start=fmt(new Date(Date.now()-14*864e5));
-fetch('https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate='+start+'&endDate='+end).then(r=>r.json()).then(j=>{
-$('fit-sofr').innerHTML='<table><tr><th>日期</th><th>SOFR %</th><th>成交量(十億美元)</th></tr>'+
-j.refRates.slice(0,7).map(x=>'<tr><td>'+x.effectiveDate+'</td><td>'+x.percentRate+'</td><td>'+x.volumeInBillions.toLocaleString()+'</td></tr>').join('')+'</table>';
-}).catch(e=>$('fit-sofr').textContent='抓取失敗，稍後重整再試');
-})();
-</script>
-<!--fi-tools-end-->
 <div class="foot">數據：Yahoo Finance、FRED OAS、美國財政部殖利率、公開彙整；CDX 與資金流為公開轉述，非即時付費數據。預期報酬為估計，研究彙整非投資建議。</div>
 </div><script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{

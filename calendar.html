@@ -63,34 +63,6 @@ h2.sec{font-size:17px;margin:20px 0 10px}
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 
-<!--cal-tools-start-->
-<h2 class="sec">🧰 債市日曆工具</h2>
-<div class="item" style="display:block"><div class="t">SIFMA 美國債市假日 / T+1 交割日</div>
-<p class="x" id="cal-hol">載入中…</p>
-<p style="margin-top:8px"><input type="date" id="cal-sd" style="font-size:16px;padding:6px"> <button id="cal-sb" style="font-size:15px;padding:6px 14px">查交割日</button> <b id="cal-osif"></b></p>
-<p class="x">標準假日規則自行實作（概念參考 awesome-quant / moshejs，未複製程式碼）；提前收市日未列。</p></div>
-<div class="item" style="display:block"><div class="t">美債即將標售日（TreasuryDirect 官方 API）</div>
-<div class="x" id="cal-auc" style="overflow-x:auto">載入中…</div></div>
-<script>
-(function(){const $=id=>document.getElementById(id);const fmt=d=>d.toISOString().slice(0,10);
-function sifmaHol(y){const nth=(m,n,dow)=>{let d=new Date(Date.UTC(y,m,1));d.setUTCDate(1+((dow-d.getUTCDay()+7)%7)+(n-1)*7);return d};
-const last=(m,dow)=>{let d=new Date(Date.UTC(y,m+1,0));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()-dow+7)%7));return d};
-const obs=d=>{const w=d.getUTCDay();if(w===6)d.setUTCDate(d.getUTCDate()-1);if(w===0)d.setUTCDate(d.getUTCDate()+1);return d};
-return[['元旦',obs(new Date(Date.UTC(y,0,1)))],['MLK日',nth(0,3,1)],['總統日',nth(1,3,1)],['陣亡將士日',last(4,1)],['六月節',obs(new Date(Date.UTC(y,5,19)))],['獨立日',obs(new Date(Date.UTC(y,6,4)))],['勞動日',nth(8,1,1)],['哥倫布日',nth(9,2,1)],['退伍軍人日',obs(new Date(Date.UTC(y,10,11)))],['感恩節',nth(10,4,4)],['聖誕節',obs(new Date(Date.UTC(y,11,25)))]];}
-function isBiz(d){const w=d.getUTCDay();if(w===0||w===6)return false;return !sifmaHol(d.getUTCFullYear()).some(h=>fmt(h[1])===fmt(d));}
-function csif(){let d=new Date($('cal-sd').value);if(isNaN(d)){$('cal-osif').textContent='請選日期';return}
-let t=new Date(d);do{t.setUTCDate(t.getUTCDate()+1)}while(!isBiz(t));
-$('cal-osif').textContent=fmt(d)+(isBiz(d)?' 為債市營業日':' 非營業日')+'，T+1 交割 '+fmt(t);}
-$('cal-sd').value=fmt(new Date());$('cal-sb').onclick=csif;csif();
-const today=fmt(new Date());
-const up=[...sifmaHol(new Date().getFullYear()),...sifmaHol(new Date().getFullYear()+1)].filter(h=>fmt(h[1])>=today).slice(0,6);
-$('cal-hol').textContent='即將到來的 SIFMA 假日：'+up.map(h=>h[0]+' '+fmt(h[1])).join('、');
-fetch('https://www.treasurydirect.gov/TA_WS/securities/announced?format=json').then(r=>r.json()).then(a=>{
-$('cal-auc').innerHTML=a.slice(0,10).map(x=>x.auctionDate.slice(0,10)+' '+x.securityType+' '+x.securityTerm+'（'+(+x.offeringAmount/1e8).toLocaleString()+'億美元）').join('<br>');
-}).catch(e=>$('cal-auc').textContent='抓取失敗，稍後重整再試');
-})();
-</script>
-<!--cal-tools-end-->
 <p class="sub" style="margin-top:18px">來源：
 <a href="https://www.bloomberg.com/markets/economic-calendar" target="_blank" rel="noopener">Bloomberg 經濟日曆</a>、<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a>、
 <a href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Investing.com</a>、
