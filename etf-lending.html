@@ -50,7 +50,7 @@ td.l,th.l{text-align:left}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
 </style></head><body>
 <h1>ETF借貸</h1>
-<div class="sub" id="sub">證交所「借貸款項擔保品管制餘額」基金受益憑證分類（2016 年起）</div>
+<div class="sub" id="sub">證交所「借貸款項擔保品餘額表」上市（櫃）股票分類之 ETF（2016 年起）</div>
 <div id="loading">資料載入中…</div>
 <div id="app" hidden>
 
@@ -60,48 +60,53 @@ td.l,th.l{text-align:left}
 <label>產品（可打字勾選多檔）</label>
 <div class="combo"><input id="pro" type="text" placeholder="全部產品（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="proList" hidden></ul></div>
 <div class="selchips" id="proChips"></div>
+<label>基金類型（可打字勾選，月規模分類）</label>
+<div class="combo"><input id="ftyp" type="text" placeholder="全部基金類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="ftypList" hidden></ul></div>
+<div class="selchips" id="ftypChips"></div>
 <label>借貸類型（可打字勾選）</label>
 <div class="combo"><input id="typ" type="text" placeholder="全部類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div>
 <div class="selchips" id="typChips"></div>
 <div class="row">
-<div><label>起（週）</label><select id="from"></select></div>
-<div><label>訖（週）</label><select id="to"></select></div>
+<div><label>起日</label><input id="from" type="date"></div>
+<div><label>訖日</label><input id="to" type="date"></div>
 </div>
 <div class="chips" id="quick">
-<button class="chip" data-w="52">近1年</button>
-<button class="chip" data-w="156">近3年</button>
-<button class="chip" data-w="260">近5年</button>
-<button class="chip" data-w="520">近10年</button>
-<button class="chip on" data-w="0">全部</button>
+<button class="chip on" data-r="ytd">今年以來</button>
+<button class="chip" data-r="1">近1年</button>
+<button class="chip" data-r="3">近3年</button>
+<button class="chip" data-r="5">近5年</button>
+<button class="chip" data-r="10">近10年</button>
+<button class="chip" data-r="0">全部</button>
 </div>
 </div>
 
 <div class="card"><div class="stats" id="stats"></div></div>
 
 <div class="card">
-<h2 id="chartTitle">餘額趨勢（仟單位）</h2>
+<h2 id="chartTitle">餘額趨勢（仟股）</h2>
 <div class="legend" id="legend"></div>
 <canvas id="chart"></canvas>
-<div class="note">選定產品×選定借貸類型加總（仟受益權單位，整數，週頻＝每週最後交易日，多選類型時堆疊呈現）。2016/04/28 前「證券商不限用途款項借貸」「證金擔保放款」未揭露（哨兵值 -10），該段含此二類時曲線留空、不計入加總。</div>
+<div class="note">選定產品×選定借貸類型加總（仟股，整數，週頻＝每週最後交易日，多選類型時堆疊呈現；日期以日曆選取，曲線取該區間內的週資料）。2016/04/28 前「證券商不限用途款項借貸」「證金擔保放款」未揭露（哨兵值 -10），該段含此二類時曲線留空、不計入加總。</div>
 </div>
 
 <div class="card">
 <h2 id="rankTitle">最新日排行榜</h2>
 <div class="tblwrap"><table>
-<thead><tr><th>排名</th><th class="l">代號</th><th class="l">產品</th><th id="amtHead">選定類型餘額（仟單位）</th><th>占比%</th><th>證券業務借貸</th><th>不限用途借貸</th><th>證金擔保放款</th><th>證金交割融資</th></tr></thead>
+<thead><tr><th>排名</th><th class="l">代號</th><th class="l">產品</th><th class="l">基金類型</th><th id="amtHead">選定類型餘額（仟股）</th><th>占比%</th><th>融資</th><th>證券業務借貸</th><th>不限用途借貸</th><th>證金擔保放款</th><th>證金交割融資</th></tr></thead>
 <tbody id="rankBody"></tbody>
 </table></div>
-<div class="note">排行榜跟隨上方產品、借貸類型篩選與關鍵字，依選定類型餘額排序，占比以全市場選定類型總餘額為分母；僅列最新交易日仍在表內的產品。</div>
+<div class="note">排行榜跟隨上方產品、基金類型、借貸類型篩選與關鍵字，依選定類型餘額排序，占比以全市場選定類型總餘額為分母；僅列最新交易日仍在表內的產品。</div>
 </div>
 
 </div>
-<div class="sub">口徑：本頁名稱「ETF借貸」，資料為證交所「借貸款項擔保品管制餘額」之基金受益憑證分類（代號多為 T 開頭），ETF 本身在上市股票分類、不在此表；此分類無融資欄。來源：臺灣證券交易所 twse.com.tw。單位：仟受益權單位。</div>
+<div class="sub">口徑：證交所「借貸款項擔保品餘額表」上市（櫃）股票（屬得為融資融券交易＋非屬）兩分類中代號 00 開頭之 ETF（含上櫃債券 ETF）；基金受益憑證分類（T 開頭）為投信基金、非 ETF，不在此頁。基金類型依投信投顧公會月規模分類認定，未分類為期貨信託等不在月規模分類者。來源：臺灣證券交易所 twse.com.tw。單位：仟股。</div>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/etflending").catch(function(){});
 var D=null;
 var proSel=new Set();
 var typSel=new Set();
-var TYPES=[{v:"all",name:"全部",color:"#4da3ff"},{v:"0",name:"證券商證券業務借貸款項",color:"#4da3ff"},{v:"1",name:"證券商不限用途款項借貸",color:"#2fbf71"},{v:"2",name:"證金擔保放款",color:"#f5a623"},{v:"3",name:"證金交割融資",color:"#b07fe8"}];
+var ftypSel=new Set();
+var TYPES=[{v:"all",name:"全部",color:"#4da3ff"},{v:"0",name:"融資",color:"#ff6b81"},{v:"1",name:"證券商證券業務借貸款項",color:"#4da3ff"},{v:"2",name:"證券商不限用途款項借貸",color:"#2fbf71"},{v:"3",name:"證金擔保放款",color:"#f5a623"},{v:"4",name:"證金交割融資",color:"#b07fe8"}];
 var $=function(id){return document.getElementById(id);};
 var fmtD=function(d){return d.slice(0,4)+"/"+d.slice(4,6)+"/"+d.slice(6);};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
@@ -109,7 +114,7 @@ function kw(){return $("q").value.trim().toLowerCase();}
 function selected(){
  var q=kw();
  return D.products.filter(function(p,i){
-  return (!proSel.size||proSel.has(String(i)))&&(!q||p.code.toLowerCase().indexOf(q)>=0||p.name.toLowerCase().indexOf(q)>=0);
+  return (!proSel.size||proSel.has(String(i)))&&(!ftypSel.size||ftypSel.has(p.typ))&&(!q||p.code.toLowerCase().indexOf(q)>=0||p.name.toLowerCase().indexOf(q)>=0);
  });
 }
 function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange,unit){unit=unit||"家";
@@ -167,16 +172,33 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange,unit)
  return {drawChips:drawChips};
 }
 
-var proCombo=null,typCombo=null;
+var proCombo=null,typCombo=null,ftypCombo=null;
 function typIdx(){
- if(!typSel.size||typSel.has("all"))return [0,1,2,3];
- return [0,1,2,3].filter(function(t){return typSel.has(String(t));});
+ if(!typSel.size||typSel.has("all"))return [0,1,2,3,4];
+ return [0,1,2,3,4].filter(function(t){return typSel.has(String(t));});
 }
 function typName(t){return TYPES[t+1].name;}
 function typColor(t){return TYPES[t+1].color;}
+function isoOf(d){return d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6);}
+function weekRange(){
+ var f=$("from").value.replace(/-/g,""),t=$("to").value.replace(/-/g,"");
+ var from=0,to=D.weeks.length-1;
+ while(from<D.weeks.length&&D.weeks[from]<f)from++;
+ while(to>=0&&D.weeks[to]>t)to--;
+ if(from>=D.weeks.length)from=D.weeks.length-1;
+ if(to<0)to=0;
+ if(from>to){var tmp=from;from=to;to=tmp;}
+ return [from,to];
+}
+function setRange(fromD,toD){$("from").value=isoOf(fromD);$("to").value=isoOf(toD);}
+function quickRange(r){
+ var last=D.updated,y=+last.slice(0,4);
+ if(r==="ytd")setRange(y+"0101",last);
+ else if(r==="0")setRange(D.weeks[0],last);
+ else setRange(String(y-(+r))+last.slice(4),last);
+}
 function render(){
- var from=+$("from").value,to=+$("to").value;
- if(from>to){var t=from;from=to;to=t;$("from").value=from;$("to").value=to;}
+ var wr=weekRange(),from=wr[0],to=wr[1];
  var sel=selected(),types=typIdx(),n=to-from+1;
  var seriesList=types.map(function(t){
   var data=new Array(n).fill(0);
@@ -197,13 +219,13 @@ function render(){
  var first=null,lastV=null;
  for(var i=0;i<n;i++)if(totals[i]!=null){if(first==null)first=totals[i];lastV=totals[i];}
  var scope=!proSel.size&&!kw()?"全部產品":(sel.length<=3?sel.map(function(p){return p.name;}).join("＋"):sel.length+" 檔產品")||"無符合產品";
- var typScope=types.length===4?"全部類型":types.map(typName).join("＋");
+ var typScope=types.length===5?"全部類型":types.map(typName).join("＋");
  $("stats").innerHTML=
-  '<div class="stat"><div class="k">最新日餘額（'+fmtD(D.updated)+'・'+typScope+'）</div><div class="v">'+latest.toLocaleString()+' 仟單位</div></div>'+
+  '<div class="stat"><div class="k">最新日餘額（'+fmtD(D.updated)+'・'+typScope+'）</div><div class="v">'+latest.toLocaleString()+' 仟股</div></div>'+
   '<div class="stat"><div class="k">有餘額檔數</div><div class="v">'+nz+' 檔</div></div>'+
   '<div class="stat"><div class="k">符合產品數</div><div class="v">'+sel.length+' 檔</div></div>'+
-  '<div class="stat"><div class="k">區間變化（週頻）</div><div class="v">'+((first==null||lastV==null)?"—":(lastV-first>=0?"+":"")+(lastV-first).toLocaleString()+' 仟單位')+'</div></div>';
- $("chartTitle").textContent="餘額趨勢（仟單位）｜"+scope+"｜"+typScope;
+  '<div class="stat"><div class="k">區間變化（週頻）</div><div class="v">'+((first==null||lastV==null)?"—":(lastV-first>=0?"+":"")+(lastV-first).toLocaleString()+' 仟股')+'</div></div>';
+ $("chartTitle").textContent="餘額趨勢（仟股）｜"+scope+"｜"+typScope;
  $("legend").innerHTML=seriesList.map(function(x){
   var lv=0;sel.forEach(function(p){lv+=p.latest[x.t];});
   return '<span><span class="dot" style="background:'+x.color+'"></span>'+esc(x.name)+' '+lv.toLocaleString()+'</span>';
@@ -212,12 +234,12 @@ function render(){
  var denom=0;types.forEach(function(t){denom+=D.latestTotals[t];});
  var rankRows=sel.filter(function(p){return p.inLatest;}).map(function(p){
   var amt=0;types.forEach(function(t){amt+=p.latest[t];});
-  return {code:p.code,name:p.name,amt:amt,latest:p.latest};
+  return {code:p.code,name:p.name,typ:p.typ,amt:amt,latest:p.latest};
  }).sort(function(a,b){return b.amt-a.amt;});
  $("rankTitle").textContent="最新日排行榜（"+fmtD(D.updated)+"・"+typScope+"）";
  $("rankBody").innerHTML=rankRows.map(function(r,i){
-  return "<tr><td>"+(i+1)+'</td><td class="l">'+esc(r.code)+'</td><td class="l">'+esc(r.name)+"</td><td>"+r.amt.toLocaleString()+"</td><td>"+(denom?(r.amt/denom*100).toFixed(2):"—")+"</td><td>"+r.latest[0].toLocaleString()+"</td><td>"+r.latest[1].toLocaleString()+"</td><td>"+r.latest[2].toLocaleString()+"</td><td>"+r.latest[3].toLocaleString()+"</td></tr>";
- }).join("")||'<tr><td class="l" colspan="9">無符合產品</td></tr>';
+  return "<tr><td>"+(i+1)+'</td><td class="l">'+esc(r.code)+'</td><td class="l">'+esc(r.name)+'</td><td class="l">'+esc(r.typ)+"</td><td>"+r.amt.toLocaleString()+"</td><td>"+(denom?(r.amt/denom*100).toFixed(2):"—")+"</td><td>"+r.latest[0].toLocaleString()+"</td><td>"+r.latest[1].toLocaleString()+"</td><td>"+r.latest[2].toLocaleString()+"</td><td>"+r.latest[3].toLocaleString()+"</td><td>"+r.latest[4].toLocaleString()+"</td></tr>";
+ }).join("")||'<tr><td class="l" colspan="11">無符合產品</td></tr>';
 }
 function drawChart(labels,seriesList){
  var cv=$("chart"),r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
@@ -262,25 +284,30 @@ function drawChart(labels,seriesList){
 }
 
 function init(){
- $("sub").textContent="證交所「借貸款項擔保品管制餘額」基金受益憑證分類（2016 年起）｜資料至 "+fmtD(D.updated);
- var wo=D.weeks.map(function(d,i){return '<option value="'+i+'">'+fmtD(d)+"</option>";}).join("");
- $("from").innerHTML=wo;$("to").innerHTML=wo;
- $("from").value=0;$("to").value=D.weeks.length-1;
+ $("sub").textContent="證交所「借貸款項擔保品餘額表」上市（櫃）股票分類之 ETF（2016 年起）｜資料至 "+fmtD(D.updated);
+ $("from").min=isoOf(D.weeks[0]);$("from").max=isoOf(D.updated);
+ $("to").min=isoOf(D.weeks[0]);$("to").max=isoOf(D.updated);
+ quickRange("ytd");
  proCombo=makeMultiCombo("pro","proList","proChips",
   D.products.map(function(p,i){return {v:String(i),name:p.code+" "+p.name};}),"全部產品",proSel,
   function(){render();},"檔");
+ ftypCombo=makeMultiCombo("ftyp","ftypList","ftypChips",
+  D.fundTypes.map(function(x){return {v:x,name:x};}),"全部基金類型",ftypSel,
+  function(){render();},"類");
  typCombo=makeMultiCombo("typ","typList","typChips",
   TYPES.map(function(x){return {v:x.v,name:x.name};}),"全部類型",typSel,
   function(){render();},"項");
  $("q").addEventListener("input",render);
  $("qclear").addEventListener("click",function(){if($("q").value){$("q").value="";render();}});
- ["from","to"].forEach(function(id){$(id).addEventListener("input",render);});
+ ["from","to"].forEach(function(id){$(id).addEventListener("change",function(){
+   document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});
+   render();
+  });});
  document.querySelectorAll("#quick .chip").forEach(function(b){
   b.onclick=function(){
    document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});
    b.classList.add("on");
-   var w=+b.dataset.w,last=D.weeks.length-1;
-   $("to").value=last;$("from").value=w?Math.max(0,last-w+1):0;render();
+   quickRange(b.dataset.r);render();
   };
  });
  var resizeT=null;
@@ -290,7 +317,7 @@ function init(){
  render();
 }
 function loadData(attempt){
- fetch("etf-lending-data.json?v=20270101c").then(function(r){
+ fetch("etf-lending-data.json?v=20270101d").then(function(r){
   if(!r.ok)throw new Error(r.status);
   return r.json();
  }).then(function(d){
