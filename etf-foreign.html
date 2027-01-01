@@ -32,6 +32,8 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 .pos{color:#37d67a}.neg{color:#ff6b9d}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
 canvas{width:100%;height:260px;display:block}
+.echart{width:100%;height:260px}
+.echart canvas{display:block}
 .mkt{display:flex;gap:14px;margin-top:6px;font-size:14px}
 .mkt label{display:flex;align-items:center;gap:5px;margin:0;font-size:14px;color:var(--text)}
 .mkt input{width:18px;height:18px}
@@ -80,8 +82,8 @@ canvas{width:100%;height:260px;display:block}
 <div class="card">
 <h2 id="chartTitle">外資持股比率趨勢（%）</h2>
 <div class="legend" id="legend"></div>
-<canvas id="chart" width="860" height="520"></canvas>
-<div class="note">日頻率：每個交易日一筆（上市＋上櫃交易日聯集）；個別 ETF 當日無資料時沿用其前一交易日數值，上市前／下市後不計入。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。</div>
+<div class="echart" id="chart"></div>
+<div class="note">日頻率：每個交易日一筆（上市＋上櫃交易日聯集）；個別 ETF 當日無資料時沿用其前一交易日數值，上市前／下市後不計入。加總比率＝Σ選定ETF外資持有規模 ÷ Σ選定ETF總規模（總規模＝發行單位數 × 最新淨值）；持有規模＝Σ選定ETF外資持有規模。無淨值檔不計入分子分母（見清單註記口徑）。圖表操作：雙指縮放、拖曳平移、下方滑桿選範圍、點按看數值。</div>
 </div>
 <div class="card">
 <h2 id="rankTitle">最新日排行榜</h2>
@@ -98,6 +100,7 @@ canvas{width:100%;height:260px;display:block}
 <div class="note">新上市外資投信 ETF 的高比率多為種子／關係人持有，與老 ETF 的外資部位性質不同，解讀時請分開看。「高週轉」標記口徑：近20交易日平均外資持有≥1,000張，且每日異動絕對值合計÷平均持有≥4倍；這類 ETF 單日異動多像庫存／造市部位進出，解讀單日變化需小心。最新日異動金額（億）＝異動張數 × 1,000 × 最新淨值（月規模月底淨值口徑同持有規模），無淨值者顯示 —。</div>
 </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/etfforeign").catch(function(){});
 var DATA=null,DATES=[],ETFS=[],SEL=[];
@@ -220,14 +223,66 @@ function aggSeries(){
  for(var k=0;k<n;k++)if(den[k]>0)vals[k]=metric==="scale"?num[k]:num[k]/den[k]*100;
  return vals;
 }
+
+var chartInst=null;
+function drawEChart(vals){
+ if(!window.echarts)return false;
+ var el=$("chart");
+ if(!chartInst)chartInst=echarts.getInstanceByDom(el)||echarts.init(el);
+ var muted="#93a0b8",border="#26314a";
+ var isRatio=metric==="ratio",unit=isRatio?"%":"億",dec=isRatio?2:1;
+ var name="選定 "+SEL.length+" 檔"+(isRatio?"加總比率":"規模加總");
+ if(!SEL.length||!vals.some(function(v){return v!=null;})){
+  chartInst.setOption({graphic:{type:"text",left:"center",top:"middle",
+   style:{text:SEL.length?"無資料":"尚未勾選 ETF",fill:muted,fontSize:13}}},true);
+  return true;
+ }
+ chartInst.setOption({
+  animation:false,
+  textStyle:{fontFamily:'-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif'},
+  aria:{enabled:true},
+  legend:{top:0,left:0,itemWidth:14,itemHeight:8,textStyle:{color:muted,fontSize:12}},
+  grid:{left:6,right:6,top:30,bottom:44,containLabel:true},
+  tooltip:{trigger:"axis",confine:true,axisPointer:{type:"cross",label:{backgroundColor:"#26314a"}},
+   backgroundColor:"rgba(13,18,32,.94)",borderColor:border,textStyle:{color:"#e8ecf4",fontSize:12},
+   formatter:function(ps){
+    var d=new Date(ps[0].axisValue);
+    var head=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();
+    return head+ps.map(function(x){
+     var v=Array.isArray(x.value)?x.value[1]:x.value;
+     if(v==null)return "";
+     return "<br>"+x.marker+x.seriesName+"："+Number(v).toFixed(dec)+" "+unit;
+    }).join("");}},
+  xAxis:{type:"time",axisLabel:{color:muted,fontSize:11,hideOverlap:true,
+    formatter:function(v){var d=new Date(v);return d.getFullYear()+"/"+(d.getMonth()+1);}},
+   axisLine:{lineStyle:{color:border}},splitLine:{show:false}},
+  yAxis:{type:"value",name:unit,nameTextStyle:{color:muted,fontSize:11},
+   axisLabel:{color:muted,fontSize:11,
+    formatter:function(v){return Number(v).toLocaleString();}},
+   splitLine:{lineStyle:{color:border}}},
+  dataZoom:[
+   {type:"inside",zoomOnMouseWheel:false,moveOnMouseMove:true,moveOnMouseWheel:false},
+   {type:"slider",height:16,bottom:2,borderColor:border,
+    backgroundColor:"#0d1220",fillerColor:"rgba(77,163,255,.18)",
+    handleStyle:{color:"#4da3ff"},textStyle:{color:muted,fontSize:10}}],
+  series:[{name:name,type:"line",showSymbol:false,connectNulls:false,
+   lineStyle:{color:COLORS[0],width:2},itemStyle:{color:COLORS[0]},
+   areaStyle:{color:"rgba(77,163,255,.15)"},
+   data:vals.map(function(v,i){return [DATES[rangeStart+i],v==null?null:v];})}]
+ },true);
+ return true;
+}
 function renderAll(){renderChart()}
 function renderChart(){
  $("chartTitle").textContent=metric==="ratio"?"外資持股比率趨勢（加總外資規模÷加總ETF規模，%）":"外資持有規模趨勢（選定產品加總，億）";
  $("legend").innerHTML=SEL.length?'<span><span class="dot" style="background:'+COLORS[0]+'"></span>選定 '+SEL.length+' 檔'+(metric==="ratio"?"加總比率":"規模加總")+'</span>':'<span>尚未勾選 ETF</span>';
- var cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ var vals=aggSeries();
+ if(drawEChart(vals))return;
+ var box=$("chart");box.innerHTML='<canvas width="860" height="520"></canvas>';
+ var cv=box.firstChild,ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
  ctx.clearRect(0,0,W,H);
  var padL=80,padR=16,padT=16,padB=44,pw=W-padL-padR,ph=H-padT-padB;
- var vals=aggSeries(),maxV=1;
+ var maxV=1;
  vals.forEach(function(v){if(v!=null&&v>maxV)maxV=v});
  maxV=maxV*1.1;
  ctx.strokeStyle="#26314a";ctx.fillStyle="#93a0b8";ctx.font="20px sans-serif";ctx.lineWidth=1;
@@ -318,6 +373,7 @@ $("rankInc").onclick=function(){rankMode="inc";renderRank()};
 $("rankDec").onclick=function(){rankMode="dec";renderRank()};
 $("rankAmtInc").onclick=function(){rankMode="amtinc";renderRank()};
 $("rankAmtDec").onclick=function(){rankMode="amtdec";renderRank()};
+window.addEventListener("resize",function(){if(chartInst)chartInst.resize();});
 loadData(2);
 </script>
 </body></html>
