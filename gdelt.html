@@ -148,9 +148,29 @@ function drawChart(vol,tone){
  x.fillText((d0.getMonth()+1)+"/"+d0.getDate(),padL,H-6);
  x.textAlign="right";x.fillText((d1.getMonth()+1)+"/"+d1.getDate()+" "+String(d1.getHours()).padStart(2,"0")+":00",padL+pw,H-6);
 }
+function liveFetchTopic(t){
+ $("qnote").textContent="預抓資料不足，即時向 GDELT 查詢「"+t.name+"」中…";
+ var url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(t.query)+
+  "&mode=ArtList&maxrecords=100&format=json&timespan=7d&sort=DateDesc";
+ fetch(url).then(function(r){if(r.status===429)throw new Error("429");return r.json();}).then(function(d){
+  var seen={},arts=[];
+  (d.articles||[]).forEach(function(a){var u=(a.url||"").replace(":443/","/");
+   var k=(a.domain||"")+"|"+(a.title||"").toLowerCase();
+   if(!u||!a.title||seen[u]||seen[k])return;seen[u]=1;seen[k]=1;
+   var m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(a.seendate||"");
+   arts.push({title:a.title,url:u,domain:a.domain||"",lang:a.language||"",country:a.sourcecountry||"",
+    time:m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+"Z":a.seendate});});
+  if(arts.length){t.articles=arts;
+   [].forEach.call($("topics").children,function(b,j){b.textContent=D.topics[j].name+"（"+(D.topics[j].articles||[]).length+"）";});
+   $("qnote").textContent="即時查詢取得 "+arts.length+" 篇。";render();}
+  else $("qnote").textContent="即時查詢無結果，可放寬時間或換關鍵字。";
+ }).catch(function(e){
+  $("qnote").textContent=e.message==="429"?"GDELT 限流中（每 5 秒 1 次），請稍候幾秒再點一次主題。":"即時查詢失敗，請稍候再試。";});
+}
 function setTopic(i){curTopic=i;customArts=null;customLabel="";$("qnote").textContent="";
  [].forEach.call($("topics").children,function(b,j){b.classList.toggle("on",j===i);});
- $("lang").value="";$("country").value="";render();}
+ $("lang").value="";$("country").value="";render();
+ if(!(topic().articles||[]).length)liveFetchTopic(topic());}
 function searchCustom(){
  var q=$("q").value.trim();if(!q)return;
  $("qnote").textContent="即時查詢 GDELT 中…";
@@ -188,6 +208,7 @@ fetch("gdelt-data.json").then(function(r){if(!r.ok)throw new Error(r.status);ret
  window.addEventListener("resize",render);
  $("loading").hidden=true;$("app").hidden=false;
  render();
+ if((topic().articles||[]).length<5)liveFetchTopic(topic());
 }).catch(function(){
  $("loading").innerHTML='資料載入失敗。<button class="chip" onclick="location.reload()">重試</button>';
 });
