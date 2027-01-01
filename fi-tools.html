@@ -1,50 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>固收小工具（試作）</title>
-<style>body{font-family:-apple-system,"PingFang TC",sans-serif;margin:16px;line-height:1.6;-webkit-text-size-adjust:100%}section{border:1px solid #ccc;border-radius:12px;padding:14px;margin:14px 0}input,select,button{font-size:16px;padding:6px;margin:4px}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:4px 8px;white-space:nowrap}.out{font-weight:700}.wrap{overflow-x:auto}</style></head><body>
-<h2>固收小工具（試作原型）</h2><p>awesome-quant 小工具概念試作：標準公式自行實作，標售與 SOFR 即時抓官方 API。正式上架前確認授權與位置。</p>
-<section><h3>1. 美債 32nds 報價換算（moshejs/32nds，MIT）</h3>
-<input id="q" value="105-16+" size="10"><button onclick="c32()">換算</button> <span class="out" id="o32"></span>
-<p>105-16 = 105 + 16/32；105-16+ 多 1/64。</p></section>
-<section><h3>2. 日算慣例（moshejs/day-count）</h3>
-<input type="date" id="d1" value="2027-01-15"><input type="date" id="d2" value="2027-07-15">
-<select id="dc"><option>30/360</option><option>ACT/360</option><option>ACT/365F</option><option>ACT/ACT</option></select>
-<button onclick="cdc()">計算</button> <span class="out" id="odc"></span></section>
-<section><h3>3. SIFMA 債市假日 / T+1 交割（moshejs/sifma-holidays）</h3>
-<input type="date" id="sd"><button onclick="csif()">查交割日</button> <span class="out" id="osif"></span><p id="hol"></p></section>
-<section><h3>4. 美債即將標售（TreasuryDirect 官方 API）</h3><div class="wrap" id="auc">載入中…</div></section>
-<section><h3>5. NY Fed SOFR（官方 API）</h3><div class="wrap" id="sofr">載入中…</div></section>
-<script>
-const $=id=>document.getElementById(id);
-function c32(){const s=$('q').value.trim();const m=s.match(/^(\d+)-(\d{1,2})(\+|\.\d+)?$/);if(!m){$('o32').textContent='格式錯誤';return}
-let v=+m[1]+(+m[2])/32;if(m[3]==='+')v+=1/64;else if(m[3])v+=parseFloat(m[3])/32;
-$('o32').textContent=s+' = '+v.toFixed(6);}
-const days=(a,b)=>Math.round((b-a)/864e5);
-function cdc(){const a=new Date($('d1').value),b=new Date($('d2').value),t=$('dc').value;let yf;
-if(t==='30/360'){let dA=Math.min(a.getUTCDate(),30),dB=b.getUTCDate();dB=(dB===31&&dA<30)?30:Math.min(dB,30);
-yf=((b.getUTCFullYear()-a.getUTCFullYear())*360+(b.getUTCMonth()-a.getUTCMonth())*30+(dB-dA))/360;}
-else if(t==='ACT/360')yf=days(a,b)/360;else if(t==='ACT/365F')yf=days(a,b)/365;
-else{const leap=y=>(y%4===0&&y%100!==0)||y%400===0;yf=days(a,b)/(leap(a.getUTCFullYear())?366:365);}
-$('odc').textContent=t+' 年分數 = '+yf.toFixed(6)+'（實際天數 '+days(a,b)+'）';}
-function sifmaHol(y){const nth=(m,n,dow)=>{let d=new Date(Date.UTC(y,m,1));d.setUTCDate(1+((dow-d.getUTCDay()+7)%7)+(n-1)*7);return d};
-const last=(m,dow)=>{let d=new Date(Date.UTC(y,m+1,0));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()-dow+7)%7));return d};
-const obs=d=>{const w=d.getUTCDay();if(w===6)d.setUTCDate(d.getUTCDate()-1);if(w===0)d.setUTCDate(d.getUTCDate()+1);return d};
-return[['元旦',obs(new Date(Date.UTC(y,0,1)))],['MLK日',nth(0,3,1)],['總統日',nth(1,3,1)],['陣亡將士日',last(4,1)],['六月節',obs(new Date(Date.UTC(y,5,19)))],['獨立日',obs(new Date(Date.UTC(y,6,4)))],['勞動日',nth(8,1,1)],['哥倫布日',nth(9,2,1)],['退伍軍人日',obs(new Date(Date.UTC(y,10,11)))],['感恩節',nth(10,4,4)],['聖誕節',obs(new Date(Date.UTC(y,11,25)))]];}
-const fmt=d=>d.toISOString().slice(0,10);
-function isBiz(d){const w=d.getUTCDay();if(w===0||w===6)return false;return !sifmaHol(d.getUTCFullYear()).some(h=>fmt(h[1])===fmt(d));}
-function csif(){let d=new Date($('sd').value);if(isNaN(d)){$('osif').textContent='請選日期';return}
-let t=new Date(d);do{t.setUTCDate(t.getUTCDate()+1)}while(!isBiz(t));
-$('osif').textContent=fmt(d)+(isBiz(d)?' 為債市營業日':' 非營業日')+'，T+1 交割 '+fmt(t);}
-$('sd').value=fmt(new Date());csif();
-$('hol').textContent='今年 SIFMA 假日：'+sifmaHol(new Date().getFullYear()).map(h=>h[0]+' '+fmt(h[1])).join('、');
-fetch('https://www.treasurydirect.gov/TA_WS/securities/announced?format=json').then(r=>r.json()).then(a=>{
-$('auc').innerHTML='<table><tr><th>標售日</th><th>種類</th><th>期限</th><th>金額(億美元)</th><th>到期日</th></tr>'+
-a.slice(0,12).map(x=>'<tr><td>'+x.auctionDate.slice(0,10)+'</td><td>'+x.securityType+'</td><td>'+x.securityTerm+'</td><td>'+(+x.offeringAmount/1e8).toLocaleString()+'</td><td>'+x.maturityDate.slice(0,10)+'</td></tr>').join('')+'</table>';
-}).catch(e=>$('auc').textContent='抓取失敗：'+e);
-const end=fmt(new Date()),start=fmt(new Date(Date.now()-14*864e5));
-fetch('https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate='+start+'&endDate='+end).then(r=>r.json()).then(j=>{
-$('sofr').innerHTML='<table><tr><th>日期</th><th>SOFR %</th><th>成交量(十億美元)</th></tr>'+
-j.refRates.slice(0,7).map(x=>'<tr><td>'+x.effectiveDate+'</td><td>'+x.percentRate+'</td><td>'+x.volumeInBillions.toLocaleString()+'</td></tr>').join('')+'</table>';
-}).catch(e=>$('sofr').textContent='抓取失敗：'+e);
-c32();cdc();
-</script></body></html>
+<title>固收小工具已拆分｜GoShare</title>
+<meta http-equiv="refresh" content="0;url=fi-radar.html#tools">
+<style>body{font-family:-apple-system,"PingFang TC",sans-serif;margin:24px;line-height:1.8;-webkit-text-size-adjust:100%}</style></head><body>
+<p>固收小工具原型已拆分整合：美債標售、SOFR、32nds 換算、日算慣例在<a href="fi-radar.html#tools">固定收益雷達工具區</a>；SIFMA 假日／T+1 交割與標售日在<a href="calendar.html">財經行事曆</a>。正在自動跳轉…</p>
+</body></html>
