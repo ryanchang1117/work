@@ -147,6 +147,8 @@ def normalize(raw):
 
 
 BADGE_TAG = '<script src="freshness-badge.js?v=20270102f"></script>'
+UI_TAG = '<link rel="stylesheet" href="goshare-ui.css?v=20270102">'
+UI_SKIP = {"quiz.html", "dinner.html"}  # game / invitation keep own design
 
 
 def ensure_badge_tags():
@@ -159,10 +161,17 @@ def ensure_badge_tags():
         if not os.path.exists(path):
             continue
         html = read_all(page)
-        if "freshness-badge.js" in html:
+        changed = False
+        if "freshness-badge.js" not in html:
+            html = html.replace("</body>", BADGE_TAG + "</body>", 1) \
+                if "</body>" in html else html + BADGE_TAG
+            changed = True
+        if page not in UI_SKIP and "goshare-ui.css" not in html:
+            html = html.replace("</head>", UI_TAG + "</head>", 1) \
+                if "</head>" in html else html.replace("</style>", "</style>" + UI_TAG, 1)
+            changed = True
+        if not changed:
             continue
-        html = html.replace("</body>", BADGE_TAG + "</body>", 1) \
-            if "</body>" in html else html + BADGE_TAG
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
         injected.append(page)
