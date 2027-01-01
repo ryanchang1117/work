@@ -41,9 +41,9 @@ canvas{width:100%;height:240px;display:block}
 <div class="chips" id="topics" style="margin-top:0"></div>
 <label>時間範圍</label>
 <div class="chips" id="range" style="margin-top:0">
-<button class="chip on" data-h="24">24小時</button>
+<button class="chip" data-h="24">24小時</button>
 <button class="chip" data-h="72">3天</button>
-<button class="chip" data-h="168">7天</button>
+<button class="chip on" data-h="168">7天</button>
 </div>
 <div class="row">
 <div><label>語言</label><select id="lang"><option value="">全部語言</option></select></div>
@@ -73,7 +73,7 @@ canvas{width:100%;height:240px;display:block}
 <div class="sub">口徑：GDELT DOC 2.0 API（gdeltproject.org），全球新聞 15 分鐘更新、免費免 key；主題組每日預抓近 7 天、自訂搜尋即時查詢。中文媒體覆蓋有限、標題品質參差、同一事件多來源轉載，文章以 URL 去重但仍可能重複報導；語調為機器判讀，僅供相對比較。聲量高低受 GDELT 收錄範圍影響，不等於市場重要性。</div>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/gdelt").catch(function(){});
-var D=null,curTopic=0,rangeH=24,customArts=null,customLabel="";
+var D=null,curTopic=0,rangeH=168,customArts=null,customLabel="";
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
 function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return iso;
@@ -174,8 +174,9 @@ function searchCustom(){
 fetch("gdelt-data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
  D=d;
  $("sub").textContent="GDELT DOC API 全球新聞監測（15 分鐘更新）｜預抓更新："+d.updated;
+ curTopic=0;for(var i=0;i<d.topics.length;i++){if((d.topics[i].articles||[]).length){curTopic=i;break;}}
  $("topics").innerHTML=d.topics.map(function(t,i){
-  return '<button class="chip'+(i===0?" on":"")+'" data-i="'+i+'">'+esc(t.name)+'</button>';}).join("");
+  return '<button class="chip'+(i===curTopic?" on":"")+'" data-i="'+i+'">'+esc(t.name)+'（'+(t.articles||[]).length+'）</button>';}).join("");
  [].forEach.call($("topics").children,function(b){b.onclick=function(){setTopic(+b.dataset.i);};});
  [].forEach.call($("range").children,function(b){b.onclick=function(){
   rangeH=+b.dataset.h;
