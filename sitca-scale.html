@@ -8,7 +8,7 @@
 h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .combo{position:relative}
 .combo input{padding-right:30px}
@@ -74,8 +74,8 @@ th:first-child,td:first-child{text-align:left}
  <label>產品</label>
  <select id="prod"></select>
  <div class="row">
-  <div><label>起（年月）</label><select id="from"></select></div>
-  <div><label>訖（年月）</label><select id="to"></select></div>
+  <div><label>起（年月）</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起（年月，可點選或直接輸入 YYYY-MM）"></div>
+  <div><label>訖（年月）</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="訖（年月，可點選或直接輸入 YYYY-MM）"></div>
  </div>
  <div class="chips" id="quick">
   <button class="chip" data-m="12">近1年</button>
@@ -127,6 +127,12 @@ const PRESET_NAME='投資一部基金';
 const PRESET_TYPE_CODES=['AC21','AH22','AC23','AL22','AE22','AD1','AJ2'];
 const $=id=>document.getElementById(id);
 const fmtYM=m=>m.slice(0,4)+'/'+m.slice(4);
+const ymIn=m=>m.slice(0,4)+'-'+m.slice(4);
+const ymNum=v=>{const p=String(v||'').split('-');return p.length===2?+p[0]*12+ +p[1]:null;};
+// 月份輸入對齊最近可用月，超出範圍 clamp 至首/末月
+function monthIdx(v,fallback){const n=ymNum(v);if(n==null||isNaN(n))return fallback;let best=0,bd=1e9;D.months.forEach((m,i)=>{const d=Math.abs(ymNum(ymIn(m))-n);if(d<bd){bd=d;best=i;}});return best;}
+function rangeIdx(){let f=monthIdx($('from').value,0),t=monthIdx($('to').value,D.months.length-1);if(f>t)[f,t]=[t,f];return[f,t];}
+function syncMonthInputs(f,t){$('from').value=ymIn(D.months[f]);$('to').value=ymIn(D.months[t]);}
 const fmt=v=>v==null?'—':Math.round(v/100).toLocaleString('zh-TW'); // 百萬->億，整數
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kw=()=>$('q').value.trim().toLowerCase();
@@ -221,9 +227,8 @@ function scopeName(){
 
 function init(){
  $('upd').textContent=fmtYM(D.updated);
- const mo=D.months.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
- $('from').innerHTML=mo;$('to').innerHTML=mo;
- $('from').value=0;$('to').value=D.months.length-1;
+ $('from').min=$('to').min=ymIn(D.months[0]);$('from').max=$('to').max=ymIn(D.months[D.months.length-1]);
+ syncMonthInputs(0,D.months.length-1);
  const comCombo=makeMultiCombo('com','comList','comChips',
    D.companies.map((c,i)=>({v:i,name:c})),'全部投信',comSel,()=>{presetOff();fillProd();render();});
  const typCombo=makeMultiCombo('typ','typList','typChips',
@@ -243,11 +248,12 @@ function init(){
  fillProd();
  $('q').addEventListener('input',()=>{presetOff();fillProd();render();});
  $('qclear').addEventListener('click',()=>{if($('q').value){$('q').value='';presetOff();fillProd();render();}});
- ['prod','from','to','overlay'].forEach(id=>$(id).addEventListener('input',render));
+ ['prod','overlay'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to'].forEach(id=>$(id).addEventListener('change',()=>{const[f,t]=rangeIdx();syncMonthInputs(f,t);document.querySelectorAll('#quick .chip').forEach(x=>x.classList.remove('on'));render();}));
  document.querySelectorAll('#quick .chip').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('#quick .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    const m=+b.dataset.m,last=D.months.length-1;
-   $('to').value=last;$('from').value=m?Math.max(0,last-m+1):0;render();
+   syncMonthInputs(m?Math.max(0,last-m+1):0,last);render();
  });
  document.querySelectorAll('th').forEach(th=>th.onclick=()=>{
    if(sortK===th.dataset.k)sortAsc=!sortAsc;else{sortK=th.dataset.k;sortAsc=th.dataset.k==='ym';}
@@ -301,8 +307,7 @@ function current(){
 
 function render(){
  if(!D)return;
- let f=+$('from').value,t=+$('to').value;
- if(f>t)[f,t]=[t,f];
+ let[f,t]=rangeIdx();
  const{name,series,overlay,overlayName}=current();
  const rows=[];
  for(let i=f;i<=t;i++){

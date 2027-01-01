@@ -11,7 +11,7 @@ h1{font-size:22px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margi
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .f label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-.f input[type=date],.f input[type=search]{width:100%;background:#0f1420;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:14px}
+input[type="date"]{color-scheme:dark}.f input[type=date],.f input[type=search]{width:100%;background:#0f1420;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:14px}
 .dates{display:flex;gap:6px;align-items:center}.dates span{color:var(--muted)}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 button{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
@@ -46,7 +46,7 @@ canvas{width:100%;height:260px;display:block}
     <div class="presets" id="presets">
       <button data-p="all" class="active">全部</button><button data-p="1m">近1月</button><button data-p="3m">近3月</button><button data-p="6m">近6月</button><button data-p="ytd">今年以來</button><button data-p="1y">近1年</button><button data-p="3y">近3年</button>
     </div>
-    <div class="dates"><input type="date" id="dFrom"><span>至</span><input type="date" id="dTo"></div>
+    <div class="dates"><input type="date" id="dFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>至</span><input type="date" id="dTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="訖（可點日曆或直接輸入 YYYY-MM-DD）"></div>
   </div>
   <div class="f"><label>壽險業者（可複選）</label><input type="search" id="qIns" placeholder="搜尋壽險…">
     <div class="list" id="listIns"></div>
@@ -162,7 +162,13 @@ function setPreset(p){
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('active'));b.classList.add('active');setPreset(b.dataset.p);});
 ['dFrom','dTo'].forEach(id=>$(id).addEventListener('change',()=>{
-  document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('active'));apply();}));
+  document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('active'));
+  const f=$('dFrom'),t=$('dTo');
+  if(!f.value)f.value=minD;if(!t.value)t.value=maxD;
+  if(f.value<minD)f.value=minD;if(f.value>maxD)f.value=maxD;
+  if(t.value<minD)t.value=minD;if(t.value>maxD)t.value=maxD;
+  if(f.value>t.value){const tmp=f.value;f.value=t.value;t.value=tmp;}
+  apply();}));
 $('groupBy').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
   document.querySelectorAll('#groupBy [data-g]').forEach(x=>x.classList.remove('active'));b.classList.add('active');group=b.dataset.g;drawTable();});
 $('dl').addEventListener('click',()=>{

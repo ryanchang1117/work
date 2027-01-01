@@ -10,7 +10,7 @@ h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
 .sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .combo{position:relative}
 .combo input{padding-right:30px}
@@ -67,8 +67,8 @@ td.l,th.l{text-align:left}
 <div class="combo"><input id="typ" type="text" placeholder="全部類型（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="typList" hidden></ul></div>
 <div class="selchips" id="typChips"></div>
 <div class="row">
-<div><label>起日</label><input id="from" type="date"></div>
-<div><label>訖日</label><input id="to" type="date"></div>
+<div><label>起日</label><input id="from" type="date" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起日（可點日曆或直接輸入 YYYY-MM-DD）"></div>
+<div><label>訖日</label><input id="to" type="date" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="訖日（可點日曆或直接輸入 YYYY-MM-DD）"></div>
 </div>
 <div class="chips" id="quick">
 <button class="chip on" data-r="ytd">今年以來</button>
@@ -314,6 +314,11 @@ function init(){
  $("qclear").addEventListener("click",function(){if($("q").value){$("q").value="";render();}});
  ["from","to"].forEach(function(id){$(id).addEventListener("change",function(){
    document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});
+   var f=$("from"),t=$("to");
+   if(!f.value)f.value=f.min;if(!t.value)t.value=t.max;
+   if(f.min&&f.value<f.min)f.value=f.min;if(f.max&&f.value>f.max)f.value=f.max;
+   if(t.min&&t.value<t.min)t.value=t.min;if(t.max&&t.value>t.max)t.value=t.max;
+   if(f.value>t.value){var tmp=f.value;f.value=t.value;t.value=tmp;}
    render();
   });});
  document.querySelectorAll("#quick .chip").forEach(function(b){

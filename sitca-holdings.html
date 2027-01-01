@@ -8,7 +8,7 @@
 h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .chip{background:#0d1220;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;flex:none}
@@ -58,8 +58,8 @@ th:first-child,td:first-child{text-align:left}
  <label>產業類股（可複選）<button class="chip" id="indsAll" style="margin-left:8px;padding:2px 10px">全選</button></label>
  <div class="checks" id="inds"></div>
  <div class="row">
-  <div><label>起（週）</label><select id="from"></select></div>
-  <div><label>訖（週）</label><select id="to"></select></div>
+  <div><label>起（週）</label><input type="date" id="from" title="可點日曆選取，或直接輸入 YYYY-MM-DD，自動對齊最近一週" aria-label="起（週，可點日曆或直接輸入 YYYY-MM-DD，自動對齊最近一週）"></div>
+  <div><label>訖（週）</label><input type="date" id="to" title="可點日曆選取，或直接輸入 YYYY-MM-DD，自動對齊最近一週" aria-label="訖（週，可點日曆或直接輸入 YYYY-MM-DD，自動對齊最近一週）"></div>
  </div>
  <div class="chips" id="quick">
   <button class="chip" data-m="13">近3月</button>
@@ -90,6 +90,10 @@ const COLORS=['#4da3ff','#ff6b6b','#3ddc97','#ffb84d','#c792ea'];
 let D=null;
 const selected=[]; // fund indices, max 5
 const fmtYM=d=>d.replace(/-/g,'/');
+// 日期輸入對齊最近可用週，超出範圍 clamp 至首/末週
+const weekIdx=v=>{if(!D||!v)return null;const t=Date.parse(v+'T00:00:00Z');if(isNaN(t))return null;let best=0,bd=1e18;D.weeks.forEach((w,i)=>{const d=Math.abs(Date.parse(w+'T00:00:00Z')-t);if(d<bd){bd=d;best=i;}});return best;};
+function rangeIdx(){let f=weekIdx($('from').value),t=weekIdx($('to').value);if(f==null)f=0;if(t==null)t=D.weeks.length-1;if(f>t)[f,t]=[t,f];return[f,t];}
+function syncWeekInputs(f,t){$('from').value=D.weeks[f];$('to').value=D.weeks[t];}
 const short=n=>n.replace(/\(.*$/,'');
 
 function loadData(n){return fetch('sitca-holdings-data.json?v=20261230d'+(n?'&r='+n:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{if(n<2)return loadData(n+1);throw e;});}
@@ -99,13 +103,12 @@ loadData(0).then(d=>{
  $('upd').textContent=fmtYM(d.updated);
  $('com').innerHTML='<option value="-1">全部投信</option>'+d.companies.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
  $('typ').innerHTML='<option value="-1">全部類型</option>'+d.types.map((t,i)=>`<option value="${i}">${t.code?t.code+' ':''}${t.name}（${t.n}）</option>`).join('');
- const mo=d.weeks.map((m,i)=>`<option value="${i}">${fmtYM(m)}</option>`).join('');
- $('from').innerHTML=mo;$('to').innerHTML=mo;
+ $('from').min=$('to').min=d.weeks[0];$('from').max=$('to').max=d.weeks[d.weeks.length-1];
  // 預設：前一年度最後一個週到最新資料
  const lastYear=+d.weeks[d.weeks.length-1].slice(0,4)-1;
  let defFrom=d.weeks.findIndex(w=>+w.slice(0,4)>lastYear);
  defFrom=defFrom>0?defFrom-1:0;
- $('from').value=defFrom;$('to').value=d.weeks.length-1;
+ syncWeekInputs(defFrom,d.weeks.length-1);
  $('kinds').innerHTML=d.kinds.map((k,i)=>`<label class="chk${k==='上市'||k==='上櫃'?' on':''}"><input type="checkbox" value="${i}"${k==='上市'||k==='上櫃'?' checked':''}>${k}</label>`).join('');
  $('inds').innerHTML=d.industries.map((k,i)=>`<label class="chk${k.includes('半導體')?' on':''}"><input type="checkbox" value="${i}"${k.includes('半導體')?' checked':''}>${k}</label>`).join('');
  // 預設選一檔：名稱含 0050 或第一檔含「台灣50/臺灣50」，找不到就選清單第一檔
@@ -170,13 +173,14 @@ function syncAllBtn(id,btn){
 }
 $('kindsAll').onclick=()=>toggleAll('kinds',$('kindsAll'));
 $('indsAll').onclick=()=>toggleAll('inds',$('indsAll'));
-$('from').onchange=()=>{clearQuick();render();};
-$('to').onchange=()=>{clearQuick();render();};
+const normWeek=()=>{if(!D)return;const[f,t]=rangeIdx();syncWeekInputs(f,t);clearQuick();render();};
+$('from').onchange=normWeek;
+$('to').onchange=normWeek;
 function clearQuick(){document.querySelectorAll('#quick .chip').forEach(c=>c.classList.remove('on'));}
 document.querySelectorAll('#quick .chip').forEach(c=>c.onclick=()=>{
  clearQuick();c.classList.add('on');
  const m=+c.dataset.m,n=D.weeks.length;
- $('to').value=n-1;$('from').value=m?Math.max(0,n-m):0;
+ syncWeekInputs(m?Math.max(0,n-m):0,n-1);
  render();
 });
 
@@ -201,8 +205,7 @@ function seriesOf(fi,kinds,inds){
 function render(){
  if(!D)return;
  const kinds=checkedVals('kinds'),inds=checkedVals('inds');
- let f=+$('from').value,t=+$('to').value;
- if(f>t)[f,t]=[t,f];
+ let[f,t]=rangeIdx();
  const series=selected.map(fi=>seriesOf(fi,kinds,inds));
  draw(series,f,t);
  $('legend').innerHTML=selected.map((fi,k)=>`<span class="sw" style="background:${COLORS[k]}"></span>${short(D.funds[fi].n)}`).join('<br>')

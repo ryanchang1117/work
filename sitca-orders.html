@@ -8,7 +8,7 @@
 h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}.sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .combo{position:relative}
 .combo input{padding-right:30px}
@@ -67,8 +67,8 @@ th:first-child,td:first-child{text-align:left}
  <label>關鍵字搜尋（基金／投信／券商）</label>
  <div class="qrow"><input id="q" type="search" placeholder="直接打關鍵字，如：中信、00955、元大證券…" autocomplete="off"><button class="qclear" id="qclear" type="button">清除</button></div>
  <div class="row">
-  <div><label>起始年月</label><select id="from"></select></div>
-  <div><label>結束年月</label><select id="to"></select></div>
+  <div><label>起始年月</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起始年月（可點選或直接輸入 YYYY-MM）"></div>
+  <div><label>結束年月</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="結束年月（可點選或直接輸入 YYYY-MM）"></div>
   <div><label>投信（可打字勾選多家）</label><div class="combo"><input id="com" type="text" placeholder="全部投信（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="comList" hidden></ul></div><div class="selchips" id="comChips"></div></div>
  </div>
  <div class="row">
@@ -123,6 +123,13 @@ let D=null,cat=-1;const comSel=new Set(),brkSel=new Set();
 const $=id=>document.getElementById(id);
 const fmt=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const periodMonth=i=>D.periods[i].y+'-'+String(D.periods[i].c).padStart(2,'0');
+const monthList=()=>D.months||D.periods.map((p,i)=>i).filter(i=>D.periods[i].c.length<=2&&/^\d+$/.test(D.periods[i].c));
+const ymNum=v=>{const p=String(v||'').split('-');return p.length===2?+p[0]*12+ +p[1]:null;};
+// 月份輸入對齊最近可用月（回傳 months 位置），超出範圍 clamp 至首/末月
+function monthPos(v,fallback){const ms=monthList(),n=ymNum(v);if(n==null||isNaN(n))return fallback;let best=0,bd=1e9;ms.forEach((pi,pos)=>{const d=Math.abs(ymNum(periodMonth(pi))-n);if(d<bd){bd=d;best=pos;}});return best;}
+function rangePos(){const ms=monthList();let a=monthPos($('from').value,ms.length-1),b=monthPos($('to').value,ms.length-1);if(a>b)[a,b]=[b,a];return[a,b];}
+function syncMonthInputs(a,b){const ms=monthList();$('from').value=periodMonth(ms[a]);$('to').value=periodMonth(ms[b]);}
 
 fetch('sitca-orders-data.json?v=20261231b').then(r=>r.json()).then(d=>{D=d;init();});
 
@@ -188,13 +195,13 @@ function makeMultiCombo(inputId,listId,chipsId,items,allLabel,sel,onChange){
 function init(){
  $('upd').textContent=D.updated;
  $('cov').textContent=Math.round(D.coverage.matched/D.coverage.funds*100)+'%';
- const months=D.months||D.periods.map((p,i)=>i).filter(i=>D.periods[i].c.length<=2&&/^\d+$/.test(D.periods[i].c));
- const opts=months.map(i=>`<option value="${i}">${D.periods[i].label}</option>`).join('');
- $('from').innerHTML=opts;$('to').innerHTML=opts;
- $('from').value=months[months.length-1];$('to').value=months[months.length-1];
+ const months=monthList();
+ $('from').min=$('to').min=periodMonth(months[0]);$('from').max=$('to').max=periodMonth(months[months.length-1]);
+ syncMonthInputs(months.length-1,months.length-1);
  document.querySelectorAll('#ranges .chip').forEach(b=>b.onclick=()=>{
-   const n=+b.dataset.n,last=months[months.length-1];
-   $('to').value=last;$('from').value=n?months[Math.max(0,months.length-n)]:months[0];render();
+   document.querySelectorAll('#ranges .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+   const n=+b.dataset.n;
+   syncMonthInputs(n?Math.max(0,months.length-n):0,months.length-1);render();
  });
  const btot=new Array(D.brokers.length).fill(0);
  D.rows.forEach(r=>btot[r[2]]+=r[3]);
@@ -206,7 +213,7 @@ function init(){
    document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
    cat=+b.dataset.c;render();
  });
- ['from','to'].forEach(id=>$(id).addEventListener('input',render));
+ ['from','to'].forEach(id=>$(id).addEventListener('change',()=>{const[a,b]=rangePos();syncMonthInputs(a,b);document.querySelectorAll('#ranges .chip').forEach(x=>x.classList.remove('on'));render();}));
  let qt=null;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,200);});
  $('qclear').onclick=()=>{$('q').value='';render();$('q').focus();};
  addEventListener('resize',render);
@@ -214,10 +221,7 @@ function init(){
 }
 
 function rangeSet(){
- let a=+$('from').value,b=+$('to').value;
- const months=D.months||D.periods.map((p,i)=>i).filter(i=>D.periods[i].c.length<=2&&/^\d+$/.test(D.periods[i].c));
- let ia=months.indexOf(a),ib=months.indexOf(b);
- if(ia>ib)[ia,ib]=[ib,ia];
+ const months=monthList(),[ia,ib]=rangePos();
  return new Set(months.slice(ia,ib+1));
 }
 function filtered(){
@@ -239,7 +243,8 @@ function render(){
  const rows=filtered();
  const kw=$('q').value.trim();
  const selLabel=(sel,names,all)=>!sel.size?all:(sel.size===1?names[[...sel][0]]:[...sel].slice(0,2).map(v=>names[v]).join('、')+'等'+sel.size+'家');
- const scope=D.periods[+$('from').value].label+'～'+D.periods[+$('to').value].label+'・'+selLabel(comSel,D.companies,'全部投信')+(brkSel.size?'・'+selLabel(brkSel,D.brokers,''):'')+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
+ const _ms=monthList(),[_pa,_pb]=rangePos();
+ const scope=D.periods[_ms[_pa]].label+'～'+D.periods[_ms[_pb]].label+'・'+selLabel(comSel,D.companies,'全部投信')+(brkSel.size?'・'+selLabel(brkSel,D.brokers,''):'')+(cat<0?'':'・'+D.cats[cat])+(kw?'・「'+kw+'」':'');
  // 券商彙總 fee千元 trade百萬元
  const agg=new Map();
  let totFee=0,totTrade=0;const fundSet=new Set();

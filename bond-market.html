@@ -73,7 +73,7 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip on" data-m="12">近1年</button><button class="chip" data-m="36">近3年</button>
 <button class="chip" data-m="0">全部</button>
 </div>
-<div class="dates"><span>起</span><input type="date" id="volFrom"><span>迄</span><input type="date" id="volTo"></div>
+<div class="dates"><span>起</span><input type="date" id="volFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>迄</span><input type="date" id="volTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="迄（可點日曆或直接輸入 YYYY-MM-DD）"></div>
 <div class="legend" id="volLegend"></div>
 <canvas id="volChart"></canvas>
 <div class="note">等殖買賣斷／處所買賣斷（台幣）／處所附條件（台幣）可分開勾選堆疊呈現，取消附條件後 Y 軸自動縮放；處所最新一兩日可能為初步值，次日換實際值。</div>
@@ -81,7 +81,7 @@ canvas{width:100%;height:260px;display:block}
 
 <div class="card">
 <h2 id="dailyTitle">當日成交債券狀況</h2>
-<div class="dates"><span>交易日</span><input type="date" id="dailyDate"><button class="chip" id="dailyPrev">前一交易日</button><button class="chip" id="dailyNext">後一交易日</button></div>
+<div class="dates"><span>交易日</span><input type="date" id="dailyDate" title="可點日曆選取，或直接輸入 YYYY-MM-DD，非交易日自動對齊前一交易日" aria-label="交易日（可點日曆或直接輸入 YYYY-MM-DD）"><button class="chip" id="dailyPrev">前一交易日</button><button class="chip" id="dailyNext">後一交易日</button></div>
 <div class="legend" id="dailySummary" style="margin-top:10px"></div>
 <h2 style="margin-top:14px" id="ebtsTitle">等殖買賣斷成交</h2>
 <div class="tblwrap"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th>殖利率%</th><th>百元價</th><th>成交值（億）</th><th>面額（億）</th></tr></thead><tbody id="ebtsBody"></tbody></table></div>
@@ -99,7 +99,7 @@ canvas{width:100%;height:260px;display:block}
 <button class="chip" data-m="6">近6月</button><button class="chip on" data-m="12">近1年</button>
 <button class="chip" data-m="36">近3年</button><button class="chip" data-m="0">全部</button>
 </div>
-<div class="dates"><span>起</span><input type="date" id="flowFrom"><span>迄</span><input type="date" id="flowTo"></div>
+<div class="dates"><span>起</span><input type="date" id="flowFrom" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="起（可點日曆或直接輸入 YYYY-MM-DD）"><span>迄</span><input type="date" id="flowTo" title="可點日曆選取，或直接輸入 YYYY-MM-DD" aria-label="迄（可點日曆或直接輸入 YYYY-MM-DD）"></div>
 <div class="legend" id="flowLegend"></div>
 <canvas id="flowChart"></canvas>
 <div class="note" id="flowNote"></div>
@@ -477,6 +477,9 @@ function render(){
  });
  var dd=document.getElementById("dailyDate");
  dd.min=D.dailyDates[0];dd.max=D.dailyDates[D.dailyDates.length-1];
+ var volMin=bucketRange(D.volume.weekly.labels[0])[0];
+ ["volFrom","volTo"].forEach(function(id){var el=document.getElementById(id);el.min=volMin;el.max=D.updated;});
+ if(D.buysell&&D.buysell.dates.length)["flowFrom","flowTo"].forEach(function(id){var el=document.getElementById(id);el.min=D.buysell.dates[0];el.max=D.buysell.dates[D.buysell.dates.length-1];});
  dd.value=D.dailyDates[D.dailyDates.length-1];
  drawDaily(dd.value);
  // default select benchmark bonds
@@ -506,6 +509,12 @@ document.getElementById("volRange").addEventListener("click",function(e){
   if(!D)return;
   volFrom=document.getElementById("volFrom").value;
   volTo=document.getElementById("volTo").value;
+  var vfEl=document.getElementById("volFrom"),vtEl=document.getElementById("volTo");
+  if(volFrom&&vfEl.min&&volFrom<vfEl.min)volFrom=vfEl.min;
+  if(volFrom&&vfEl.max&&volFrom>vfEl.max)volFrom=vfEl.max;
+  if(volTo&&vtEl.min&&volTo<vtEl.min)volTo=vtEl.min;
+  if(volTo&&vtEl.max&&volTo>vtEl.max)volTo=vtEl.max;
+  vfEl.value=volFrom;vtEl.value=volTo;
   if(volFrom&&volTo&&volFrom>volTo){
    var t=volFrom;volFrom=volTo;volTo=t;
    document.getElementById("volFrom").value=volFrom;
@@ -541,6 +550,12 @@ document.getElementById("flowRange").addEventListener("click",function(e){
   if(!D)return;
   flowFrom=document.getElementById("flowFrom").value;
   flowTo=document.getElementById("flowTo").value;
+  var ffEl=document.getElementById("flowFrom"),ftEl=document.getElementById("flowTo");
+  if(flowFrom&&ffEl.min&&flowFrom<ffEl.min)flowFrom=ffEl.min;
+  if(flowFrom&&ffEl.max&&flowFrom>ffEl.max)flowFrom=ffEl.max;
+  if(flowTo&&ftEl.min&&flowTo<ftEl.min)flowTo=ftEl.min;
+  if(flowTo&&ftEl.max&&flowTo>ftEl.max)flowTo=ftEl.max;
+  ffEl.value=flowFrom;ftEl.value=flowTo;
   if(flowFrom&&flowTo&&flowFrom>flowTo){
    var t=flowFrom;flowFrom=flowTo;flowTo=t;
    document.getElementById("flowFrom").value=flowFrom;

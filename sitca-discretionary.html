@@ -10,7 +10,7 @@ h1{font-size:20px;margin:2px 0 4px;white-space:nowrap}
 .sub{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%;background:#0d1220;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;flex-wrap:nowrap}.row>div{flex:1;min-width:0}
 .combo{position:relative}
 .combo input{padding-right:30px}
@@ -66,8 +66,8 @@ td.l,th.l{text-align:left}
 <div class="combo"><input id="con" type="text" placeholder="全部契約（不勾選＝全部）" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="combo-list" id="conList" hidden></ul></div>
 <div class="selchips" id="conChips"></div>
 <div class="row">
-<div><label>起（年月）</label><select id="from"></select></div>
-<div><label>訖（年月）</label><select id="to"></select></div>
+<div><label>起（年月）</label><input type="month" id="from" title="可點選年月，或直接輸入 YYYY-MM" aria-label="起（年月，可點選或直接輸入 YYYY-MM）"></div>
+<div><label>訖（年月）</label><input type="month" id="to" title="可點選年月，或直接輸入 YYYY-MM" aria-label="訖（年月，可點選或直接輸入 YYYY-MM）"></div>
 </div>
 <div class="chips" id="quick">
 <button class="chip" data-m="12">近1年</button>
@@ -106,6 +106,12 @@ var conSel=new Set();
 var CONTRACTS=[{v:"all",name:"全部",color:"#4da3ff"},{v:"tw",name:"台幣",color:"#2fbf71"},{v:"fx",name:"外幣",color:"#f5a623"},{v:"other",name:"其他",color:"#b07fe8"}];
 var $=function(id){return document.getElementById(id);};
 var fmtYM=function(m){return m.slice(0,4)+"/"+m.slice(4);};
+var ymIn=function(m){return m.slice(0,4)+"-"+m.slice(4);};
+var ymNum=function(v){var p=String(v||"").split("-");return p.length===2?+p[0]*12+ +p[1]:null;};
+// 月份輸入對齊最近可用月，超出範圍 clamp 至首/末月
+function monthIdx(v,fallback){var n=ymNum(v);if(n==null||isNaN(n))return fallback;var best=0,bd=1e9;D.months.forEach(function(m,i){var d=Math.abs(ymNum(ymIn(m))-n);if(d<bd){bd=d;best=i;}});return best;}
+function rangeIdx(){var f=monthIdx($("from").value,0),t=monthIdx($("to").value,D.months.length-1);if(f>t){var tmp=f;f=t;t=tmp;}return[f,t];}
+function syncMonthInputs(f,t){$("from").value=ymIn(D.months[f]);$("to").value=ymIn(D.months[t]);}
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
 function kw(){return $("q").value.trim().toLowerCase();}
 function kwMatch(name){
@@ -199,8 +205,7 @@ function marketTotal(v,i){
 }
 function presetOff(){$("presetCtbc").classList.remove("on");}
 function render(){
- var from=+$("from").value,to=+$("to").value;
- if(from>to){var t=from;from=to;to=t;$("from").value=from;$("to").value=to;}
+ var rg=rangeIdx(),from=rg[0],to=rg[1];
  var sel=selected(),types=conTypes();
  var seriesList=types.map(function(v){
   var data=[];
@@ -289,9 +294,8 @@ function drawChart(labels,seriesList){
 }
 function init(){
  $("sub").textContent="投信投顧公會「投信（委任關係）-依公司別」全權委託統計（2002 年起）｜資料至 "+fmtYM(D.updated);
- var mo=D.months.map(function(m,i){return '<option value="'+i+'">'+fmtYM(m)+"</option>";}).join("");
- $("from").innerHTML=mo;$("to").innerHTML=mo;
- $("from").value=0;$("to").value=D.months.length-1;
+ $("from").min=$("to").min=ymIn(D.months[0]);$("from").max=$("to").max=ymIn(D.months[D.months.length-1]);
+ syncMonthInputs(0,D.months.length-1);
  comCombo=makeMultiCombo("com","comList","comChips",
   D.companies.map(function(c,i){return {v:String(i),name:c.name};}),"全部公司",comSel,
   function(){presetOff();render();});
@@ -312,13 +316,13 @@ function init(){
  $("qclear").addEventListener("click",function(){
   if($("q").value){$("q").value="";presetOff();render();}
  });
- ["from","to"].forEach(function(id){$(id).addEventListener("input",render);});
+ ["from","to"].forEach(function(id){$(id).addEventListener("change",function(){var rg=rangeIdx();syncMonthInputs(rg[0],rg[1]);document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});render();});});
  document.querySelectorAll("#quick .chip").forEach(function(b){
   b.onclick=function(){
    document.querySelectorAll("#quick .chip").forEach(function(x){x.classList.remove("on");});
    b.classList.add("on");
    var m=+b.dataset.m,last=D.months.length-1;
-   $("to").value=last;$("from").value=m?Math.max(0,last-m+1):0;render();
+   syncMonthInputs(m?Math.max(0,last-m+1):0,last);render();
   };
  });
  var resizeT=null;
