@@ -58,13 +58,19 @@ border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);display:flex;jus
 .tabs{display:flex;gap:6px;margin:0 4px 16px}
 .tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
-.app{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 14px}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
 .app .ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;position:relative;
 box-shadow:0 8px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
 .app:active .ic{transform:scale(.88)}
 .app .ic svg{width:32px;height:32px}
 .app .nm{font-size:12px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5);text-align:center;line-height:1.25}
+.app .fresh{font-size:10.5px;line-height:1.2;min-height:13px;color:rgba(255,255,255,.55);
+font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.5);padding:1px 7px;border-radius:99px}
+.app .fresh.warn{color:#1a1400;background:#ffd60a;font-weight:700;text-shadow:none}
+.app .fresh.stale{color:#fff;background:#d92b2b;font-weight:700;text-shadow:none}
+.freshlegend{margin-top:16px;text-align:center;font-size:11px;color:rgba(255,255,255,.55)}
+.freshlegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 10px;vertical-align:-1px}
 .badge[hidden]{display:none}
 .badge{position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;
 min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;
@@ -186,6 +192,7 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
       </div>
   <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest" class="on">投資</button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
   <div class="grid" id="grid"></div>
+  <div class="freshlegend">圖示下為資料日期<i style="background:#ffd60a"></i>該更新了<i style="background:#d92b2b"></i>明顯過期</div>
   <div class="spacer"></div>
 </div>
 
@@ -256,7 +263,7 @@ const APPS=[
 ];
 function appEl(a){
  const b=document.createElement("button");b.className="app";
- b.innerHTML=`<span class="ic ${a.cls}">${a.svg}${a.badge?`<span class="badge" id="badge-${a.badge}" hidden></span>`:""}</span><span class="nm">${a.name}</span>`;
+ b.innerHTML=`<span class="ic ${a.cls}">${a.svg}${a.badge?`<span class="badge" id="badge-${a.badge}" hidden></span>`:""}</span><span class="nm">${a.name}</span><span class="fresh" data-page="${a.url.split("?")[0]}"></span>`;
  b.onclick=()=>openApp(a);return b;
 }
 const grid=document.getElementById("grid");
@@ -358,6 +365,22 @@ fetch("calendar-data.json").then(r=>r.json()).then(d=>{
 fetch("insurer-etf-flow.html").then(r=>r.text()).then(t=>{
  const m=t.match(/20\d\d\/\d\d\/\d\d–(20\d\d\/\d\d\/\d\d)/);
  setUnread("ins",[m?m[1]:"v1"]);
+}).catch(()=>{});
+/* 資料新鮮度：只抓輕量 freshness.json（scripts/update_freshness.py 產生），不抓各頁重檔 */
+fetch("freshness.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+ const th=d.thresholds||{},now=new Date();
+ const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const FREQ={daily:"每日更新",weekday:"交易日更新",weekly:"每週更新",monthly:"每月更新",event:"活動日期"};
+ document.querySelectorAll(".fresh").forEach(el=>{
+  const p=(d.pages||{})[el.dataset.page];
+  if(!p||!p.date)return;
+  el.textContent=p.label||p.date;
+  const age=Math.round((today-Date.parse(p.date+"T00:00:00Z"))/864e5);
+  const t=th[p.freq];
+  if(t&&age>t[1])el.classList.add("stale");
+  else if(t&&age>t[0])el.classList.add("warn");
+  el.title="資料日期 "+p.date+(FREQ[p.freq]?"（"+FREQ[p.freq]+"）":"")+(age>=0?"，已 "+age+" 天":"");
+ });
 }).catch(()=>{});
 </script><script>fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/home").catch(()=>{});</script><div class="installmodal" id="installModal"><div class="installbox">
 <h3>🔔 把 GoShare 加到桌面</h3><p id="installText"></p>

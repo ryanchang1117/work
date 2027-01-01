@@ -1,0 +1,153 @@
+{
+ "generated": "2027-01-02",
+ "thresholds": {
+  "daily": [
+   2,
+   4
+  ],
+  "weekday": [
+   3,
+   5
+  ],
+  "weekly": [
+   9,
+   16
+  ],
+  "monthly": [
+   45,
+   75
+  ],
+  "event": null,
+  "static": null
+ },
+ "pages": {
+  "etf-registration.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "daily"
+  },
+  "etf-prospectus.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "daily"
+  },
+  "insurer-etf-flow.html": {
+   "date": "2026-12-30",
+   "label": "12/30",
+   "freq": "daily"
+  },
+  "ctbc-etf-voice.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "daily"
+  },
+  "etf-news.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "daily"
+  },
+  "etf-market-scale.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "monthly"
+  },
+  "fund-performance-risk.html": {
+   "date": "2026-12-29",
+   "label": "12/29",
+   "freq": "monthly"
+  },
+  "sitca-scale.html": {
+   "date": "2026-11-30",
+   "label": "2026/11",
+   "freq": "monthly"
+  },
+  "sitca-discretionary.html": {
+   "date": "2026-11-30",
+   "label": "2026/11",
+   "freq": "monthly"
+  },
+  "sitca-orders.html": {
+   "date": "2026-11-30",
+   "label": "2026/11",
+   "freq": "monthly"
+  },
+  "etf-foreign.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekday"
+  },
+  "etf-lending.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekday"
+  },
+  "pce-breadth.html": {
+   "date": "2026-11-30",
+   "label": "2026/11",
+   "freq": "monthly"
+  },
+  "calendar.html": {
+   "date": "2026-12-28",
+   "label": "12/28",
+   "freq": "weekly"
+  },
+  "us-radar.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "weekday"
+  },
+  "fi-radar.html": {
+   "date": "2027-01-01",
+   "label": "1/1",
+   "freq": "weekday"
+  },
+  "sitca-holdings.html": {
+   "date": "2026-12-26",
+   "label": "12/26",
+   "freq": "weekly"
+  },
+  "bond-market.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekday"
+  },
+  "gdelt.html": {
+   "date": "2027-01-02",
+   "label": "1/2",
+   "freq": "daily"
+  },
+  "dinner.html": {
+   "date": "2027-01-15",
+   "label": "1/15",
+   "freq": "event"
+  },
+  "quiz.html": {
+   "freq": "static"
+  },
+  "blackwater.html": {
+   "date": "2026-12-15",
+   "label": "12/15",
+   "freq": "weekly"
+  },
+  "semianalysis.html": {
+   "date": "2026-12-23",
+   "label": "12/23",
+   "freq": "weekly"
+  },
+  "jpmorgan.html": {
+   "date": "2026-12-18",
+   "label": "12/18",
+   "freq": "weekly"
+  },
+  "goldman.html": {
+   "date": "2026-12-18",
+   "label": "12/18",
+   "freq": "weekly"
+  },
+  "pimco.html": {
+   "date": "2026-12-21",
+   "label": "12/21",
+   "freq": "weekly"
+  }
+ }
+}
