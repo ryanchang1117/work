@@ -38,6 +38,8 @@ input[type="date"],input[type="month"]{color-scheme:dark}select,input{width:100%
 .stat .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}.stat .v{font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
 .up{color:var(--up)}.down{color:var(--down)}
 canvas{width:100%;height:280px;display:block;touch-action:pan-y}
+.echart{width:100%;height:280px}
+.echart canvas{display:block}
 .legend{font-size:12px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{font-size:13px;padding:7px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -90,7 +92,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="card"><div class="stats" id="stats"><div class="stat"><div class="k">資料載入中…</div><div class="v">—</div></div></div></div>
 
 <div class="card chartbox">
- <canvas id="chart"></canvas>
+ <div class="echart" id="chart"></div>
  <div id="tip"></div>
  <div class="legend" id="legend"></div>
 </div>
@@ -119,6 +121,7 @@ th:first-child,td:first-child{text-align:left}
 </div>
 <div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw（標準欄位）。規模為基金規模（台幣）換算億元，所有數字四捨五入至整數。產品類型依產品最新類型代號歸類，無代號歸「未分類」。</div>
 
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 let D=null, sortK='ym', sortAsc=false;
 const comSel=new Set(), typSel=new Set();
@@ -259,7 +262,7 @@ function init(){
    if(sortK===th.dataset.k)sortAsc=!sortAsc;else{sortK=th.dataset.k;sortAsc=th.dataset.k==='ym';}
    render();
  });
- addEventListener('resize',render);
+ addEventListener('resize',()=>{if(chartInst)chartInst.resize();else render();});
  render();
 }
 
@@ -323,9 +326,9 @@ function render(){
   <div class="stat"><div class="k">區間變化</div><div class="v ${chg>0?'up':chg<0?'down':''}">${chg==null?'—':(chg>0?'+':'')+Math.round(chg)+'%'}</div></div>
   <div class="stat"><div class="k">區間高點（${peak.ym?fmtYM(peak.ym):'—'}）</div><div class="v">${peak.v!=null?fmt(peak.v):'—'} 億</div></div>
   <div class="stat"><div class="k">符合產品數</div><div class="v">${(+$('prod').dataset.count||0).toLocaleString('zh-TW')}</div></div>`;
- draw(rows,series,overlay,f,t);
+ draw(rows,series,overlay,f,t,name,overlayName);
  renderRanks();
- $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元';
+ $('legend').textContent=name+(overlay?'　—　'+overlayName+'（白線）':'')+'　單位：億元・雙指縮放/拖曳/滑桿選範圍';
  const sorted=[...rows].sort((a,b)=>{
    let x=a[sortK],y=b[sortK];
    if(x==null)return 1;if(y==null)return -1;
@@ -380,9 +383,60 @@ function renderRanks(){
  // 投信與類型皆有勾選：兩個排行榜都不顯示（原組合規則，多選視為已篩選）
 }
 
-function draw(rows,series,overlay,f,t){
- const cv=$('chart'),dpr=devicePixelRatio||1;
- const W=cv.clientWidth,H=280;
+
+let chartInst=null;
+function drawEChart(name,series,overlay,overlayName,f,t){
+ if(!window.echarts)return false;
+ const el=$('chart');
+ if(!chartInst)chartInst=echarts.getInstanceByDom(el)||echarts.init(el);
+ const muted='#93a0b8',border='#26314a';
+ const pts=(arr)=>{const out=[];for(let i=f;i<=t;i++)out.push([ymIn(D.months[i])+'-01',arr[i]==null?null:arr[i]/100]);return out;};
+ const has=series.slice(f,t+1).some(v=>v!=null)||(overlay&&overlay.slice(f,t+1).some(v=>v!=null));
+ if(!has){
+  chartInst.setOption({graphic:{type:'text',left:'center',top:'middle',
+   style:{text:'此區間無資料',fill:muted,fontSize:13}}},true);
+  return true;
+ }
+ const seriesOpt=[{name:name,type:'bar',barMaxWidth:14,
+   itemStyle:{color:'#4da3ff'},data:pts(series)}];
+ if(overlay)seriesOpt.push({name:overlayName,type:'line',showSymbol:false,connectNulls:false,
+   lineStyle:{color:'#c9d4ea',width:1.8},itemStyle:{color:'#c9d4ea'},data:pts(overlay)});
+ chartInst.setOption({
+  animation:false,
+  textStyle:{fontFamily:'-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif'},
+  aria:{enabled:true},
+  legend:{top:0,left:0,type:'scroll',itemWidth:14,itemHeight:8,textStyle:{color:muted,fontSize:12}},
+  grid:{left:6,right:6,top:30,bottom:44,containLabel:true},
+  tooltip:{trigger:'axis',confine:true,axisPointer:{type:'cross',label:{backgroundColor:'#26314a'}},
+   backgroundColor:'rgba(13,18,32,.94)',borderColor:border,textStyle:{color:'#e8ecf4',fontSize:12},
+   formatter:ps=>{
+    const d=new Date(ps[0].axisValue);
+    const head=d.getFullYear()+'/'+(d.getMonth()+1);
+    return head+ps.map(x=>{
+     const v=Array.isArray(x.value)?x.value[1]:x.value;
+     if(v==null)return '';
+     return '<br>'+x.marker+x.seriesName+'：'+Math.round(v).toLocaleString('zh-TW')+' 億';
+    }).join('');}},
+  xAxis:{type:'time',axisLabel:{color:muted,fontSize:11,hideOverlap:true,
+    formatter:v=>{const d=new Date(v);return d.getFullYear()+'/'+(d.getMonth()+1);}},
+   axisLine:{lineStyle:{color:border}},splitLine:{show:false}},
+  yAxis:{type:'value',name:'億',nameTextStyle:{color:muted,fontSize:11},
+   axisLabel:{color:muted,fontSize:11,formatter:v=>Number(v).toLocaleString()},
+   splitLine:{lineStyle:{color:border}}},
+  dataZoom:[
+   {type:'inside',zoomOnMouseWheel:false,moveOnMouseMove:true,moveOnMouseWheel:false},
+   {type:'slider',height:16,bottom:2,borderColor:border,
+    backgroundColor:'#0d1220',fillerColor:'rgba(77,163,255,.18)',
+    handleStyle:{color:'#4da3ff'},textStyle:{color:muted,fontSize:10}}],
+  series:seriesOpt
+ },true);
+ return true;
+}
+function draw(rows,series,overlay,f,t,name,overlayName){
+ if(drawEChart(name,series,overlay,overlayName,f,t))return;
+ const box=$('chart');box.innerHTML='<canvas></canvas>';
+ const cv=box.firstChild,dpr=devicePixelRatio||1;
+ const W=box.clientWidth,H=280;
  cv.width=W*dpr;cv.height=H*dpr;
  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
  const pad={l:52,r:10,t:12,b:26};
