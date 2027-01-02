@@ -56,9 +56,9 @@
    "freq": "monthly"
   },
   "fund-performance-risk.html": {
-   "date": "2026-12-29",
-   "label": "12/29",
-   "freq": "monthly"
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekday"
   },
   "sitca-scale.html": {
    "date": "2026-11-30",
