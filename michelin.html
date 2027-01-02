@@ -29,13 +29,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 6px;bord
 td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:118px;color:#9aa7c7;text-align:right;font-size:13px}
 td a{color:#e8ecf8;text-decoration:none}td a:active{color:#37d67a}
 .cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
+.toggles{display:flex;gap:8px;margin:2px 0 6px}.tgl{flex:1;min-height:44px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}.tgl.on{border-color:#37d67a;color:#37d67a}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
-<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。</div>
+<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。Google 評分／評論數為 2026 年餐廳、2027/01/02 公開聚合站標示之 Google 快照，非即時數字。</div>
 <input id="q" type="search" placeholder="搜尋餐廳、區域、菜色">
 <div class="filters" id="filters"></div>
+<div class="toggles"><button type="button" class="tgl" id="tgl45">Google ≥4.5 星</button><button type="button" class="tgl" id="tgl1000">評論 ≥1,000</button></div>
 <div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
 <script src="freshness-badge.js?v=20270102"></script><script>
-let R=[];
+let R=[];let only45=false,only1000=false;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LV={"3":"★★★ 三星","2":"★★ 二星","1":"★ 一星","bib":"必比登"};
 // 下拉多選勾選：未勾選＝全部（none=all）；年度預設勾最新年
@@ -62,6 +64,8 @@ function computeVals(){
 }
 function kw(){return document.getElementById("q").value.trim().toLowerCase();}
 function match(r,skip){
+ if(only45&&!(r.google_rating>=4.5))return false;
+ if(only1000&&!(r.google_reviews>=1000))return false;
  const q=kw();
  if(q&&!(r.name+" "+r.city+" "+(r.district||"")+" "+(r.cuisine||"")+" "+r.year).toLowerCase().includes(q))return false;
  return DIMS.every(d=>d.key===skip||!sel[d.key].size||sel[d.key].has(d.get(r)));
@@ -114,11 +118,13 @@ function render(){
  let y=null,h="";
  items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=items.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
   h+=`<h2>${y} 年</h2><div class="sub">三星 ${n("3")}・二星 ${n("2")}・一星 ${n("1")}・必比登 ${n("bib")}</div><table>`;}
-  h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`;});
+  h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${r.google_rating?`Google ${r.google_rating}（${r.google_reviews.toLocaleString()}）<br>`:""}${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`;});
  if(y!==null)h+="</table>";
  document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";
 }
 document.getElementById("q").oninput=()=>{render();};
+document.getElementById("tgl45").onclick=e=>{only45=!only45;e.currentTarget.classList.toggle("on",only45);buildFilters();render();};
+document.getElementById("tgl1000").onclick=e=>{only1000=!only1000;e.currentTarget.classList.toggle("on",only1000);buildFilters();render();};
 fetch("michelin-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{R=d.rows;
  computeVals();
  if(dimVals.year.length)sel.year.add(dimVals.year[0]); // 預設最新年度，其餘未勾＝全部
