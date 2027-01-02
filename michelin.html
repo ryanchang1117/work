@@ -8,9 +8,10 @@ h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-heigh
 h2{font-size:17px;margin:24px 0 8px;border-left:4px solid #e4002b;padding-left:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 6px;border-bottom:1px solid #22305c}
 td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:64px;color:#9aa7c7;text-align:right}
+td a{color:#e8ecf8;text-decoration:none}td a:active{color:#37d67a}
 .cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
-<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。</div>
+<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。</div>
 <input id="q" type="search" placeholder="搜尋餐廳">
 <div class="chips" id="years"></div><div class="chips" id="cities"></div><div class="chips" id="levels"></div>
 <div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
@@ -26,7 +27,7 @@ function render(){const q=document.getElementById("q").value.trim().toLowerCase(
  let y=null,h="";
  items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=R.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
   h+=`<h2>${y} 年</h2><div class="sub">三星 ${n("3")}・二星 ${n("2")}・一星 ${n("1")}・必比登 ${n("bib")}</div><table>`;}
-  h+=`<tr><td class="lv">${LV[r.level]}</td><td>${esc(r.name)}</td><td class="ct">${esc(r.city)}</td></tr>`;});
+  h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+r.city+" 台灣")}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${esc(r.city)}</td></tr>`;});
  if(y!==null)h+="</table>";
  document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";}
 document.getElementById("q").oninput=render;
