@@ -15,6 +15,10 @@ h2{font-size:var(--gs-fs-h);line-height:1.35}
 button,.btn,.chip,input,select{min-height:var(--gs-touch);font-family:var(--gs-font)}
 input,select,textarea{font-size:16px} /* 防 iOS 聚焦自動放大 */
 label{font-size:var(--gs-fs-sub)}
+/* 勾選列：checkbox 與名稱同排（防各頁 label{display:block} 蓋過 .opt 的 flex） */
+label.opt,label.pick,label.check,label.chk,label:has(>input[type="checkbox"]){
+  display:flex!important;align-items:center;gap:8px}
+input[type="checkbox"]{width:18px;height:18px;min-height:0;flex:0 0 auto;margin:0;accent-color:#3ddc97}
 table{font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 8px;white-space:nowrap}
 td.num,td.n,td.r,th.num,th.n,th.r{text-align:right;font-variant-numeric:tabular-nums}

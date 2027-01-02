@@ -149,7 +149,7 @@ def normalize(raw):
 
 
 BADGE_TAG = '<script src="freshness-badge.js?v=20270102f"></script>'
-UI_TAG = '<link rel="stylesheet" href="goshare-ui.css?v=20270102">'
+UI_TAG = '<link rel="stylesheet" href="goshare-ui.css?v=20270102b">'
 UI_SKIP = {"quiz.html", "dinner.html"}  # game / invitation keep own design
 
 
