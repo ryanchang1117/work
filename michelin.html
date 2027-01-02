@@ -3,45 +3,125 @@ body{font-family:-apple-system,"PingFang TC",sans-serif;background:#0b1026;color
 .wrap{max-width:780px;margin:0 auto}.home{color:#c9d6ff;text-decoration:none;font-weight:700}
 h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-height:1.6}
 #q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:16px;margin:12px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#182040;border:1px solid #33406e;color:#c9d6ff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:32px}
-.chip.on{background:#37d67a;color:#06240f;font-weight:700;border-color:#37d67a}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.dd{position:relative;min-width:0}
+.ddbtn{width:100%;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer;text-align:left}
+.ddbtn .lab{color:#9aa7c7;font-size:12px;white-space:nowrap}
+.ddbtn .val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ddbtn .arr{color:#9aa7c7;font-size:11px}
+.ddbtn.has{border-color:#37d67a}
+.ddbtn.has .val{color:#37d67a}
+.panel{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:min(300px,86vw);background:#141c3a;border:1px solid #33406e;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:10px;box-sizing:border-box}
+.dd:nth-child(even) .panel{left:auto;right:0}
+.dd.open .panel{display:block}
+.panel .search{width:100%;box-sizing:border-box;background:#0d1430;color:#fff;border:1px solid #33406e;border-radius:10px;padding:9px 11px;font-size:16px;margin-bottom:8px}
+.panel .tools{display:flex;gap:8px;margin-bottom:6px}
+.panel .tools button{flex:1;min-height:36px;background:#182040;border:1px solid #33406e;color:#c9d6ff;border-radius:9px;font-size:13px;cursor:pointer}
+.opts{max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 6px;border-radius:9px;cursor:pointer;font-size:15px}
+.opt:active{background:#1d2850}
+.opt input{width:20px;height:20px;flex:none;accent-color:#37d67a;margin:0}
+.opt .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt .n{color:#9aa7c7;font-size:12px;font-variant-numeric:tabular-nums}
+.none{color:#9aa7c7;font-size:13px;padding:10px 6px}
 h2{font-size:17px;margin:24px 0 8px;border-left:4px solid #e4002b;padding-left:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 6px;border-bottom:1px solid #22305c}
-td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:118px;color:#9aa7c7;text-align:right;font-size:13px}.flabel{color:#9aa7c7;font-size:12px;margin:10px 0 2px}
+td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:118px;color:#9aa7c7;text-align:right;font-size:13px}
 td a{color:#e8ecf8;text-decoration:none}td a:active{color:#37d67a}
 .cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
 <h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。</div>
 <input id="q" type="search" placeholder="搜尋餐廳、區域、菜色">
-<div class="flabel">年度</div><div class="chips" id="years"></div><div class="flabel">城市</div><div class="chips" id="cities"></div><div class="flabel">區域</div><div class="chips" id="districts"></div><div class="flabel">星級</div><div class="chips" id="levels"></div><div class="flabel">菜色</div><div class="chips" id="cuisines"></div>
+<div class="filters" id="filters"></div>
 <div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
 <script src="freshness-badge.js?v=20270102"></script><script>
-let R=[],sel={year:"2026",city:"全部",district:"全部",level:"全部",cuisine:"全部"};
+let R=[];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LV={"3":"★★★ 三星","2":"★★ 二星","1":"★ 一星","bib":"必比登"};
-function chips(id,vals,key){const el=document.getElementById(id);el.innerHTML=vals.map(v=>`<button class="chip${sel[key]===v?" on":""}" data-v="${esc(v)}">${esc(v)}</button>`).join("");
- el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel[key]=b.dataset.v;if(key==="city"){sel.district="全部";districtChips();}chips(id,vals,key);render();});}
-function districtChips(){const pool=R.filter(r=>sel.city==="全部"||r.city===sel.city);
- const ds=[...new Set(pool.map(r=>r.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
- chips("districts",["全部",...ds],"district");}
-function render(){const q=document.getElementById("q").value.trim().toLowerCase();
- const items=R.filter(r=>(sel.year==="全部"||String(r.year)===sel.year)&&(sel.city==="全部"||r.city===sel.city)&&(sel.district==="全部"||r.district===sel.district)&&(sel.level==="全部"||LV[r.level]===sel.level)&&(sel.cuisine==="全部"||r.cuisine===sel.cuisine)&&(!q||(r.name+" "+r.city+" "+(r.district||"")+" "+(r.cuisine||"")).toLowerCase().includes(q)));
+// 下拉多選勾選：未勾選＝全部（none=all）；年度預設勾最新年
+const DIMS=[
+ {key:"year",label:"年度",get:r=>String(r.year),fmt:v=>v+" 年"},
+ {key:"city",label:"城市",get:r=>r.city,fmt:v=>v},
+ {key:"district",label:"區域",get:r=>r.district,fmt:v=>v},
+ {key:"level",label:"星級",get:r=>r.level,fmt:v=>LV[v]},
+ {key:"cuisine",label:"菜色",get:r=>r.cuisine,fmt:v=>v},
+];
+const sel={year:new Set(),city:new Set(),district:new Set(),level:new Set(),cuisine:new Set()};
+const dimVals={},searchTxt={};
+function computeVals(){
+ dimVals.year=[...new Set(R.map(r=>String(r.year)))].sort().reverse();
+ dimVals.city=[...new Set(R.map(r=>r.city))];
+ // 區域隨已選城市連動（未選城市＝全部城市的區域）
+ const pool=R.filter(r=>!sel.city.size||sel.city.has(r.city));
+ dimVals.district=[...new Set(pool.map(r=>r.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+ dimVals.level=["3","2","1","bib"].filter(v=>R.some(r=>r.level===v));
+ const cnt={};R.forEach(r=>{if(r.cuisine)cnt[r.cuisine]=(cnt[r.cuisine]||0)+1;});
+ dimVals.cuisine=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,"zh-Hant"));
+ // 清掉已不在選項內的勾選（如換城市後的區域）
+ DIMS.forEach(d=>{[...sel[d.key]].forEach(v=>{if(!dimVals[d.key].includes(v))sel[d.key].delete(v);});});
+}
+function kw(){return document.getElementById("q").value.trim().toLowerCase();}
+function match(r,skip){
+ const q=kw();
+ if(q&&!(r.name+" "+r.city+" "+(r.district||"")+" "+(r.cuisine||"")+" "+r.year).toLowerCase().includes(q))return false;
+ return DIMS.every(d=>d.key===skip||!sel[d.key].size||sel[d.key].has(d.get(r)));
+}
+function summary(d){
+ if(!sel[d.key].size)return "全部";
+ const vs=dimVals[d.key].filter(v=>sel[d.key].has(v)).map(d.fmt);
+ return vs.length<=2?vs.join("、"):vs[0]+" 等 "+vs.length+" 項";
+}
+function buildFilters(){
+ const box=document.getElementById("filters");
+ box.innerHTML=DIMS.map(d=>`<div class="dd" data-k="${d.key}">
+  <button type="button" class="ddbtn${sel[d.key].size?" has":""}" aria-haspopup="true"><span class="lab">${d.label}</span><span class="val">${esc(summary(d))}</span><span class="arr">▾</span></button>
+  <div class="panel"><input class="search" type="search" placeholder="關鍵字"><div class="tools"><button type="button" class="all">全選</button><button type="button" class="clear">清除</button></div><div class="opts"></div></div></div>`).join("");
+ box.querySelectorAll(".dd").forEach(dd=>{
+  const key=dd.dataset.k,d=DIMS.find(x=>x.key===key);
+  dd.querySelector(".ddbtn").onclick=e=>{e.stopPropagation();const was=dd.classList.contains("open");
+   box.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));
+   if(!was){dd.classList.add("open");fillOpts(dd,d);}};
+  dd.querySelector(".panel").onclick=e=>e.stopPropagation();
+  const si=dd.querySelector(".search");si.value=searchTxt[key]||"";si.oninput=()=>{searchTxt[key]=si.value;fillOpts(dd,d);};
+  dd.querySelector(".all").onclick=()=>{visibleVals(dd,d).forEach(v=>sel[key].add(v));afterChange(key);};
+  dd.querySelector(".clear").onclick=()=>{sel[key].clear();afterChange(key);};
+ });
+}
+function visibleVals(dd,d){
+ const t=dd.querySelector(".search").value.trim().toLowerCase();
+ return dimVals[d.key].filter(v=>!t||d.fmt(v).toLowerCase().includes(t));
+}
+function fillOpts(dd,d){
+ const vals=visibleVals(dd,d);
+ // 家數：套用其他篩選＋關鍵字後的筆數
+ const counts={};R.forEach(r=>{if(match(r,d.key)){const v=d.get(r);counts[v]=(counts[v]||0)+1;}});
+ dd.querySelector(".opts").innerHTML=vals.length?vals.map(v=>`<label class="opt"><input type="checkbox" value="${esc(v)}"${sel[d.key].has(v)?" checked":""}><span class="nm">${esc(d.fmt(v))}</span><span class="n">${counts[v]||0}</span></label>`).join(""):'<div class="none">沒有符合的選項</div>';
+ dd.querySelectorAll(".opt input").forEach(cb=>cb.onchange=()=>{
+  if(cb.checked)sel[d.key].add(cb.value);else sel[d.key].delete(cb.value);
+  afterChange(d.key);});
+}
+function afterChange(key){
+ computeVals();
+ const open=document.querySelector(".dd.open"),openKey=open?open.dataset.k:null;
+ buildFilters();render();
+ if(openKey){const dd=document.querySelector(`.dd[data-k="${openKey}"]`);
+  if(dd){dd.classList.add("open");fillOpts(dd,DIMS.find(x=>x.key===openKey));}}
+}
+document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open")));
+function render(){
+ const items=R.filter(r=>match(r,null));
  document.getElementById("cnt").textContent=`共 ${items.length} 家`;
  let y=null,h="";
- items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=R.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
+ items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=items.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
   h+=`<h2>${y} 年</h2><div class="sub">三星 ${n("3")}・二星 ${n("2")}・一星 ${n("1")}・必比登 ${n("bib")}</div><table>`;}
   h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+r.city+" 台灣")}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`;});
  if(y!==null)h+="</table>";
- document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";}
-document.getElementById("q").oninput=render;
+ document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";
+}
+document.getElementById("q").oninput=()=>{render();};
 fetch("michelin-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{R=d.rows;
- const years=[...new Set(R.map(r=>String(r.year)))].sort().reverse();
- if(!years.includes(sel.year))sel.year=years[0];
- chips("years",["全部",...years],"year");
- chips("cities",["全部",...new Set(R.map(r=>r.city))],"city");
- districtChips();
- chips("levels",["全部","★★★ 三星","★★ 二星","★ 一星","必比登"],"level");
- const cs=[...new Set(R.map(r=>r.cuisine).filter(Boolean))].sort((a,b)=>R.filter(r=>r.cuisine===b).length-R.filter(r=>r.cuisine===a).length);
- chips("cuisines",["全部",...cs],"cuisine");
- render();}).catch(()=>{document.getElementById("cnt").textContent="載入失敗，請重新整理。";});
+ computeVals();
+ if(dimVals.year.length)sel.year.add(dimVals.year[0]); // 預設最新年度，其餘未勾＝全部
+ computeVals();buildFilters();render();
+}).catch(()=>{document.getElementById("cnt").textContent="載入失敗，請重新整理。";});
 </script></body></html>
