@@ -62,7 +62,7 @@ th:first-child,td:first-child{text-align:left}
 </style><link rel="stylesheet" href="goshare-ui.css?v=20270102b">
 </head><body>
 <h1>公會規模</h1>
-<div class="sub">投信投顧公會「基金資料彙總表-明細（月）」基金規模（台幣），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
+<div class="sub">投信投顧公會月規模＋期信基金（FundClear），資料至 <span id="upd">—</span>，單位：億元。含已清算/合併之歷史投信與產品。</div>
 
 <div class="card">
  <label>快速選項</label>
@@ -120,7 +120,7 @@ th:first-child,td:first-child{text-align:left}
   <tbody id="rankTyp"></tbody>
  </table></div>
 </div>
-<div class="sub">來源：中華民國證券投資信託暨顧問商業同業公會 sitca.org.tw（標準欄位）。規模為基金規模（台幣）換算億元，所有數字四捨五入至整數。產品類型依產品最新類型代號歸類，無代號歸「未分類」。</div>
+<div class="sub" style="white-space:normal">來源：投信投顧公會 sitca.org.tw（標準欄位）；「期信基金」類型為基金資訊觀測站 FundClear 期信基金募集統計（公會月規模不含期信基金）。規模換算億元，四捨五入至整數。期信基金 2017/12、2018/02–2025/12 為資料缺口（回補中），該期間合計不含期信基金。</div>
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
@@ -154,7 +154,7 @@ const matchAll=p=>presetOn?(presetMatch(p)&&kwMatch(p)):(comMatch(p)&&typMatch(p
 function presetOff(){if(presetOn){presetOn=false;const b=$('presetCtbc');if(b)b.classList.remove('on');}}
 
 function loadData(tries){
- fetch('sitca-scale-data.json?v=20261231s').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ fetch('sitca-scale-data.json?v=20270103a').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
  .then(d=>{D=d;init();})
  .catch(()=>{ if(tries>0)setTimeout(()=>loadData(tries-1),1500);
    else $('stats').innerHTML='<div class="stat"><div class="k">資料載入失敗，請重新整理</div><div class="v">—</div></div>'; });
