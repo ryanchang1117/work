@@ -1,1 +1,2711 @@
-{"updated": "2027-01-01", "weeks": ["2026-11-27", "2026-12-04", "2026-12-11", "2026-12-18", "2026-12-25", "2027-01-01"], "etfs": [{"code": "00406A", "name": "主動中信台灣收益", "type": "主動ETF", "weekly": [{"posts": 3, "engagement": 1075, "ig_posts": 2, "ig_eng": 3, "th_posts": 3, "th_eng": 2998}, {"posts": 2, "engagement": 650, "ig_posts": 1, "ig_eng": 701, "th_posts": 1, "th_eng": 232}, {"posts": 12, "engagement": 7198, "ig_posts": 8, "ig_eng": 333, "th_posts": 6, "th_eng": 1615}, {"posts": 5, "engagement": 2485, "ig_posts": 6, "ig_eng": 15, "th_posts": 12, "th_eng": 849}, {"posts": 40, "engagement": 5061, "ig_posts": 17, "ig_eng": 123, "th_posts": 36, "th_eng": 1643}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 0}], "sentiment": {"pos": 34, "neg": 18, "neu": 103}, "pos_sources": [{"author": "[Threads] Ao Li Gei", "date": "2026-12-31", "summary": "推廣00406A收盤6.27元、月配0.138元（engagement查不到填0）", "url": "https://www.threads.com/@aoligeilee/post/DhnU_FVgWHU"}, {"author": "[Threads] 股得大叔", "date": "2026-12-31", "summary": "盤點2026 ETF王者，00406A為增速與配息王", "url": "https://www.threads.com/@uncle__good/post/DhmbmE5H3-_"}, {"author": "[IG] 股得大叔", "date": "2026-12-31", "summary": "盤點2026 ETF王者，00406A為增速與配息王（engagement查不到填0）", "url": "https://www.instagram.com/p/DhmbwGqAmE8/"}, {"author": "[IG] Ao Li Gei", "date": "2026-12-31", "summary": "推廣00406A收盤6.27元、月配0.138元（engagement查不到填0）", "url": "https://www.instagram.com/reel/DhnUbH0swbk/"}, {"author": "股得大叔 x Uncle Good", "date": "2026-12-31", "summary": "盤點2026 ETF王者，00406A為規模與受益人增速王、配息王", "url": "https://www.facebook.com/Uncle.x.Good/posts/pfbid0tRfHSKM1pqcJ42G4z5S2frVXq4192qp4oguHXjAtsmPSLcSBFzheMKLcymQ86A2pl"}, {"author": "Wang Hsiu Tse", "date": "2026-12-31", "summary": "以2026至2027展望圖卡推廣00406A", "url": "https://www.facebook.com/wangcammi/posts/pfbid02YeQbc4xPsUqd71wd3qdhMbVSkAjF1AnAM7qjXa7PHNfJqkGyHYG8QG48WyhUmHyRl"}, {"author": "[Threads] CHI", "date": "2026-12-30", "summary": "轉貼並力挺00406A至少配0.138元、反駁批評者。", "url": "https://www.threads.com/@tchi_27/post/Dhjl5sPmL1Q"}, {"author": "中國信託投信 CTBC Investments", "date": "2026-12-30", "summary": "官方粉專公告00406A最新配息，月配0.138元。", "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid0phXuS15vkB66n19M58SHVWC96NJ2n16uLs9pobX3ZoxybWKgDxc7ug9NA128gDaXl"}], "neg_sources": [{"author": "[Threads] 周懷謙", "date": "2026-12-31", "summary": "貼出00406A走勢圖，呈現自11月高點一路下滑（engagement查不到填0）", "url": "https://www.threads.com/@dlovese911/post/DhnWTzNn8ur"}, {"author": "[Threads] 小豬玩股票", "date": "2026-12-31", "summary": "投資日記顯示00406A未實現虧損約180萬元、-30%（engagement查不到填0）", "url": "https://www.threads.com/@wingamemore/post/DhmfIrUmDbD"}, {"author": "[Threads] 涂大貓", "date": "2026-12-31", "summary": "貼出00406A庫存未實現虧損截圖", "url": "https://www.threads.com/@hp19830724/post/DhnIwZdGURI"}, {"author": "林昌興-興哥TalkShow", "date": "2026-12-31", "summary": "2026年度ETF回顧問持有00406A被套牢怎麼辦", "url": "https://www.facebook.com/xingotalkshow/posts/pfbid06BTfko4B4yAU4rMQKviJ9iF5AEAWzv5g5KoC8V2TQqtU8oizoQKC3NViAzGvdPfLl"}, {"author": "旺得富", "date": "2026-12-31", "summary": "報導7檔主動ETF全進ICU，00406A含息績效-36.8%跌最少", "url": "https://www.facebook.com/wantrich.ct/posts/pfbid02KLBZo1E1NTuvF9w2SZSaXHxpaQJ5FqWfmK2YnLAuBVmEK4uBCxmRJLZc94H4qMwfl"}, {"author": "股得大叔 x Uncle Good", "date": "2026-12-31", "summary": "轉貼中信投信00406A收益分配款項匯付時程重要公告", "url": "https://www.facebook.com/Uncle.x.Good/posts/pfbid02SRMoVHSaXDsX2Cg5iStKDsBNuV8fLk8rFCUYwD7p1WLcNBnokuqPMtb32Xaup8Yil"}, {"author": "谷底淘金の富養主婦", "date": "2026-12-31", "summary": "比較7檔主動ETF自10月高點至12/30績效，00406A以住院意象呈現", "url": "https://www.facebook.com/mariannebaby22/posts/pfbid0R3rXQVccRPR5g6BKenaFzbnNfLz8Hke1UHowGBWFZP1GGgQp4Zsug2DJ8WCojRaAl"}, {"author": "撲滿日記", "date": "2026-12-31", "summary": "指出00406A配息延遲、投信研議補償", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0RzgHaEVUTpcd3PjKnnu1recGi4eV3ty6mzd9xmznLHFsvBJVi7TxZABt5rfv2X1el&id=100063816652023"}]}, {"code": "00752", "name": "中信中國50", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "00753L", "name": "中信中國50正2", "type": "槓桿反向ETF", "weekly": [{"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 1, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 12, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 16, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 4}, "pos_sources": [], "neg_sources": []}, {"code": "00772B", "name": "中信高評級公司債", "type": "債券ETF", "weekly": [{"posts": 1, "engagement": 276, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 12}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 2, "neg": 0, "neu": 0}, "pos_sources": [{"author": "[Threads] Andy Tzeng", "date": "2026-12-10", "summary": "分享債券ETF持倉（含中信高評級公司債），以月領利息為目標並看好來年債市。", "url": "https://www.threads.com/@andyzhengster/post/Dgw324WkmEh"}, {"author": "要不要來點稀飯套餐", "date": "2026-12-01", "summary": "債券ETF除息彙整圖卡，含00772B預估配息資訊。", "url": "https://www.facebook.com/stevenhongisme/posts/pfbid02ZNYdQ8LUUrVWFw72bdJ6nRdz2rAgAyGJkbaHWXaA1L8unSVHHtUAUawaH9Rh68XGl"}], "neg_sources": []}, {"code": "00773B", "name": "中信優先金融債", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00795B", "name": "中信美國公債20年", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 12, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 1, "ig_eng": 3, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 1, "neu": 1}, "pos_sources": [], "neg_sources": [{"author": "[IG] 曉姿🇹🇼", "date": "2026-12-18", "summary": "ETF觀察筆記將00795B列入價漲融資減名單，提醒勿僅憑5日法人買超追買。", "url": "https://www.instagram.com/p/DhElqJjETwn/"}]}, {"code": "00848B", "name": "中信新興亞洲債", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00849B", "name": "中信EM主權債0-5", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00862B", "name": "中信投資級公司債", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00863B", "name": "中信全球電信債", "neg_sources": [], "pos_sources": [], "sentiment": {"neg": 0, "neu": 0, "pos": 0}, "type": "債券ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00864B", "name": "中信美國公債0-1", "neg_sources": [], "pos_sources": [], "sentiment": {"neg": 0, "neu": 0, "pos": 0}, "type": "債券ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00882", "name": "中信中國高股息", "neg_sources": [], "pos_sources": [{"author": "莊富傑", "date": "2026-12-28", "summary": "00882走勢圖截圖，喊「沒有要突破區間嗎？加油」。", "url": "https://www.facebook.com/groups/1174688642940209/permalink/2548152962260430/"}, {"author": "[Threads] 朱冠洲", "date": "2026-12-17", "summary": "分享00882中信中國高股息的法人買賣超數據截圖。", "url": "https://www.threads.com/@kuanchouchu/post/DhB2rRIn0CY"}], "sentiment": {"neg": 0, "neu": 5, "pos": 1}, "type": "海外ETF", "weekly": [{"engagement": 6, "posts": 4, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 3}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 19, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00884B", "name": "中信低碳新興債", "neg_sources": [], "pos_sources": [], "sentiment": {"neg": 0, "neu": 1, "pos": 0}, "type": "債券ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 1, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00891", "name": "中信關鍵半導體", "neg_sources": [{"author": "慢叔-理財慢筆記", "date": "2026-12-15", "summary": "深度分析警告00891半導體集中度93.41%、高配息94.19%來自資本利得，高配息不等於高報酬。", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0jY555aotN162qYD9WHsPZZyYy6yTc4g1MGNxqT8pFr7aCZMZgekTj8Q8mttyAdJ8l&id=61577261371071"}], "pos_sources": [{"author": "[Threads] gaogao12349", "date": "2026-12-31", "summary": "分享新聞：00891含息報酬約62%為被動ETF績效第一", "url": "https://www.threads.com/@gaogao12349/post/DhmChrKAG6e"}, {"author": "[Threads] 阿吉", "date": "2026-12-31", "summary": "統計2026年實際股息總計57萬元截圖（含00891配息），表示滿意", "url": "https://www.threads.com/@new_life0820/post/DhnQN3HI0YF"}, {"author": "[Threads] Onlyface", "date": "2026-12-31", "summary": "貼ETF排名截圖並寫「繼續賺錢」（engagement查不到填0）", "url": "https://www.threads.com/@z_180mm/post/DhmWyqwI5NR"}, {"author": "[IG] 股得大叔", "date": "2026-12-31", "summary": "盤點2026 ETF王者們，00891為台股報酬王+63.6%（於00912搜尋中發現、內文明確提及）", "url": "https://www.instagram.com/p/DhmbwGqAmE8/"}, {"author": "[IG] 曉姿🇹🇼", "date": "2026-12-31", "summary": "00891全年領息25.55萬元、期末市值139萬元，含息報酬63.6%超越配息前四名", "url": "https://www.instagram.com/p/DhmG8QDH467/"}, {"author": "積金攻略", "date": "2026-12-31", "summary": "2026台股ETF績效前10強半導體包辦前五，圖表含榜首00891", "url": "https://www.facebook.com/groups/399133251884552/permalink/1660998539031344/"}, {"author": "柴鼠兄弟", "date": "2026-12-31", "summary": "國民ETF績效榜2026年度結算，中信891以含息總報酬64.43%逆轉奪冠", "url": "https://www.facebook.com/zrbros/posts/pfbid0HtRL61t8arqxQ23GZU6SWEwY9EvByFdCDuHUH85rSfknrLNdabLj3bDWTyUF6Y5sl"}, {"author": "[Threads] 阿吉", "date": "2026-12-28", "summary": "庫存紀錄：存200張00891已達成、目標300張。", "url": "https://www.threads.com/@new_life0820/post/DhfT3Keo9au"}], "sentiment": {"neg": 1, "neu": 53, "pos": 33}, "type": "國內ETF", "weekly": [{"engagement": 597, "posts": 12, "ig_posts": 0, "ig_eng": 0, "th_posts": 5, "th_eng": 596}, {"engagement": 412, "posts": 3, "ig_posts": 0, "ig_eng": 0, "th_posts": 6, "th_eng": 434}, {"engagement": 131, "posts": 5, "ig_posts": 1, "ig_eng": 0, "th_posts": 4, "th_eng": 115}, {"engagement": 1209, "posts": 3, "ig_posts": 0, "ig_eng": 0, "th_posts": 4, "th_eng": 285}, {"posts": 15, "engagement": 575, "ig_posts": 8, "ig_eng": 8, "th_posts": 21, "th_eng": 106}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00894", "name": "中信小資高價30", "neg_sources": [], "pos_sources": [{"author": "[Threads] 黃金小狗狗🐶", "date": "2026-12-15", "summary": "個人理財更新中順帶列出00894中信小資高價30等ETF交易紀錄。", "url": "https://www.threads.com/@sb800620/post/Dg9MVHfE5Ek"}, {"author": "50歲退休準備新手的存股園地", "date": "2026-12-09", "summary": "曬00894配息通知，122,000單位每單位配1元、實領121,990元。", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02g39tsvVfJZmFBCbY83YPotb6NFtdgsRUipD7WP8AAtcSTETHns2HiAsgwhPSEc33l&id=61585106464832"}], "sentiment": {"neg": 0, "neu": 4, "pos": 1}, "type": "國內ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 4, "posts": 1, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 8}, {"engagement": 13, "posts": 2, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 466, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00896", "name": "中信綠能及電動車", "neg_sources": [{"author": "[Threads] 霏霏聊聊投資", "date": "2026-12-13", "summary": "貼出00896報價截圖，股價下跌5.87%至21.18元。", "url": "https://www.threads.com/@hazelreed8179/post/Dg3p6riGXQV"}, {"author": "林嘉賢", "date": "2026-12-01", "summary": "轉貼00896除息公告，季配息由1.45元大降至0.3元，留言驚訝失望、戲稱電動車忘記充電。", "url": "https://www.facebook.com/groups/2064023367118664/permalink/3394319487422372/"}, {"author": "極簡人生", "date": "2026-12-01", "summary": "00896除息公告配息縮水至0.3元，留言抱怨比銀行定存還爛、有人買在29元套牢。", "url": "https://www.facebook.com/groups/2064023367118664/permalink/3394308050756849/"}, {"author": "極簡人生", "date": "2026-12-01", "summary": "個人頁轉貼00896配息由1.45元降至0.3元公告，留言失望並拿00919、00918比較。", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02cQNfiRTd9zTRnVKMAQtAiUjbYa8pZ9dZw7KuUgXwMjhMQ9JCQqrtSuX9tswUGVNxl&id=61552795453607"}], "pos_sources": [{"author": "[Threads] 倆大兩小的理財日誌", "date": "2026-12-01", "summary": "貼出00896報價截圖，股價上漲至23.90元。", "url": "https://www.threads.com/@ccc045106/post/DgZiFnyGk1l"}, {"author": "[Threads] 江小白", "date": "2026-12-01", "summary": "分享00896的日K線技術圖表。", "url": "https://www.threads.com/@brahim_el_yaqine/post/DgZqL8oD8HW"}, {"author": "[IG] 邱崇翔", "date": "2026-12-01", "summary": "圖卡公告00896除息資訊，預估季配息0.3元。", "url": "https://www.instagram.com/p/DgZnQahjz9a/"}], "sentiment": {"neg": 4, "neu": 5, "pos": 1}, "type": "國內ETF", "weekly": [{"engagement": 408, "posts": 4, "ig_posts": 1, "ig_eng": 0, "th_posts": 2, "th_eng": 22}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 1}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00902", "name": "中信電池及儲能", "neg_sources": [{"author": "[Threads] dd9.45", "date": "2026-12-29", "summary": "投資揭露00902均價15元、-29.77%，反思電池供過於求與價格戰。", "url": "https://www.threads.com/@dd9.45/post/DhiVLyAms5T"}], "pos_sources": [], "sentiment": {"neg": 1, "neu": 0, "pos": 0}, "type": "海外ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 2}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00912", "name": "中信臺灣智慧50", "neg_sources": [], "pos_sources": [{"author": "[IG] 我是棒棒", "date": "2026-12-25", "summary": "將00912列入0050替代的5檔市值型ETF，強調價格較親民且今年配息佳。", "url": "https://www.instagram.com/p/DhXda_dgYSQ/"}], "sentiment": {"neg": 0, "neu": 0, "pos": 2}, "type": "國內ETF", "weekly": [{"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"engagement": 0, "posts": 0, "ig_posts": 1, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 1, "ig_eng": 8, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}]}, {"code": "00917", "name": "中信特選金融", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00928", "name": "中信上櫃ESG30", "type": "國內ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 50, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "00934", "name": "中信成長高股息", "type": "國內ETF", "weekly": [{"posts": 5, "engagement": 214, "ig_posts": 1, "ig_eng": 0, "th_posts": 4, "th_eng": 38}, {"posts": 3, "engagement": 26, "ig_posts": 0, "ig_eng": 0, "th_posts": 4, "th_eng": 78}, {"posts": 10, "engagement": 219, "ig_posts": 1, "ig_eng": 0, "th_posts": 7, "th_eng": 278}, {"posts": 4, "engagement": 1326, "ig_posts": 1, "ig_eng": 13, "th_posts": 3, "th_eng": 1639}, {"posts": 4, "engagement": 640, "ig_posts": 3, "ig_eng": 0, "th_posts": 4, "th_eng": 4}, {"posts": 1, "engagement": 3, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 29, "neg": 3, "neu": 23}, "pos_sources": [{"author": "柴鼠兄弟", "date": "2026-12-31", "summary": "年度績效榜內文提及高股息大反攻，中信934排名前進26名（跨檔提及）", "url": "https://www.facebook.com/zrbros/posts/pfbid0HtRL61t8arqxQ23GZU6SWEwY9EvByFdCDuHUH85rSfknrLNdabLj3bDWTyUF6Y5sl"}, {"author": "洪文雄", "date": "2026-12-30", "summary": "比較11檔高息ETF下半年表現，00934跌幅最小、含息總報酬最佳。", "url": "https://www.facebook.com/groups/561075319155490/permalink/1639039504692394/"}, {"author": "[IG] 鼎欣財富傳承顧問", "date": "2026-12-26", "summary": "比較00406A與00934，指出00934投入100萬元至12/22成長至104.3萬元（+4.3%），結論00934勝出。", "url": "https://www.instagram.com/reel/DhZeQcyPujk/"}, {"author": "[IG] 我是棒棒", "date": "2026-12-26", "summary": "8檔月月配高股息對決圖表，將00934標示為高殖利率與成長兼具的領先者之一。", "url": "https://www.instagram.com/p/DhaAbGik3U1/"}, {"author": "Antony Lin", "date": "2026-12-23", "summary": "以12/21收盤25.97元試算00934月配息金額", "url": "https://www.facebook.com/groups/2064023367118664/permalink/3426652927522361/"}, {"author": "[IG] 我是棒棒", "date": "2026-12-23", "summary": "比較00934與00406A兩檔中信月配息ETF的差異。", "url": "https://www.instagram.com/p/DhRLtQbDi8y/"}, {"author": "[Threads] CHANG", "date": "2026-12-22", "summary": "曬出00934中信成長高股息26.17元報價截圖。", "url": "https://www.threads.com/@l_chang1/post/DhO4ylGj5on"}, {"author": "股魚", "date": "2026-12-21", "summary": "八檔高股息ETF區間報酬比較，00934以+1.16%居第三", "url": "https://www.facebook.com/stocksardine/posts/pfbid02gySP6QqG8ynBuVtSUS3uC2bHB6xw2ETAya6nRqw9yYULdE171Jrf4CpMQTksxiq5l"}], "neg_sources": [{"author": "錢線閒聊", "date": "2027-01-01", "summary": "示警重押00934以配息繳房貸的18%年化配息率陷阱，配息回歸合理區間將出現現金流黑洞", "url": "https://www.facebook.com/courtinghappiness/posts/pfbid0EWPTxE8gADsTKQJDTGDhFzCSpXW5fZidwZnEq3FdoxPQvYE1Y8VbkCuZZdeaixvml"}, {"author": "[Threads] retire.truth.tw", "date": "2026-12-31", "summary": "月配縮水示警：00934一張500元降到400元，支出先留現金桶", "url": "https://www.threads.com/@retire.truth.tw/post/DhmS6J9s6Kx"}, {"author": "[IG] retire.truth.tw", "date": "2026-12-31", "summary": "月配不是月薪：00934一張配息500元降到400元，持有10張每月少1,000元", "url": "https://www.instagram.com/reel/DhmSn_FMd0h/"}]}, {"code": "00941", "name": "中信上游半導體", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00948B", "name": "中信優息投資級債", "type": "債券ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00954", "name": "中信日本半導體", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 1, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "00955", "name": "中信日本商社", "type": "海外ETF", "weekly": [{"posts": 1, "engagement": 121, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 4900, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 2, "neg": 0, "neu": 0}, "pos_sources": [{"author": "吃土鋁繩-巴逆逆", "date": "2026-12-30", "summary": "圖片型貼文，截圖為委託買進00955，稱「果然在我的督促之下，日股有撐住」；讚約1,800、留言約3,100。", "url": "https://www.facebook.com/DieWithoutBang/posts/pfbid02wXCaRox8xNZJWJS1NQtgQPfaccwENA9hYhVw3ubneQRQLbLUFDuZJ9H4H3xNeXUEl", "engagement": 4900}, {"author": "要不要來點稀飯套餐", "date": "2026-12-01", "summary": "00955成立以來首次配息，年配1.1元、預估殖利率約6.78%", "url": "https://www.facebook.com/stevenhongisme/posts/pfbid0H6eKHh4Y1j5XDc2u8kesMiRKGxcNKXuJ321PEPrSAT2cPXwrfeKLyqysYWqt6upil"}], "neg_sources": []}, {"code": "00956", "name": "中信日經高股息", "type": "海外ETF", "weekly": [{"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 2}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 5, "ig_eng": 6, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 1, "ig_eng": 2, "th_posts": 0, "th_eng": 0}, {"posts": 2, "engagement": 17, "ig_posts": 2, "ig_eng": 8, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 4, "neg": 0, "neu": 8}, "pos_sources": [{"author": "[IG] 玥琉璃", "date": "2026-12-30", "summary": "教育基金投資日記「今日布局00956」。", "url": "https://www.instagram.com/p/Dhj26DBo5VR/"}, {"author": "[Threads] Morgan", "date": "2026-12-01", "summary": "曬00956庫存25張，含息總報酬+45.05%、已領配息3.05萬元。", "url": "https://www.threads.com/@morgan0001234000/post/DgZIw7rkSWR"}, {"author": "Morgan Grace", "date": "2026-12-01", "summary": "分享持有00956心得，肯定選股規則與含息累計報酬45.05%", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02TvP8kAjq1ZjZrSmgvXmoSm1yqqWLM9iiXyWk4WdKyJqwt4nyzfm8dGmmabwktVNNl&id=61596634623850"}], "neg_sources": []}, {"code": "00963", "name": "中信全球高股息", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "00964", "name": "中信亞太高股息", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 2}, "pos_sources": [], "neg_sources": []}, {"code": "009800", "name": "中信NASDAQ", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "009801", "name": "中信美國創新科技", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "009819", "name": "中信數據及電力", "type": "海外ETF", "weekly": [{"posts": 1, "engagement": 137, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "00981D", "name": "主動中信非投等債", "type": "主動ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 1}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 1}, "pos_sources": [], "neg_sources": []}, {"code": "009828", "name": "中信台日韓PCB", "type": "海外ETF", "weekly": [{"posts": 3, "engagement": 765, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 18, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 1, "engagement": 74, "ig_posts": 0, "ig_eng": 0, "th_posts": 2, "th_eng": 118}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 2, "neg": 2, "neu": 3}, "pos_sources": [{"author": "[Threads] 林一翰", "date": "2026-12-30", "summary": "日本載板龍頭訂單排到2035年，期待009828再現單日飆漲。", "url": "https://www.threads.com/@lyihan301/post/DhjgmjME9bR"}, {"author": "東森新聞", "date": "2026-12-14", "summary": "新聞標題稱009828越跌越買、獲准追加募集，法人揭PCB新商機。", "url": "https://www.facebook.com/news.ebc/posts/pfbid0MMnzyKuEBknocM9mhfCE6qS7CQLVgfqVDtiJ2RQGCZ4ALM9t6c3CzpV21uGVZREwl"}], "neg_sources": [{"author": "[Threads] yukki.0409", "date": "2026-12-28", "summary": "男友結婚資金全買009828，質疑「這個婚可以結嗎」。", "url": "https://www.threads.com/@yukki.0409/post/DheZzYan_bd"}, {"author": "下班後的投資所", "date": "2026-11-27", "summary": "解析009828市價兩日跌22.86%主因18%溢價蒸發，警告買ETF前須看淨值與折溢價。", "url": "https://www.facebook.com/reel/3268687283340800/"}]}, {"code": "009830", "name": "中信金屬及礦業", "type": "海外ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 4, "engagement": 1197, "ig_posts": 1, "ig_eng": 4, "th_posts": 2, "th_eng": 60}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 1, "th_eng": 163}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 2, "th_eng": 2}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 4, "neg": 1, "neu": 5}, "pos_sources": [{"author": "財經雪倫", "date": "2026-12-10", "summary": "009830掛牌日介紹其只佈局美國礦業公司，主張以低相關資產降低組合波動，留言則多警告礦業ETF波動與過往虧損。", "url": "https://www.facebook.com/sharonhi2inv/posts/pfbid0mPe7y32PcNgmHaWhmL3TR59yFJ6YkLvjmfMd9UyB6uZ8QvLzCgsXWZGtsmdqvnfxl"}, {"author": "中國信託投信 CTBC Investments", "date": "2026-12-10", "summary": "官方粉專宣傳009830今日掛牌，訴求挖掘美國礦金機遇。", "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid02C4qakXYgDHnUuSwy2vHMmVxMg2WzMFH2tfF5M9tsJueccjnf5ikeKqgVGrgsfHuZl"}, {"author": "[Threads] 阿月", "date": "2026-12-10", "summary": "貼出009830報價截圖，股價上漲0.8%至10.07元。", "url": "https://www.threads.com/@lazylinlin523/post/DgwB_4VjB-n"}, {"author": "[Threads] 美美", "date": "2026-12-10", "summary": "整理12月10日掛牌的三檔ETF，含009830追蹤指數與不配息等資訊。", "url": "https://www.threads.com/@yun_heu.0918/post/DgwQpX_k0cI"}, {"author": "中國信託投信 CTBC Investments", "date": "2026-12-09", "summary": "官方粉專宣傳009830明日掛牌，標語It's time to GOLD。", "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid0TU4vk8nQwUWwTLt8RSbuUo4swdLmPyqUp8wWuFoZ1JsFqwa7P7yFzJ94RqdFmtQnl"}, {"author": "[IG] 財經雪倫", "date": "2026-12-09", "summary": "圖卡宣傳009830中信金屬及礦業即將掛牌上市。", "url": "https://www.instagram.com/p/DguiPIuhRGd/"}], "neg_sources": [{"author": "[Threads] Fasw_.281", "date": "2026-12-11", "summary": "貼出009830報價截圖，股價大跌5.58%至9.48元。", "url": "https://www.threads.com/@dase_2849/post/Dgym-I-IfN1"}]}, {"code": "00983A", "name": "主動中信ARK創新", "type": "主動ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 0}, "pos_sources": [], "neg_sources": []}, {"code": "00995A", "name": "主動中信台灣卓越", "type": "主動ETF", "weekly": [{"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 2, "engagement": 4, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}, {"posts": 0, "engagement": 0, "ig_posts": 0, "ig_eng": 0, "th_posts": 0, "th_eng": 0}], "sentiment": {"pos": 0, "neg": 0, "neu": 2}, "pos_sources": [], "neg_sources": []}], "platforms": {"fb": {"posts": 145, "eng": 23158}, "ig": {"posts": 48, "eng": 1089}, "threads": {"posts": 118, "eng": 10409}}, "missing_social": {}}
+{
+ "updated": "2027-01-02",
+ "weeks": [
+  "2026-11-27",
+  "2026-12-04",
+  "2026-12-11",
+  "2026-12-18",
+  "2026-12-25",
+  "2027-01-01"
+ ],
+ "etfs": [
+  {
+   "code": "00406A",
+   "name": "主動中信台灣收益",
+   "type": "主動ETF",
+   "weekly": [
+    {
+     "posts": 3,
+     "engagement": 1075,
+     "ig_posts": 2,
+     "ig_eng": 3,
+     "th_posts": 3,
+     "th_eng": 2998
+    },
+    {
+     "posts": 2,
+     "engagement": 650,
+     "ig_posts": 1,
+     "ig_eng": 701,
+     "th_posts": 1,
+     "th_eng": 232
+    },
+    {
+     "posts": 12,
+     "engagement": 7198,
+     "ig_posts": 8,
+     "ig_eng": 333,
+     "th_posts": 6,
+     "th_eng": 1615
+    },
+    {
+     "posts": 5,
+     "engagement": 2485,
+     "ig_posts": 6,
+     "ig_eng": 15,
+     "th_posts": 12,
+     "th_eng": 849
+    },
+    {
+     "posts": 40,
+     "engagement": 5061,
+     "ig_posts": 17,
+     "ig_eng": 123,
+     "th_posts": 36,
+     "th_eng": 1643
+    },
+    {
+     "posts": 13,
+     "engagement": 318,
+     "ig_posts": 2,
+     "ig_eng": 133,
+     "th_posts": 7,
+     "th_eng": 15
+    }
+   ],
+   "sentiment": {
+    "pos": 36,
+    "neg": 22,
+    "neu": 118
+   },
+   "pos_sources": [
+    {
+     "author": "家豪的世界",
+     "date": "2027-01-01",
+     "summary": "推廣00406A連5期配0.138元、1張月領138元",
+     "url": "https://www.facebook.com/lamgiahao5868/posts/pfbid0MGzta43ZVFYrYgogdnge695tWtfdFrrvuXdnuEs2kXVvG4T4SPBmzDx3ZWYrJ24Gl",
+     "engagement": 2
+    },
+    {
+     "author": "三寶爸的股市解析",
+     "date": "2027-01-01",
+     "summary": "稱00406A適合現金流再投入規劃，跌破6元以下繼續囤貨",
+     "url": "https://www.facebook.com/alvaro.jack.jack/posts/pfbid0vTVtvELwNqigMujB2QpHNNe9ELXV6dUbr3HWYQNDooMsDr5YWHcZYx9aKV1UVMCpl",
+     "engagement": 2
+    },
+    {
+     "author": "[Threads] Ao Li Gei",
+     "date": "2026-12-31",
+     "summary": "推廣00406A收盤6.27元、月配0.138元（engagement查不到填0）",
+     "url": "https://www.threads.com/@aoligeilee/post/DhnU_FVgWHU"
+    },
+    {
+     "author": "[Threads] 股得大叔",
+     "date": "2026-12-31",
+     "summary": "盤點2026 ETF王者，00406A為增速與配息王",
+     "url": "https://www.threads.com/@uncle__good/post/DhmbmE5H3-_"
+    },
+    {
+     "author": "[IG] 股得大叔",
+     "date": "2026-12-31",
+     "summary": "盤點2026 ETF王者，00406A為增速與配息王（engagement查不到填0）",
+     "url": "https://www.instagram.com/p/DhmbwGqAmE8/"
+    },
+    {
+     "author": "[IG] Ao Li Gei",
+     "date": "2026-12-31",
+     "summary": "推廣00406A收盤6.27元、月配0.138元（engagement查不到填0）",
+     "url": "https://www.instagram.com/reel/DhnUbH0swbk/"
+    },
+    {
+     "author": "股得大叔 x Uncle Good",
+     "date": "2026-12-31",
+     "summary": "盤點2026 ETF王者，00406A為規模與受益人增速王、配息王",
+     "url": "https://www.facebook.com/Uncle.x.Good/posts/pfbid0tRfHSKM1pqcJ42G4z5S2frVXq4192qp4oguHXjAtsmPSLcSBFzheMKLcymQ86A2pl"
+    },
+    {
+     "author": "Wang Hsiu Tse",
+     "date": "2026-12-31",
+     "summary": "以2026至2027展望圖卡推廣00406A",
+     "url": "https://www.facebook.com/wangcammi/posts/pfbid02YeQbc4xPsUqd71wd3qdhMbVSkAjF1AnAM7qjXa7PHNfJqkGyHYG8QG48WyhUmHyRl"
+    }
+   ],
+   "neg_sources": [
+    {
+     "author": "Allan的投資與生活",
+     "date": "2027-01-01",
+     "summary": "指00406A掛牌以來跌29.6%、績效輸大盤與0050，批評主動ETF經理人修正時被動",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02Hj8tWoUE5eX2DVmeyQ84SmWFh5wHwkMC6U3hzhSf3EW4voYwyCRpaeqM8miU46gWl&id=100069157665349",
+     "engagement": 13
+    },
+    {
+     "author": "股得大叔 x Uncle Good",
+     "date": "2027-01-01",
+     "summary": "轉貼中信投信公告：00406A去年11月配息延遲入帳者將獲利息補償",
+     "url": "https://www.facebook.com/Uncle.x.Good/posts/pfbid02K1wnJPpkAygmi2PLs1Jv7Ra3KQ3UYDQzR1UnSRvgG9sUFj5MPJSszt61H4Ji9dGvl",
+     "engagement": 14
+    },
+    {
+     "author": "[Threads] 股得大叔",
+     "date": "2027-01-01",
+     "summary": "轉貼中信投信公告：00406A去年11月配息延遲入帳者將獲利息補償",
+     "url": "https://www.threads.com/@uncle__good/post/DhoqQ8vH3Uz",
+     "engagement": 9
+    },
+    {
+     "author": "[Threads] 💎夢娜法師💎",
+     "date": "2027-01-01",
+     "summary": "轉貼中信投信公告：00406A去年11月收益分配延遲發放",
+     "url": "https://www.threads.com/@speak11120000/post/DhozFaAk2UE",
+     "engagement": 0
+    },
+    {
+     "author": "[Threads] 周懷謙",
+     "date": "2026-12-31",
+     "summary": "貼出00406A走勢圖，呈現自11月高點一路下滑（engagement查不到填0）",
+     "url": "https://www.threads.com/@dlovese911/post/DhnWTzNn8ur"
+    },
+    {
+     "author": "[Threads] 小豬玩股票",
+     "date": "2026-12-31",
+     "summary": "投資日記顯示00406A未實現虧損約180萬元、-30%（engagement查不到填0）",
+     "url": "https://www.threads.com/@wingamemore/post/DhmfIrUmDbD"
+    },
+    {
+     "author": "[Threads] 涂大貓",
+     "date": "2026-12-31",
+     "summary": "貼出00406A庫存未實現虧損截圖",
+     "url": "https://www.threads.com/@hp19830724/post/DhnIwZdGURI"
+    },
+    {
+     "author": "林昌興-興哥TalkShow",
+     "date": "2026-12-31",
+     "summary": "2026年度ETF回顧問持有00406A被套牢怎麼辦",
+     "url": "https://www.facebook.com/xingotalkshow/posts/pfbid06BTfko4B4yAU4rMQKviJ9iF5AEAWzv5g5KoC8V2TQqtU8oizoQKC3NViAzGvdPfLl"
+    }
+   ]
+  },
+  {
+   "code": "00752",
+   "name": "中信中國50",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00753L",
+   "name": "中信中國50正2",
+   "type": "槓桿反向ETF",
+   "weekly": [
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 1,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 12,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 16,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 4
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00772B",
+   "name": "中信高評級公司債",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 1,
+     "engagement": 276,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 12
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 2,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [
+    {
+     "author": "[Threads] Andy Tzeng",
+     "date": "2026-12-10",
+     "summary": "分享債券ETF持倉（含中信高評級公司債），以月領利息為目標並看好來年債市。",
+     "url": "https://www.threads.com/@andyzhengster/post/Dgw324WkmEh"
+    },
+    {
+     "author": "要不要來點稀飯套餐",
+     "date": "2026-12-01",
+     "summary": "債券ETF除息彙整圖卡，含00772B預估配息資訊。",
+     "url": "https://www.facebook.com/stevenhongisme/posts/pfbid02ZNYdQ8LUUrVWFw72bdJ6nRdz2rAgAyGJkbaHWXaA1L8unSVHHtUAUawaH9Rh68XGl"
+    }
+   ],
+   "neg_sources": []
+  },
+  {
+   "code": "00773B",
+   "name": "中信優先金融債",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00795B",
+   "name": "中信美國公債20年",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 12,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 1,
+     "ig_eng": 3,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 1,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": [
+    {
+     "author": "[IG] 曉姿🇹🇼",
+     "date": "2026-12-18",
+     "summary": "ETF觀察筆記將00795B列入價漲融資減名單，提醒勿僅憑5日法人買超追買。",
+     "url": "https://www.instagram.com/p/DhElqJjETwn/"
+    }
+   ]
+  },
+  {
+   "code": "00848B",
+   "name": "中信新興亞洲債",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00849B",
+   "name": "中信EM主權債0-5",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00862B",
+   "name": "中信投資級公司債",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00863B",
+   "name": "中信全球電信債",
+   "neg_sources": [],
+   "pos_sources": [],
+   "sentiment": {
+    "neg": 0,
+    "neu": 0,
+    "pos": 0
+   },
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00864B",
+   "name": "中信美國公債0-1",
+   "neg_sources": [],
+   "pos_sources": [],
+   "sentiment": {
+    "neg": 0,
+    "neu": 0,
+    "pos": 0
+   },
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00882",
+   "name": "中信中國高股息",
+   "neg_sources": [],
+   "pos_sources": [
+    {
+     "author": "莊富傑",
+     "date": "2026-12-28",
+     "summary": "00882走勢圖截圖，喊「沒有要突破區間嗎？加油」。",
+     "url": "https://www.facebook.com/groups/1174688642940209/permalink/2548152962260430/"
+    },
+    {
+     "author": "[Threads] 朱冠洲",
+     "date": "2026-12-17",
+     "summary": "分享00882中信中國高股息的法人買賣超數據截圖。",
+     "url": "https://www.threads.com/@kuanchouchu/post/DhB2rRIn0CY"
+    }
+   ],
+   "sentiment": {
+    "neg": 0,
+    "neu": 5,
+    "pos": 1
+   },
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "engagement": 6,
+     "posts": 4,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 3
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 19,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00884B",
+   "name": "中信低碳新興債",
+   "neg_sources": [],
+   "pos_sources": [],
+   "sentiment": {
+    "neg": 0,
+    "neu": 1,
+    "pos": 0
+   },
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00891",
+   "name": "中信關鍵半導體",
+   "neg_sources": [
+    {
+     "author": "慢叔-理財慢筆記",
+     "date": "2026-12-15",
+     "summary": "深度分析警告00891半導體集中度93.41%、高配息94.19%來自資本利得，高配息不等於高報酬。",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0jY555aotN162qYD9WHsPZZyYy6yTc4g1MGNxqT8pFr7aCZMZgekTj8Q8mttyAdJ8l&id=61577261371071"
+    }
+   ],
+   "pos_sources": [
+    {
+     "author": "Dr.Selena(楊倩琳博士）",
+     "date": "2027-01-01",
+     "summary": "2026台股ETF含息報酬冠軍00891達63.44%，建議產業型ETF適度衛星配置",
+     "url": "https://www.facebook.com/moneyselena/posts/pfbid02DCNqVBaURQfpsBeuS9FKDS2sdVuhxA7wnGpxJYuN1LMcWPsdVcZQuSo1taHET8YSl",
+     "engagement": 48
+    },
+    {
+     "author": "[Threads] gaogao12349",
+     "date": "2026-12-31",
+     "summary": "分享新聞：00891含息報酬約62%為被動ETF績效第一",
+     "url": "https://www.threads.com/@gaogao12349/post/DhmChrKAG6e"
+    },
+    {
+     "author": "[Threads] 阿吉",
+     "date": "2026-12-31",
+     "summary": "統計2026年實際股息總計57萬元截圖（含00891配息），表示滿意",
+     "url": "https://www.threads.com/@new_life0820/post/DhnQN3HI0YF"
+    },
+    {
+     "author": "[Threads] Onlyface",
+     "date": "2026-12-31",
+     "summary": "貼ETF排名截圖並寫「繼續賺錢」（engagement查不到填0）",
+     "url": "https://www.threads.com/@z_180mm/post/DhmWyqwI5NR"
+    },
+    {
+     "author": "[IG] 股得大叔",
+     "date": "2026-12-31",
+     "summary": "盤點2026 ETF王者們，00891為台股報酬王+63.6%（於00912搜尋中發現、內文明確提及）",
+     "url": "https://www.instagram.com/p/DhmbwGqAmE8/"
+    },
+    {
+     "author": "[IG] 曉姿🇹🇼",
+     "date": "2026-12-31",
+     "summary": "00891全年領息25.55萬元、期末市值139萬元，含息報酬63.6%超越配息前四名",
+     "url": "https://www.instagram.com/p/DhmG8QDH467/"
+    },
+    {
+     "author": "積金攻略",
+     "date": "2026-12-31",
+     "summary": "2026台股ETF績效前10強半導體包辦前五，圖表含榜首00891",
+     "url": "https://www.facebook.com/groups/399133251884552/permalink/1660998539031344/"
+    },
+    {
+     "author": "柴鼠兄弟",
+     "date": "2026-12-31",
+     "summary": "國民ETF績效榜2026年度結算，中信891以含息總報酬64.43%逆轉奪冠",
+     "url": "https://www.facebook.com/zrbros/posts/pfbid0HtRL61t8arqxQ23GZU6SWEwY9EvByFdCDuHUH85rSfknrLNdabLj3bDWTyUF6Y5sl"
+    }
+   ],
+   "sentiment": {
+    "neg": 1,
+    "neu": 58,
+    "pos": 34
+   },
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "engagement": 597,
+     "posts": 12,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 5,
+     "th_eng": 596
+    },
+    {
+     "engagement": 412,
+     "posts": 3,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 6,
+     "th_eng": 434
+    },
+    {
+     "engagement": 131,
+     "posts": 5,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 4,
+     "th_eng": 115
+    },
+    {
+     "engagement": 1209,
+     "posts": 3,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 4,
+     "th_eng": 285
+    },
+    {
+     "posts": 15,
+     "engagement": 575,
+     "ig_posts": 8,
+     "ig_eng": 8,
+     "th_posts": 21,
+     "th_eng": 106
+    },
+    {
+     "posts": 4,
+     "engagement": 188,
+     "ig_posts": 1,
+     "ig_eng": 170,
+     "th_posts": 1,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00894",
+   "name": "中信小資高價30",
+   "neg_sources": [],
+   "pos_sources": [
+    {
+     "author": "[Threads] 黃金小狗狗🐶",
+     "date": "2026-12-15",
+     "summary": "個人理財更新中順帶列出00894中信小資高價30等ETF交易紀錄。",
+     "url": "https://www.threads.com/@sb800620/post/Dg9MVHfE5Ek"
+    },
+    {
+     "author": "50歲退休準備新手的存股園地",
+     "date": "2026-12-09",
+     "summary": "曬00894配息通知，122,000單位每單位配1元、實領121,990元。",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02g39tsvVfJZmFBCbY83YPotb6NFtdgsRUipD7WP8AAtcSTETHns2HiAsgwhPSEc33l&id=61585106464832"
+    }
+   ],
+   "sentiment": {
+    "neg": 0,
+    "neu": 4,
+    "pos": 1
+   },
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 4,
+     "posts": 1,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 8
+    },
+    {
+     "engagement": 13,
+     "posts": 2,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 466,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00896",
+   "name": "中信綠能及電動車",
+   "neg_sources": [
+    {
+     "author": "[Threads] 霏霏聊聊投資",
+     "date": "2026-12-13",
+     "summary": "貼出00896報價截圖，股價下跌5.87%至21.18元。",
+     "url": "https://www.threads.com/@hazelreed8179/post/Dg3p6riGXQV"
+    },
+    {
+     "author": "林嘉賢",
+     "date": "2026-12-01",
+     "summary": "轉貼00896除息公告，季配息由1.45元大降至0.3元，留言驚訝失望、戲稱電動車忘記充電。",
+     "url": "https://www.facebook.com/groups/2064023367118664/permalink/3394319487422372/"
+    },
+    {
+     "author": "極簡人生",
+     "date": "2026-12-01",
+     "summary": "00896除息公告配息縮水至0.3元，留言抱怨比銀行定存還爛、有人買在29元套牢。",
+     "url": "https://www.facebook.com/groups/2064023367118664/permalink/3394308050756849/"
+    },
+    {
+     "author": "極簡人生",
+     "date": "2026-12-01",
+     "summary": "個人頁轉貼00896配息由1.45元降至0.3元公告，留言失望並拿00919、00918比較。",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02cQNfiRTd9zTRnVKMAQtAiUjbYa8pZ9dZw7KuUgXwMjhMQ9JCQqrtSuX9tswUGVNxl&id=61552795453607"
+    }
+   ],
+   "pos_sources": [
+    {
+     "author": "[Threads] 倆大兩小的理財日誌",
+     "date": "2026-12-01",
+     "summary": "貼出00896報價截圖，股價上漲至23.90元。",
+     "url": "https://www.threads.com/@ccc045106/post/DgZiFnyGk1l"
+    },
+    {
+     "author": "[Threads] 江小白",
+     "date": "2026-12-01",
+     "summary": "分享00896的日K線技術圖表。",
+     "url": "https://www.threads.com/@brahim_el_yaqine/post/DgZqL8oD8HW"
+    },
+    {
+     "author": "[IG] 邱崇翔",
+     "date": "2026-12-01",
+     "summary": "圖卡公告00896除息資訊，預估季配息0.3元。",
+     "url": "https://www.instagram.com/p/DgZnQahjz9a/"
+    }
+   ],
+   "sentiment": {
+    "neg": 4,
+    "neu": 5,
+    "pos": 1
+   },
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "engagement": 408,
+     "posts": 4,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 2,
+     "th_eng": 22
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 1
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00902",
+   "name": "中信電池及儲能",
+   "neg_sources": [
+    {
+     "author": "[Threads] dd9.45",
+     "date": "2026-12-29",
+     "summary": "投資揭露00902均價15元、-29.77%，反思電池供過於求與價格戰。",
+     "url": "https://www.threads.com/@dd9.45/post/DhiVLyAms5T"
+    }
+   ],
+   "pos_sources": [],
+   "sentiment": {
+    "neg": 1,
+    "neu": 0,
+    "pos": 0
+   },
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 2
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00912",
+   "name": "中信臺灣智慧50",
+   "neg_sources": [],
+   "pos_sources": [
+    {
+     "author": "[IG] 我是棒棒",
+     "date": "2026-12-25",
+     "summary": "將00912列入0050替代的5檔市值型ETF，強調價格較親民且今年配息佳。",
+     "url": "https://www.instagram.com/p/DhXda_dgYSQ/"
+    }
+   ],
+   "sentiment": {
+    "neg": 0,
+    "neu": 0,
+    "pos": 2
+   },
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "engagement": 0,
+     "posts": 0,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 1,
+     "ig_eng": 8,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ]
+  },
+  {
+   "code": "00917",
+   "name": "中信特選金融",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00928",
+   "name": "中信上櫃ESG30",
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 50,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00934",
+   "name": "中信成長高股息",
+   "type": "國內ETF",
+   "weekly": [
+    {
+     "posts": 5,
+     "engagement": 214,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 4,
+     "th_eng": 38
+    },
+    {
+     "posts": 3,
+     "engagement": 26,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 4,
+     "th_eng": 78
+    },
+    {
+     "posts": 10,
+     "engagement": 219,
+     "ig_posts": 1,
+     "ig_eng": 0,
+     "th_posts": 7,
+     "th_eng": 278
+    },
+    {
+     "posts": 4,
+     "engagement": 1326,
+     "ig_posts": 1,
+     "ig_eng": 13,
+     "th_posts": 3,
+     "th_eng": 1639
+    },
+    {
+     "posts": 4,
+     "engagement": 640,
+     "ig_posts": 3,
+     "ig_eng": 0,
+     "th_posts": 4,
+     "th_eng": 4
+    },
+    {
+     "posts": 2,
+     "engagement": 3,
+     "ig_posts": 1,
+     "ig_eng": 24,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 29,
+    "neg": 3,
+    "neu": 25
+   },
+   "pos_sources": [
+    {
+     "author": "柴鼠兄弟",
+     "date": "2026-12-31",
+     "summary": "年度績效榜內文提及高股息大反攻，中信934排名前進26名（跨檔提及）",
+     "url": "https://www.facebook.com/zrbros/posts/pfbid0HtRL61t8arqxQ23GZU6SWEwY9EvByFdCDuHUH85rSfknrLNdabLj3bDWTyUF6Y5sl"
+    },
+    {
+     "author": "洪文雄",
+     "date": "2026-12-30",
+     "summary": "比較11檔高息ETF下半年表現，00934跌幅最小、含息總報酬最佳。",
+     "url": "https://www.facebook.com/groups/561075319155490/permalink/1639039504692394/"
+    },
+    {
+     "author": "[IG] 鼎欣財富傳承顧問",
+     "date": "2026-12-26",
+     "summary": "比較00406A與00934，指出00934投入100萬元至12/22成長至104.3萬元（+4.3%），結論00934勝出。",
+     "url": "https://www.instagram.com/reel/DhZeQcyPujk/"
+    },
+    {
+     "author": "[IG] 我是棒棒",
+     "date": "2026-12-26",
+     "summary": "8檔月月配高股息對決圖表，將00934標示為高殖利率與成長兼具的領先者之一。",
+     "url": "https://www.instagram.com/p/DhaAbGik3U1/"
+    },
+    {
+     "author": "Antony Lin",
+     "date": "2026-12-23",
+     "summary": "以12/21收盤25.97元試算00934月配息金額",
+     "url": "https://www.facebook.com/groups/2064023367118664/permalink/3426652927522361/"
+    },
+    {
+     "author": "[IG] 我是棒棒",
+     "date": "2026-12-23",
+     "summary": "比較00934與00406A兩檔中信月配息ETF的差異。",
+     "url": "https://www.instagram.com/p/DhRLtQbDi8y/"
+    },
+    {
+     "author": "[Threads] CHANG",
+     "date": "2026-12-22",
+     "summary": "曬出00934中信成長高股息26.17元報價截圖。",
+     "url": "https://www.threads.com/@l_chang1/post/DhO4ylGj5on"
+    },
+    {
+     "author": "股魚",
+     "date": "2026-12-21",
+     "summary": "八檔高股息ETF區間報酬比較，00934以+1.16%居第三",
+     "url": "https://www.facebook.com/stocksardine/posts/pfbid02gySP6QqG8ynBuVtSUS3uC2bHB6xw2ETAya6nRqw9yYULdE171Jrf4CpMQTksxiq5l"
+    }
+   ],
+   "neg_sources": [
+    {
+     "author": "錢線閒聊",
+     "date": "2027-01-01",
+     "summary": "示警重押00934以配息繳房貸的18%年化配息率陷阱，配息回歸合理區間將出現現金流黑洞",
+     "url": "https://www.facebook.com/courtinghappiness/posts/pfbid0EWPTxE8gADsTKQJDTGDhFzCSpXW5fZidwZnEq3FdoxPQvYE1Y8VbkCuZZdeaixvml"
+    },
+    {
+     "author": "[Threads] retire.truth.tw",
+     "date": "2026-12-31",
+     "summary": "月配縮水示警：00934一張500元降到400元，支出先留現金桶",
+     "url": "https://www.threads.com/@retire.truth.tw/post/DhmS6J9s6Kx"
+    },
+    {
+     "author": "[IG] retire.truth.tw",
+     "date": "2026-12-31",
+     "summary": "月配不是月薪：00934一張配息500元降到400元，持有10張每月少1,000元",
+     "url": "https://www.instagram.com/reel/DhmSn_FMd0h/"
+    }
+   ]
+  },
+  {
+   "code": "00941",
+   "name": "中信上游半導體",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00948B",
+   "name": "中信優息投資級債",
+   "type": "債券ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00954",
+   "name": "中信日本半導體",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 1,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00955",
+   "name": "中信日本商社",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 1,
+     "engagement": 121,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 4900,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 2,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [
+    {
+     "author": "吃土鋁繩-巴逆逆",
+     "date": "2026-12-30",
+     "summary": "圖片型貼文，截圖為委託買進00955，稱「果然在我的督促之下，日股有撐住」；讚約1,800、留言約3,100。",
+     "url": "https://www.facebook.com/DieWithoutBang/posts/pfbid02wXCaRox8xNZJWJS1NQtgQPfaccwENA9hYhVw3ubneQRQLbLUFDuZJ9H4H3xNeXUEl",
+     "engagement": 4900
+    },
+    {
+     "author": "要不要來點稀飯套餐",
+     "date": "2026-12-01",
+     "summary": "00955成立以來首次配息，年配1.1元、預估殖利率約6.78%",
+     "url": "https://www.facebook.com/stevenhongisme/posts/pfbid0H6eKHh4Y1j5XDc2u8kesMiRKGxcNKXuJ321PEPrSAT2cPXwrfeKLyqysYWqt6upil"
+    }
+   ],
+   "neg_sources": []
+  },
+  {
+   "code": "00956",
+   "name": "中信日經高股息",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 2
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 5,
+     "ig_eng": 6,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 1,
+     "ig_eng": 2,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 2,
+     "engagement": 17,
+     "ig_posts": 2,
+     "ig_eng": 8,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 4,
+    "neg": 0,
+    "neu": 8
+   },
+   "pos_sources": [
+    {
+     "author": "[IG] 玥琉璃",
+     "date": "2026-12-30",
+     "summary": "教育基金投資日記「今日布局00956」。",
+     "url": "https://www.instagram.com/p/Dhj26DBo5VR/"
+    },
+    {
+     "author": "[Threads] Morgan",
+     "date": "2026-12-01",
+     "summary": "曬00956庫存25張，含息總報酬+45.05%、已領配息3.05萬元。",
+     "url": "https://www.threads.com/@morgan0001234000/post/DgZIw7rkSWR"
+    },
+    {
+     "author": "Morgan Grace",
+     "date": "2026-12-01",
+     "summary": "分享持有00956心得，肯定選股規則與含息累計報酬45.05%",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02TvP8kAjq1ZjZrSmgvXmoSm1yqqWLM9iiXyWk4WdKyJqwt4nyzfm8dGmmabwktVNNl&id=61596634623850"
+    }
+   ],
+   "neg_sources": []
+  },
+  {
+   "code": "00963",
+   "name": "中信全球高股息",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00964",
+   "name": "中信亞太高股息",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 2
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "009800",
+   "name": "中信NASDAQ",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "009801",
+   "name": "中信美國創新科技",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "009819",
+   "name": "中信數據及電力",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 1,
+     "engagement": 137,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00981D",
+   "name": "主動中信非投等債",
+   "type": "主動ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 1
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 1
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "009828",
+   "name": "中信台日韓PCB",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 3,
+     "engagement": 765,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 18,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 74,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 2,
+     "th_eng": 118
+    },
+    {
+     "posts": 1,
+     "engagement": 6,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 2,
+    "neg": 2,
+    "neu": 4
+   },
+   "pos_sources": [
+    {
+     "author": "[Threads] 林一翰",
+     "date": "2026-12-30",
+     "summary": "日本載板龍頭訂單排到2035年，期待009828再現單日飆漲。",
+     "url": "https://www.threads.com/@lyihan301/post/DhjgmjME9bR"
+    },
+    {
+     "author": "東森新聞",
+     "date": "2026-12-14",
+     "summary": "新聞標題稱009828越跌越買、獲准追加募集，法人揭PCB新商機。",
+     "url": "https://www.facebook.com/news.ebc/posts/pfbid0MMnzyKuEBknocM9mhfCE6qS7CQLVgfqVDtiJ2RQGCZ4ALM9t6c3CzpV21uGVZREwl"
+    }
+   ],
+   "neg_sources": [
+    {
+     "author": "[Threads] yukki.0409",
+     "date": "2026-12-28",
+     "summary": "男友結婚資金全買009828，質疑「這個婚可以結嗎」。",
+     "url": "https://www.threads.com/@yukki.0409/post/DheZzYan_bd"
+    },
+    {
+     "author": "下班後的投資所",
+     "date": "2026-11-27",
+     "summary": "解析009828市價兩日跌22.86%主因18%溢價蒸發，警告買ETF前須看淨值與折溢價。",
+     "url": "https://www.facebook.com/reel/3268687283340800/"
+    }
+   ]
+  },
+  {
+   "code": "009830",
+   "name": "中信金屬及礦業",
+   "type": "海外ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 4,
+     "engagement": 1197,
+     "ig_posts": 1,
+     "ig_eng": 4,
+     "th_posts": 2,
+     "th_eng": 60
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 1,
+     "th_eng": 163
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 2,
+     "th_eng": 2
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 4,
+    "neg": 1,
+    "neu": 5
+   },
+   "pos_sources": [
+    {
+     "author": "財經雪倫",
+     "date": "2026-12-10",
+     "summary": "009830掛牌日介紹其只佈局美國礦業公司，主張以低相關資產降低組合波動，留言則多警告礦業ETF波動與過往虧損。",
+     "url": "https://www.facebook.com/sharonhi2inv/posts/pfbid0mPe7y32PcNgmHaWhmL3TR59yFJ6YkLvjmfMd9UyB6uZ8QvLzCgsXWZGtsmdqvnfxl"
+    },
+    {
+     "author": "中國信託投信 CTBC Investments",
+     "date": "2026-12-10",
+     "summary": "官方粉專宣傳009830今日掛牌，訴求挖掘美國礦金機遇。",
+     "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid02C4qakXYgDHnUuSwy2vHMmVxMg2WzMFH2tfF5M9tsJueccjnf5ikeKqgVGrgsfHuZl"
+    },
+    {
+     "author": "[Threads] 阿月",
+     "date": "2026-12-10",
+     "summary": "貼出009830報價截圖，股價上漲0.8%至10.07元。",
+     "url": "https://www.threads.com/@lazylinlin523/post/DgwB_4VjB-n"
+    },
+    {
+     "author": "[Threads] 美美",
+     "date": "2026-12-10",
+     "summary": "整理12月10日掛牌的三檔ETF，含009830追蹤指數與不配息等資訊。",
+     "url": "https://www.threads.com/@yun_heu.0918/post/DgwQpX_k0cI"
+    },
+    {
+     "author": "中國信託投信 CTBC Investments",
+     "date": "2026-12-09",
+     "summary": "官方粉專宣傳009830明日掛牌，標語It's time to GOLD。",
+     "url": "https://www.facebook.com/ctbcinvestmentsfanpage/posts/pfbid0TU4vk8nQwUWwTLt8RSbuUo4swdLmPyqUp8wWuFoZ1JsFqwa7P7yFzJ94RqdFmtQnl"
+    },
+    {
+     "author": "[IG] 財經雪倫",
+     "date": "2026-12-09",
+     "summary": "圖卡宣傳009830中信金屬及礦業即將掛牌上市。",
+     "url": "https://www.instagram.com/p/DguiPIuhRGd/"
+    }
+   ],
+   "neg_sources": [
+    {
+     "author": "[Threads] Fasw_.281",
+     "date": "2026-12-11",
+     "summary": "貼出009830報價截圖，股價大跌5.58%至9.48元。",
+     "url": "https://www.threads.com/@dase_2849/post/Dgym-I-IfN1"
+    }
+   ]
+  },
+  {
+   "code": "00983A",
+   "name": "主動中信ARK創新",
+   "type": "主動ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 0,
+    "neg": 0,
+    "neu": 0
+   },
+   "pos_sources": [],
+   "neg_sources": []
+  },
+  {
+   "code": "00995A",
+   "name": "主動中信台灣卓越",
+   "type": "主動ETF",
+   "weekly": [
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 0,
+     "engagement": 0,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 2,
+     "engagement": 4,
+     "ig_posts": 0,
+     "ig_eng": 0,
+     "th_posts": 0,
+     "th_eng": 0
+    },
+    {
+     "posts": 1,
+     "engagement": 237,
+     "ig_posts": 1,
+     "ig_eng": 133,
+     "th_posts": 0,
+     "th_eng": 0
+    }
+   ],
+   "sentiment": {
+    "pos": 2,
+    "neg": 0,
+    "neu": 2
+   },
+   "pos_sources": [
+    {
+     "author": "要不要來點稀飯套餐",
+     "date": "2027-01-01",
+     "summary": "2026年台股主動式ETF績效回顧，00995A以全年含息報酬20.20%擠進前五",
+     "url": "https://www.facebook.com/stevenhongisme/posts/pfbid02Q7MkncP7QtqCgfa45a7Xo1PoBhe3b7GVZbbu56tCXTNjBcoBw6eE6U4jRJ3ntRyvl",
+     "engagement": 237
+    },
+    {
+     "author": "[IG] 要不要來點稀飯套餐｜投資 X ETF X成長股X 理財",
+     "date": "2027-01-01",
+     "summary": "2026年台股主動式ETF績效回顧，00995A以全年含息報酬20.20%擠進前五",
+     "url": "https://www.instagram.com/p/DhpN0AHGWK5/",
+     "engagement": 133
+    }
+   ],
+   "neg_sources": []
+  }
+ ],
+ "platforms": {
+  "fb": {
+   "posts": 165,
+   "eng": 23907
+  },
+  "ig": {
+   "posts": 53,
+   "eng": 1549
+  },
+  "threads": {
+   "posts": 125,
+   "eng": 10424
+  }
+ },
+ "missing_social": {}
+}
