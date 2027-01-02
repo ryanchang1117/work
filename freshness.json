@@ -18,7 +18,11 @@
    75
   ],
   "event": null,
-  "static": null
+  "static": null,
+  "annual": [
+   400,
+   550
+  ]
  },
  "pages": {
   "etf-registration.html": {
@@ -123,6 +127,11 @@
   },
   "quiz.html": {
    "freq": "static"
+  },
+  "michelin.html": {
+   "date": "2027-01-02",
+   "label": "1/2",
+   "freq": "annual"
   },
   "blackwater.html": {
    "date": "2026-12-15",

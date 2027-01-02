@@ -39,6 +39,7 @@ THRESHOLDS = {           # freq: [yellow_after_days, red_after_days]
     "monthly": [45, 75], # monthly period data already lags ~1 month
     "event":   None,     # activity page: show the event date, never stale
     "static":  None,     # no date shown (e.g. quiz)
+    "annual":  [400, 550], # yearly guide (Michelin)
 }
 
 # page file -> (freq, source)
@@ -78,6 +79,7 @@ PAGES = {
     # 活動
     "dinner.html":              ("event",   ("manual", "2027-01-15")),
     "quiz.html":                ("static",  ("none",)),
+    "michelin.html":            ("annual",  ("manual", "2027-01-02")),
     # Level UP — date = latest publication, so "no new issue" shows as age
     "blackwater.html":          ("weekly",  ("listdate", "blackwater-data.json")),
     "semianalysis.html":        ("weekly",  ("listdate", "semianalysis-data.json")),

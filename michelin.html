@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-michelin").catch(function(){});fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/michelin").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>米其林餐廳｜GoShare</title><link rel="stylesheet" href="goshare-ui.css?v=20270102"><style>
+body{font-family:-apple-system,"PingFang TC",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto}.home{color:#c9d6ff;text-decoration:none;font-weight:700}
+h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-height:1.6}
+#q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:16px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#182040;border:1px solid #33406e;color:#c9d6ff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:32px}
+.chip.on{background:#37d67a;color:#06240f;font-weight:700;border-color:#37d67a}
+h2{font-size:17px;margin:24px 0 8px;border-left:4px solid #e4002b;padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 6px;border-bottom:1px solid #22305c}
+td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:64px;color:#9aa7c7;text-align:right}
+.cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
+</style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
+<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。</div>
+<input id="q" type="search" placeholder="搜尋餐廳">
+<div class="chips" id="years"></div><div class="chips" id="cities"></div><div class="chips" id="levels"></div>
+<div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
+<script src="freshness-badge.js?v=20270102"></script><script>
+let R=[],sel={year:"2026",city:"全部",level:"全部"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LV={"3":"★★★ 三星","2":"★★ 二星","1":"★ 一星","bib":"必比登"};
+function chips(id,vals,key){const el=document.getElementById(id);el.innerHTML=vals.map(v=>`<button class="chip${sel[key]===v?" on":""}" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel[key]=b.dataset.v;chips(id,vals,key);render();});}
+function render(){const q=document.getElementById("q").value.trim().toLowerCase();
+ const items=R.filter(r=>(sel.year==="全部"||String(r.year)===sel.year)&&(sel.city==="全部"||r.city===sel.city)&&(sel.level==="全部"||LV[r.level]===sel.level)&&(!q||r.name.toLowerCase().includes(q)));
+ document.getElementById("cnt").textContent=`共 ${items.length} 家`;
+ let y=null,h="";
+ items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=R.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
+  h+=`<h2>${y} 年</h2><div class="sub">三星 ${n("3")}・二星 ${n("2")}・一星 ${n("1")}・必比登 ${n("bib")}</div><table>`;}
+  h+=`<tr><td class="lv">${LV[r.level]}</td><td>${esc(r.name)}</td><td class="ct">${esc(r.city)}</td></tr>`;});
+ if(y!==null)h+="</table>";
+ document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";}
+document.getElementById("q").oninput=render;
+fetch("michelin-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{R=d.rows;
+ const years=[...new Set(R.map(r=>String(r.year)))].sort().reverse();
+ if(!years.includes(sel.year))sel.year=years[0];
+ chips("years",["全部",...years],"year");
+ chips("cities",["全部",...new Set(R.map(r=>r.city))],"city");
+ chips("levels",["全部","★★★ 三星","★★ 二星","★ 一星","必比登"],"level");
+ render();}).catch(()=>{document.getElementById("cnt").textContent="載入失敗，請重新整理。";});
+</script></body></html>
