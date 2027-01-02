@@ -85,6 +85,11 @@
    "label": "12/31",
    "freq": "weekly"
   },
+  "etf-intelligence.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekday"
+  },
   "etf-lending.html": {
    "date": "2026-12-31",
    "label": "12/31",

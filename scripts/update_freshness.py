@@ -68,6 +68,7 @@ PAGES = {
     "sitca-orders.html":        ("monthly", ("updated", "sitca-orders-data.json")),
     "etf-foreign.html":         ("weekday", ("updated", "etf-foreign-data.json")),
     "tdcc-holders.html":        ("weekly",  ("updated", "tdcc-holders-data.json")),
+    "etf-intelligence.html":    ("weekday", ("updated", "etf-intelligence-data.json")),
     "etf-lending.html":         ("weekday", ("updated", "etf-lending-data.json")),
     # 投資
     "pce-breadth.html":         ("monthly", ("csvperiod", "pce-breadth-data.csv")),

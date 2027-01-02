@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-etfintel").catch(function(){});fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/etfintel").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ETF Intelligence｜GoShare</title><link rel="stylesheet" href="goshare-ui.css?v=20270102b"><style>
+body{font-family:-apple-system,"PingFang TC",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px;-webkit-text-size-adjust:100%}
+.wrap{max-width:920px;margin:0 auto}.home{color:#c9d6ff;text-decoration:none;font-weight:700}
+h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 12px;padding-bottom:4px}
+.tabs button{white-space:nowrap;background:#141c3a;color:#c9d6ff;border:1px solid #22305c;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+.tabs button.on{background:#2b4acb;color:#fff;border-color:#2b4acb}
+.card{background:#141c3a;border:1px solid #22305c;border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:16px}.lvl{font-size:11px;border-radius:6px;padding:2px 7px;vertical-align:2px}
+.lvl.major{background:#7a1f2b;color:#ffd7dc}.lvl.watch{background:#24365e;color:#c9d6ff}
+.kv{font-size:14px;line-height:1.65;margin:4px 0}.kv b{color:#9aa7c7;font-weight:600}
+.q{font-size:14px;line-height:1.65;margin:6px 0}.q b{color:#ffd479}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;border-bottom:1px solid #22305c;text-align:right;white-space:nowrap}
+th{color:#9aa7c7;font-weight:600;position:sticky;top:0;background:#0b1026}
+td.l,th.l{text-align:left}.tw{overflow-x:auto}
+.pos{color:#ff8f9d}.neg{color:#7ee2a8}.mut{color:#9aa7c7}.ctbc{color:#ffd479;font-weight:700}
+input,select{background:#182040;color:#fff;border:1px solid #33406e;border-radius:10px;padding:9px 12px;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filters input{flex:1;min-width:140px}
+label.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:#c9d6ff}
+.note{font-size:12px;color:#9aa7c7;line-height:1.7}
+.bar{height:6px;background:#22305c;border-radius:3px;min-width:56px}.bar i{display:block;height:100%;background:#5b8cff;border-radius:3px}
+</style></head><body><div class="wrap">
+<a class="home" href="index.html">‹ 主畫面</a>
+<h1>ETF Intelligence</h1>
+<div class="sub" id="meta">載入中…</div>
+<div class="tabs" id="tabs">
+<button data-t="alerts" class="on">今日情報</button><button data-t="scores">評分排行</button><button data-t="ctbc">中信定位</button><button data-t="anom">異常監控</button><button data-t="dec">決策追蹤</button>
+</div>
+<div id="view"></div>
+<div class="note" id="limits"></div>
+</div>
+<script>
+let D=null,tab='alerts';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d=0)=>v==null?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(v,d=0)=>v==null?'—':(v>0?'+':'')+fmt(v,d);
+const cls=v=>v==null?'':(v>0?'pos':(v<0?'neg':''));
+function render(){
+ const v=document.getElementById('view');
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ if(!D){v.innerHTML='<div class="card">載入中…</div>';return;}
+ if(tab==='alerts'){
+  v.innerHTML='<div class="card"><h3>五問題</h3>'+D.five_q.map(x=>`<div class="q"><b>${esc(x.q)}</b>${esc(x.a)}</div>`).join('')+'</div>'
+  +(D.major_signal?'':'<div class="card"><h3>無重大訊號</h3><div class="kv">以下為觀察級情報。</div></div>')
+  +D.alerts.map(a=>`<div class="card"><h3><span class="lvl ${a.level==='重大'?'major':'watch'}">${esc(a.level)}</span> ${esc(a.title)}</h3>
+   <div class="kv"><b>What</b>　${esc(a.what)}</div><div class="kv"><b>Why（數據）</b>　${esc(a.why_data)}</div>
+   <div class="kv"><b>影響</b>　${esc(a.impact)}</div><div class="kv"><b>建議</b>　${esc(a.suggest)}</div>
+   <div class="kv"><b>監控</b>　${esc(a.monitor)}</div></div>`).join('');
+ }
+ if(tab==='scores'){
+  const cats=[...new Set(D.rows.map(r=>r.cat))], iss=[...new Set(D.rows.map(r=>r.issuer))];
+  v.innerHTML=`<div class="filters"><input id="q" placeholder="代號/名稱關鍵字">
+   <select id="fc"><option value="">全部類別</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+   <select id="fi"><option value="">全部投信</option>${iss.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+   <label class="chk"><input type="checkbox" id="fo"> 只看中信</label></div>
+   <div class="note">六指標組內百分位：淨流F25／AUM成長A20／動能M15／市占位移P15／競爭差距G15／商機代理B10，權重未驗證。缺指標權重重配，覆蓋欄標示。</div>
+   <div class="tw"><table><thead><tr><th class="l">ETF</th><th>綜合</th><th>F</th><th>A</th><th>M</th><th>P</th><th>G</th><th>B</th><th>覆蓋</th><th>規模(億)</th><th>20日淨流(億)</th><th>市占%</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw=()=>{
+   const q=document.getElementById('q').value.trim(),fc=document.getElementById('fc').value,fi=document.getElementById('fi').value,fo=document.getElementById('fo').checked;
+   const rows=D.rows.filter(r=>(!q||r.code.includes(q)||r.name.includes(q))&&(!fc||r.cat===fc)&&(!fi||r.issuer===fi)&&(!fo||r.issuer==='中信')).slice(0,120);
+   document.getElementById('tb').innerHTML=rows.map(r=>`<tr><td class="l ${r.issuer==='中信'?'ctbc':''}">${r.code} ${esc(r.name)}${r.young?' <span class="mut">新檔</span>':''}<br><span class="mut">${esc(r.issuer)}・${esc(r.cat)}</span></td>
+    <td><b>${fmt(r.composite,1)}</b><div class="bar"><i style="width:${r.composite||0}%"></i></div></td>
+    ${['flow','aum','momentum','share','gap','biz'].map(k=>`<td>${fmt(r.scores[k],0)}</td>`).join('')}
+    <td>${r.coverage}</td><td>${fmt(r.aum_yi)}</td><td class="${cls(r.flow20_yi)}">${sgn(r.flow20_yi)}</td><td>${fmt(r.share_pct,2)}</td></tr>`).join('')
+    ||'<tr><td colspan="12" class="l">無符合</td></tr>';
+  };
+  ['q','fc','fi','fo'].forEach(id=>document.getElementById(id).addEventListener('input',draw));draw();
+ }
+ if(tab==='ctbc'){
+  const mine=D.rows.filter(r=>r.issuer==='中信');
+  v.innerHTML='<div class="card"><h3>投信規模排名（前12）</h3><div class="tw"><table><thead><tr><th class="l">投信</th><th>規模(億)</th><th>市占%</th><th>20日淨流(億)</th></tr></thead><tbody>'
+  +D.issuer_rank.map((r,i)=>`<tr><td class="l ${r.issuer==='中信'?'ctbc':''}">${i+1}. ${esc(r.issuer)}</td><td>${fmt(r.aum_yi)}</td><td>${fmt(r.share_pct,2)}</td><td class="${cls(r.flow20_yi)}">${sgn(r.flow20_yi)}</td></tr>`).join('')
+  +'</tbody></table></div></div><div class="card"><h3>類別資金流向（60日淨流估算）</h3><div class="tw"><table><thead><tr><th class="l">類別</th><th>規模(億)</th><th>60日淨流(億)</th><th>中信市占%</th></tr></thead><tbody>'
+  +D.cat_flow60.map(r=>`<tr><td class="l">${esc(r.cat)}</td><td>${fmt(r.aum_yi)}</td><td class="${cls(r.flow60_yi)}">${sgn(r.flow60_yi)}</td><td>${fmt(r.ctbc_share_pct,2)}</td></tr>`).join('')
+  +'</tbody></table></div></div><div class="card"><h3>中信 36 檔評分</h3><div class="tw"><table><thead><tr><th class="l">ETF</th><th>綜合</th><th>規模(億)</th><th>20日淨流(億)</th><th>類別市占%</th><th>與龍頭差距pp</th><th>聲量4週(抽樣)</th></tr></thead><tbody>'
+  +mine.map(r=>`<tr><td class="l">${r.code} ${esc(r.name)}<br><span class="mut">${esc(r.cat)}・龍頭 ${r.leader_code}</span></td><td><b>${fmt(r.composite,1)}</b></td><td>${fmt(r.aum_yi)}</td><td class="${cls(r.flow20_yi)}">${sgn(r.flow20_yi)}</td><td>${fmt(r.share_pct,2)}</td><td>${fmt(r.gap_pp,2)}</td><td>${r.voice_posts_4w??'—'}</td></tr>`).join('')
+  +'</tbody></table></div></div>';
+ }
+ if(tab==='anom'){
+  v.innerHTML='<div class="note">門檻：單位數單日±5%（規模≥10億）、折溢價±1%、20日淨流±100億、市占位移±2pp、聲量4週倍增。先排除資料錯誤再解讀。</div>'
+  +'<div class="card"><div class="tw"><table><thead><tr><th class="l">異常</th><th class="l">ETF</th><th class="l">內容</th></tr></thead><tbody>'
+  +D.anomalies.map(a=>`<tr><td class="l"><span class="lvl ${a.severity>=3?'major':'watch'}">${a.severity>=3?'重大':'觀察'}</span> ${esc(a.kind)}</td><td class="l ${a.ctbc?'ctbc':''}">${a.code} ${esc(a.name)}<br><span class="mut">${esc(a.issuer)}・${esc(a.cat)}</span></td><td class="l">${esc(a.detail)}</td></tr>`).join('')
+  +'</tbody></table></div></div>';
+ }
+ if(tab==='dec'){
+  v.innerHTML='<div class="note">決策登錄於 intelligence/decisions.csv（date/alert_id/decision/owner/due/status/outcome/review_date），每日重建同步至此。未登錄不算決策。</div>'
+  +(D.decisions.length?'<div class="card"><div class="tw"><table><thead><tr><th class="l">日期</th><th class="l">情報</th><th class="l">決策</th><th class="l">負責</th><th class="l">期限</th><th class="l">狀態</th><th class="l">結果</th></tr></thead><tbody>'
+   +D.decisions.map(d=>`<tr><td class="l">${esc(d.date)}</td><td class="l">${esc(d.alert_id)}</td><td class="l">${esc(d.decision)}</td><td class="l">${esc(d.owner)}</td><td class="l">${esc(d.due)}</td><td class="l">${esc(d.status)}</td><td class="l">${esc(d.outcome)}</td></tr>`).join('')
+   +'</tbody></table></div></div>':'<div class="card">尚無決策紀錄。</div>')
+  +'<div class="card"><h3>今日情報待決策</h3>'+D.alerts.map(a=>`<div class="kv">${esc(a.id)}　${esc(a.title)}</div>`).join('')+'</div>';
+ }
+}
+document.getElementById('tabs').addEventListener('click',e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render();}});
+fetch('etf-intelligence-data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+ D=d;
+ document.getElementById('meta').textContent=`資料日期 ${d.updated}・全市場 ${d.n} 檔・規模 ${fmt(d.total_aum_yi)} 億・數據計算與判讀分開（判讀為規則模板）`;
+ document.getElementById('limits').innerHTML='<b>口徑與限制</b><br>'+d.limits.map(esc).join('<br>');
+ render();
+}).catch(()=>{document.getElementById('view').innerHTML='<div class="card">資料載入失敗，請重新整理。</div>';});
+</script>
+<script src="freshness-badge.js?v=20270102"></script>
+</body></html>
