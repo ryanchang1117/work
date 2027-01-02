@@ -114,7 +114,7 @@ function render(){
  let y=null,h="";
  items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=items.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
   h+=`<h2>${y} 年</h2><div class="sub">三星 ${n("3")}・二星 ${n("2")}・一星 ${n("1")}・必比登 ${n("bib")}</div><table>`;}
-  h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+r.city+" 台灣")}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`;});
+  h+=`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`;});
  if(y!==null)h+="</table>";
  document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";
 }
