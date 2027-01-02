@@ -36,11 +36,11 @@ td a{color:#e8ecf8;text-decoration:none}td a:active{color:#37d67a}
 #locstat{color:#9aa7c7;font-size:13px;margin:2px 0 6px}
 .toggles{display:flex;gap:8px;margin:2px 0 6px}.tgl{flex:1;min-height:44px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}.tgl.on{border-color:#37d67a;color:#37d67a}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
-<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。Google 評分／評論數為 2027/01/02 公開聚合站標示之 Google 快照，非即時數字。另列非米其林餐廳 443 家（全台 22 縣市，同時符合 Google ≥4.5 星且評論 ≥1,000，星級篩選選「非米其林」）；無 Places API、聚合站為精選子集，非全台普查，不宣稱全部收錄。位置搜尋：輸入地址／地標，列出 1 公里內餐廳（直線距離）；座標來自 Foursquare OS Places／OpenStreetMap 店名比對與地址地理編碼，2026 年 462／650 家有座標，無座標餐廳不會出現在 1 公里結果。</div>
+<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。Google 評分／評論數為 2027/01/02 公開聚合站標示之 Google 快照，非即時數字。另列非米其林餐廳 419 家（全台 22 縣市，同時符合 Google ≥4.5 星且評論 ≥1,000，星級篩選選「非米其林」）；無 Places API、聚合站為精選子集，非全台普查，不宣稱全部收錄。位置搜尋：輸入地址／地標，列出 1 公里內餐廳（直線距離）；座標來自 Foursquare OS Places／OpenStreetMap 店名比對與地址地理編碼，2026 年 450／626 家有座標，無座標餐廳不會出現在 1 公里結果。</div>
 <input id="q" type="search" placeholder="搜尋餐廳、區域、菜色">
 <div class="filters" id="filters"></div>
 <div class="toggles"><button type="button" class="tgl" id="tgl45">Google ≥4.5 星</button><button type="button" class="tgl" id="tgl1000">評論 ≥1,000</button></div>
-<div class="locrow"><input id="loc" type="search" placeholder="輸入位置（地址／地標）"><button type="button" class="locbtn" id="locgo">1 公里內</button><button type="button" class="locbtn" id="locme">目前位置</button><button type="button" class="locbtn" id="locclear" style="display:none">清除</button></div>
+<div class="locrow"><input id="loc" type="search" placeholder="輸入位置（例：台北市大安區敦化南路一段100巷7號）"><button type="button" class="locbtn" id="locgo">1 公里內</button><button type="button" class="locbtn" id="locme">目前位置</button><button type="button" class="locbtn" id="locclear" style="display:none">清除</button></div>
 <div id="locstat"></div>
 <div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
 <script src="freshness-badge.js?v=20270102"></script><script>
@@ -166,18 +166,49 @@ document.getElementById("locclear").onclick=()=>{
  document.getElementById("locgo").classList.remove("on");
  document.getElementById("locclear").style.display="none";
  pruneSel();computeVals();buildFilters();render();};
+function normAddr(s){
+ // 台灣地址正規化：全形轉半形、去郵遞區號與樓層、臺→台
+ return s.replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+  .replace(/^\s*\d{3,6}\s*/,"").replace(/臺/g,"台")
+  .replace(/\d+\s*樓.*$/,"").replace(/\s+/g," ").trim();
+}
+async function tryArcGIS(q){
+ // ArcGIS World Geocoder：台灣門牌地址解析佳（Nominatim 查不到多數門牌號）
+ const u="https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&maxLocations=5&countryCode=TWN&singleLine="+encodeURIComponent(q);
+ const d=await (await fetch(u)).json();
+ const cs=(d.candidates||[]).filter(c=>c.score>=80&&c.location);
+ if(!cs.length)return null;
+ cs.sort((a,b)=>b.score-a.score);
+ return {lat:cs[0].location.y,lng:cs[0].location.x,label:cs[0].address};
+}
+async function tryNominatim(q){
+ const u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&accept-language=zh-TW&q="+encodeURIComponent(q);
+ const res=await (await fetch(u)).json();
+ if(!res.length)return null;
+ return {lat:parseFloat(res[0].lat),lng:parseFloat(res[0].lon),label:res[0].display_name};
+}
 async function geocodeLoc(){
- const q=document.getElementById("loc").value.trim();
- if(!q)return;
- const m=q.match(/^(-?\d+\.\d+)\s*[,，]\s*(-?\d+\.\d+)$/);
- if(m){setLoc(parseFloat(m[1]),parseFloat(m[2]),q);return;}
+ const raw=document.getElementById("loc").value.trim();
+ if(!raw)return;
+ const m=raw.match(/^(-?\d+\.\d+)\s*[,，]\s*(-?\d+\.\d+)$/);
+ if(m){setLoc(parseFloat(m[1]),parseFloat(m[2]),raw);return;}
  const stat=document.getElementById("locstat");stat.textContent="定位中…";
- try{
-  const u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&q="+encodeURIComponent(q);
-  const res=await (await fetch(u)).json();
-  if(!res.length){stat.textContent="找不到這個位置，請換地址／地標再試。";return;}
-  setLoc(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name);
- }catch(e){stat.textContent="定位失敗，請稍後再試。";}
+ const q=normAddr(raw);
+ // 備援變體：原地址 → 去門牌號 → 去巷弄（街道層級，標示約略）
+ const variants=[q,
+  q.replace(/(\d+)\s*號.*$/,"").trim(),
+  q.replace(/\d+\s*巷.*$/,"").trim(),
+  q.replace(/\d+\s*弄.*$/,"").trim()];
+ const tries=[...new Set(variants.filter(Boolean))];
+ for(let i=0;i<tries.length;i++){
+  for(const fn of [tryArcGIS,tryNominatim]){
+   try{
+    const r=await fn(tries[i]);
+    if(r){setLoc(r.lat,r.lng,r.label+(i>0?"（約略位置：街道層級）":""));return;}
+   }catch(e){}
+  }
+ }
+ stat.textContent="找不到「"+raw+"」。請試：縣市＋行政區＋路名＋門牌（例：台北市大安區敦化南路一段100巷7號），或輸入地標名（例：台北101）、經緯度。";
 }
 document.getElementById("locgo").onclick=geocodeLoc;
 document.getElementById("loc").addEventListener("keydown",e=>{if(e.key==="Enter")geocodeLoc();});
