@@ -58,6 +58,11 @@ border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);display:flex;jus
 .tabs{display:flex;gap:6px;margin:0 4px 16px}
 .tabs button{flex:1;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(100deg,#37d67a,#2fd4b6 55%,#4da3ff);color:#fff;border-color:transparent}
+.tabs button{position:relative}
+.tabbadge{position:absolute;top:-7px;right:-3px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.tabbadge[hidden]{display:none}
+#synapView{flex:1;min-height:0;display:none;margin:0 -8px}
+#synapView iframe{width:100%;height:100%;border:0;border-radius:18px;background:#0f1420}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 14px}
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
 .app .ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;position:relative;
@@ -185,8 +190,9 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
     <div class="date" id="dateline"></div>
     <h1 class="logo"><span class="go">Go</span><span class="share">Share</span></h1>
       </div>
-  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest" class="on">投資</button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
+  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="synap" class="on">SYNAP<span class="tabbadge" id="badge-synap" hidden></span></button><button data-cat="invest">投資</button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
   <div class="grid" id="grid"></div>
+  <div id="synapView"><iframe id="synapFrame" title="SYNAP" src="synap.html?v=20270102k"></iframe></div>
   <div class="spacer"></div>
 </div>
 
@@ -234,8 +240,6 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>'},
  {cat:"product",name:"ETF借貸",title:"ETF借貸（借貸款項擔保品餘額表・上市櫃股票分類）",url:"etf-lending.html?v=20270102i",cls:"ic-gold",badge:"etflending",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/><path d="M12 10v4"/></svg>'},
- {cat:"invest",name:"大腦簡報",title:"大腦簡報",url:"brain.html?v=20270102j",cls:"ic-purple",badge:"brain",
-  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>'},
  {cat:"invest",name:"美股雷達",title:"美股雷達 US Equity Radar",url:"us-radar.html?v=20270102i",cls:"ic-red",badge:"radar",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>'},
  {cat:"invest",name:"固定收益雷達",title:"固定收益雷達 FI Trade Radar",url:"fi-radar.html?v=20270102i",cls:"ic-teal",badge:"firadar",
@@ -264,14 +268,19 @@ function appEl(a){
 }
 const grid=document.getElementById("grid");
 const appEls=APPS.map(a=>{const el=appEl(a);el.dataset.cat=a.cat;grid.appendChild(el);return el;});
-function showCat(c){appEls.forEach(el=>el.style.display=el.dataset.cat===c?"":"none");
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));}
+function showCat(c){const isSynap=c==="synap";
+ document.getElementById("grid").style.display=isSynap?"none":"";
+ document.getElementById("synapView").style.display=isSynap?"block":"none";
+ document.querySelector(".spacer").style.display=isSynap?"none":"";
+ appEls.forEach(el=>el.style.display=el.dataset.cat===c?"":"none");
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));
+ if(isSynap){try{markSeen("synap")}catch(e){}}}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showCat(b.dataset.cat));
-let curCat="invest";
+let curCat="synap";
 const _showCat=showCat;showCat=c=>{curCat=c;_showCat(c);};
-showCat("invest");
+showCat("synap");
 /* 左右滑動切換頁籤 */
-const CATORDER=["product","invest","event","levelup"];
+const CATORDER=["product","synap","invest","event","levelup"];
 let _tx=null,_ty=null;
 document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;},{passive:true});
 document.addEventListener("touchend",e=>{
@@ -347,7 +356,7 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
 fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
 setUnread("etfscale",["2026-12-30"]);setUnread("fundrisk",["2026-12-30"]);setUnread("sitcascale",["2026-12-30"]);setUnread("sitcaorders",["2026-12-30"]);setUnread("sitcaholdings",["2026-12-26"]);setUnread("etfforeign",["2026-12-31"]);setUnread("bondmarket",["2026-12-31"]);setUnread("sitcadisc",["2026-11"]);setUnread("etflending",["2026-12-31"]);setUnread("dinner",["2027-01-15-dinner"]);
-fetch("brain-data.json").then(r=>r.json()).then(d=>{setUnread("brain",[d.updated]);}).catch(()=>{});
+fetch("synap-data.json").then(r=>r.json()).then(d=>{setUnread("synap",[d.updated]);if(curCat==="synap")markSeen("synap");}).catch(()=>{});
 fetch("gdelt-data.json").then(r=>r.json()).then(d=>{setUnread("gdelt",[d.updated]);}).catch(()=>{});
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
