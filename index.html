@@ -190,9 +190,9 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
     <div class="date" id="dateline"></div>
     <h1 class="logo"><span class="go">Go</span><span class="share">Share</span></h1>
       </div>
-  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="synap" class="on">SYNAP<span class="tabbadge" id="badge-synap" hidden></span></button><button data-cat="invest">投資</button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
+  <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest">投資</button><button data-cat="synap" class="on">SYNAP<span class="tabbadge" id="badge-synap" hidden></span></button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
   <div class="grid" id="grid"></div>
-  <div id="synapView"><iframe id="synapFrame" title="SYNAP" src="synap.html?v=20270102k"></iframe></div>
+  <div id="synapView"><iframe id="synapFrame" title="SYNAP" src="synap.html?v=20270102l"></iframe></div>
   <div class="spacer"></div>
 </div>
 
@@ -280,7 +280,7 @@ let curCat="synap";
 const _showCat=showCat;showCat=c=>{curCat=c;_showCat(c);};
 showCat("synap");
 /* 左右滑動切換頁籤 */
-const CATORDER=["product","synap","invest","event","levelup"];
+const CATORDER=["product","invest","synap","event","levelup"];
 let _tx=null,_ty=null;
 document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;},{passive:true});
 document.addEventListener("touchend",e=>{
