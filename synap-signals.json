@@ -1,0 +1,1153 @@
+{
+ "generated": "2027-01-02T03:49:09+00:00",
+ "basis": "確定性計算，無LLM；每頁訊號含value/delta/rank/flag/note，口徑與來源見各頁basis/source",
+ "flag_counts": {
+  "注意": 9,
+  "異常": 12,
+  "資料缺口": 3
+ },
+ "pages": [
+  {
+   "page": "etf-registration",
+   "label": "ETF送件",
+   "tab": "產品",
+   "data_date": "2027-01-01",
+   "unit": "件",
+   "basis": "當年度全收到（生效+送審中+自行撤回）",
+   "source": "github-push/work/etf-registration-data.json",
+   "signals": [
+    {
+     "name": "2027年送件總數（全收到）",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": "注意",
+     "note": "2027首件未到，頁面維持2026版（46件）"
+    },
+    {
+     "name": "中國信託送件數",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "etf-prospectus",
+   "label": "信託修約",
+   "tab": "產品",
+   "data_date": "2027-01-01",
+   "unit": "件",
+   "basis": "僅真修訂公開說明書/信託契約",
+   "source": "github-push/work/etf-prospectus-data.json",
+   "signals": [
+    {
+     "name": "2027年修訂公開說明書/信託契約件數",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": "注意",
+     "note": "2027首件未到，頁面維持2026版（135件）"
+    }
+   ]
+  },
+  {
+   "page": "insurer-etf-flow",
+   "label": "壽險申贖",
+   "tab": "產品",
+   "data_date": "2026-12-30",
+   "unit": "億元",
+   "basis": "淨值精算金額（當日淨值×張數×1000），申購正/贖回負；原申贖金額另存orig欄",
+   "source": "github-push/work/insurer-etf-flow.html（const DATA）",
+   "signals": [
+    {
+     "name": "累計淨申購（淨值精算）",
+     "value": 9827.32,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "2021-10-28~2026-12-30，3907筆"
+    },
+    {
+     "name": "2026年淨申購",
+     "value": 2058.46,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "中國信託ETF累計淨申購",
+     "value": 1399.02,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "最新日2026-12-30筆數",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "國泰人壽 00931B +9.97億"
+    },
+    {
+     "name": "2026淨申購投信第1:群益",
+     "value": 639.31,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "2026淨申購投信第2:元大",
+     "value": 279.33,
+     "delta": null,
+     "rank": 2,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "2026淨申購投信第3:富邦",
+     "value": 216.57,
+     "delta": null,
+     "rank": 3,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "ctbc-etf-voice",
+   "label": "中信ETF聲量",
+   "tab": "產品",
+   "data_date": "2027-01-02",
+   "unit": "指數/篇",
+   "basis": "過去一個月抽樣FB+IG+Threads聲量（非全站總量）；指數=60%相對聲量+40%成長",
+   "source": "github-push/work/ctbc-etf-voice-data.json",
+   "signals": [
+    {
+     "name": "聲量第1:00406A 主動中信台灣收益",
+     "value": 96.4,
+     "delta": 8.2,
+     "rank": 1,
+     "flag": "異常",
+     "note": "成長率164%"
+    },
+    {
+     "name": "聲量第2:00955 中信日本商社",
+     "value": 61.3,
+     "delta": -0.2,
+     "rank": 2,
+     "flag": "異常",
+     "note": "成長率1031%"
+    },
+    {
+     "name": "聲量第3:00934 中信成長高股息",
+     "value": 58.3,
+     "delta": 1.5,
+     "rank": 3,
+     "flag": null,
+     "note": "成長率98%"
+    },
+    {
+     "name": "聲量第4:00891 中信關鍵半導體",
+     "value": 50.9,
+     "delta": -0.3,
+     "rank": 4,
+     "flag": null,
+     "note": "成長率2%"
+    },
+    {
+     "name": "聲量第5:00894 中信小資高價30",
+     "value": 44.5,
+     "delta": 5.3,
+     "rank": 5,
+     "flag": "異常",
+     "note": "成長率326%"
+    },
+    {
+     "name": "00406A聲量指數",
+     "value": 96.4,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": "貼文164篇（FB70/IG33/Threads61），成長率164%"
+    },
+    {
+     "name": "成長率>100%檔數",
+     "value": 4,
+     "delta": null,
+     "rank": null,
+     "flag": "注意",
+     "note": "00406A(164%)、00955(1031%)、00894(326%)、00956(156%)"
+    },
+    {
+     "name": "零聲量檔數",
+     "value": 14,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "共36檔中信ETF"
+    }
+   ]
+  },
+  {
+   "page": "etf-news",
+   "label": "ETF每日新聞",
+   "tab": "產品",
+   "data_date": "2027-01-02",
+   "unit": "則",
+   "basis": "每日05:00涵蓋前日05:00~今日05:00，政策/產業/產品/市場交易，去重",
+   "source": "github-push/work/etf-news-data.json",
+   "signals": [
+    {
+     "name": "最新期則數",
+     "value": 4,
+     "delta": -5,
+     "rank": null,
+     "flag": null,
+     "note": "期別2027-01-02"
+    },
+    {
+     "name": "分類:政策動態",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "分類:產業動態",
+     "value": 2,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "分類:產品動態",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "分類:市場交易動態",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "最新期標題",
+     "value": "投信新十誡第二階段今年 6 月底到期：兆元投信須設類獨董，學界籲修法設真獨董；境內 ETF 前 11 月吸金近 2.9 兆元占基金淨流入逾八成，17 家外資投信已有 10 家搶進；新基金規模兩極化：前 11 月 82 檔新基金近七成是 ETF，49 檔成立後縮水、增額九成集中三檔；第 4 季高股息相對抗跌、主動式重挫逾三成，00878 受益人增至 186.36 萬人",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "etf-market-scale",
+   "label": "ETF市場規模",
+   "tab": "產品",
+   "data_date": "20261231",
+   "unit": "億元",
+   "basis": "發行單位數×投信預估淨值（缺則前日淨值）/1e8；逐檔揭露日可能不一致，採最新揭露值",
+   "source": "github-push/work/etf-market-scale.html（const DATA）",
+   "signals": [
+    {
+     "name": "ETF總規模",
+     "value": 112640.5,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "376檔"
+    },
+    {
+     "name": "中信ETF規模",
+     "value": 7397.74,
+     "delta": null,
+     "rank": 5,
+     "flag": null,
+     "note": "市占6.57%，投信排名第5"
+    },
+    {
+     "name": "00406A規模",
+     "value": 2014.62,
+     "delta": -3.18,
+     "rank": 10,
+     "flag": null,
+     "note": "占中信27.23%"
+    },
+    {
+     "name": "規模第1:0050 元大台灣50",
+     "value": 24658.43,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "規模第2:0056 元大高股息",
+     "value": 7299.93,
+     "delta": null,
+     "rank": 2,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "規模第3:00878 國泰永續高股息",
+     "value": 5890.87,
+     "delta": null,
+     "rank": 3,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "fund-performance-risk",
+   "label": "基金績效風險",
+   "tab": "產品",
+   "data_date": null,
+   "unit": null,
+   "basis": "資料缺口",
+   "source": "github-push/work/fund-performance-risk.html",
+   "signals": [
+    {
+     "name": "資料缺口",
+     "value": null,
+     "delta": null,
+     "rank": null,
+     "flag": "資料缺口",
+     "note": "計算失敗:ValueError: unexpected DATA type"
+    }
+   ]
+  },
+  {
+   "page": "sitca-scale",
+   "label": "公會規模",
+   "tab": "產品",
+   "data_date": "2026-11",
+   "unit": "億元",
+   "basis": "SITCA月規模，原始百萬元換算億元；台幣基金規模",
+   "source": "github-push/work/sitca-scale-data.json",
+   "signals": [
+    {
+     "name": "投信基金總規模",
+     "value": 162432.09,
+     "delta": -4857.67,
+     "rank": null,
+     "flag": null,
+     "note": "100家投信（含已清算/合併歷史）"
+    },
+    {
+     "name": "中國信託投信規模",
+     "value": 8430.64,
+     "delta": 395.99,
+     "rank": 6,
+     "flag": null,
+     "note": "市占5.19%"
+    },
+    {
+     "name": "規模第1:元大投信",
+     "value": 49571.36,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "規模第2:國泰投信",
+     "value": 18034.28,
+     "delta": null,
+     "rank": 2,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "規模第3:群益投信",
+     "value": 17982.56,
+     "delta": null,
+     "rank": 3,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "sitca-discretionary",
+   "label": "全權委託",
+   "tab": "產品",
+   "data_date": "2026-11",
+   "unit": "億元",
+   "basis": "SITCA全權委託月資料，億元整數",
+   "source": "github-push/work/sitca-discretionary-data.json",
+   "signals": [
+    {
+     "name": "全權委託總規模",
+     "value": 58342,
+     "delta": -4267,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "契約總數",
+     "value": 741,
+     "delta": 16,
+     "rank": null,
+     "flag": null,
+     "note": "單位:件"
+    },
+    {
+     "name": "中國信託投信全權委託規模",
+     "value": 617,
+     "delta": 29,
+     "rank": 17,
+     "flag": null,
+     "note": "市占1.06%"
+    },
+    {
+     "name": "規模第1:國泰投信",
+     "value": 14723,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": "市占25.24%"
+    }
+   ]
+  },
+  {
+   "page": "sitca-orders",
+   "label": "基金下單",
+   "tab": "產品",
+   "data_date": "2026 11月",
+   "unit": "億元",
+   "basis": "SITCA與券商交易情形，每基金前5大券商；原始交易百萬元/手續費千元換算",
+   "source": "github-push/work/sitca-orders-data.json",
+   "signals": [
+    {
+     "name": "基金下單交易金額（前5大券商加總）",
+     "value": 12378.78,
+     "delta": 1185.41,
+     "rank": null,
+     "flag": null,
+     "note": "期別2026 11月"
+    },
+    {
+     "name": "手續費",
+     "value": 110299.0,
+     "delta": 9885.2,
+     "rank": null,
+     "flag": null,
+     "note": "單位:萬元"
+    },
+    {
+     "name": "券商交易第1:元大證券",
+     "value": 1817.31,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "券商交易第2:凱基證券",
+     "value": 1438.77,
+     "delta": null,
+     "rank": 2,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "券商交易第3:富邦綜合證券",
+     "value": 1349.06,
+     "delta": null,
+     "rank": 3,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "etf-foreign",
+   "label": "外資持股",
+   "tab": "產品",
+   "data_date": "2026-12-31",
+   "unit": "單位（股）",
+   "basis": "上市+上櫃ETF外資持有單位數日異動（原始仟單位×1000）；比率=持有/發行",
+   "source": "github-push/work/etf-foreign-data.json",
+   "signals": [
+    {
+     "name": "外資增持第1:009816 凱基台灣TOP50",
+     "value": 16185000,
+     "delta": null,
+     "rank": 1,
+     "flag": "異常",
+     "note": "持有比率0.66%"
+    },
+    {
+     "name": "外資增持第2:00631L 元大台灣50正2",
+     "value": 8873000,
+     "delta": null,
+     "rank": 2,
+     "flag": "異常",
+     "note": "持有比率0.34%"
+    },
+    {
+     "name": "外資增持第3:0056 元大高股息",
+     "value": 5987000,
+     "delta": null,
+     "rank": 3,
+     "flag": "異常",
+     "note": "持有比率0.25%"
+    },
+    {
+     "name": "外資減持第1:00981A 主動統一台股增長",
+     "value": -25626000,
+     "delta": null,
+     "rank": 1,
+     "flag": "異常",
+     "note": "持有比率2.15%"
+    },
+    {
+     "name": "外資減持第2:00406A 主動中信台灣收益",
+     "value": -22559000,
+     "delta": null,
+     "rank": 2,
+     "flag": "異常",
+     "note": "持有比率0.31%"
+    },
+    {
+     "name": "外資減持第3:00403A 主動統一升級50",
+     "value": -5692000,
+     "delta": null,
+     "rank": 3,
+     "flag": "異常",
+     "note": "持有比率2.04%"
+    },
+    {
+     "name": "00406A外資日異動",
+     "value": -22559000,
+     "delta": null,
+     "rank": null,
+     "flag": "異常",
+     "note": "持有102,770,855單位，比率0.31%"
+    },
+    {
+     "name": "外資淨異動合計",
+     "value": -21688000,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "376檔上市/上櫃ETF"
+    }
+   ]
+  },
+  {
+   "page": "etf-lending",
+   "label": "ETF借貸",
+   "tab": "產品",
+   "data_date": "2026-12-31",
+   "unit": "仟股",
+   "basis": "TWSE ETF借貸款項擔保品餘額；delta=與前一週點（weeks[-2]）差；金額=股數×單位淨值估算（億元，見note）",
+   "source": "github-push/work/etf-lending-data.json",
+   "signals": [
+    {
+     "name": "融資餘額",
+     "value": 3269461,
+     "delta": -17203,
+     "rank": null,
+     "flag": null,
+     "note": "金額492.1億元"
+    },
+    {
+     "name": "證券商證券業務借貸款項餘額",
+     "value": 11406,
+     "delta": 11406,
+     "rank": null,
+     "flag": null,
+     "note": "金額1.9億元"
+    },
+    {
+     "name": "證券商不限用途款項借貸餘額",
+     "value": 11367659,
+     "delta": 62865,
+     "rank": null,
+     "flag": null,
+     "note": "金額2812.1億元"
+    },
+    {
+     "name": "證金擔保放款餘額",
+     "value": 2314612,
+     "delta": -659,
+     "rank": null,
+     "flag": null,
+     "note": "金額647.2億元"
+    },
+    {
+     "name": "證金交割融資餘額",
+     "value": 0,
+     "delta": 0,
+     "rank": null,
+     "flag": null,
+     "note": "金額0.0億元"
+    },
+    {
+     "name": "00406A融資餘額",
+     "value": 510259,
+     "delta": 33134,
+     "rank": 1,
+     "flag": "異常",
+     "note": "融資增幅全市場第1"
+    },
+    {
+     "name": "00406A證券商證券業務借貸款項餘額",
+     "value": 6834,
+     "delta": -190,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "00406A證券商不限用途款項借貸餘額",
+     "value": 756672,
+     "delta": 19767,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "pce-breadth",
+   "label": "PCE廣度",
+   "tab": "投資",
+   "data_date": "2026M11",
+   "unit": "%",
+   "basis": "199成分PCE，YoY漲幅>3%成分占比；BEA月資料",
+   "source": "github-push/work/pce-breadth-data.csv",
+   "signals": [
+    {
+     "name": "PCE廣度（YoY>3%占比）",
+     "value": 55.28,
+     "delta": 6.03,
+     "rank": null,
+     "flag": "注意",
+     "note": "110/199個成分；6個月年化占比46.23%"
+    },
+    {
+     "name": "歷史最高占比",
+     "value": 93.92,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "本期為2023M08以來最高"
+    }
+   ]
+  },
+  {
+   "page": "calendar",
+   "label": "財經行事曆",
+   "tab": "投資",
+   "data_date": "2026-12-28",
+   "unit": "件",
+   "basis": "Forex Factory High impact為Bloomberg三牛等效標示（非Bloomberg評級）；含預期/前值",
+   "source": "github-push/work/calendar-data.json",
+   "signals": [
+    {
+     "name": "未來7天事件數",
+     "value": 10,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "其中High 5件"
+    },
+    {
+     "name": "未來High事件數",
+     "value": 28,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "下個重要事件（High）",
+     "value": "2027-01-02  Tesla (TSLA) Q4 交車數據（預估）",
+     "delta": null,
+     "rank": null,
+     "flag": "注意",
+     "note": "預估 1/2 前後公布，日期待公司確認"
+    },
+    {
+     "name": "下個事件",
+     "value": "2027-01-02  Tesla (TSLA) Q4 交車數據（預估）",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "impact=High"
+    }
+   ]
+  },
+  {
+   "page": "us-radar",
+   "label": "美股雷達",
+   "tab": "投資",
+   "data_date": "2026-12-31",
+   "unit": null,
+   "basis": "Daily/Weekly/Tracker文字報告；數字以原文為準，本層不解析內文數字",
+   "source": "github-push/work/us-radar-data.json",
+   "signals": [
+    {
+     "name": "最新Daily日期",
+     "value": "2026-12-31",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "Tracker總數",
+     "value": 20,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "追蹤中19"
+    },
+    {
+     "name": "Daily首節摘要",
+     "value": "S&P 500 7,265.61（-0.90%）、Nasdaq Composite 24,493.17（-0.96%）、Nasdaq 100 27,264.36（-1.06%）、Russell 2000 2,619.51（-0.97%）；VIX 17.89（+6.36%），10Y 5.20%（約 +14bp），SPY 量比 1.02。",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "fi-radar",
+   "label": "固定收益雷達",
+   "tab": "投資",
+   "data_date": "2026-12-31",
+   "unit": null,
+   "basis": "Daily/Weekly/Tracker文字報告；數字以原文為準，本層不解析內文數字",
+   "source": "github-push/work/fi-radar-data.json",
+   "signals": [
+    {
+     "name": "最新Daily日期",
+     "value": "2026-12-31",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "Tracker總數",
+     "value": 8,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "追蹤中8"
+    },
+    {
+     "name": "Daily首節摘要",
+     "value": "2Y 4.98%（日 +15bp）、5Y 5.04%（+17bp）、7Y 5.12%（+17bp）、10Y 5.21%（+15bp）、30Y 5.59%（+12bp）（12/31 美國財政部 par yield）；2s5s +6bp、2s10s +23bp、5s30s +55bp——全曲線平行上移、腹部領漲，年底最後交易日殖利率跳升。",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "sitca-holdings",
+   "label": "基金持股",
+   "tab": "投資",
+   "data_date": "2026-12-26",
+   "unit": "檔/週",
+   "basis": "SITCA週頻持有類股比率；完整性以明細值判定（placeholder週不計）",
+   "source": "github-push/work/sitca-holdings-data.json",
+   "signals": [
+    {
+     "name": "最新週",
+     "value": "2026-12-26",
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "共261週"
+    },
+    {
+     "name": "基金數",
+     "value": 933,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "產業類別數",
+     "value": 46,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    },
+    {
+     "name": "資料缺口",
+     "value": null,
+     "delta": null,
+     "rank": null,
+     "flag": "資料缺口",
+     "note": "類股比率為delta編碼稀疏格式，未解碼前不算產業增減，避免誤讀"
+    }
+   ]
+  },
+  {
+   "page": "bond-market",
+   "label": "債券行情",
+   "tab": "投資",
+   "data_date": "2026-12-31",
+   "unit": "%",
+   "basis": "TPEx公債殖利率曲線（2/5/10/20/30年）；流動性評分見頁面公式",
+   "source": "github-push/work/bond-market-data.json",
+   "signals": [
+    {
+     "name": "2年公債殖利率",
+     "value": 1.4825,
+     "delta": 0.0,
+     "rank": null,
+     "flag": null,
+     "note": "delta單位bp，較一週前"
+    },
+    {
+     "name": "5年公債殖利率",
+     "value": 1.77,
+     "delta": 3.5,
+     "rank": null,
+     "flag": null,
+     "note": "delta單位bp，較一週前"
+    },
+    {
+     "name": "10年公債殖利率",
+     "value": 1.919,
+     "delta": 0.0,
+     "rank": null,
+     "flag": null,
+     "note": "delta單位bp，較一週前"
+    },
+    {
+     "name": "20年公債殖利率",
+     "value": 2.0682,
+     "delta": 0.0,
+     "rank": null,
+     "flag": null,
+     "note": "delta單位bp，較一週前"
+    },
+    {
+     "name": "30年公債殖利率",
+     "value": 2.2506,
+     "delta": 0.0,
+     "rank": null,
+     "flag": null,
+     "note": "delta單位bp，較一週前"
+    },
+    {
+     "name": "流動性第1:A15109 115央債甲9",
+     "value": 62,
+     "delta": null,
+     "rank": 1,
+     "flag": null,
+     "note": "近20日成交5天，金額58億"
+    }
+   ]
+  },
+  {
+   "page": "gdelt",
+   "label": "GDELT全球新聞",
+   "tab": "投資",
+   "data_date": "2027-01-02",
+   "unit": "篇",
+   "basis": "GDELT主題查詢文章數與語調（tone，正=正面）；空主題標資料缺口",
+   "source": "github-push/work/gdelt-data.json",
+   "signals": [
+    {
+     "name": "主題:台灣ETF篇數",
+     "value": 6,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "語調資料缺"
+    },
+    {
+     "name": "主題:ETF篇數",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": "資料缺口",
+     "note": "無文章/量/語調資料"
+    },
+    {
+     "name": "主題:台股篇數",
+     "value": 51,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "近24點平均語調-0.45"
+    },
+    {
+     "name": "主題:半導體篇數",
+     "value": 10,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "近24點平均語調0.33"
+    },
+    {
+     "name": "主題:AI篇數",
+     "value": 3,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "語調資料缺"
+    },
+    {
+     "name": "主題:聯準會篇數",
+     "value": 6,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "無文章/量/語調資料"
+    },
+    {
+     "name": "主題:債券利率篇數",
+     "value": 9,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "無文章/量/語調資料"
+    },
+    {
+     "name": "主題:中國信託篇數",
+     "value": 19,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "無文章/量/語調資料"
+    },
+    {
+     "name": "主題:美股篇數",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "近24點平均語調-1.17"
+    }
+   ]
+  },
+  {
+   "page": "blackwater",
+   "label": "Blackwater",
+   "tab": "Level UP",
+   "data_date": "2026-12-15",
+   "unit": "篇",
+   "basis": "實際出版日，無新期不沿用；超過14天無新期標注意",
+   "source": "github-push/work/blackwater-data.json",
+   "signals": [
+    {
+     "name": "最新出版日",
+     "value": "2026-12-15",
+     "delta": 18,
+     "rank": null,
+     "flag": "注意",
+     "note": "距今18天；最新:2 兆美元。不是每個人都贏了。"
+    },
+    {
+     "name": "累計篇數",
+     "value": 33,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "semianalysis",
+   "label": "SemiAnalysis",
+   "tab": "Level UP",
+   "data_date": "2026-12-23",
+   "unit": "篇",
+   "basis": "實際出版日，無新期不沿用；超過14天無新期標注意",
+   "source": "github-push/work/semianalysis-data.json",
+   "signals": [
+    {
+     "name": "最新出版日",
+     "value": "2026-12-23",
+     "delta": 10,
+     "rank": null,
+     "flag": null,
+     "note": "距今10天；最新:美國國會正夢遊般走向與中國的衝突"
+    },
+    {
+     "name": "累計篇數",
+     "value": 91,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "jpmorgan",
+   "label": "JPMorgan",
+   "tab": "Level UP",
+   "data_date": "2026-12-18",
+   "unit": "篇",
+   "basis": "實際出版日，無新期不沿用；超過14天無新期標注意",
+   "source": "github-push/work/jpmorgan-data.json",
+   "signals": [
+    {
+     "name": "最新出版日",
+     "value": "2026-12-18",
+     "delta": 15,
+     "rank": null,
+     "flag": "注意",
+     "note": "距今15天；最新:JPMorgan Key Questions on Securitized Investors’ Minds Going into 2027"
+    },
+    {
+     "name": "累計篇數",
+     "value": 6,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "goldman",
+   "label": "Goldman Sachs",
+   "tab": "Level UP",
+   "data_date": "2026-12-18",
+   "unit": "篇",
+   "basis": "實際出版日，無新期不沿用；超過14天無新期標注意",
+   "source": "github-push/work/goldman-data.json",
+   "signals": [
+    {
+     "name": "最新出版日",
+     "value": "2026-12-18",
+     "delta": 15,
+     "rank": null,
+     "flag": "注意",
+     "note": "距今15天；最新:GSAM Weekly Market Monitor《A Tale of Two Drawdowns》"
+    },
+    {
+     "name": "累計篇數",
+     "value": 2,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "pimco",
+   "label": "PIMCO",
+   "tab": "Level UP",
+   "data_date": "2026-12-21",
+   "unit": "篇",
+   "basis": "實際出版日，無新期不沿用；超過14天無新期標注意",
+   "source": "github-push/work/pimco-data.json",
+   "signals": [
+    {
+     "name": "最新出版日",
+     "value": "2026-12-21",
+     "delta": 12,
+     "rank": null,
+     "flag": null,
+     "note": "距今12天；最新:PIMCO The Credit Market Lens《11 Charts Worth a Thousand Words》"
+    },
+    {
+     "name": "累計篇數",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "ticker",
+   "label": "高低點ticker",
+   "tab": "產品",
+   "data_date": "2027-01-01",
+   "unit": "檔",
+   "basis": "中信ETF+基金級別市價/淨值歷史與近1年高低點；僅新歷史通知",
+   "source": "github-push/work/ticker-data.json",
+   "signals": [
+    {
+     "name": "觸發檔數",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": "00849B 中信EM主權債0-5 近1年創新高 38.72（2026-12-31）"
+    },
+    {
+     "name": "歷史新高/新低檔數",
+     "value": 0,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "page": "freshness",
+   "label": "資料新鮮度",
+   "tab": "產品",
+   "data_date": "2027-01-02",
+   "unit": "頁",
+   "basis": "thresholds={'daily': [2, 4], 'weekday': [3, 5], 'weekly': [9, 16], 'monthly': [45, 75], 'event': None, 'static': None}（[警告天數,過期天數]，event/static不判）",
+   "source": "github-push/work/freshness.json",
+   "signals": [
+    {
+     "name": "過期頁數",
+     "value": 1,
+     "delta": null,
+     "rank": null,
+     "flag": "異常",
+     "note": "blackwater.html(2026-12-15,18天)"
+    },
+    {
+     "name": "將過期頁數",
+     "value": 5,
+     "delta": null,
+     "rank": null,
+     "flag": "注意",
+     "note": "insurer-etf-flow.html(2026-12-30,3天)；semianalysis.html(2026-12-23,10天)；jpmorgan.html(2026-12-18,15天)；goldman.html(2026-12-18,15天)；pimco.html(2026-12-21,12天)"
+    },
+    {
+     "name": "監看頁數",
+     "value": 26,
+     "delta": null,
+     "rank": null,
+     "flag": null,
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
