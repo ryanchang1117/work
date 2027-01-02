@@ -80,6 +80,11 @@
    "label": "12/31",
    "freq": "weekday"
   },
+  "tdcc-holders.html": {
+   "date": "2026-12-31",
+   "label": "12/31",
+   "freq": "weekly"
+  },
   "etf-lending.html": {
    "date": "2026-12-31",
    "label": "12/31",

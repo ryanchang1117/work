@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><!--goshare-login--><script>(function(){try{if(window.top!==window.self)return;if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(localStorage.getItem("goshare-login"))>=0)return;}catch(e){}var p=location.pathname.split("/").pop()+location.search;location.replace("index.html?next="+encodeURIComponent(p));})();</script><script>/*goshare-view*/(function(){try{var a=localStorage.getItem("goshare-login");if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].indexOf(a)>=0)fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-tdccholders").catch(function(){});fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/tdccholders").catch(function(){});}catch(e){}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>集保受益人｜GoShare</title><link rel="stylesheet" href="goshare-ui.css?v=20270102b"><style>
+body{font-family:-apple-system,"PingFang TC",sans-serif;background:#0b1026;color:#e8ecf8;margin:0;padding:20px 16px 56px;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto}.home{color:#c9d6ff;text-decoration:none;font-weight:700}
+h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.card{background:#141c3a;border:1px solid #22305c;border-radius:14px;padding:12px}
+.card .lab{color:#9aa7c7;font-size:12px}.card .val{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+#q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:16px;margin:6px 0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.dd{position:relative;min-width:0}
+.ddbtn{width:100%;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer;text-align:left}
+.ddbtn .lab{color:#9aa7c7;font-size:12px;white-space:nowrap}
+.ddbtn .val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ddbtn.has{border-color:#37d67a}.ddbtn.has .val{color:#37d67a}
+.panel{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:min(300px,86vw);background:#141c3a;border:1px solid #33406e;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:10px;box-sizing:border-box}
+.dd:nth-child(even) .panel{left:auto;right:0}.dd.open .panel{display:block}
+.panel .search{width:100%;box-sizing:border-box;background:#0d1430;color:#fff;border:1px solid #33406e;border-radius:10px;padding:9px 11px;font-size:16px;margin-bottom:8px}
+.panel .tools{display:flex;gap:8px;margin-bottom:6px}
+.panel .tools button{flex:1;min-height:36px;background:#182040;border:1px solid #33406e;color:#c9d6ff;border-radius:9px;font-size:13px;cursor:pointer}
+.opts{max-height:46vh;overflow:auto}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 6px;border-radius:9px;cursor:pointer;font-size:15px}
+.opt input{width:20px;height:20px;flex:none;accent-color:#37d67a;margin:0}
+.row2{display:flex;gap:8px;margin:4px 0 6px}
+.row2 select{flex:1;min-width:0;min-height:44px;background:#182040;color:#e8ecf8;border:1px solid #33406e;border-radius:12px;padding:9px 12px;font-size:14px}
+.cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{color:#9aa7c7;text-align:right;padding:7px 6px;border-bottom:1px solid #33406e;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 6px;border-bottom:1px solid #22305c;text-align:right;white-space:nowrap}
+tr.etf{cursor:pointer}tr.etf:active{background:#1d2850}
+.nm{font-weight:700}.code{color:#9aa7c7;font-size:12px}
+.up{color:#37d67a}.dn{color:#ff6b81}
+.detail td{text-align:left;white-space:normal;background:#101736}
+.detail table{font-size:12px}.detail th,.detail td{padding:5px 6px}
+canvas.spark{width:100%;height:90px;display:block;margin:8px 0}
+.bar{height:8px;background:#22305c;border-radius:4px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:#37d67a}
+</style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
+<h1>集保受益人</h1><div class="sub">集保戶股權分散表週頻持有人數（ID 歸戶）與持股分級。散戶比重＝400 張以下（分級 1–11）公布比例加總，法人＝100－散戶，為級距代理非身分別。歷史 2021/07–09、2026/04 起，2021/10–2026/04 無整批歷史。點列看分級明細與走勢。來源：TDCC 開放資料 1-5。</div>
+<div class="cards" id="cards"></div>
+<input id="q" type="search" placeholder="關鍵字：代號、名稱、投信、類型">
+<div class="filters" id="filters"></div>
+<div class="row2"><select id="date"></select><select id="sort">
+<option value="holders">排序：受益人數</option><option value="delta">排序：週增減人數</option>
+<option value="deltapct">排序：週增減 %</option><option value="retail">排序：散戶比重</option></select></div>
+<div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
+<script src="freshness-badge.js?v=20270102"></script><script>
+let D=null,di=0,openCode=null;
+const TIER=["1–999股","1,000–5,000股","5,001–10,000股","10,001–15,000股","15,001–20,000股","20,001–30,000股","30,001–40,000股","40,001–50,000股","50,001–100,000股","100,001–200,000股","200,001–400,000股","400,001–600,000股","600,001–800,000股","800,001–1,000,000股","1,000,001股以上"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const DIMS=[{key:"firm",label:"投信",get:e=>e.firm},{key:"typ",label:"類型",get:e=>e.typ}];
+const sel={firm:new Set(),typ:new Set()},searchTxt={};
+function at(e,i){return D.data[e.code][i];}
+function kw(){return document.getElementById("q").value.trim().toLowerCase();}
+function match(e,skip){
+ if(!at(e,di))return false;
+ const q=kw();
+ if(q&&!(e.code+" "+e.name+" "+e.firm+" "+e.typ).toLowerCase().includes(q))return false;
+ return DIMS.every(d=>d.key===skip||!sel[d.key].size||sel[d.key].has(d.get(e)));
+}
+function dimVals(d){const c={};D.etfs.forEach(e=>{if(at(e,di))c[d.get(e)]=(c[d.get(e)]||0)+1;});
+ return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,"zh-Hant"));}
+function optCounts(d){const c={};D.etfs.forEach(e=>{if(match(e,d.key))c[d.get(e)]=(c[d.get(e)]||0)+1;});return c;}
+function summary(d){if(!sel[d.key].size)return "全部";const vs=[...sel[d.key]];
+ return vs.length<=2?vs.join("、"):vs[0]+" 等 "+vs.length+" 項";}
+function buildFilters(){
+ const box=document.getElementById("filters");
+ box.innerHTML=DIMS.map(d=>`<div class="dd" data-k="${d.key}">
+  <button type="button" class="ddbtn${sel[d.key].size?" has":""}"><span class="lab">${d.label}</span><span class="val">${esc(summary(d))}</span><span>▾</span></button>
+  <div class="panel"><input class="search" type="search" placeholder="關鍵字"><div class="tools"><button type="button" class="all">全選</button><button type="button" class="clear">清除</button></div><div class="opts"></div></div></div>`).join("");
+ box.querySelectorAll(".dd").forEach(dd=>{
+  const key=dd.dataset.k,d=DIMS.find(x=>x.key===key);
+  dd.querySelector(".ddbtn").onclick=e=>{e.stopPropagation();const was=dd.classList.contains("open");
+   box.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));
+   if(!was){dd.classList.add("open");fillOpts(dd,d);}};
+  dd.querySelector(".panel").onclick=e=>e.stopPropagation();
+  const si=dd.querySelector(".search");si.value=searchTxt[key]||"";
+  si.oninput=()=>{searchTxt[key]=si.value;fillOpts(dd,d);};
+  dd.querySelector(".all").onclick=()=>{visibleVals(dd,d).forEach(v=>sel[key].add(v));afterChange(key);};
+  dd.querySelector(".clear").onclick=()=>{sel[key].clear();afterChange(key);};
+ });
+}
+function visibleVals(dd,d){
+ const t=dd.querySelector(".search").value.trim().toLowerCase(),counts=optCounts(d);
+ return dimVals(d).filter(v=>counts[v]>0&&(!t||v.toLowerCase().includes(t)));
+}
+function fillOpts(dd,d){
+ const vals=visibleVals(dd,d);
+ dd.querySelector(".opts").innerHTML=vals.length?vals.map(v=>`<label class="opt"><input type="checkbox" value="${esc(v)}"${sel[d.key].has(v)?" checked":""}><span>${esc(v)}</span></label>`).join(""):'<div class="cnt">沒有符合的選項</div>';
+ dd.querySelectorAll(".opt input").forEach(cb=>cb.onchange=()=>{
+  if(cb.checked)sel[d.key].add(cb.value);else sel[d.key].delete(cb.value);afterChange(d.key);});
+}
+function pruneSel(){let changed=true;
+ while(changed){changed=false;
+  DIMS.forEach(d=>{const counts=optCounts(d);
+   [...sel[d.key]].forEach(v=>{if(!counts[v]){sel[d.key].delete(v);changed=true;}});});}}
+function afterChange(key){
+ pruneSel();
+ const open=document.querySelector(".dd.open"),openKey=open?open.dataset.k:null;
+ buildFilters();render();
+ if(openKey){const dd=document.querySelector(`.dd[data-k="${openKey}"]`);
+  if(dd){dd.classList.add("open");fillOpts(dd,DIMS.find(x=>x.key===openKey));}}
+}
+document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open")));
+function prevIdx(e){for(let i=di-1;i>=0;i--)if(at(e,i))return i;return -1;}
+function render(){
+ const sort=document.getElementById("sort").value;
+ let items=D.etfs.filter(e=>match(e,null)).map(e=>{
+  const cur=at(e,di),pi=prevIdx(e),prev=pi>=0?at(e,pi):null;
+  return {e,holders:cur[0],retail:cur[1],
+   delta:prev?cur[0]-prev[0]:null,
+   deltapct:prev&&prev[0]?100*(cur[0]-prev[0])/prev[0]:null};});
+ items.sort((a,b)=>(b[sort]??-Infinity)-(a[sort]??-Infinity));
+ const tot=items.reduce((s,x)=>s+x.holders,0);
+ const dstr=D.dates[di].replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3");
+ document.getElementById("cards").innerHTML=
+  `<div class="card"><div class="lab">資料日期</div><div class="val">${dstr}</div></div>`+
+  `<div class="card"><div class="lab">ETF 檔數</div><div class="val">${items.length}</div></div>`+
+  `<div class="card"><div class="lab">受益人數合計</div><div class="val">${fmt(tot)}</div></div>`;
+ document.getElementById("cnt").textContent=`共 ${items.length} 檔（合計跨 ETF 重複計人）`;
+ let h="<table><tr><th>ETF</th><th>受益人數</th><th>週增減</th><th>散戶比重</th></tr>";
+ items.forEach((x,i)=>{
+  const dc=x.delta==null?"—":`<span class="${x.delta>=0?"up":"dn"}">${x.delta>=0?"+":""}${fmt(x.delta)}${x.deltapct!=null?"（"+(x.deltapct>=0?"+":"")+x.deltapct.toFixed(2)+"%）":""}</span>`;
+  h+=`<tr class="etf" data-c="${esc(x.e.code)}"><td><span class="code">${i+1}</span> <span class="nm">${esc(x.e.name)}</span><br><span class="code">${esc(x.e.code)}・${esc(x.e.firm)}・${esc(x.e.typ)}</span></td><td>${fmt(x.holders)}</td><td>${dc}</td><td>${x.retail.toFixed(2)}%</td></tr>`;
+  if(openCode===x.e.code)h+=detail(x.e);
+ });
+ document.getElementById("list").innerHTML=h+"</table>";
+ document.querySelectorAll("tr.etf").forEach(tr=>tr.onclick=()=>{
+  openCode=openCode===tr.dataset.c?null:tr.dataset.c;render();
+  if(openCode)drawSpark(openCode);});
+ if(openCode)drawSpark(openCode);
+}
+function detail(e){
+ const cur=at(e,di);
+ let h=`<tr class="detail"><td colspan="4"><b>${esc(e.code)} ${esc(e.name)}</b> 受益人數走勢<canvas class="spark" id="spark"></canvas><table><tr><th>持股分級</th><th>人數</th><th>股數（張）</th><th>占庫存 %</th><th></th></tr>`;
+ for(let i=0;i<15;i++){
+  const pct=cur[4][i]/100;
+  h+=`<tr><td>${i+1}. ${TIER[i]}</td><td>${fmt(cur[2][i])}</td><td>${fmt(cur[3][i]/1000)}</td><td>${pct.toFixed(2)}%</td><td><div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></td></tr>`;
+ }
+ return h+"</table></td></tr>";
+}
+function drawSpark(code){
+ const cv=document.getElementById("spark");if(!cv)return;
+ const pts=D.dates.map((d,i)=>D.data[code][i]?[i,D.data[code][i][0]]:null).filter(Boolean);
+ const ctx=cv.getContext("2d"),W=cv.width=cv.offsetWidth*2,H=cv.height=180;
+ const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)*0.1||1;
+ ctx.strokeStyle="#37d67a";ctx.lineWidth=3;ctx.beginPath();
+ pts.forEach((p,j)=>{
+  const x=10+(W-20)*(p[0]/(D.dates.length-1||1));
+  const y=H-14-(H-28)*(p[1]-mn+pad)/(mx-mn+2*pad);
+  j?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+ ctx.stroke();
+ ctx.fillStyle="#9aa7c7";ctx.font="22px sans-serif";
+ ctx.fillText(fmt(mn),10,H-2);ctx.fillText(fmt(mx),10,24);
+}
+document.getElementById("q").oninput=()=>{pruneSel();buildFilters();render();};
+document.getElementById("sort").onchange=render;
+fetch("tdcc-holders-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+ D=d;di=d.dates.length-1;
+ const ds=document.getElementById("date");
+ ds.innerHTML=d.dates.map((x,i)=>`<option value="${i}"${i===di?" selected":""}>${x.replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3")}</option>`).reverse().join("");
+ ds.onchange=()=>{di=+ds.value;openCode=null;pruneSel();buildFilters();render();};
+ buildFilters();render();
+}).catch(()=>{document.getElementById("cnt").textContent="載入失敗，請重新整理。";});
+</script></body></html>
