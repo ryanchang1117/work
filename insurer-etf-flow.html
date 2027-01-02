@@ -30,7 +30,6 @@ button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .opt{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:14px;color:var(--text);margin:0}
 .opt:hover{background:#1e2942}
 .opt .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.opt .n{color:var(--muted);font-size:12px}
 .none{color:var(--muted);font-size:13px;padding:10px 6px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-bottom:16px}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
@@ -146,7 +145,7 @@ function visibleVals(dd){
 function fillOpts(dd){
   const key=dd.dataset.k,{vals,counts}=visibleVals(dd);
   dd.querySelector('.opts').innerHTML=vals.length?vals.map(v=>
-    `<label class="opt"><input type="checkbox" value="${esc(v)}"${sel[key].has(v)?' checked':''}><span class="nm">${esc(v)}</span><span class="n">${counts[v].toLocaleString()} 筆</span></label>`
+    `<label class="opt"><input type="checkbox" value="${esc(v)}"${sel[key].has(v)?' checked':''}><span class="nm">${esc(v)}</span></label>`
   ).join(''):'<div class="none">沒有符合的選項</div>';
   dd.querySelectorAll('.opt input').forEach(cb=>cb.onchange=()=>{
     if(cb.checked)sel[key].add(cb.value);else sel[key].delete(cb.value);
