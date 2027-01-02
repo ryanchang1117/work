@@ -259,6 +259,8 @@ const APPS=[
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/><path d="M3 21h18"/></svg>'},
  {cat:"invest",name:"GDELT全球新聞",title:"GDELT全球新聞",url:"gdelt.html?v=20270102j",cls:"ic-blue",badge:"gdelt",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/><path d="M5 5.5h4M5 18.5h4"/></svg>'},
+ {cat:"levelup",name:"Timiraos",title:"Nick Timiraos｜X 貼文中文整理",url:"timiraos.html?v=20270102n",cls:"ic-blue",badge:"timiraos",
+  svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>'},
  {cat:"levelup",name:"Blackwater",title:"Blackwater｜中文全文翻譯",url:"blackwater.html?v=20270102i",cls:"ic-black",badge:"blackwater",
   svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M2 14c2.5-2.2 5-2.2 7.5 0s5 2.2 7.5 0 3.5-1.8 5-.8"/><path d="M12 3v3M9.5 4.5 12 6l2.5-1.5"/></svg>'},
  {cat:"levelup",name:"SemiAnalysis",title:"SemiAnalysis｜中文摘要",url:"semianalysis.html?v=20270102i",cls:"ic-teal",badge:"semianalysis",
@@ -379,6 +381,7 @@ fetch("synap-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
 }catch(e){}})();
 fetch("gdelt-data.json").then(r=>r.json()).then(d=>{setUnread("gdelt",[d.updated]);}).catch(()=>{});
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
+fetch("timiraos-data.json").then(r=>r.json()).then(d=>{setUnread("timiraos",(d.posts||[]).map(a=>a.date+"|"+a.text.slice(0,40)));}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});
 fetch("semianalysis-data.json").then(r=>r.json()).then(d=>{setUnread("semianalysis",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.url));}).catch(()=>{});
 ["jpmorgan","goldman","pimco"].forEach(k=>{fetch(k+"-data.json").then(r=>r.json()).then(d=>{setUnread(k,(Array.isArray(d)?d:[]).map(a=>a.date+"|"+a.name));}).catch(()=>{});});
