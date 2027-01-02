@@ -29,15 +29,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 6px;bord
 td.lv{white-space:nowrap;width:86px;color:#ffd60a;font-weight:700}td.ct{white-space:nowrap;width:118px;color:#9aa7c7;text-align:right;font-size:13px}
 td a{color:#e8ecf8;text-decoration:none}td a:active{color:#37d67a}
 .cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
+.locrow{display:flex;gap:8px;margin:2px 0 6px}
+#loc{flex:1;min-width:0;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:16px}
+.locbtn{min-height:44px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.locbtn.on{border-color:#37d67a;color:#37d67a}
+#locstat{color:#9aa7c7;font-size:13px;margin:2px 0 6px}
 .toggles{display:flex;gap:8px;margin:2px 0 6px}.tgl{flex:1;min-height:44px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}.tgl.on{border-color:#37d67a;color:#37d67a}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
-<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。Google 評分／評論數為 2027/01/02 公開聚合站標示之 Google 快照，非即時數字。另列非米其林餐廳 443 家（全台 22 縣市，同時符合 Google ≥4.5 星且評論 ≥1,000，星級篩選選「非米其林」）；無 Places API、聚合站為精選子集，非全台普查，不宣稱全部收錄。</div>
+<h1>米其林餐廳</h1><div class="sub">臺灣米其林指南歷年星級＋必比登推介，2018–2026，點餐廳開 Google 地圖。來源：米其林指南公布名單（官方新聞稿與媒體完整名單交叉核對家數）。Google 評分／評論數為 2027/01/02 公開聚合站標示之 Google 快照，非即時數字。另列非米其林餐廳 443 家（全台 22 縣市，同時符合 Google ≥4.5 星且評論 ≥1,000，星級篩選選「非米其林」）；無 Places API、聚合站為精選子集，非全台普查，不宣稱全部收錄。位置搜尋：輸入地址／地標，列出 1 公里內餐廳（直線距離）；座標來自 Foursquare OS Places／OpenStreetMap 店名比對與地址地理編碼，2026 年 462／650 家有座標，無座標餐廳不會出現在 1 公里結果。</div>
 <input id="q" type="search" placeholder="搜尋餐廳、區域、菜色">
 <div class="filters" id="filters"></div>
 <div class="toggles"><button type="button" class="tgl" id="tgl45">Google ≥4.5 星</button><button type="button" class="tgl" id="tgl1000">評論 ≥1,000</button></div>
+<div class="locrow"><input id="loc" type="search" placeholder="輸入位置（地址／地標）"><button type="button" class="locbtn" id="locgo">1 公里內</button><button type="button" class="locbtn" id="locme">目前位置</button><button type="button" class="locbtn" id="locclear" style="display:none">清除</button></div>
+<div id="locstat"></div>
 <div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
 <script src="freshness-badge.js?v=20270102"></script><script>
-let R=[];let only45=false,only1000=false;
+let R=[];let only45=false,only1000=false;let locCenter=null;
+function distKm(a,b,c,d){const Rr=6371,t=Math.PI/180;const x=(c-a)*t,y=(d-b)*t;const h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*Rr*Math.asin(Math.sqrt(h));}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LV={"3":"★★★ 三星","2":"★★ 二星","1":"★ 一星","bib":"必比登","non":"非米其林"};
 // 下拉多選勾選：未勾選＝全部（none=all）；年度預設勾最新年
@@ -64,6 +72,7 @@ function computeVals(){
 }
 function kw(){return document.getElementById("q").value.trim().toLowerCase();}
 function match(r,skip){
+ if(locCenter&&(r.lat==null||distKm(locCenter.lat,locCenter.lng,r.lat,r.lng)>1))return false;
  if(only45&&!(r.google_rating>=4.5))return false;
  if(only1000&&!(r.google_reviews>=1000))return false;
  const q=kw();
@@ -91,21 +100,34 @@ function buildFilters(){
   dd.querySelector(".clear").onclick=()=>{sel[key].clear();afterChange(key);};
  });
 }
+function optCounts(d){
+ const counts={};R.forEach(r=>{if(match(r,d.key)){const v=d.get(r);counts[v]=(counts[v]||0)+1;}});
+ return counts;
+}
 function visibleVals(dd,d){
  const t=dd.querySelector(".search").value.trim().toLowerCase();
- return dimVals[d.key].filter(v=>!t||d.fmt(v).toLowerCase().includes(t));
+ const counts=optCounts(d);
+ // 與其他已選篩選抵觸（家數 0）的選項不出現在下拉選單
+ return dimVals[d.key].filter(v=>counts[v]>0&&(!t||d.fmt(v).toLowerCase().includes(t)));
 }
 function fillOpts(dd,d){
  const vals=visibleVals(dd,d);
- // 家數：套用其他篩選＋關鍵字後的筆數
- const counts={};R.forEach(r=>{if(match(r,d.key)){const v=d.get(r);counts[v]=(counts[v]||0)+1;}});
+ const counts=optCounts(d);
  dd.querySelector(".opts").innerHTML=vals.length?vals.map(v=>`<label class="opt"><input type="checkbox" value="${esc(v)}"${sel[d.key].has(v)?" checked":""}><span class="nm">${esc(d.fmt(v))}</span><span class="n">${counts[v]||0}</span></label>`).join(""):'<div class="none">沒有符合的選項</div>';
  dd.querySelectorAll(".opt input").forEach(cb=>cb.onchange=()=>{
   if(cb.checked)sel[d.key].add(cb.value);else sel[d.key].delete(cb.value);
   afterChange(d.key);});
 }
+function pruneSel(){
+ // 清除與其他篩選抵觸的勾選，避免選項被隱藏後無法取消
+ let changed=true;
+ while(changed){changed=false;
+  DIMS.forEach(d=>{if(!sel[d.key].size)return;const counts=optCounts(d);
+   [...sel[d.key]].forEach(v=>{if(!counts[v]){sel[d.key].delete(v);changed=true;}});});
+ }
+}
 function afterChange(key){
- computeVals();
+ computeVals();pruneSel();computeVals();
  const open=document.querySelector(".dd.open"),openKey=open?open.dataset.k:null;
  buildFilters();render();
  if(openKey){const dd=document.querySelector(`.dd[data-k="${openKey}"]`);
@@ -114,6 +136,12 @@ function afterChange(key){
 document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open")));
 function render(){
  const items=R.filter(r=>match(r,null));
+ if(locCenter){
+  items.sort((a,b)=>distKm(locCenter.lat,locCenter.lng,a.lat,a.lng)-distKm(locCenter.lat,locCenter.lng,b.lat,b.lng));
+  document.getElementById("cnt").textContent=`1 公里內共 ${items.length} 家（依距離）`;
+  document.getElementById("list").innerHTML=items.length?"<table>"+items.map(r=>`<tr><td class="lv">${LV[r.level]}</td><td><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="ct">${Math.round(distKm(locCenter.lat,locCenter.lng,r.lat,r.lng)*1000)} 公尺<br>${r.year} 年・${esc(r.cuisine||"")}・${esc(r.city)}${esc(r.district||"")}</td></tr>`).join("")+"</table>":"1 公里內沒有符合的餐廳（無座標餐廳未列入）。";
+  return;
+ }
  document.getElementById("cnt").textContent=`共 ${items.length} 家`;
  let y=null,h="";
  items.forEach(r=>{if(r.year!==y){if(y!==null)h+="</table>";y=r.year;const c=items.filter(x=>x.year===y);const n=lv=>c.filter(x=>x.level===lv).length;
@@ -122,9 +150,44 @@ function render(){
  if(y!==null)h+="</table>";
  document.getElementById("list").innerHTML=h||"沒有符合的餐廳。";
 }
-document.getElementById("q").oninput=()=>{render();};
-document.getElementById("tgl45").onclick=e=>{only45=!only45;e.currentTarget.classList.toggle("on",only45);buildFilters();render();};
-document.getElementById("tgl1000").onclick=e=>{only1000=!only1000;e.currentTarget.classList.toggle("on",only1000);buildFilters();render();};
+document.getElementById("q").oninput=()=>{pruneSel();computeVals();buildFilters();render();};
+document.getElementById("tgl45").onclick=e=>{only45=!only45;e.currentTarget.classList.toggle("on",only45);pruneSel();computeVals();buildFilters();render();};
+document.getElementById("tgl1000").onclick=e=>{only1000=!only1000;e.currentTarget.classList.toggle("on",only1000);pruneSel();computeVals();buildFilters();render();};
+function setLoc(lat,lng,label){
+ locCenter={lat,lng,label};
+ document.getElementById("locstat").textContent="位置："+label+"（1 公里內）";
+ document.getElementById("locgo").classList.add("on");
+ document.getElementById("locclear").style.display="";
+ pruneSel();computeVals();buildFilters();render();
+}
+document.getElementById("locclear").onclick=()=>{
+ locCenter=null;document.getElementById("loc").value="";
+ document.getElementById("locstat").textContent="";
+ document.getElementById("locgo").classList.remove("on");
+ document.getElementById("locclear").style.display="none";
+ pruneSel();computeVals();buildFilters();render();};
+async function geocodeLoc(){
+ const q=document.getElementById("loc").value.trim();
+ if(!q)return;
+ const m=q.match(/^(-?\d+\.\d+)\s*[,，]\s*(-?\d+\.\d+)$/);
+ if(m){setLoc(parseFloat(m[1]),parseFloat(m[2]),q);return;}
+ const stat=document.getElementById("locstat");stat.textContent="定位中…";
+ try{
+  const u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&q="+encodeURIComponent(q);
+  const res=await (await fetch(u)).json();
+  if(!res.length){stat.textContent="找不到這個位置，請換地址／地標再試。";return;}
+  setLoc(parseFloat(res[0].lat),parseFloat(res[0].lon),res[0].display_name);
+ }catch(e){stat.textContent="定位失敗，請稍後再試。";}
+}
+document.getElementById("locgo").onclick=geocodeLoc;
+document.getElementById("loc").addEventListener("keydown",e=>{if(e.key==="Enter")geocodeLoc();});
+document.getElementById("locme").onclick=()=>{
+ const stat=document.getElementById("locstat");stat.textContent="定位中…";
+ if(!navigator.geolocation){stat.textContent="此裝置不支援定位。";return;}
+ navigator.geolocation.getCurrentPosition(
+  p=>setLoc(p.coords.latitude,p.coords.longitude,"目前位置"),
+  ()=>{stat.textContent="定位失敗，請允許定位或輸入地址。";},
+  {timeout:10000});};
 fetch("michelin-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{R=d.rows;
  computeVals();
  if(dimVals.year.length)sel.year.add(dimVals.year[0]); // 預設最新年度，其餘未勾＝全部
