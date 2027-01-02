@@ -6,7 +6,7 @@ h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-heigh
 .card{background:#141c3a;border:1px solid #22305c;border-radius:14px;padding:12px}
 .card .lab{color:#9aa7c7;font-size:12px}.card .val{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 #q{width:100%;box-sizing:border-box;background:#182040;color:#fff;border:1px solid #33406e;border-radius:12px;padding:11px 14px;font-size:16px;margin:6px 0}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 6px}@media(max-width:640px){.filters{grid-template-columns:1fr 1fr}.filters .dd:last-child{grid-column:1/-1}}
 .dd{position:relative;min-width:0}
 .ddbtn{width:100%;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:#182040;border:1px solid #33406e;color:#e8ecf8;border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer;text-align:left}
 .ddbtn .lab{color:#9aa7c7;font-size:12px;white-space:nowrap}
@@ -21,7 +21,7 @@ h1{font-size:26px;margin:14px 0 4px}.sub{color:#9aa7c7;font-size:13px;line-heigh
 .opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 6px;border-radius:9px;cursor:pointer;font-size:15px}
 .opt input{width:20px;height:20px;flex:none;accent-color:#37d67a;margin:0}
 .row2{display:flex;gap:8px;margin:4px 0 6px}
-.row2 select{flex:1;min-width:0;min-height:44px;background:#182040;color:#e8ecf8;border:1px solid #33406e;border-radius:12px;padding:9px 12px;font-size:14px}
+.row2 select,.row2 input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;background:#182040;color:#e8ecf8;border:1px solid #33406e;border-radius:12px;padding:9px 12px;font-size:16px;color-scheme:dark}.row2 .lab{color:#9aa7c7;font-size:12px;align-self:center;white-space:nowrap}.chart{width:100%;height:260px;background:#101736;border:1px solid #22305c;border-radius:14px;margin:10px 0}.detail .chart{height:240px;border:0;margin:6px 0}tr.sel-tier td{background:#17301f}
 .cnt{color:#9aa7c7;font-size:13px;margin:10px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th{color:#9aa7c7;text-align:right;padding:7px 6px;border-bottom:1px solid #33406e;white-space:nowrap}
@@ -36,32 +36,38 @@ canvas.spark{width:100%;height:90px;display:block;margin:8px 0}
 .bar{height:8px;background:#22305c;border-radius:4px;overflow:hidden;min-width:70px}
 .bar i{display:block;height:100%;background:#37d67a}
 </style></head><body><div class="wrap"><a class="home" href="./" target="_top">⌂ 主畫面</a>
-<h1>集保受益人</h1><div class="sub">集保戶股權分散表週頻持有人數（ID 歸戶）與持股分級。散戶比重＝400 張以下（分級 1–11）公布比例加總，法人＝100－散戶，為級距代理非身分別。歷史 2021/07–09、2026/04 起，2021/10–2026/04 無整批歷史。點列看分級明細與走勢。來源：TDCC 開放資料 1-5。</div>
+<h1>集保受益人</h1><div class="sub">集保戶股權分散表週頻持有人數（ID 歸戶）與持股分級。散戶比重＝400 張以下（分級 1–11）公布比例加總，法人＝100－散戶，為級距代理非身分別。歷史 2021/07–09、2026/04 起，2021/10–2026/04 無整批歷史。選級距與起迄日看走勢，點列看分級明細。來源：TDCC 開放資料 1-5。</div>
 <div class="cards" id="cards"></div>
 <input id="q" type="search" placeholder="關鍵字：代號、名稱、投信、類型">
 <div class="filters" id="filters"></div>
-<div class="row2"><select id="date"></select><select id="sort">
-<option value="holders">排序：受益人數</option><option value="delta">排序：週增減人數</option>
-<option value="deltapct">排序：週增減 %</option><option value="retail">排序：散戶比重</option></select></div>
-<div class="cnt" id="cnt">載入中…</div><div id="list"></div></div>
-<script src="freshness-badge.js?v=20270102"></script><script>
-let D=null,di=0,openCode=null;
+<div class="row2"><span class="lab">起</span><input type="date" id="dFrom" aria-label="起日"><span class="lab">訖</span><input type="date" id="dTo" aria-label="訖日"></div><div class="row2"><select id="sort">
+<option value="holders">排序：受益人數</option><option value="delta">排序：期間增減人數</option>
+<option value="deltapct">排序：期間增減 %</option><option value="retail">排序：散戶比重</option></select></div>
+<div class="cnt" id="cnt">載入中…</div><div class="chart" id="trend"></div><div id="list"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script><script src="freshness-badge.js?v=20270102"></script><script>
+let D=null,di=0,si=0,openCode=null,trendChart=null,detailChart=null;
 const TIER=["1–999股","1,000–5,000股","5,001–10,000股","10,001–15,000股","15,001–20,000股","20,001–30,000股","30,001–40,000股","40,001–50,000股","50,001–100,000股","100,001–200,000股","200,001–400,000股","400,001–600,000股","600,001–800,000股","800,001–1,000,000股","1,000,001股以上"];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>Math.round(n).toLocaleString("en-US");
-const DIMS=[{key:"firm",label:"投信",get:e=>e.firm},{key:"typ",label:"類型",get:e=>e.typ}];
-const sel={firm:new Set(),typ:new Set()},searchTxt={};
+const DIMS=[{key:"firm",label:"投信",get:e=>e.firm},{key:"typ",label:"類型",get:e=>e.typ},{key:"tier",label:"級距",get:e=>""}];
+const sel={firm:new Set(),typ:new Set(),tier:new Set()},searchTxt={};
+function tierIdx(){return [...sel.tier].map(v=>TIER.indexOf(v)).filter(i=>i>=0);}
+function holdersAt(e,i){const cur=at(e,i);if(!cur)return null;const t=tierIdx();return t.length?t.reduce((s,j)=>s+cur[2][j],0):cur[0];}
+function metricLabel(){return sel.tier.size?"選定級距受益人數":"受益人數";}
 function at(e,i){return D.data[e.code][i];}
 function kw(){return document.getElementById("q").value.trim().toLowerCase();}
 function match(e,skip){
  if(!at(e,di))return false;
  const q=kw();
  if(q&&!(e.code+" "+e.name+" "+e.firm+" "+e.typ).toLowerCase().includes(q))return false;
- return DIMS.every(d=>d.key===skip||!sel[d.key].size||sel[d.key].has(d.get(e)));
+ return DIMS.every(d=>d.key===skip||d.key==="tier"||!sel[d.key].size||sel[d.key].has(d.get(e)));
 }
-function dimVals(d){const c={};D.etfs.forEach(e=>{if(at(e,di))c[d.get(e)]=(c[d.get(e)]||0)+1;});
+function dimVals(d){if(d.key==="tier")return TIER.slice();
+ const c={};D.etfs.forEach(e=>{if(at(e,di))c[d.get(e)]=(c[d.get(e)]||0)+1;});
  return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,"zh-Hant"));}
-function optCounts(d){const c={};D.etfs.forEach(e=>{if(match(e,d.key))c[d.get(e)]=(c[d.get(e)]||0)+1;});return c;}
+function optCounts(d){const c={};
+ if(d.key==="tier"){const n=D.etfs.filter(e=>match(e,"tier")).length;TIER.forEach(v=>c[v]=n);return c;}
+ D.etfs.forEach(e=>{if(match(e,d.key))c[d.get(e)]=(c[d.get(e)]||0)+1;});return c;}
 function summary(d){if(!sel[d.key].size)return "全部";const vs=[...sel[d.key]];
  return vs.length<=2?vs.join("、"):vs[0]+" 等 "+vs.length+" 項";}
 function buildFilters(){
@@ -107,19 +113,19 @@ function prevIdx(e){for(let i=di-1;i>=0;i--)if(at(e,i))return i;return -1;}
 function render(){
  const sort=document.getElementById("sort").value;
  let items=D.etfs.filter(e=>match(e,null)).map(e=>{
-  const cur=at(e,di),pi=prevIdx(e),prev=pi>=0?at(e,pi):null;
-  return {e,holders:cur[0],retail:cur[1],
-   delta:prev?cur[0]-prev[0]:null,
-   deltapct:prev&&prev[0]?100*(cur[0]-prev[0])/prev[0]:null};});
+  const cur=at(e,di),hv=holdersAt(e,di),pv=holdersAt(e,si);
+  return {e,holders:hv,retail:cur[1],
+   delta:pv==null?null:hv-pv,
+   deltapct:pv?100*(hv-pv)/pv:null};});
  items.sort((a,b)=>(b[sort]??-Infinity)-(a[sort]??-Infinity));
  const tot=items.reduce((s,x)=>s+x.holders,0);
- const dstr=D.dates[di].replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3");
+ const dstr=D.dates[si].replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3")+"–"+D.dates[di].replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3");
  document.getElementById("cards").innerHTML=
-  `<div class="card"><div class="lab">資料日期</div><div class="val">${dstr}</div></div>`+
+  `<div class="card"><div class="lab">資料期間</div><div class="val">${dstr}</div></div>`+
   `<div class="card"><div class="lab">ETF 檔數</div><div class="val">${items.length}</div></div>`+
-  `<div class="card"><div class="lab">受益人數合計</div><div class="val">${fmt(tot)}</div></div>`;
+  `<div class="card"><div class="lab">${metricLabel()}合計</div><div class="val">${fmt(tot)}</div></div>`;
  document.getElementById("cnt").textContent=`共 ${items.length} 檔（合計跨 ETF 重複計人）`;
- let h="<table><tr><th>ETF</th><th>受益人數</th><th>週增減</th><th>散戶比重</th></tr>";
+ let h=`<table><tr><th>ETF</th><th>${metricLabel()}</th><th>期間增減</th><th>散戶比重</th></tr>`;
  items.forEach((x,i)=>{
   const dc=x.delta==null?"—":`<span class="${x.delta>=0?"up":"dn"}">${x.delta>=0?"+":""}${fmt(x.delta)}${x.deltapct!=null?"（"+(x.deltapct>=0?"+":"")+x.deltapct.toFixed(2)+"%）":""}</span>`;
   h+=`<tr class="etf" data-c="${esc(x.e.code)}"><td><span class="code">${i+1}</span> <span class="nm">${esc(x.e.name)}</span><br><span class="code">${esc(x.e.code)}・${esc(x.e.firm)}・${esc(x.e.typ)}</span></td><td>${fmt(x.holders)}</td><td>${dc}</td><td>${x.retail.toFixed(2)}%</td></tr>`;
@@ -127,40 +133,69 @@ function render(){
  });
  document.getElementById("list").innerHTML=h+"</table>";
  document.querySelectorAll("tr.etf").forEach(tr=>tr.onclick=()=>{
-  openCode=openCode===tr.dataset.c?null:tr.dataset.c;render();
-  if(openCode)drawSpark(openCode);});
- if(openCode)drawSpark(openCode);
+  openCode=openCode===tr.dataset.c?null:tr.dataset.c;render();});
+ drawTrend(items);
+ if(openCode)drawDetail(openCode);
 }
 function detail(e){
  const cur=at(e,di);
- let h=`<tr class="detail"><td colspan="4"><b>${esc(e.code)} ${esc(e.name)}</b> 受益人數走勢<canvas class="spark" id="spark"></canvas><table><tr><th>持股分級</th><th>人數</th><th>股數（張）</th><th>占庫存 %</th><th></th></tr>`;
+ let h=`<tr class="detail"><td colspan="4"><b>${esc(e.code)} ${esc(e.name)}</b> ${metricLabel()}走勢<div class="chart" id="detailChart"></div><table><tr><th>持股分級</th><th>人數</th><th>股數（張）</th><th>占庫存 %</th><th></th></tr>`;
  for(let i=0;i<15;i++){
   const pct=cur[4][i]/100;
-  h+=`<tr><td>${i+1}. ${TIER[i]}</td><td>${fmt(cur[2][i])}</td><td>${fmt(cur[3][i]/1000)}</td><td>${pct.toFixed(2)}%</td><td><div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></td></tr>`;
+  h+=`<tr class="${sel.tier.has(TIER[i])?"sel-tier":""}"><td>${i+1}. ${TIER[i]}</td><td>${fmt(cur[2][i])}</td><td>${fmt(cur[3][i]/1000)}</td><td>${pct.toFixed(2)}%</td><td><div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></td></tr>`;
  }
  return h+"</table></td></tr>";
 }
-function drawSpark(code){
- const cv=document.getElementById("spark");if(!cv)return;
- const pts=D.dates.map((d,i)=>D.data[code][i]?[i,D.data[code][i][0]]:null).filter(Boolean);
- const ctx=cv.getContext("2d"),W=cv.width=cv.offsetWidth*2,H=cv.height=180;
- const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)*0.1||1;
- ctx.strokeStyle="#37d67a";ctx.lineWidth=3;ctx.beginPath();
- pts.forEach((p,j)=>{
-  const x=10+(W-20)*(p[0]/(D.dates.length-1||1));
-  const y=H-14-(H-28)*(p[1]-mn+pad)/(mx-mn+2*pad);
-  j?ctx.lineTo(x,y):ctx.moveTo(x,y);});
- ctx.stroke();
- ctx.fillStyle="#9aa7c7";ctx.font="22px sans-serif";
- ctx.fillText(fmt(mn),10,H-2);ctx.fillText(fmt(mx),10,24);
+function dateLabel(d){return d.replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3");}
+function lineChart(el,series,title){
+ if(!el)return;
+ if(!window.echarts){el.textContent="圖表載入失敗";return;}
+ const chart=echarts.getInstanceByDom(el)||echarts.init(el);
+ chart.setOption({backgroundColor:"transparent",title:{text:title,textStyle:{color:"#e8ecf8",fontSize:13},left:8,top:4},
+  tooltip:{trigger:"axis",confine:true,valueFormatter:v=>v==null?"—":fmt(v)+" 人"},
+  legend:{type:"scroll",top:26,textStyle:{color:"#c9d6ff"},inactiveColor:"#667"},
+  grid:{left:8,right:14,top:58,bottom:28,containLabel:true},
+  xAxis:{type:"category",data:D.dates.slice(si,di+1).map(dateLabel),axisLabel:{color:"#9aa7c7",hideOverlap:true},axisLine:{lineStyle:{color:"#33406e"}}},
+  yAxis:{type:"value",scale:true,axisLabel:{color:"#9aa7c7",formatter:v=>fmt(v)},splitLine:{lineStyle:{color:"#22305c"}}},
+  dataZoom:[{type:"inside"},{type:"slider",height:16,bottom:2}],
+  series:series.map(x=>({name:x.name,type:"line",showSymbol:false,connectNulls:false,data:x.data,lineStyle:{width:2}}))},true);
+ chart.resize();return chart;
+}
+function drawTrend(items){
+ const codes=new Set(items.map(x=>x.e.code));
+ const data=[];
+ for(let i=si;i<=di;i++){let sum=0,any=false;
+  D.etfs.forEach(e=>{if(!codes.has(e.code))return;const v=holdersAt(e,i);if(v!=null){sum+=v;any=true;}});
+  data.push(any?sum:null);}
+ trendChart=lineChart(document.getElementById("trend"),[{name:metricLabel()+"合計",data}],metricLabel()+"走勢（篩選合計，跨 ETF 重複計人）");
+}
+function drawDetail(code){
+ const e=D.etfs.find(x=>x.code===code);if(!e)return;
+ const t=tierIdx();
+ const series=t.length?t.map(j=>({name:TIER[j],data:D.dates.slice(si,di+1).map((d,k)=>{const cur=at(e,si+k);return cur?cur[2][j]:null;})}))
+  :[{name:"受益人數",data:D.dates.slice(si,di+1).map((d,k)=>holdersAt(e,si+k))}];
+ detailChart=lineChart(document.getElementById("detailChart"),series,e.code+" "+e.name);
 }
 document.getElementById("q").oninput=()=>{pruneSel();buildFilters();render();};
 document.getElementById("sort").onchange=render;
 fetch("tdcc-holders-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
  D=d;di=d.dates.length-1;
- const ds=document.getElementById("date");
- ds.innerHTML=d.dates.map((x,i)=>`<option value="${i}"${i===di?" selected":""}>${x.replace(/(\d{4})(\d{2})(\d{2})/,"$1/$2/$3")}</option>`).reverse().join("");
- ds.onchange=()=>{di=+ds.value;openCode=null;pruneSel();buildFilters();render();};
+ si=Math.max(0,d.dates.findIndex(x=>x>="20260430"));if(si<0)si=0;
+ const iso=x=>x.slice(0,4)+"-"+x.slice(4,6)+"-"+x.slice(6);
+ const df=document.getElementById("dFrom"),dt=document.getElementById("dTo");
+ df.min=dt.min=iso(d.dates[0]);df.max=dt.max=iso(d.dates[di]);
+ df.value=iso(d.dates[si]);dt.value=iso(d.dates[di]);
+ function applyDates(){
+  let a=df.value.replaceAll("-",""),b=dt.value.replaceAll("-","");
+  if(!a||!b)return;
+  if(a>b){[a,b]=[b,a];}
+  let ns=d.dates.findIndex(x=>x>=a);if(ns<0)ns=d.dates.length-1;
+  let ne=di;for(let i=d.dates.length-1;i>=0;i--)if(d.dates[i]<=b){ne=i;break;}
+  if(ns>ne)ns=ne;
+  si=ns;di=ne;df.value=iso(d.dates[si]);dt.value=iso(d.dates[di]);
+  pruneSel();buildFilters();render();
+ }
+ df.onchange=applyDates;dt.onchange=applyDates;
  buildFilters();render();
 }).catch(()=>{document.getElementById("cnt").textContent="載入失敗，請重新整理。";});
 </script></body></html>
