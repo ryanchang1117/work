@@ -61,8 +61,17 @@ border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);display:flex;jus
 .tabs button{position:relative}
 .tabbadge{position:absolute;top:-7px;right:-3px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .tabbadge[hidden]{display:none}
-#synapView{flex:1;min-height:0;display:none;margin:0 -8px}
-#synapView iframe{width:100%;height:100%;border:0;border-radius:18px;background:#0f1420}
+#synapView{flex:1;min-height:0;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:2px 4px 18px;scrollbar-width:none}
+#synapView::-webkit-scrollbar{display:none}
+.synap-basis{font-size:12.5px;color:rgba(255,255,255,.6);margin:0 2px 12px}
+.synap-card{background:rgba(23,30,46,.88);border:1px solid #26314a;border-top:4px solid #4da3ff;border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.synap-card.product{border-top-color:#b07fe8}.synap-card.invest{border-top-color:#2fd4b6}.synap-card.external{border-top-color:#ffcf3f}
+.synap-card .lab{font-size:12.5px;font-weight:800;letter-spacing:2px;color:#9fb0c9}
+.synap-card .concl{font-size:18px;font-weight:800;line-height:1.5;margin:8px 0 10px}
+.synap-card ul{margin:0;padding-left:18px}
+.synap-card li{font-size:14px;color:#c9d5ea;line-height:1.65;margin:4px 0}
+.synap-card .impl{margin-top:12px;padding-top:10px;border-top:1px dashed #26314a;font-size:14.5px;line-height:1.6}
+.synap-card .impl b{color:#ffcf7d}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 14px}
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
 .app .ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;position:relative;
@@ -192,7 +201,7 @@ background:radial-gradient(120% 90% at 85% -10%,#3b2d7a 0%,transparent 55%),radi
       </div>
   <div class="tabs" id="tabs"><button data-cat="product">產品</button><button data-cat="invest">投資</button><button data-cat="synap" class="on">SYNAP<span class="tabbadge" id="badge-synap" hidden></span></button><button data-cat="event">活動</button><button data-cat="levelup">Level UP</button></div>
   <div class="grid" id="grid"></div>
-  <div id="synapView"><iframe id="synapFrame" title="SYNAP" src="synap.html?v=20270102l"></iframe></div>
+  <div id="synapView"></div>
   <div class="spacer"></div>
 </div>
 
@@ -356,7 +365,18 @@ fetch("ticker-data.json").then(r=>r.json()).then(d=>{
 fetch("fi-radar-data.json").then(r=>r.json()).then(d=>{setUnread("firadar",[d.updated]);}).catch(()=>{});
 fetch("us-radar-data.json").then(r=>r.json()).then(d=>{setUnread("radar",[d.updated]);}).catch(()=>{});
 setUnread("etfscale",["2026-12-30"]);setUnread("fundrisk",["2026-12-30"]);setUnread("sitcascale",["2026-12-30"]);setUnread("sitcaorders",["2026-12-30"]);setUnread("sitcaholdings",["2026-12-26"]);setUnread("etfforeign",["2026-12-31"]);setUnread("bondmarket",["2026-12-31"]);setUnread("sitcadisc",["2026-11"]);setUnread("etflending",["2026-12-31"]);setUnread("dinner",["2027-01-15-dinner"]);
-fetch("synap-data.json").then(r=>r.json()).then(d=>{setUnread("synap",[d.updated]);if(curCat==="synap")markSeen("synap");}).catch(()=>{});
+fetch("synap-data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+ setUnread("synap",[d.updated]);if(curCat==="synap")markSeen("synap");
+ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ document.getElementById("synapView").innerHTML=
+  (d.basis?`<p class="synap-basis">${esc(d.basis)}</p>`:"")+
+  (d.cards||[]).map(c=>`<section class="synap-card ${esc(c.key||"")}"><div class="lab">${esc(c.label)}</div><div class="concl">${esc(c.conclusion)}</div><ul>${(c.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul>${c.watch?`<div class="impl"><b>盯：</b>${esc(c.watch)}</div>`:""}</section>`).join("");
+}).catch(()=>{document.getElementById("synapView").innerHTML='<p class="synap-basis">SYNAP 載入失敗，請重新整理。</p>';});
+(function(){try{fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/synap").catch(()=>{});
+ const a=localStorage.getItem("goshare-login");
+ if(["ryan","vivian","sam","brandon","olivia","hank","jeff","rodney","morris","alvin","kevin","adela","gary","weihan","kenneth","mark","wayne","aerine"].includes(a))
+  fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/view-"+a+"-synap").catch(()=>{});
+}catch(e){}})();
 fetch("gdelt-data.json").then(r=>r.json()).then(d=>{setUnread("gdelt",[d.updated]);}).catch(()=>{});
 fetch("etf-news-data.json").then(r=>r.json()).then(d=>{setUnread("news",[d.updated]);}).catch(()=>{});
 fetch("blackwater-data.json").then(r=>r.json()).then(d=>{setUnread("blackwater",(Array.isArray(d)?d:d.articles||[]).map(a=>a.date+"|"+a.title_zh));}).catch(()=>{});

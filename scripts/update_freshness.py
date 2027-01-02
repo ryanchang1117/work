@@ -75,7 +75,6 @@ PAGES = {
     "sitca-holdings.html":      ("weekly",  ("updated", "sitca-holdings-data.json")),
     "bond-market.html":         ("weekday", ("updated", "bond-market-data.json")),
     "gdelt.html":               ("daily",   ("updated", "gdelt-data.json")),
-    "synap.html":               ("daily",   ("updated", "synap-data.json")),
     # 活動
     "dinner.html":              ("event",   ("manual", "2027-01-15")),
     "quiz.html":                ("static",  ("none",)),
