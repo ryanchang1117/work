@@ -69,13 +69,15 @@ h2{font-size:15px;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overf
 </div>
 
 </div>
-<div class="sub">口徑：GDELT DOC 2.0 API（gdeltproject.org），全球新聞 15 分鐘更新；主題組每日預抓近 7 天。中文媒體覆蓋有限、標題品質參差、同一事件多來源轉載，文章以 URL 去重但仍可能重複報導；語調為機器判讀，僅供相對比較。聲量高低受 GDELT 收錄範圍影響，不等於市場重要性。</div>
+<div class="sub">口徑：GDELT DOC 2.0 API，全球新聞 15 分鐘更新；主題組每日預抓近 7 天。來源僅限當地主要財經媒體（台灣：經濟日報、工商時報、鉅亨、MoneyDJ、中央社、自由財經等；全球：Reuters、Bloomberg、WSJ、FT、CNBC、日經等），部落格、內容農場、聚合站、綜合媒體排除。白名單媒體在 GDELT 收錄較少，篇數會明顯少於全網；語調為機器判讀，僅供相對比較。</div>
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 fetch("https://abacus.jasoncameron.dev/hit/coshare-ryanchang1117/gdelt").catch(function(){});
 var D=null,curTopic=0,rangeH=168,customArts=null,customLabel="";
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+var WL=["afr.com", "apnews.com", "barrons.com", "bloomberg.com", "bnext.com.tw", "businesstimes.com.sg", "businesstoday.com.tw", "caixin.com", "chinatimes.com", "cls.cn", "cna.com.tw", "cnbc.com", "cnstock.com", "cnyes.com", "cs.com.cn", "ctee.com.tw", "cw.com.tw", "digitimes.com", "ec.ltn.com.tw", "economist.com", "etf.com", "etfstream.com", "etftrends.com", "expansion.com", "finance.ettoday.net", "focustaiwan.tw", "forbes.com", "fortune.com", "ft.com", "gvm.com.tw", "handelsblatt.com", "hankyung.com", "ilsole24ore.com", "indiatimes.com", "investors.com", "lesechos.fr", "livemint.com", "marketwatch.com", "mk.co.kr", "money.udn.com", "moneydj.com", "moneyweekly.com.tw", "morningstar.com", "nikkei.com", "reuters.com", "scmp.com", "stcn.com", "storm.mg", "straitstimes.com", "taipeitimes.com", "technews.tw", "thehindubusinessline.com", "thelec.net", "udn.com", "wealth.com.tw", "wsj.com", "yicai.com"];
+function allowedDom(dom,list){var d=(dom||"").toLowerCase();if(d.indexOf("blog.")===0)return false;return (list||WL).some(function(x){return d===x||d.slice(-x.length-1)==="."+x;});}
 function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return iso;
  var now=new Date(),diff=(now-d)/36e5;
  if(diff<1)return Math.max(1,Math.round(diff*60))+"分鐘前";
@@ -204,7 +206,7 @@ function liveFetchTopic(t){
   var seen={},arts=[];
   (d.articles||[]).forEach(function(a){var u=(a.url||"").replace(":443/","/");
    var k=(a.domain||"")+"|"+(a.title||"").toLowerCase();
-   if(!u||!a.title||seen[u]||seen[k])return;seen[u]=1;seen[k]=1;
+   if(!u||!a.title||seen[u]||seen[k]||!allowedDom(a.domain,t.sources))return;seen[u]=1;seen[k]=1;
    var m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(a.seendate||"");
    arts.push({title:a.title,url:u,domain:a.domain||"",lang:a.language||"",country:a.sourcecountry||"",
     time:m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+"Z":a.seendate});});
@@ -227,13 +229,13 @@ function searchCustom(){
   "&mode=ArtList&maxrecords=100&format=json&timespan="+ts+"&sort=DateDesc";
  fetch(url).then(function(r){if(r.status===429)throw new Error("429");return r.json();}).then(function(d){
   var seen={},arts=[];
-  (d.articles||[]).forEach(function(a){if(!a.url||seen[a.url]||!a.title)return;seen[a.url]=1;
+  (d.articles||[]).forEach(function(a){if(!a.url||seen[a.url]||!a.title||!allowedDom(a.domain))return;seen[a.url]=1;
    var m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(a.seendate||"");
    arts.push({title:a.title,url:a.url,domain:a.domain||"",lang:a.language||"",country:a.sourcecountry||"",
     time:m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+"Z":a.seendate});});
   customArts=arts;customLabel="搜尋："+q;
   [].forEach.call($("topics").children,function(b){b.classList.remove("on");});
-  $("qnote").textContent="查詢結果 "+arts.length+" 篇。";
+  $("qnote").textContent="查詢結果 "+arts.length+" 篇（僅當地主要財經媒體）。";
   $("lang").value="";$("country").value="";render();
  }).catch(function(e){
   $("qnote").textContent=e.message==="429"?"GDELT 限流中，稍候再試。":"查詢失敗，稍候再試。";

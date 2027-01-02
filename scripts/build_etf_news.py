@@ -37,7 +37,7 @@ h3{{font-size:17px;line-height:1.45;margin:0 0 8px}}p{{line-height:1.75;font-siz
 <div class="sub">台灣 ETF／投信　政策・產業・產品・市場交易動態｜每日早上 5:00 更新｜最新一期 {d["updated"]}</div>
 <select id="sel">{opts}</select>
 {secs_html}
-<div class="foot">來源：金管會／證期局／證交所／櫃買中心等官方公告，及經濟日報、工商時報、鉅亨網、MoneyDJ、自由財經、中央社等台灣財金媒體。同事件多家報導合併為一則，廣告業配已排除。內容為新聞彙整，非投資建議。</div>
+<div class="foot">來源僅限當地主要財經媒體（經濟日報、工商時報、鉅亨網、MoneyDJ、自由財經、中央社、ETtoday財經雲、風傳媒等）與官方公告；部落格、內容農場、聚合站、綜合媒體、第三方數據站排除。同事件多家報導合併為一則，廣告業配已排除。內容為新聞彙整，非投資建議。</div>
 </div><script>
 const sel=document.getElementById('sel');
 function show(){{document.querySelectorAll('.edition').forEach(e=>e.style.display=e.dataset.date===sel.value?'block':'none')}}
